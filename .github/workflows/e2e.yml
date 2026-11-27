@@ -1,0 +1,65 @@
+# Browser tests on phone, tablet and laptop viewports (Chromium), by hand. ci.yml already runs the static
+# export at the root and under the Pages base path on every push; this adds the `next dev` run ("full")
+# for the rare time it is wanted.
+name: e2e
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which runs
+        type: choice
+        options: [static, full]
+        default: static
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.workflow }}-${{ github.ref }}
+  # A newer push supersedes an older run's result, so stop the older run and save its minutes.
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    # The static run takes 15 to 20 minutes; with the dev run ("full") 35 to 45, and a slow runner once hit 45.
+    timeout-minutes: ${{ inputs.suite == 'full' && 75 || 40 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium with its system libraries
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests against the dev server
+        if: inputs.suite == 'full'
+        env:
+          PLAYWRIGHT_HTML_REPORT: playwright-report/dev
+        run: npm run test:e2e
+
+      # This build has test mode ON (it carries the window.__fl bridge the tests drive). It exists
+      # only inside this job and is never uploaded as an artifact or deployed. The deploy comes
+      # from the production build made in pages.yml.
+      - name: Test-mode build of the static export
+        run: npm run build:test
+
+      - name: End-to-end tests against the static export
+        env:
+          PLAYWRIGHT_HTML_REPORT: playwright-report/static
+        run: npm run test:e2e:static
+
+      - name: Keep the Playwright reports (traces included)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

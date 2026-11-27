@@ -1,0 +1,142 @@
+# CA Foundation learning app (working title: Foundation Ladder)
+
+An exam-focused, gamified progressive web app for the ICAI Chartered Accountancy Foundation Course: Accounting,
+Business Laws, Quantitative Aptitude and Business Economics. Lessons, flashcards, seeded and verified question
+generators, ladders of levels, practice modes, a mistakes review, exam-style mock papers for Papers 3 and 4 and an
+exam readiness meter now; written-paper mocks and more revision tools are planned. Offline-first, local learner
+profiles, no accounts.
+
+It is a static Next.js export (`output: 'export'`) with a service worker, so it runs from any static host. The app
+shell works without a connection once opened; a topic is kept on the device once it has been opened, and
+**Settings > Offline** downloads a whole paper (its topic pages and quick sheets too) so every topic of it works
+offline. The shell precache grows by under 1 KB per topic, mostly the packed outline: it loads once from `/outline.2.json`, without
+the topic summaries, which travel in each topic's own page. Code only topics load, shared or not, travels with the topics, and the
+build fails if the outline and the pack list pass 800 bytes per topic together. An update that cannot save a downloaded paper's
+files waits and retries.
+
+## What a learner can use today
+
+- **Home**: one recommended next step (resume, then mistakes, then cards due, then the daily mission, then the next
+  level, then smart practice), XP, daily goal, a forgiving streak (a starting freeze, one more every 7 days up to 2,
+  and a broken streak is repaired by answering 15 questions within 3 days), a weekly XP chart, ranks from Aspirant
+  to Topper, a one-tap switcher between the four papers, and a readiness row with each paper's band.
+- **Paper catalogue** (`/course/<paper>/`): every topic of the syllabus (93 across the four papers) in unit order,
+  with search, status filters, exam weight and a mastery ring and label; topics not yet written show "Coming soon".
+- **Topic page**: the ladder (lesson, cards, question levels) and a concept map with each concept's mastery and a
+  "Fading" tag when it has not been practised for a while; tap a concept to practise only that.
+- **Practice** (`/practice/`): topic practice (the mix of easy, medium and complex follows your mastery), fresh
+  questions leaning to your weakest concepts, review mistakes, and revise cards from the topics you have started.
+  **Smart practice** draws from the weakest ideas, the ideas fading and new ground, weighted by exam marks.
+  **Marathon** runs until you stop: difficulty adapts batch by batch, weak concepts come up more, sub-topics can be
+  ticked, difficulty can be fixed, and Papers 3 and 4 offer a negative-marking mode (MCQs only, Skip, net score)
+  with best runs kept. The **daily mission** (5 cards, 8 smart questions, 2 hard ones; 50 bonus XP) and the **daily
+  challenge** (the same questions for everyone on a paper and day; 30 bonus XP) each pay once per paper per day, at
+  half marks or more. Practice sets earn XP but never stars or unlocks, and are not offered for resuming.
+- **Mock papers** (`/mock/`): exam-style rehearsals of Paper 3 and Paper 4, built chapter by chapter to the exam
+  blueprint from the topics that are live. Papers 1 and 2 say written-paper mocks come later.
+  - **Kinds:** a **Full paper** (100 questions, 2 hours) once every chapter of the paper has a live topic, and until
+    then a **Practice paper (N questions)** from the chapters that are ready, labelled with its coverage ("N of M
+    chapters ready"); a **Half paper** (half the questions, half the time); an **MCQ sprint** (20 questions, 24
+    minutes); and a **Topic test** (15 questions from one live topic, 18 minutes). Every kind runs at the exam's 72
+    seconds a question and serves multiple-choice questions only.
+  - **The clock** is a deadline, not a timer: it cannot be paused, switching tabs or closing the app does not stop it,
+    and opening the app after time is up hands the paper in at the deadline. It warns at 10 minutes and at 1 minute.
+  - **The rules,** as in the exam: +1 for a right answer, −¼ for a wrong one, 0 for a skip; no feedback until the
+    paper is handed in; answers can be changed or cleared until then; a question palette shows each question as not
+    visited, seen, answered or marked for review, with filters. Keys: A–D or 1–4 choose, M marks, ← → move, P opens
+    the palette, S opens hand-in. Leaving the page keeps the paper open, and the hub offers "Resume: N min left".
+  - **The result:** the net mark with its parts ("12 right, 4 wrong (−1), 4 skipped"), the 40-mark pass line for a
+    full or practice paper, marks by part (A, B and C on Paper 3), chapter and topic, a "Practise this" link on the
+    weakest chapters, and the marked script (every question with the answer given, the right answer, why and the
+    time spent; filters for wrong or marked). Wrong answers open mistakes, and mock answers feed mastery, but never
+    pass a ladder level.
+  - **The negative-marking coach** reads the questions marked for review as the not-sure answers, over the last five
+    mocks of the same paper. With four options and −¼, a not-sure answer gains on average when it is right more than
+    20% of the time, so from 10 marked answers it says whether to keep answering them or to skip more.
+  - **The time report** shows seconds a question by chapter against the 72-second pace and names the slowest
+    chapters over it. On Paper 3 it links to Calculator practice.
+  - **History:** past mocks, newest first (date, kind, net mark, accuracy, time used), each opening its result, with
+    a trend chart of the last 10. It is on the hub and on Progress. Reach the hub from the sidebar's Practise group,
+    the Practice hub's "Mock papers" tile or "Go to…".
+- **Exam readiness meter** (Home and Progress): for every paper, a band of marks out of 100, never a single mark,
+  with the words "An indicator, not a prediction". The band is ±8 marks around a projection from topic mastery
+  weighted by the paper's exam weights, where a topic not yet written counts 0, so the band also shows how much of
+  the paper is covered. A full or practice mock of at least 30 questions from the last 21 days moves the centre (60%
+  mock, 40% mastery). Each paper's status is in words against its 40-mark pass line: "Below the pass line", "Close to
+  the pass line" or "On track"; Progress adds the 50% aggregate rule as a note.
+- **Mistakes** (`/mistakes/`): a wrong answer opens a mistake; it clears only when the same question is answered
+  right in a later session (with bonus XP). Review serves the ten oldest; a question that has changed since is
+  listed and left out of the review. After a miss you can tag "What went wrong?", and filter the list.
+- **Quick sheet** (`/topic/<id>/sheet/`): a printable one-page summary of a topic, built from its cards.
+- **Keypad Coach** (`/numpad/`): number pad and simple-calculator fingering practice, taught like typewriting
+  (home keys, then reaches), with 15 lessons, calculator technique drills (GT, memory, %, powers, discounting), games
+  and speed tests; works offline. Reach it from **Practice > Calculator practice**, the sidebar's Practise group, or
+  "Go to…" (Ctrl/⌘ K, "calculator").
+- **Looks** (**Settings > Display and sound > Look**): QuantMaster (the default; Inter, indigo and violet) or Lumen
+  (Outfit headings), each in light and dark or following the device. Each paper has its own hue, practice tiles are
+  tinted by kind (learn, review, challenge), and printing is always black on white.
+- **Laptop and desktop layout** (1024 px and wider):
+  - **Sidebar:** grouped links (Study, Practise, You), an exam switcher (CA Foundation now; Intermediate and Final
+    shown as coming later) and the learner's rank.
+  - **Top bar:** XP, the day streak, saved freezes, light/dark and the learner menu.
+  - **Home:** a dashboard with all four papers, the next step, today's mission and challenge, quick actions, this
+    week and recent activity.
+  - **Other screens:** lists and the Practice hub use the width, while reading screens keep a reading column.
+    Breadcrumbs show where you are.
+  - **Phones and tablets:** keep the bottom tab bar.
+- **Progress** (`/progress/`): totals, each paper's readiness band, mastery and accuracy, mastery by unit, the five
+  weakest ideas (each with a Practise link), mock history with its trend, a 12-week activity calendar and the full
+  activity list. It is reached from the
+  sidebar, Home's "Your progress" link and Settings.
+- **Your exam** (**Settings > Your exam**): January 2027 (3–9 January) or May 2027 (dates to be announced). Home
+  then counts the days.
+- **Keyboard:** Ctrl K (⌘ K on Apple devices) opens "Go to…", which jumps to any paper, live topic, practice mode
+  or page. "?" lists the shortcuts. "/" searches topics on a paper's page.
+- **Topics written so far** (34 of 93): the two Phase 1 model topics, A09 Depreciation and amortisation and Q05
+  Simple and compound interest, and the topics of content batches 1 (Accounting: A06 A07 A11 A15 A17 A18), 2
+  (Quantitative Aptitude: Q06 Q19 Q20 Q21 Q22 Q26), 3 (Business Laws: L02 L04 L06 L08 L12 L13 L19), 4 (the first
+  Business Economics topics, so Paper 4 is live: E03 Demand and elasticity, E13 National income accounting, E14
+  Keynesian determination of national income, E15 Fiscal functions and market failure, E16 Budget, public debt and
+  fiscal policy, E18 Money supply and monetary policy) and 5 (Accounting: A01 A02 A08 A10 A13 A14 A20). The
+  catalogue shows what is live.
+
+Reference materials used privately during authoring live outside the repository and are never committed.
+
+## Your progress lives only on this device
+
+There are no accounts and no server copy. Learner profiles and progress are stored in the browser on the device in
+use. Clearing site data, removing the installed app or changing device loses them. Use **Settings > Backup**:
+"Export backup" saves a file you keep somewhere safe, and "Restore from backup" loads it back (on the same or
+another device).
+
+## Commands
+
+Needs Node from [.nvmrc](.nvmrc) (22). Run `npm ci` once.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server on http://localhost:3000 |
+| `npm run check` | Lint, typecheck, unit tests, the originality audit (the denylist is optional here; CI requires it), production build (writes `out/` and `out/sw.js`), then the guard that fails if test-only code is in `out/`. The gate for every change. |
+| `npm run check:full` | `check`, then the end-to-end tests against the dev server, then a test-mode build and the end-to-end tests against the static export, then a production build and the leak guard again, so `out/` is never left in test mode. Needs Chromium (`npx playwright install chromium`). |
+| `npm run test:e2e` | Playwright on phone, tablet and laptop viewports against `next dev` |
+| `npm run build:test` then `npm run test:e2e:static` | The same suite against the static export in `out/`, served by `scripts/static-server.mjs` on port 4173. The test-mode build in `out/` is for testing only; never deploy it. On Windows, run one project at a time with `--workers=2`. |
+| `npm test` | Unit tests only |
+| `npm run catalogue` | Regenerate the topic catalogue, outline and per-topic modules from the pack and generator files. Run after adding a topic. |
+| `npm run content:report -- A09` | Write the examiner report `docs/reports/A09.md` (gitignored) |
+| `npm run content:hash` | Pin released question templates after a version bump or a new template |
+| `npm run audit:originality` | Keep source names and source phrases out of the repository (needs a local denylist; see the authoring guide) |
+
+## Add or review a topic
+
+- Author: [docs/authoring-questions.md](docs/authoring-questions.md) and the one-page
+  [author brief](docs/briefs/author-brief.md).
+- Examiner: [examiner brief](docs/briefs/examiner-brief.md).
+- What is examined, the blueprint, house rules and coverage: [docs/content-plan.md](docs/content-plan.md).
+- Phases and decisions: [docs/plans/master-plan.md](docs/plans/master-plan.md); design:
+  [docs/superpowers/specs/2026-10-17-ca-foundation-learning-app-design.md](docs/superpowers/specs/2026-10-17-ca-foundation-learning-app-design.md).
+
+## Deploy
+
+Live at **https://smacacademy.github.io/ca-foundation-ladder/** (GitHub Pages; no server, database or sign-in).
+Tests run on every push (`.github/workflows/ci.yml`) and locally (`npm run release:check`); a deploy is started by
+hand with `Deploy.bat` (`.github/workflows/pages.yml`). Details: [docs/deploy.md](docs/deploy.md).

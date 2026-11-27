@@ -1,0 +1,646 @@
+@import "tailwindcss";
+@import "../src/ui/theme/tokens.css";
+
+/* Theme tokens as Tailwind colours: bg-surface, text-muted, border-divider, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-divider: var(--divider);
+  --color-control: var(--control-border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-focus: var(--focus);
+  /* Semantic and paper hues with their soft fills: text-learn, bg-paper-q-soft, ... */
+  --color-learn: var(--learn);
+  --color-learn-soft: var(--learn-soft);
+  --color-correct: var(--correct);
+  --color-correct-soft: var(--correct-soft);
+  --color-review: var(--review);
+  --color-review-soft: var(--review-soft);
+  --color-challenge: var(--challenge);
+  --color-challenge-soft: var(--challenge-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-paper-a: var(--paper-a);
+  --color-paper-a-soft: var(--paper-a-soft);
+  --color-paper-l: var(--paper-l);
+  --color-paper-l-soft: var(--paper-l-soft);
+  --color-paper-q: var(--paper-q);
+  --color-paper-q-soft: var(--paper-q-soft);
+  --color-paper-e: var(--paper-e);
+  --color-paper-e-soft: var(--paper-e-soft);
+  /* Surfaces and effects: shadow-card, shadow-glow, rounded-card, rounded-control. */
+  --shadow-card: var(--shadow-card);
+  --shadow-glow: var(--shadow-glow);
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+}
+
+/*
+ * The skin's fonts: font-sans and font-display. These are fallbacks only; tokens.css sets
+ * --font-sans and --font-display for each skin, and wins over Tailwind's theme layer.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* The height of the top bar shown from 1024 px; what sits under it (sticky panels, scroll targets) keeps clear of it. */
+:root {
+  --topbar-h: 3.5rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /*
+   * Keep scrolled-to and keyboard-focused elements (with their focus ring) clear of the
+   * fixed bottom navigation: 3.5rem items + 1px border, plus room for the ring.
+   */
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+/*
+ * From 1024 px the bottom navigation gives way to the sidebar: keep clear of the sticky top bar
+ * instead, and leave room for the focus ring at the bottom edge.
+ */
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: calc(var(--topbar-h) + 1rem);
+    scroll-padding-bottom: 1rem;
+  }
+}
+
+/* The skin's page: its soft gradient glows stay put behind the content while it scrolls. */
+body {
+  background: var(--bg-image), var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+/* Headings use the skin's display face (Inter in QuantMaster, Outfit in Lumen). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* Display type is set a little tight, the page title most; utilities can still override it. */
+@layer base {
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
+}
+
+/*
+ * The skins' surfaces and controls, ported from QuantMaster (cards, buttons, chips, bottom
+ * navigation) and Lumen (glass). They read tokens only, so the same markup takes either skin, and
+ * Tailwind utilities on the element still win over them.
+ */
+@layer components {
+  /* A card: the skin's surface fill, hairline border, soft shadow and radius. */
+  .fl-card {
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-card);
+    background: var(--surface-grad);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* An emphasised card: an accent wash fading into the surface. */
+  .fl-card-accent {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: linear-gradient(140deg, var(--accent-soft), transparent 62%), var(--surface);
+  }
+
+  /* A card that is itself a link or button: it lifts and glows under the pointer or keyboard. */
+  .fl-card-interactive {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .fl-card-interactive:focus-within {
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+
+  @media (hover: hover) {
+    .fl-card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+  }
+
+  /* Buttons: the skin's control radius and a small press. */
+  .fl-btn {
+    border-radius: var(--radius-control);
+    transition:
+      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 120ms ease,
+      background-color 120ms ease,
+      border-color 120ms ease,
+      filter 120ms ease;
+  }
+
+  .fl-btn:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  /* The main action: an accent gradient with a coloured shadow that becomes a glow on hover. */
+  .fl-btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: var(--accent-fg);
+    box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+
+  @media (hover: hover) {
+    .fl-btn-primary:hover:not(:disabled, [aria-disabled='true']) {
+      box-shadow: var(--shadow-glow);
+      filter: brightness(1.05);
+    }
+  }
+
+  /* A pill for filters and quick choices; the chosen one takes the accent's soft fill. */
+  .fl-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--control-border);
+    border-radius: 9999px;
+    background: var(--surface);
+    color: var(--fg);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .fl-chip[aria-pressed='true'],
+  .fl-chip[aria-checked='true'],
+  :checked + .fl-chip {
+    border-color: var(--accent);
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
+    color: var(--accent);
+    /* A 2px border in effect, drawn inside so the chip keeps its size: not colour alone. */
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  /* The bottom navigation: frosted glass where the browser can blur, a solid surface where not. */
+  .fl-glass {
+    /* Browsers that blur but lack color-mix() keep the solid surface. */
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fl-glass {
+      background: var(--surface);
+    }
+  }
+
+  /*
+   * A card's hue: a paper's (fl-hue-paper-a, -l, -q, -e) or a way of practising's (fl-hue-learn,
+   * -review, -challenge, -correct, -wrong). Descendants read it as --hue and --hue-soft.
+   */
+  .fl-hue-learn {
+    --hue: var(--learn);
+    --hue-soft: var(--learn-soft);
+  }
+
+  .fl-hue-correct {
+    --hue: var(--correct);
+    --hue-soft: var(--correct-soft);
+  }
+
+  .fl-hue-review {
+    --hue: var(--review);
+    --hue-soft: var(--review-soft);
+  }
+
+  .fl-hue-challenge {
+    --hue: var(--challenge);
+    --hue-soft: var(--challenge-soft);
+  }
+
+  .fl-hue-wrong {
+    --hue: var(--wrong);
+    --hue-soft: var(--wrong-soft);
+  }
+
+  .fl-hue-paper-a {
+    --hue: var(--paper-a);
+    --hue-soft: var(--paper-a-soft);
+  }
+
+  .fl-hue-paper-l {
+    --hue: var(--paper-l);
+    --hue-soft: var(--paper-l-soft);
+  }
+
+  .fl-hue-paper-q {
+    --hue: var(--paper-q);
+    --hue-soft: var(--paper-q-soft);
+  }
+
+  .fl-hue-paper-e {
+    --hue: var(--paper-e);
+    --hue-soft: var(--paper-e-soft);
+  }
+
+  /* A card marked by its hue: a stripe along the top edge that fades out. */
+  .fl-card-hued {
+    background:
+      linear-gradient(90deg, var(--hue), transparent 78%) top left / 100% 3px no-repeat,
+      var(--surface-grad);
+  }
+
+  .fl-card-hued.fl-card-interactive:hover,
+  .fl-card-hued.fl-card-interactive:focus-within {
+    border-color: color-mix(in srgb, var(--hue) 45%, transparent);
+  }
+
+  /* A header card washed with its hue (a paper's catalogue or topic). */
+  .fl-card-washed {
+    background:
+      linear-gradient(90deg, var(--hue), transparent 78%) top left / 100% 3px no-repeat,
+      linear-gradient(135deg, var(--hue-soft), transparent 70%),
+      var(--surface);
+  }
+
+  /*
+   * The chosen paper: its hue as the border (2px in effect, drawn inside) over its soft fill. It keeps
+   * its ring under the pointer and the keyboard, so it wins over the interactive card's glow.
+   */
+  .fl-card-chosen,
+  .fl-card-chosen.fl-card-interactive:hover,
+  .fl-card-chosen.fl-card-interactive:focus-within {
+    border-color: var(--hue);
+    background:
+      linear-gradient(90deg, var(--hue), transparent 78%) top left / 100% 3px no-repeat,
+      linear-gradient(var(--hue-soft), var(--hue-soft)),
+      var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--hue),
+      var(--shadow-card);
+  }
+
+  /* A small icon tile in the hue's soft fill. */
+  .fl-hue-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-control);
+    background: var(--hue-soft);
+    color: var(--hue);
+  }
+
+  /*
+   * The greeting and result cards: an accent wash from one corner and a challenge wash from the
+   * other. They fade out before they meet, so text never sits on both at once.
+   */
+  .fl-hero {
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    border-radius: var(--radius-card);
+    background: linear-gradient(135deg, var(--accent-soft), transparent 48%, transparent 52%, var(--challenge-soft)), var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A figure in a pill (streak, xp, rank); its icon takes the pill's hue. */
+  .fl-stat-pill {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--divider);
+    border-radius: 9999px;
+    background: var(--surface-2);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+  }
+
+  .fl-stat-pill > svg {
+    flex-shrink: 0;
+    color: var(--hue, var(--accent));
+  }
+
+  /* The streak on a day with nothing earned yet: the flame is unlit (the words say so too). */
+  .fl-stat-pill.is-cold {
+    border-style: dashed;
+  }
+
+  .fl-stat-pill.is-cold > svg {
+    color: var(--muted);
+  }
+
+  /* A progress fill: the accent running into the challenge hue. */
+  .fl-fill {
+    background: linear-gradient(90deg, var(--accent), var(--challenge));
+  }
+
+  /* A bar of the week chart, and the bar for today, which glows (and breathes, motion allowing). */
+  .fl-bar {
+    background: linear-gradient(0deg, var(--accent-strong), var(--accent));
+  }
+
+  /* The activity calendar's three steps of the accent: under half the day's goal, under the goal, the goal reached. */
+  .fl-heat-1 {
+    background: color-mix(in srgb, var(--accent) 32%, var(--surface));
+  }
+
+  .fl-heat-2 {
+    background: color-mix(in srgb, var(--accent) 58%, var(--surface));
+  }
+
+  .fl-heat-3 {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .fl-bar-today {
+    box-shadow:
+      0 0 0 2px var(--accent-soft),
+      0 0 14px -2px color-mix(in srgb, var(--accent) 70%, transparent);
+    animation: fl-glow 2.6s ease-in-out infinite;
+  }
+
+  /* Answer feedback: the verdict's hue as the border, over its soft fill. */
+  .fl-verdict {
+    border-color: var(--hue);
+    background: linear-gradient(var(--hue-soft), var(--hue-soft)), var(--surface);
+  }
+
+  /* Sheets and toasts rise into view (not with reduced motion; see tokens.css). */
+  .fl-rise {
+    animation: fl-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-glow {
+  50% {
+    box-shadow:
+      0 0 0 3px var(--accent-soft),
+      0 0 22px 0 color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+}
+
+/* Reduced motion: no lift or press (the glow still marks hover and focus, without animating). */
+.reduce-motion .fl-card-interactive:hover,
+.reduce-motion .fl-btn:active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-card-interactive:hover,
+  .fl-btn:active {
+    transform: none;
+  }
+
+  .fl-rise,
+  .fl-bar-today {
+    animation: none;
+  }
+}
+
+.reduce-motion .fl-rise,
+.reduce-motion .fl-bar-today {
+  animation: none;
+}
+
+/* Keyboard focus is always visible. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Level result celebration (not rendered when celebrations are off or motion is reduced). */
+@keyframes fl-pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fl-burst {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.fl-pop {
+  animation: fl-pop 500ms ease-out both;
+}
+
+.fl-burst {
+  animation: fl-burst 900ms ease-out forwards;
+}
+
+/* The back of a flashcard turning into view (not rendered with reduced motion). */
+@keyframes fl-flip {
+  from {
+    transform: perspective(600px) rotateX(-70deg);
+    transform-origin: top;
+    opacity: 0;
+  }
+  to {
+    transform: perspective(600px) rotateX(0);
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+.fl-flip {
+  animation: fl-flip 250ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-flip {
+    animation: none;
+  }
+}
+
+/* Headings and panels that receive focus from script are announced, not outlined. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+/* A field whose box draws the focus ring (e.g. an input with a unit beside it). */
+.fl-bare:focus-visible {
+  outline: none;
+}
+
+/* Printing (the quick sheet): black on white on A4, whatever the theme; the app chrome is hidden with `print:hidden`. */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+    --bg: #fff !important;
+    --surface: #fff !important;
+    --surface-2: #fff !important;
+    --fg: #000 !important;
+    --muted: #222 !important;
+    --divider: #666 !important;
+    --accent: #000 !important;
+    --warning-bg: #fff !important;
+    --warning-fg: #000 !important;
+    --bg-image: none !important;
+    --surface-grad: #fff !important;
+    --shadow-card: none !important;
+    --shadow-glow: none !important;
+    --accent-strong: #000 !important;
+    --accent-fg: #fff !important;
+    --accent-soft: transparent !important;
+    --ring-track: #bbb !important;
+    --control-border: #000 !important;
+    --avatar-0: #000 !important;
+    --avatar-1: #000 !important;
+    --avatar-2: #000 !important;
+    --avatar-3: #000 !important;
+    --avatar-4: #000 !important;
+    --avatar-5: #000 !important;
+    --danger: #000 !important;
+    --challenge: #000 !important;
+    --learn: #000 !important;
+    --correct: #000 !important;
+    --review: #000 !important;
+    --wrong: #000 !important;
+    --paper-a: #000 !important;
+    --paper-l: #000 !important;
+    --paper-q: #000 !important;
+    --paper-e: #000 !important;
+    --challenge-soft: transparent !important;
+    --learn-soft: transparent !important;
+    --correct-soft: transparent !important;
+    --review-soft: transparent !important;
+    --wrong-soft: transparent !important;
+    --paper-a-soft: transparent !important;
+    --paper-l-soft: transparent !important;
+    --paper-q-soft: transparent !important;
+    --paper-e-soft: transparent !important;
+  }
+
+  /* The screens' washes, stripes, pills and glows print as plain white. */
+  .fl-card-hued,
+  .fl-card-washed,
+  .fl-card-chosen,
+  .fl-hero,
+  .fl-verdict {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .fl-bar-today {
+    animation: none !important;
+    box-shadow: none !important;
+  }
+
+  .fl-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Ink only: no shadows (one is mixed from the accent, not a token), no fills, nothing in motion. */
+  .fl-card,
+  .fl-card-accent,
+  .fl-card-interactive {
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .fl-card-accent {
+    background: #fff !important;
+  }
+
+  /* Nothing on paper is in motion, so every colour is final the moment the page prints. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fl-btn-primary {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  /* Long cards flow across pages instead of being cut; headings stay with their first lines. */
+  .fl-sheet-item {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .fl-sheet-section > h2 {
+    break-after: avoid;
+  }
+
+  .fl-watch-out {
+    break-inside: avoid;
+    border: 1px solid #000;
+    border-left-width: 4px;
+  }
+}

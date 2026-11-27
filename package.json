@@ -1,0 +1,51 @@
+{
+  "name": "foundation-ladder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/build-sw.mjs",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run audit:originality -- --denylist-optional && npm run build && node scripts/check-no-test-code.mjs",
+    "build:test": "cross-env NEXT_PUBLIC_TEST_MODE=1 npm run build",
+    "test:e2e": "playwright test",
+    "test:e2e:static": "cross-env BASE=static playwright test",
+    "check:full": "npm run check && npm run test:e2e && npm run build:test && npm run test:e2e:static && npm run build && node scripts/check-no-test-code.mjs",
+    "release:check": "npm run check && npm run audit:originality -- --require-denylist && npm run build:test && npm run test:e2e:static -- --workers=2 && npm run test:e2e:pages && npm run build:pages && node scripts/check-no-test-code.mjs",
+    "catalogue": "tsx scripts/catalogue.ts",
+    "content:report": "tsx scripts/content-report.ts",
+    "content:hash": "tsx scripts/content-hash.ts",
+    "audit:originality": "tsx scripts/audit-originality.ts",
+    "build:pages": "cross-env NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build",
+    "test:e2e:pages": "cross-env NEXT_PUBLIC_TEST_MODE=1 NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build && playwright test -c playwright.pages.config.ts"
+  },
+  "dependencies": {
+    "dexie": "^4.4.6",
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "1.64",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.0.5",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.5",
+    "fake-indexeddb": "^6.2.6",
+    "postcss": "^8.5.30",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "^5.0.5"
+  }
+}

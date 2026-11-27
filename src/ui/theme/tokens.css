@@ -1,0 +1,312 @@
+/*
+ * Design tokens, one set per skin and mode. `data-skin` ('quantmaster' or 'lumen') and `data-theme`
+ * (always the resolved 'light' or 'dark') sit on <html>; the inline script in app/layout.tsx and
+ * ThemeProvider set them. Without `data-skin`, QuantMaster applies. A preview can carry its own
+ * `data-skin` and `data-theme` to show another look inside the page.
+ *
+ * Text pairs meet WCAG AA (4.5:1); hues, the focus ring and control borders meet 3:1, in all four
+ * combinations (tests/unit/ui/themeTokens.test.ts checks them).
+ */
+
+/* ---------------- QuantMaster: indigo on navy, soft gradients, glow, Inter ---------------- */
+
+:root,
+[data-skin='quantmaster'] {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-card: 18px;
+  --radius-control: 12px;
+}
+
+:root,
+[data-skin='quantmaster'][data-theme='light'],
+:root:not([data-skin])[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-image: radial-gradient(1100px 560px at 10% -10%, rgba(99, 102, 241, 0.12), transparent 58%),
+    radial-gradient(860px 480px at 94% -4%, rgba(168, 85, 247, 0.09), transparent 56%);
+  --surface: #ffffff;
+  --surface-2: #eceef6;
+  --surface-grad: linear-gradient(160deg, rgba(79, 70, 229, 0.05), transparent 55%), var(--surface);
+  --fg: #141a2b;
+  --muted: #4e5872;
+  --divider: rgba(15, 23, 42, 0.1);
+  --control-border: #7d879e;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --danger: #c81e1e;
+  --danger-fg: #ffffff;
+  --warning-bg: #f6eae1;
+  --warning-fg: #92400e;
+  --focus: #4f46e5;
+  --ring-track: rgba(79, 70, 229, 0.12);
+  --scrim: rgba(23, 28, 43, 0.4);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 24px -14px rgba(15, 23, 42, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(79, 70, 229, 0.25), 0 14px 36px -14px rgba(79, 70, 229, 0.35);
+  --learn: #2563eb;
+  --learn-soft: rgba(37, 99, 235, 0.11);
+  --correct: #059669;
+  --correct-soft: rgba(5, 150, 105, 0.12);
+  --review: #b45309;
+  --review-soft: rgba(180, 83, 9, 0.12);
+  --challenge: #7c3aed;
+  --challenge-soft: rgba(124, 58, 237, 0.11);
+  --wrong: #dc2626;
+  --wrong-soft: rgba(220, 38, 38, 0.1);
+  --paper-a: #2563eb;
+  --paper-a-soft: rgba(37, 99, 235, 0.11);
+  --paper-l: #9333ea;
+  --paper-l-soft: rgba(147, 51, 234, 0.11);
+  --paper-q: #c2410c;
+  --paper-q-soft: rgba(194, 65, 12, 0.11);
+  --paper-e: #059669;
+  --paper-e-soft: rgba(5, 150, 105, 0.12);
+  --avatar-0: #4f46e5;
+  --avatar-1: #2563eb;
+  --avatar-2: #7c3aed;
+  --avatar-3: #c81e1e;
+  --avatar-4: #b45309;
+  --avatar-5: #059669;
+}
+
+[data-skin='quantmaster'][data-theme='dark'],
+:root:not([data-skin])[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0e1a;
+  --bg-image: radial-gradient(1200px 600px at 12% -8%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(900px 520px at 92% 0%, rgba(168, 85, 247, 0.12), transparent 58%);
+  --surface: #111728;
+  --surface-2: #161e33;
+  --surface-grad: linear-gradient(160deg, rgba(124, 140, 255, 0.07), transparent 55%), var(--surface);
+  --fg: #eef1f8;
+  --muted: #a6b0c8;
+  --divider: rgba(255, 255, 255, 0.09);
+  --control-border: #6b7794;
+  --accent: #7c8cff;
+  --accent-strong: #6473ff;
+  --accent-fg: #0a0e1a;
+  --accent-soft: rgba(124, 140, 255, 0.16);
+  --danger: #fb7185;
+  --danger-fg: #2a060e;
+  --warning-bg: #322f27;
+  --warning-fg: #fbbf24;
+  --focus: #8b9dff;
+  --ring-track: rgba(124, 140, 255, 0.16);
+  --scrim: rgba(6, 9, 17, 0.72);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(124, 140, 255, 0.28), 0 12px 40px -12px rgba(124, 140, 255, 0.4);
+  --learn: #60a5fa;
+  --learn-soft: rgba(96, 165, 250, 0.14);
+  --correct: #34d399;
+  --correct-soft: rgba(52, 211, 153, 0.14);
+  --review: #fbbf24;
+  --review-soft: rgba(251, 191, 36, 0.14);
+  --challenge: #c084fc;
+  --challenge-soft: rgba(192, 132, 252, 0.15);
+  --wrong: #fb7185;
+  --wrong-soft: rgba(251, 113, 133, 0.14);
+  --paper-a: #60a5fa;
+  --paper-a-soft: rgba(96, 165, 250, 0.14);
+  --paper-l: #c084fc;
+  --paper-l-soft: rgba(192, 132, 252, 0.15);
+  --paper-q: #fb923c;
+  --paper-q-soft: rgba(251, 146, 60, 0.14);
+  --paper-e: #34d399;
+  --paper-e-soft: rgba(52, 211, 153, 0.14);
+  --avatar-0: #7c8cff;
+  --avatar-1: #60a5fa;
+  --avatar-2: #c084fc;
+  --avatar-3: #fb7185;
+  --avatar-4: #fbbf24;
+  --avatar-5: #34d399;
+}
+
+/* Before the inline script runs (or without JavaScript), follow the device: QuantMaster dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0a0e1a;
+    --bg-image: radial-gradient(1200px 600px at 12% -8%, rgba(99, 102, 241, 0.16), transparent 60%),
+      radial-gradient(900px 520px at 92% 0%, rgba(168, 85, 247, 0.12), transparent 58%);
+    --surface: #111728;
+    --surface-2: #161e33;
+    --surface-grad: linear-gradient(160deg, rgba(124, 140, 255, 0.07), transparent 55%), var(--surface);
+    --fg: #eef1f8;
+    --muted: #a6b0c8;
+    --divider: rgba(255, 255, 255, 0.09);
+    --control-border: #6b7794;
+    --accent: #7c8cff;
+    --accent-strong: #6473ff;
+    --accent-fg: #0a0e1a;
+    --accent-soft: rgba(124, 140, 255, 0.16);
+    --danger: #fb7185;
+    --danger-fg: #2a060e;
+    --warning-bg: #322f27;
+    --warning-fg: #fbbf24;
+    --focus: #8b9dff;
+    --ring-track: rgba(124, 140, 255, 0.16);
+    --scrim: rgba(6, 9, 17, 0.72);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 0 1px rgba(124, 140, 255, 0.28), 0 12px 40px -12px rgba(124, 140, 255, 0.4);
+    --learn: #60a5fa;
+    --learn-soft: rgba(96, 165, 250, 0.14);
+    --correct: #34d399;
+    --correct-soft: rgba(52, 211, 153, 0.14);
+    --review: #fbbf24;
+    --review-soft: rgba(251, 191, 36, 0.14);
+    --challenge: #c084fc;
+    --challenge-soft: rgba(192, 132, 252, 0.15);
+    --wrong: #fb7185;
+    --wrong-soft: rgba(251, 113, 133, 0.14);
+    --paper-a: #60a5fa;
+    --paper-a-soft: rgba(96, 165, 250, 0.14);
+    --paper-l: #c084fc;
+    --paper-l-soft: rgba(192, 132, 252, 0.15);
+    --paper-q: #fb923c;
+    --paper-q-soft: rgba(251, 146, 60, 0.14);
+    --paper-e: #34d399;
+    --paper-e-soft: rgba(52, 211, 153, 0.14);
+    --avatar-0: #7c8cff;
+    --avatar-1: #60a5fa;
+    --avatar-2: #c084fc;
+    --avatar-3: #fb7185;
+    --avatar-4: #fbbf24;
+    --avatar-5: #34d399;
+  }
+}
+
+/* ---------------- Lumen: neon on near-black, glass surfaces, Outfit headings ---------------- */
+
+[data-skin='lumen'] {
+  --font-sans: system-ui, ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-card: 16px;
+  --radius-control: 12px;
+}
+
+[data-skin='lumen'][data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --bg-image: radial-gradient(1200px 600px at 10% -10%, rgba(79, 70, 229, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(2, 132, 199, 0.06), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --surface-grad: linear-gradient(160deg, rgba(79, 70, 229, 0.04), transparent 50%), var(--surface);
+  --fg: #0f172a;
+  --muted: #525d70;
+  --divider: rgba(15, 23, 42, 0.1);
+  --control-border: #7d879e;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --danger: #c81e1e;
+  --danger-fg: #ffffff;
+  --warning-bg: #f6eae1;
+  --warning-fg: #92400e;
+  --focus: #4f46e5;
+  --ring-track: rgba(79, 70, 229, 0.12);
+  --scrim: rgba(15, 23, 42, 0.4);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 20px 50px -24px rgba(15, 23, 42, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(79, 70, 229, 0.25), 0 12px 32px -14px rgba(79, 70, 229, 0.4);
+  --learn: #0284c7;
+  --learn-soft: rgba(2, 132, 199, 0.1);
+  --correct: #059669;
+  --correct-soft: rgba(5, 150, 105, 0.12);
+  --review: #b45309;
+  --review-soft: rgba(180, 83, 9, 0.12);
+  --challenge: #c026d3;
+  --challenge-soft: rgba(192, 38, 211, 0.1);
+  --wrong: #dc2626;
+  --wrong-soft: rgba(220, 38, 38, 0.1);
+  --paper-a: #0284c7;
+  --paper-a-soft: rgba(2, 132, 199, 0.1);
+  --paper-l: #7c3aed;
+  --paper-l-soft: rgba(124, 58, 237, 0.11);
+  --paper-q: #b45309;
+  --paper-q-soft: rgba(180, 83, 9, 0.12);
+  --paper-e: #059669;
+  --paper-e-soft: rgba(5, 150, 105, 0.12);
+  --avatar-0: #4f46e5;
+  --avatar-1: #0284c7;
+  --avatar-2: #7c3aed;
+  --avatar-3: #db2777;
+  --avatar-4: #b45309;
+  --avatar-5: #059669;
+}
+
+[data-skin='lumen'][data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070b17;
+  --bg-image: radial-gradient(1200px 600px at 10% -10%, rgba(129, 140, 248, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(56, 189, 248, 0.08), transparent 60%);
+  --surface: #0e1528;
+  --surface-2: #141d35;
+  --surface-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%), var(--surface);
+  --fg: #e2e8f0;
+  --muted: #8b98ad;
+  --divider: rgba(148, 163, 184, 0.14);
+  --control-border: #64718c;
+  --accent: #818cf8;
+  --accent-strong: #6d78f0;
+  --accent-fg: #070b17;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --danger: #fb7185;
+  --danger-fg: #2a060e;
+  --warning-bg: #2f2d27;
+  --warning-fg: #fbbf24;
+  --focus: #818cf8;
+  --ring-track: rgba(129, 140, 248, 0.16);
+  --scrim: rgba(3, 6, 14, 0.72);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px -20px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 0 1px rgba(129, 140, 248, 0.35), 0 0 28px -6px rgba(129, 140, 248, 0.45);
+  --learn: #38bdf8;
+  --learn-soft: rgba(56, 189, 248, 0.14);
+  --correct: #34d399;
+  --correct-soft: rgba(52, 211, 153, 0.14);
+  --review: #fbbf24;
+  --review-soft: rgba(251, 191, 36, 0.14);
+  --challenge: #e879f9;
+  --challenge-soft: rgba(232, 121, 249, 0.14);
+  --wrong: #fb7185;
+  --wrong-soft: rgba(251, 113, 133, 0.14);
+  --paper-a: #38bdf8;
+  --paper-a-soft: rgba(56, 189, 248, 0.14);
+  --paper-l: #a78bfa;
+  --paper-l-soft: rgba(167, 139, 250, 0.15);
+  --paper-q: #fbbf24;
+  --paper-q-soft: rgba(251, 191, 36, 0.14);
+  --paper-e: #34d399;
+  --paper-e-soft: rgba(52, 211, 153, 0.14);
+  --avatar-0: #818cf8;
+  --avatar-1: #38bdf8;
+  --avatar-2: #a78bfa;
+  --avatar-3: #f472b6;
+  --avatar-4: #fbbf24;
+  --avatar-5: #34d399;
+}
+
+/* Reduced motion: the root class (device preference or the setting) and the media query. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

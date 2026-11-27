@@ -1,0 +1,70 @@
+# Every push to main and every pull request: lint, types, unit tests, the originality audit, the production build
+# with its leak guard, and the browser tests on the static export, at the root and under the GitHub Pages base path.
+# The repository is public, so these minutes are free. Deploying is a separate, manual workflow (pages.yml).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A newer push supersedes an older run's result.
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Originality audit
+        env:
+          ORIGINALITY_DENYLIST: ${{ secrets.ORIGINALITY_DENYLIST }}
+        # A pull request from a fork gets no secrets; there the audit runs on its generic checks alone.
+        run: npm run audit:originality -- ${{ env.ORIGINALITY_DENYLIST == '' && '--denylist-optional' || '--require-denylist' }}
+      - name: Production build for Pages and leak guard
+        run: |
+          npm run build:pages
+          node scripts/check-no-test-code.mjs
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium with its system libraries
+        run: npx playwright install --with-deps chromium
+      # Test-mode builds carry the window.__fl bridge the tests drive; they never leave this job.
+      - name: Browser tests on the static export at the root
+        run: |
+          npm run build:test
+          npm run test:e2e:static
+      - name: Browser tests under the GitHub Pages base path
+        run: npm run test:e2e:pages
+      - name: Keep the Playwright reports (traces included)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: |
+            playwright-report/
+            playwright-report-pages/
+          retention-days: 7

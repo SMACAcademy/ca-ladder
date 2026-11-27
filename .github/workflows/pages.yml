@@ -1,0 +1,51 @@
+# Deploys the site to GitHub Pages: https://smacacademy.github.io/ca-foundation-ladder/
+# Manual only (Actions › pages › Run workflow, `gh workflow run pages.yml --ref main`, or Deploy.bat), so a release
+# goes out when the owner asks. The build is the production export with the Pages base path; the leak guard and
+# the originality audit run on it before it is uploaded.
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Originality audit
+        env:
+          ORIGINALITY_DENYLIST: ${{ secrets.ORIGINALITY_DENYLIST }}
+        run: npm run audit:originality -- --require-denylist
+      - name: Production build for Pages and leak guard
+        run: |
+          npm run build:pages
+          node scripts/check-no-test-code.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

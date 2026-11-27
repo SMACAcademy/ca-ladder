@@ -1,0 +1,45 @@
+# Reference materials and owner inputs: never committed
+BookRef/
+prompt/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+playwright-report-pages/
+test-results/
+
+# Agent working folders and scratch
+.claude/
+.superpowers/
+scratch/
+tmp/
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Next.js / TypeScript (merged from create-next-app)
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Local audit inputs and generated content reports
+.audit/
+docs/reports/
+
+# Written by `next dev` (Next.js agent rules file)
+AGENTS.md
