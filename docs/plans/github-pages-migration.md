@@ -1,5 +1,8 @@
 # Migration to GitHub Pages
 
+**Done 27 November 2026:** live at https://smacacademy.github.io/ca-foundation-ladder/ from this public repository;
+the old private repository is archived with its server secrets removed. Left for the owner: step 12.
+
 Owner's direction (27 November 2026): move CA Foundation to GitHub Pages as a public repository, with no database,
 sign-in or server. Start from a fresh repository, archive the old one, and retire the old domain and server. Nothing
 starts until the owner gives the word.
