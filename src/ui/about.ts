@@ -7,7 +7,7 @@ export const DISCLAIMER_URL = `${REPO_URL}/blob/main/DISCLAIMER.md`;
 
 /** The one-line version of DISCLAIMER.md, shown in the app. */
 export const DISCLAIMER_SHORT =
-  'A free, independent practice app, not official study material and not connected with any examining body. Content is checked with care but may contain mistakes, and it is provided as is, with no responsibility for results. Check anything that matters against the official sources.';
+  'A free, independent practice app, not an official publication and not connected with any examining body. Content is checked with care but may contain mistakes, and it is provided as is, with no responsibility for results. Check anything that matters against the official sources.';
 
 /**
  * The "Report a mistake" issue form (.github/ISSUE_TEMPLATE/content-error.yml), with the question it is about filled
