@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { CourseId } from '@/content/types';
+import { DISCLAIMER_SHORT, DISCLAIMER_URL, REPO_URL, reportMistakeUrl } from '@/ui/about';
 import { routes } from '@/ui/routes';
 import { WelcomeMotion } from './WelcomeMotion';
 import s from './welcome.module.css';
@@ -179,13 +180,17 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
       </main>
 
       <footer className={s.footer}>
-        <p>
-          Foundation Ladder is an independent practice app for the CA Foundation exam, and is not connected with any
-          examining body. Open source on{' '}
-          <a href="https://github.com/SMACAcademy/ca-foundation-ladder" className={s.footLink}>
-            GitHub
+        <p>{DISCLAIMER_SHORT}</p>
+        <p className={s.footLinks}>
+          <a href={reportMistakeUrl()} className={s.footLink}>
+            Report a mistake
           </a>
-          .
+          <a href={DISCLAIMER_URL} className={s.footLink}>
+            Disclaimer
+          </a>
+          <a href={REPO_URL} className={s.footLink}>
+            Source code and licences
+          </a>
         </p>
       </footer>
     </div>

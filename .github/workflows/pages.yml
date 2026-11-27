@@ -1,4 +1,4 @@
-# Deploys the site to GitHub Pages: https://smacacademy.github.io/ca-foundation-ladder/
+# Deploys the site to GitHub Pages: https://smacacademy.github.io/ca-ladder/
 # Manual only (Actions › pages › Run workflow, `gh workflow run pages.yml --ref main`, or Deploy.bat), so a release
 # goes out when the owner asks. The build is the production export with the Pages base path; the leak guard and
 # the originality audit run on it before it is uploaded.

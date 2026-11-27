@@ -1,4 +1,4 @@
-// Deploy to GitHub Pages (https://smacacademy.github.io/ca-foundation-ladder/): every test runs on this computer, then
+// Deploy to GitHub Pages (https://smacacademy.github.io/ca-ladder/): every test runs on this computer, then
 // GitHub builds and uploads the tested commit (workflow pages.yml, a few minutes). Double-click Deploy.bat, or:
 //   node scripts/release.mjs          test, then deploy
 //   --dry     test only: nothing is pushed or deployed
@@ -8,7 +8,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const SITE = 'https://smacacademy.github.io/ca-foundation-ladder';
+const SITE = 'https://smacacademy.github.io/ca-ladder';
 const DAY = 24 * 3600 * 1000;
 const flag = (f) => process.argv.includes(f);
 const dry = flag('--dry');

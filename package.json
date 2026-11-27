@@ -19,8 +19,8 @@
     "content:report": "tsx scripts/content-report.ts",
     "content:hash": "tsx scripts/content-hash.ts",
     "audit:originality": "tsx scripts/audit-originality.ts",
-    "build:pages": "cross-env NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build",
-    "test:e2e:pages": "cross-env NEXT_PUBLIC_TEST_MODE=1 NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build && playwright test -c playwright.pages.config.ts",
+    "build:pages": "cross-env NEXT_PUBLIC_BASE_PATH=/ca-ladder npm run build",
+    "test:e2e:pages": "cross-env NEXT_PUBLIC_TEST_MODE=1 NEXT_PUBLIC_BASE_PATH=/ca-ladder npm run build && playwright test -c playwright.pages.config.ts",
     "check:core": "npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {

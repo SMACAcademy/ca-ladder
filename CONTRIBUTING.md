@@ -6,7 +6,7 @@ content, with evidence.
 ## Report a mistake (no coding needed)
 
 Open an issue with the **Report a mistake** form:
-<https://github.com/SMACAcademy/ca-foundation-ladder/issues/new?template=content-error.yml>.
+<https://github.com/SMACAcademy/ca-ladder/issues/new?template=content-error.yml>.
 In the app, the "Report a mistake" link under an answered question opens this form with the question's id filled in.
 
 Please give:

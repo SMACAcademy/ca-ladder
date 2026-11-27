@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import type { MarkResult, Question, Response } from '@/content/types';
+import { reportMistakeUrl } from '@/ui/about';
 import { Icon } from '@/ui/components/Icon';
 import { marksText } from '@/ui/question/marks';
 import { LinesText } from '@/ui/question/RichTextView';
@@ -94,6 +95,12 @@ export function Feedback({
       <div>
         <p className="font-semibold">Why</p>
         <LinesText text={question.explanation} />
+        <p className="mt-2 text-sm text-muted">
+          Think this is wrong?{' '}
+          <a href={reportMistakeUrl(question)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-4">
+            Report a mistake
+          </a>
+        </p>
       </div>
 
       {missTag && !result.correct ? <MissTagChips value={missTag.value} onChoose={missTag.onChoose} /> : null}

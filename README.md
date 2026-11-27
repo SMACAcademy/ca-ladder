@@ -137,6 +137,13 @@ Needs Node from [.nvmrc](.nvmrc) (22). Run `npm ci` once.
 
 ## Deploy
 
-Live at **https://smacacademy.github.io/ca-foundation-ladder/** (GitHub Pages; no server, database or sign-in).
+Live at **https://smacacademy.github.io/ca-ladder/** (GitHub Pages; no server, database or sign-in).
 Tests run on every push (`.github/workflows/ci.yml`) and locally (`npm run release:check`); a deploy is started by
 hand with `Deploy.bat` (`.github/workflows/pages.yml`). Details: [docs/deploy.md](docs/deploy.md).
+
+## Licence and disclaimer
+
+Code: MIT ([LICENSE](LICENSE)). Learning content (lessons, cards, questions, explanations): CC BY-NC-SA 4.0
+([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). The app is a free practice aid, not official study material, provided as
+is: read the [disclaimer](DISCLAIMER.md). Found a mistake? [Report it with your evidence](https://github.com/SMACAcademy/ca-ladder/issues/new?template=content-error.yml)
+or send a fix: [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,6 +1,6 @@
 # Migration to GitHub Pages
 
-**Done 27 November 2026:** live at https://smacacademy.github.io/ca-foundation-ladder/ from this public repository;
+**Done 27 November 2026:** live at https://smacacademy.github.io/ca-ladder/ from this public repository;
 the old private repository is archived with its server secrets removed. Left for the owner: step 12.
 
 Owner's direction (27 November 2026): move CA Foundation to GitHub Pages as a public repository, with no database,
@@ -27,7 +27,7 @@ starts until the owner gives the word.
 
 ## Decisions taken (the owner may change any of them)
 
-1. **Repository:** `SMACAcademy/ca-foundation-ladder` (public), site `https://smacacademy.github.io/ca-foundation-ladder/`.
+1. **Repository:** `SMACAcademy/ca-ladder` (public), site `https://smacacademy.github.io/ca-ladder/`.
    The name says the exam and matches the app's name, Foundation Ladder. Not the organisation site
    (`smacacademy.github.io` at the root), so the Tamil grammar app and others can each have their own later.
 2. **Fresh history:** one first commit of the cleaned tree. The old history holds the server's address and SSH set-up
@@ -42,12 +42,12 @@ starts until the owner gives the word.
 ## Steps
 
 ### A. Prepare the code (on a branch here, every test passing)
-1. Base path from `NEXT_PUBLIC_BASE_PATH` ('' for local and tests, `/ca-foundation-ladder` for Pages), one helper
+1. Base path from `NEXT_PUBLIC_BASE_PATH` ('' for local and tests, `/ca-ladder` for Pages), one helper
    `withBase(path)` used for every path listed above; the worker gets the base and its scope from the build.
 2. Manifest paths made relative, so the same file works at any base.
 3. `.nojekyll` in the export; check `404.html` and the offline page work under the base.
 4. Tests: unit tests for the helper. The full end-to-end suite keeps running at the root. A new "pages" run builds
-   with the base path, serves the export under `/ca-foundation-ladder/` and checks the first load, a level, the
+   with the base path, serves the export under `/ca-ladder/` and checks the first load, a level, the
    outline, the Keypad Coach link, the manifest and icons, the worker's control, an offline reload and a paper
    download.
 5. CI: `check.yml` on push and pull request; `pages.yml` (manual) builds with the base path and deploys with the
@@ -56,7 +56,7 @@ starts until the owner gives the word.
    `tamilgrammar` and server references, remove the email address, mark the accounts plan as dropped.
 
 ### B. New repository
-7. Create `SMACAcademy/ca-foundation-ladder` (public); push the cleaned tree as one first commit.
+7. Create `SMACAcademy/ca-ladder` (public); push the cleaned tree as one first commit.
 8. Owner turns on the settings below; then set the `ORIGINALITY_DENYLIST` secret (copied from the local file, unread).
 9. Run the deploy, then check the live site: pages, a level, offline after a first visit, a paper download, the
    install prompt.

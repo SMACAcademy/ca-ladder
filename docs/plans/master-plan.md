@@ -153,7 +153,7 @@ The owner approved the plan as written on 17 October 2026. Decisions and the def
 1. **Target sitting for the first learners**: **May 2027**. Phase 2 breadth proceeds in the order of the content
    plan without a December cut-off.
 2. **App name and branding**: working title "Foundation Ladder" until the owner names it.
-3. **Hosting**: GitHub Pages, https://smacacademy.github.io/ca-foundation-ladder/ (moved there 27 November 2026 from
+3. **Hosting**: GitHub Pages, https://smacacademy.github.io/ca-ladder/ (moved there 27 November 2026 from
    a self-managed server; see docs/deploy.md). The static export stays host-neutral.
 4. **Phase 1 model topics**: A09 Depreciation and amortisation; Q05 Simple and compound interest.
 5. **Agent pacing**: up to 3 author agents and 1 examiner at a time.

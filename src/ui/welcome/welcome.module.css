@@ -1033,6 +1033,13 @@
   line-height: 1.6;
 }
 
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+
 .footLink {
   color: var(--ink-soft);
   text-decoration: underline;

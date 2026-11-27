@@ -48,13 +48,13 @@ afterEach(async () => {
 describe('buildServiceWorker', () => {
   it('serves under a base path: fills BASE, keeps the list as exported, and gets its own version', async () => {
     const { version: rootVersion, files: rootFiles } = await buildServiceWorker(outDir);
-    const { version, files } = await buildServiceWorker(outDir, { basePath: '/ca-foundation-ladder' });
+    const { version, files } = await buildServiceWorker(outDir, { basePath: '/ca-ladder' });
     const source = await readFile(join(outDir, 'sw.js'), 'utf8');
-    expect(source).toContain("const BASE = '/ca-foundation-ladder';");
+    expect(source).toContain("const BASE = '/ca-ladder';");
     expect(source).not.toContain('__BASE__');
     expect(files).toEqual(rootFiles);
     expect(version).not.toBe(rootVersion);
-    await expect(buildServiceWorker(outDir, { basePath: 'ca-foundation-ladder' })).rejects.toThrow(/basePath/);
+    await expect(buildServiceWorker(outDir, { basePath: 'ca-ladder' })).rejects.toThrow(/basePath/);
     await expect(buildServiceWorker(outDir, { basePath: '/a/b' })).rejects.toThrow(/basePath/);
   });
 

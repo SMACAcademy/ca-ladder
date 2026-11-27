@@ -16,7 +16,7 @@ rely on it.
 5. **Not professional advice.** Nothing in the app is legal, tax, accounting or financial advice.
 6. **Found a mistake? Help fix it.** Please report it, with your evidence, so it can be corrected for everyone:
    - open an issue with the **Report a mistake** form:
-     <https://github.com/SMACAcademy/ca-foundation-ladder/issues/new?template=content-error.yml>
+     <https://github.com/SMACAcademy/ca-ladder/issues/new?template=content-error.yml>
      (the app's "Report a mistake" links fill in which question you were on);
    - or send a fix as a pull request: see [CONTRIBUTING.md](CONTRIBUTING.md).
 

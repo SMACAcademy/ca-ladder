@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  * under that sub-path as Pages serves a project site, with nothing at the domain's root. It checks that every
  * file the app, the worker and the manifest ask for is found under the base path (`npm run test:e2e:pages`).
  */
-export const PAGES_BASE = '/ca-foundation-ladder';
+export const PAGES_BASE = '/ca-ladder';
 const PORT = Number(process.env.E2E_PAGES_PORT) || 4392;
 const ORIGIN = `http://localhost:${PORT}`;
 

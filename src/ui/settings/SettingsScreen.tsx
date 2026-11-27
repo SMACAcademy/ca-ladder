@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import type { DeviceSettings, Learner, Skin } from '@/storage';
+import { DISCLAIMER_SHORT, DISCLAIMER_URL, REPO_URL, reportMistakeUrl } from '@/ui/about';
 import { Button, ButtonLink } from '@/ui/components/Button';
 import { Card } from '@/ui/components/Card';
 import { ChoiceGroup, type Choice } from '@/ui/components/ChoiceGroup';
@@ -78,6 +79,7 @@ export function SettingsScreen() {
         <PracticeSection />
         <OfflineSection />
         <BackupSection />
+        <AboutSection />
         {learner ? <LearnerDangerZone learner={learner} /> : null}
       </div>
     </div>
@@ -264,6 +266,35 @@ function SkinSwatch({ skin }: { skin: Skin }) {
         <span className="size-2.5 rounded-full bg-correct" />
       </span>
     </span>
+  );
+}
+
+/** What the app is, the disclaimer, and where to report a mistake or read the code and licences. */
+function AboutSection() {
+  const link = 'font-medium text-accent underline underline-offset-4';
+  return (
+    <Card title="About and disclaimer">
+      <p className="mt-1 text-muted">{DISCLAIMER_SHORT}</p>
+      <ul className="mt-3 flex flex-col gap-2">
+        <li>
+          <a href={reportMistakeUrl()} target="_blank" rel="noopener noreferrer" className={link}>
+            Report a mistake
+          </a>{' '}
+          <span className="text-muted">with your evidence, so it can be fixed for everyone</span>
+        </li>
+        <li>
+          <a href={DISCLAIMER_URL} target="_blank" rel="noopener noreferrer" className={link}>
+            Read the full disclaimer
+          </a>
+        </li>
+        <li>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={link}>
+            Source code and licences
+          </a>{' '}
+          <span className="text-muted">(code MIT, content CC BY-NC-SA 4.0)</span>
+        </li>
+      </ul>
+    </Card>
   );
 }
 

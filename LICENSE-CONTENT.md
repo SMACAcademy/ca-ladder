@@ -11,7 +11,7 @@ the generators in `src/generators/`. The code itself (including the generators' 
 
 **You may** share and adapt the content, for non-commercial purposes, if you:
 
-- **give credit:** name "Foundation Ladder (SMAC Academy)", link to <https://github.com/SMACAcademy/ca-foundation-ladder>
+- **give credit:** name "Foundation Ladder (SMAC Academy)", link to <https://github.com/SMACAcademy/ca-ladder>
   and say what you changed;
 - **share alike:** release your adaptation under the same licence;
 - **do not sell it** or use it mainly for commercial advantage.

@@ -1,6 +1,6 @@
 # Deploying
 
-The site is a static export served by **GitHub Pages** at **https://smacacademy.github.io/ca-foundation-ladder/**.
+The site is a static export served by **GitHub Pages** at **https://smacacademy.github.io/ca-ladder/**.
 There is no server, database or sign-in: a learner's progress stays on their device (IndexedDB), and the service
 worker keeps the app and any downloaded paper working offline.
 
@@ -16,7 +16,7 @@ worker keeps the app and any downloaded paper working offline.
    outline names the content just built. `--dry` tests without deploying; `--status` prints what is waiting, as JSON.
 
 `pages.yml` is started by hand only. It runs the originality audit, builds with `npm run build:pages`
-(`NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder`), runs the leak guard and deploys `out/` with GitHub's Pages
+(`NEXT_PUBLIC_BASE_PATH=/ca-ladder`), runs the leak guard and deploys `out/` with GitHub's Pages
 actions. Every push and pull request also runs `.github/workflows/ci.yml`, the same checks as step 1.
 
 ## The base path

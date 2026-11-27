@@ -1,5 +1,5 @@
 // Serves a static export (out/) for the static end-to-end run: `node scripts/static-server.mjs [dir] [port] [prefix]`.
-// With a prefix (`/ca-foundation-ladder`) the export is served under it, as GitHub Pages serves a project site.
+// With a prefix (`/ca-ladder`) the export is served under it, as GitHub Pages serves a project site.
 // A folder URL ending in "/" gets its index.html, as the host does. Every file is streamed and its handle
 // closed when the response ends or the browser goes away; nothing is watched or cached, so a run of
 // thousands of tests never runs out of file handles.
