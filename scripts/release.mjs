@@ -52,7 +52,7 @@ if (!dry && !flag('--again')) {
   if (last && Date.now() - new Date(last.at).getTime() < DAY) stop(`A deploy already went out at ${last.at}. Once a day at most; for an urgent fix use --again.`);
   if (last?.sha === sha) stop(`${sha.slice(0, 7)} is already live. Nothing to deploy.`);
 }
-say(`Live: ${last?.sha.slice(0, 7) ?? 'unknown'} · this copy: ${sha.slice(0, 7)} · every test runs now (about 15 minutes)`);
+say(`Live: ${last?.sha.slice(0, 7) ?? 'unknown'} · this copy: ${sha.slice(0, 7)} · every test runs now (about 7 minutes)`);
 
 if (!run('npm', ['run', 'release:check'])) stop('A check failed. Nothing was pushed or deployed.');
 if (out('git', 'rev-parse', 'HEAD') !== sha) stop('A new commit arrived during the tests. Run the deploy again, so the tests cover it.');
