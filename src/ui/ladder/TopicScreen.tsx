@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { TopicCheatSheets } from '@/content/cheatSheets';
 import { ButtonLink } from '@/ui/components/Button';
 import { Card } from '@/ui/components/Card';
 import { EmptyState } from '@/ui/components/EmptyState';
@@ -14,9 +15,19 @@ import { ConceptMap } from '@/ui/topic/ConceptMap';
 import { useProgressIn, useSettings } from '@/ui/store/StoreProvider';
 import { useRequiredLearner } from '@/ui/store/useRequiredLearner';
 import { paperHue } from '@/ui/theme/hues';
+import { CheatSheetCard } from './CheatSheetCard';
 import { LadderView } from './LadderView';
 
-export function TopicScreen({ topicId, summary }: { topicId: string; summary: string | undefined }) {
+export function TopicScreen({
+  topicId,
+  summary,
+  cheatSheets = null,
+}: {
+  topicId: string;
+  summary: string | undefined;
+  /** The cheat sheet sheets that cover the topic (worked out on the server, so the data travels in this page only). */
+  cheatSheets?: TopicCheatSheets | null;
+}) {
   const active = useRequiredLearner();
   const { unlockAll } = useSettings();
   const topic = topicById(topicId);
@@ -56,6 +67,7 @@ export function TopicScreen({ topicId, summary }: { topicId: string; summary: st
               Open the quick sheet
             </ButtonLink>
           </Card>
+          {cheatSheets ? <CheatSheetCard cheatSheets={cheatSheets} /> : null}
         </div>
       </div>
     </div>

@@ -1,0 +1,435 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CA Foundation – Business Economics Cheat Sheet</title><style>
+@page { size: A4; margin: 9mm 9mm 11mm 9mm; }
+:root{
+  --ink:#1f2333; --mute:#5b6075;
+  --c1:#4f46e5; --c1b:#eef0ff;
+  --c2:#e11d48; --c2b:#fff0f3;
+  --c3:#d97706; --c3b:#fff7e6;
+  --c4:#059669; --c4b:#e9faf3;
+  --c5:#0891b2; --c5b:#e6f8fc;
+  --c6:#7c3aed; --c6b:#f4eeff;
+  --c7:#2563eb; --c7b:#ebf2ff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, "Noto Color Emoji", sans-serif; color:var(--ink); font-size:8.4pt; line-height:1.38; margin:0; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+h1,h2,h3,h4{font-family:Poppins, Inter, "Noto Color Emoji", sans-serif; margin:0}
+b,strong{font-weight:700}
+.sec{ margin-top:6px; }
+.sec:nth-of-type(2){ break-before:page; }
+.band{break-after:avoid; break-inside:avoid}
+.sec.first{ break-before:auto; }
+.band{border-radius:14px; padding:10px 14px; color:#fff; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
+.band h2{font-size:17pt; line-height:1.1}
+.band .sub{font-size:8.5pt; opacity:.92; margin-top:2px}
+.band .wt{background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.6); border-radius:30px; padding:5px 12px; font-family:Poppins; font-weight:700; font-size:10pt; white-space:nowrap}
+.cols{column-count:2; column-gap:8px}
+.card{break-inside:avoid; border-radius:10px; padding:7px 9px 7px; margin:0 0 8px; background:var(--bg); border-left:5px solid var(--ac); display:inline-block; width:100%}
+.card h3{font-size:9.6pt; color:var(--ac); margin-bottom:3px}
+.card h3 .s{font-family:Inter; font-size:7.4pt; color:#fff; background:var(--ac); border-radius:20px; padding:1px 6px; margin-left:4px; vertical-align:1px}
+ul{margin:2px 0 0; padding-left:13px} li{margin:1px 0}
+ol{margin:2px 0 0; padding-left:15px}
+.s{font-weight:700}
+.sn{display:inline-block; font-weight:700; font-size:7.3pt; color:var(--ac); background:#fff; border:1px solid var(--ac); border-radius:4px; padding:0 3px; line-height:1.3}
+table{width:100%; border-collapse:collapse; font-size:7.8pt; margin-top:3px; background:#fff; border-radius:6px; overflow:hidden}
+th{background:var(--ac); color:#fff; text-align:left; padding:3px 5px; font-family:Poppins; font-weight:600}
+td{padding:2.5px 5px; border-bottom:1px solid #e7e8ef; vertical-align:top}
+tr:nth-child(even) td{background:#fafbfe}
+.memo{break-inside:avoid; display:inline-block; width:100%; background:#fff6a8; border-radius:4px 14px 4px 14px; padding:6px 9px; margin:0 0 8px; box-shadow:2px 3px 0 #e8d75a; transform:rotate(-.4deg)}
+.memo h4{font-size:9pt; color:#7a5d00}
+.memo .big{font-family:Poppins; font-weight:700; font-size:10pt; color:#8a3b00; letter-spacing:.5px}
+.case{break-inside:avoid; display:inline-block; width:100%; background:#fff; border:1.5px dashed var(--ac); border-radius:10px; padding:6px 9px; margin:0 0 8px}
+.case h4{font-size:9pt; color:var(--ac)}
+.trap{break-inside:avoid; display:inline-block; width:100%; background:#fff1f1; border:1.5px solid #f87171; border-radius:10px; padding:6px 9px; margin:0 0 8px}
+.trap h4{font-size:9pt; color:#b91c1c}
+.flow{display:flex; gap:3px; flex-wrap:wrap; align-items:center; margin:3px 0}
+.flow span.step{background:#fff; border:1.5px solid var(--ac); color:var(--ink); border-radius:8px; padding:2px 6px; font-size:7.6pt; font-weight:600}
+.flow span.arr{color:var(--ac); font-weight:700}
+.pill{display:inline-block; background:#fff; border:1px solid var(--ac); color:var(--ac); border-radius:20px; padding:0 6px; font-size:7.4pt; font-weight:600; margin:1px 1px}
+.k{color:var(--ac); font-weight:700}
+.foot{font-size:7pt; color:var(--mute); text-align:center; margin-top:4px}
+.t1{--ac:var(--c1); --bg:var(--c1b)} .t2{--ac:var(--c2); --bg:var(--c2b)} .t3{--ac:var(--c3); --bg:var(--c3b)}
+.t4{--ac:var(--c4); --bg:var(--c4b)} .t5{--ac:var(--c5); --bg:var(--c5b)} .t6{--ac:var(--c6); --bg:var(--c6b)} .t7{--ac:var(--c7); --bg:var(--c7b)}
+.full{column-span:all}
+/* cover */
+.hero{background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 35%,#e11d48 70%,#f59e0b 100%); color:#fff; border-radius:18px; padding:18px 20px; position:relative; overflow:hidden}
+.hero h1{font-size:26pt; line-height:1.05}
+.hero .tag{font-size:10pt; opacity:.95; margin-top:5px}
+.hero .bub{position:absolute; border-radius:50%; background:rgba(255,255,255,.12)}
+.grid7{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:10px 0}
+.tile{border-radius:12px; padding:7px 6px; color:#fff; text-align:center}
+.tile .n{font-family:Poppins; font-weight:700; font-size:14pt; opacity:.85}
+.tile .t{font-family:Poppins; font-weight:600; font-size:8pt; line-height:1.15; min-height:28px}
+.tile .w{background:#fff; color:var(--ink); border-radius:20px; font-weight:700; font-size:8pt; margin-top:4px; padding:1px 0}
+.bar{height:16px; border-radius:8px; display:flex; overflow:hidden; margin:4px 0 2px}
+.bar div{height:100%}
+.legend{font-size:7.4pt; color:var(--mute)}
+.corr td:first-child{color:#b91c1c; text-decoration:line-through; text-decoration-color:#ef4444}
+.corr td:nth-child(2){color:#047857; font-weight:600}
+.hand{font-family:"Comic Sans MS", Poppins; }
+.two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.lbl{font-size:7.3pt; text-transform:uppercase; letter-spacing:.8px; color:var(--mute); font-weight:700}
+
+.part{border-radius:14px;padding:9px 11px;color:#fff}
+.part .pn{font-family:Poppins;font-weight:700;font-size:8pt;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.part .pt{font-family:Poppins;font-weight:700;font-size:12pt;line-height:1.1}
+.part .pm{display:inline-block;background:#fff;color:#1f2333;border-radius:20px;padding:1px 9px;font-weight:700;font-size:8pt;margin:4px 0 2px}
+.part ol{padding-left:16px;margin:3px 0 0;font-size:7.8pt}
+.ch{display:inline-block;background:var(--ac);color:#fff;border-radius:6px;padding:0 5px;font-family:Inter;font-size:7.2pt;margin-right:3px;vertical-align:1px}
+.f{font-family:"DejaVu Serif",serif;font-size:8pt;white-space:nowrap}
+td.f{white-space:normal}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:3px 0}
+.fgrid .f{background:#fff;border:1px solid color-mix(in srgb,var(--ac) 35%,white);border-radius:6px;padding:2px 5px;white-space:normal}
+.fbig{font-family:"DejaVu Serif",serif;font-size:10.5pt;text-align:center;background:#fff;border-radius:8px;padding:4px;margin:3px 0;border:1.5px solid var(--ac)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.kbd{display:inline-block;border:1px solid #b45309;border-bottom-width:2px;border-radius:4px;background:#fff;padding:0 4px;font-size:7.4pt;font-weight:700;margin:0 1px}
+table.alpha td{text-align:center;padding:2px 1px;font-size:7.2pt}
+.compass{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center}
+.cbox{display:grid;grid-template-columns:repeat(3,20px);grid-template-rows:repeat(3,20px);background:#fff;border-radius:50%;padding:1px;border:2px solid var(--ac)}
+.cbox div{display:flex;align-items:center;justify-content:center;font-family:Poppins;font-weight:700;font-size:8pt;color:var(--ac)}
+.cbox .cc{color:#999}
+</style></head><body><!-- ============ COVER ============ -->
+<section class="sec first">
+ <div class="hero" style="background:linear-gradient(120deg,#b45309 0%,#e11d48 35%,#7c3aed 70%,#0891b2 100%)">
+  <div class="bub" style="width:180px;height:180px;right:-40px;top:-60px"></div>
+  <div class="bub" style="width:90px;height:90px;right:120px;bottom:-40px"></div>
+  <div class="lbl" style="color:#fff;opacity:.85">CA Foundation · Paper 4 · Business Economics</div>
+  <h1>📈 Business Economics<br>Revision Cheat Sheet</h1>
+  <div class="tag">All 10 ICAI chapters · micro · macro · money · trade · Indian economy · formulas, graphs-in-words, mnemonics &amp; traps</div>
+ </div>
+
+ <h3 style="margin:10px 0 4px;font-size:11pt">🗺️ Paper map: 100 marks · 100 MCQs · 2 hours · −0.25 for each wrong answer</h3>
+ <div class="two">
+  <div class="part" style="background:linear-gradient(135deg,#b45309,#e11d48)">
+   <div class="pn">Part A</div><div class="pt">Microeconomics</div>
+   <ol><li>Nature &amp; Scope of Business Economics</li><li>Theory of Demand &amp; Supply (demand, elasticity, consumer behaviour, supply)</li><li>Theory of Production &amp; Cost</li><li>Price Determination in Different Markets</li></ol></div>
+  <div class="part" style="background:linear-gradient(135deg,#7c3aed,#0891b2)">
+   <div class="pn">Part B</div><div class="pt">Macroeconomics &amp; India</div>
+   <ol start="5"><li>Business Cycles</li><li>Determination of National Income (accounting + Keynesian theory)</li><li>Public Finance</li><li>Money Market (demand for money, money supply, monetary policy)</li><li>International Trade</li><li>Indian Economy</li></ol></div>
+ </div>
+
+ <div class="two" style="margin-top:9px">
+  <div class="card t2"><h3>🎯 MCQ strategy for economics</h3>
+   <ul><li><b>Many questions test graphs.</b> Know the <b>shape</b> of every curve and <b>where curves cross</b>. That one skill answers a lot of questions.</li>
+   <li><b>Numericals</b> (elasticity, multiplier, cost, national income, money multiplier) are quick, reliable marks.</li>
+   <li>Read <b>"NOT"</b> and <b>"EXCEPT"</b> twice. Many wrong answers come from missing them.</li>
+   <li>Learn the <b>definitions and the economist</b> linked to each idea (Robbins → scarcity; Sweezy → kinked demand).</li>
+   <li>About 72 seconds a question. Mark unsure ones and come back. Guess only after ruling out two options.</li></ul></div>
+  <div class="card t6"><h3>👤 Economists you'll be asked about</h3>
+   <table><tr><th>Name</th><th>Linked to</th></tr>
+    <tr><td>Adam Smith</td><td>Wealth definition, invisible hand, absolute advantage</td></tr>
+    <tr><td>Alfred Marshall</td><td>Welfare definition, cardinal utility, consumer surplus</td></tr>
+    <tr><td>Lionel Robbins</td><td>Scarcity definition</td></tr>
+    <tr><td>Paul Samuelson</td><td>Growth definition</td></tr>
+    <tr><td>David Ricardo</td><td>Comparative advantage</td></tr>
+    <tr><td>Hicks &amp; Allen</td><td>Indifference curves (ordinal utility)</td></tr>
+    <tr><td>J. M. Keynes</td><td>Effective demand, multiplier, liquidity preference</td></tr>
+    <tr><td>Irving Fisher</td><td>Quantity theory: MV = PT</td></tr>
+    <tr><td>Chamberlin / Sweezy</td><td>Monopolistic competition / kinked demand curve</td></tr>
+    <tr><td>Schumpeter</td><td>Innovation theory of business cycles</td></tr>
+    <tr><td>Musgrave</td><td>Three fiscal functions</td></tr>
+    <tr><td>Heckscher–Ohlin</td><td>Factor endowment theory of trade</td></tr></table></div>
+ </div>
+</section>
+
+<!-- ============ PART A: MICRO ============ -->
+<section class="sec">
+ <div class="band" style="background:linear-gradient(90deg,#b45309,#e11d48)"><div><h2>Part A · Microeconomics</h2><div class="sub">Chapters 1–4 · scope → demand, elasticity &amp; consumer behaviour → supply → production &amp; cost → markets</div></div><div class="wt">Ch 1–4</div></div>
+ <div class="cols">
+
+  <div class="card t3"><h3><span class="ch">Ch 1</span> Nature &amp; scope</h3>
+   <ul><li><b>Economics</b> studies how scarce resources with alternative uses are allocated to meet unlimited wants.</li>
+   <li><b>Definitions:</b> wealth (Adam Smith) → welfare (Marshall) → <b>scarcity</b> (Robbins) → growth (Samuelson).</li>
+   <li><b>Business economics</b> (managerial economics) is applied microeconomics. It is <b>pragmatic</b>, <b>normative</b> (prescriptive), uses macro as a backdrop, and is <b>interdisciplinary</b>.</li>
+   <li><b>Micro</b> looks at individual units (a firm, a consumer, prices). <b>Macro</b> looks at aggregates (national income, inflation, unemployment).</li>
+   <li><b>Positive</b> economics describes "what is". <b>Normative</b> economics says "what ought to be".</li>
+   <li><b>Scope:</b> demand analysis, production and cost, pricing, profit, capital budgeting, and the business environment.</li></ul></div>
+
+  <div class="card t3"><h3><span class="ch">Ch 1</span> Basic problems &amp; economic systems</h3>
+   <div class="lbl">Central problems of every economy</div>
+   <span class="pill">What to produce?</span><span class="pill">How to produce?</span><span class="pill">For whom to produce?</span><span class="pill">What to provide for growth?</span>
+   <ul><li><b>Production possibility curve (PPC):</b> concave to the origin because of <b>increasing opportunity cost</b>. A point inside it means unemployment or inefficiency. Growth shifts it outward.</li></ul>
+   <table><tr><th>System</th><th>Who decides</th><th>Key feature</th></tr>
+    <tr><td><b>Capitalist</b> (market)</td><td>The price mechanism</td><td>Private property, profit motive, consumer sovereignty</td></tr>
+    <tr><td><b>Socialist</b> (command)</td><td>A central planning authority</td><td>State ownership, equality, no consumer sovereignty</td></tr>
+    <tr><td><b>Mixed</b> (India)</td><td>Both</td><td>Public and private sectors coexist</td></tr></table>
+   <div style="margin-top:2px"><b>Price mechanism:</b> the "invisible hand". Prices signal what is scarce and allocate resources automatically.</div></div>
+
+  <div class="card t2"><h3><span class="ch">Ch 2</span> Law of demand</h3>
+   <ul><li>Other things equal, as <b>price rises, quantity demanded falls</b>. The demand curve slopes downward.</li>
+   <li><b>Why it slopes down:</b> diminishing marginal utility, the income effect, the substitution effect, new buyers entering, and multiple uses of a good.</li>
+   <li><b>Determinants:</b> price, income, prices of related goods, tastes, expectations, population, income distribution, credit availability.</li></ul>
+   <table><tr><th>Movement along the curve</th><th>Shift of the curve</th></tr>
+    <tr><td>Caused by the good's <b>own price</b> only</td><td>Caused by <b>any other</b> determinant</td></tr>
+    <tr><td>Extension or contraction of demand</td><td>Increase or decrease in demand</td></tr></table>
+   <div class="lbl" style="margin-top:3px">Exceptions to the law of demand</div>
+   <span class="pill"><b>Giffen goods</b> (inferior staples)</span><span class="pill"><b>Veblen</b> / conspicuous goods</span><span class="pill">Expected future price rise</span><span class="pill">Consumer ignorance (price taken as a sign of quality)</span><span class="pill">Necessities</span><span class="pill">Speculative goods</span>
+   <div style="margin-top:2px">⚠️ Every Giffen good is inferior, but not every inferior good is a Giffen good.</div></div>
+
+  <div class="card t2"><h3><span class="ch">Ch 2</span> Elasticity of demand</h3>
+   <div class="fbig">e<sub>p</sub> = <span class="fr"><span>% change in Q</span><span>% change in P</span></span> = <span class="fr"><span>ΔQ</span><span>ΔP</span></span> × <span class="fr"><span>P</span><span>Q</span></span></div>
+   <ul><li><b>Arc (mid-point) elasticity:</b> <span class="f">(ΔQ/ΔP) × (P₁+P₂)/(Q₁+Q₂)</span></li>
+   <li><b>Point elasticity on a straight-line demand curve:</b> lower segment / upper segment. It is ∞ at the price axis, <b>1 at the mid-point</b> and 0 at the quantity axis.</li>
+   <li><b>Total outlay method:</b> if price falls and total spending rises, demand is elastic. If spending is unchanged, it is unitary. If spending falls, it is inelastic.</li></ul>
+   <table><tr><th>Value</th><th>Type</th><th>Shape of the demand curve</th></tr>
+    <tr><td>∞</td><td>Perfectly elastic</td><td>Horizontal</td></tr>
+    <tr><td>&gt; 1</td><td>Relatively elastic</td><td>Flat</td></tr>
+    <tr><td>= 1</td><td>Unitary</td><td>Rectangular hyperbola</td></tr>
+    <tr><td>&lt; 1</td><td>Relatively inelastic</td><td>Steep</td></tr>
+    <tr><td>0</td><td>Perfectly inelastic</td><td>Vertical</td></tr></table>
+   <table style="margin-top:3px"><tr><th>Other elasticities</th><th>Reading the sign or value</th></tr>
+    <tr><td><b>Income</b> (e<sub>y</sub>)</td><td>&gt; 1 luxury · 0 to 1 necessity · &lt; 0 <b>inferior</b></td></tr>
+    <tr><td><b>Cross</b> (e<sub>xy</sub>)</td><td>+ <b>substitutes</b> · − <b>complements</b> · 0 unrelated</td></tr>
+    <tr><td>Advertising (promotional)</td><td>How much sales respond to advertising spend</td></tr></table>
+   <div style="margin-top:2px"><b>Demand is more elastic when:</b> there are close substitutes, the good is a luxury, it takes a large share of income, the time period is long, or the good has many uses. <b>Less elastic</b> for habit-forming goods, necessities and goods whose purchase can't be postponed.</div></div>
+
+  <div class="card t1"><h3><span class="ch">Ch 2</span> Consumer behaviour: cardinal utility</h3>
+   <ul><li><b>Law of diminishing marginal utility</b> (Gossen's first law): each extra unit gives less satisfaction. When MU = 0, total utility (TU) is at its <b>maximum</b>. Negative MU means TU is falling.</li>
+   <li><b>Consumer equilibrium, one good:</b> <span class="f">MU<sub>x</sub> = P<sub>x</sub></span> (MU measured in money).</li>
+   <li><b>Equi-marginal utility</b> (Gossen's second law): <span class="f">MU<sub>x</sub>/P<sub>x</sub> = MU<sub>y</sub>/P<sub>y</sub> = MU of money</span></li>
+   <li><b>Consumer surplus</b> (Marshall) = what the consumer is willing to pay − what they actually pay = the area under the demand curve above the price.</li>
+   <li>Assumptions: utility can be measured, the MU of money is constant, utilities are independent.</li></ul></div>
+
+  <div class="card t1"><h3><span class="ch">Ch 2</span> Ordinal utility: indifference curves (Hicks–Allen)</h3>
+   <ul><li>An <b>indifference curve</b> (IC) joins combinations of two goods that give the <b>same satisfaction</b>.</li>
+   <li><b>Properties:</b> slopes downward · <b>convex to the origin</b> (diminishing MRS) · two ICs <b>never intersect</b> · a higher IC means higher satisfaction · it doesn't touch either axis.</li>
+   <li><span class="f">MRS<sub>xy</sub> = −ΔY/ΔX = MU<sub>x</sub>/MU<sub>y</sub></span></li>
+   <li><b>Budget line:</b> <span class="f">P<sub>x</sub>X + P<sub>y</sub>Y = M</span>, slope = <span class="f">−P<sub>x</sub>/P<sub>y</sub></span>. A change in income shifts it parallel; a change in one price rotates it.</li>
+   <li><b>Equilibrium:</b> where the budget line is <b>tangent</b> to the highest IC, i.e. <span class="f">MRS<sub>xy</sub> = P<sub>x</sub>/P<sub>y</sub></span>, with the IC convex at that point.</li>
+   <li><b>Price effect = substitution effect + income effect.</b> For a <b>Giffen good</b>, the income effect is negative and outweighs the substitution effect.</li>
+   <li>Perfect substitutes give straight-line ICs. Perfect complements give L-shaped ICs.</li></ul></div>
+
+  <div class="card t4"><h3><span class="ch">Ch 2</span> Supply</h3>
+   <ul><li><b>Law of supply:</b> as price rises, quantity supplied rises (the curve slopes upward).</li>
+   <li><b>Determinants:</b> price, input prices, technology, prices of related goods, the firm's goals, taxes and subsidies, number of firms, expectations, natural factors.</li>
+   <li>A change in price causes <b>extension or contraction</b> of supply. A change in any other factor causes an <b>increase or decrease</b> (a shift).</li>
+   <li><span class="f">e<sub>s</sub> = (ΔQ/ΔP) × (P/Q)</span>. For a straight-line supply curve: through the <b>origin</b>, e<sub>s</sub> = 1. Cutting the <b>price axis</b>, e<sub>s</sub> &gt; 1. Cutting the <b>quantity axis</b>, e<sub>s</sub> &lt; 1.</li>
+   <li><b>Market equilibrium</b> is where demand = supply. If demand rises, price and quantity both rise. If supply rises, price falls and quantity rises.</li>
+   <li><b>Price ceiling</b> (set below equilibrium) causes a <b>shortage</b> and black markets. <b>Price floor</b> (e.g. MSP) causes a <b>surplus</b>.</li></ul></div>
+
+  <div class="card t5"><h3><span class="ch">Ch 3</span> Theory of production</h3>
+   <ul><li><b>Factors of production</b> and their rewards: land (rent), labour (wages), capital (interest), entrepreneur (profit).</li>
+   <li><b>Production function:</b> Q = f(L, K). In the <b>short run</b> at least one factor is fixed; in the <b>long run</b> all factors are variable.</li>
+   <li><span class="f">AP = TP/L</span> · <span class="f">MP = ΔTP/ΔL</span></li></ul>
+   <table><tr><th>Law of variable proportions</th><th>TP</th><th>MP</th><th>Ends where</th></tr>
+    <tr><td>Stage I: increasing returns</td><td>Rises at an increasing rate, then a decreasing one</td><td>Rises, then falls</td><td>AP is at its maximum (AP = MP)</td></tr>
+    <tr><td><b>Stage II: diminishing returns</b> ✅ the rational stage</td><td>Rises at a decreasing rate</td><td>Falls but stays positive</td><td>MP = 0, TP at its maximum</td></tr>
+    <tr><td>Stage III: negative returns</td><td>Falls</td><td>Negative</td><td>—</td></tr></table>
+   <ul><li><b>Returns to scale</b> (long run, all inputs scaled up together): increasing, constant or decreasing.</li>
+   <li><b>Cobb–Douglas:</b> <span class="f">Q = A·L<sup>α</sup>K<sup>β</sup></span>. If α + β = 1, returns to scale are constant; &gt; 1 increasing; &lt; 1 decreasing.</li>
+   <li><b>Isoquant:</b> shows equal output. <b>Isocost:</b> shows equal cost. <b>Producer equilibrium:</b> <span class="f">MRTS<sub>LK</sub> = w/r</span></li>
+   <li><b>Economies of scale.</b> Internal: technical, managerial, marketing, financial, risk-bearing. External: industry-wide.</li></ul></div>
+
+  <div class="card t5"><h3><span class="ch">Ch 3</span> Theory of cost</h3>
+   <div class="fgrid">
+    <span class="f">TC = TFC + TVC</span><span class="f">AC = AFC + AVC</span>
+    <span class="f">AFC = TFC/Q</span><span class="f">MC = ΔTC/ΔQ = ΔTVC/ΔQ</span></div>
+   <ul><li><b>AFC</b> is a <b>rectangular hyperbola</b>: it keeps falling and never touches the x-axis.</li>
+   <li><b>AVC, AC and MC are U-shaped</b> in the short run because of the law of variable proportions.</li>
+   <li><b>MC cuts AVC and then AC at their minimum points.</b> AVC reaches its minimum before AC does.</li>
+   <li>The gap between AC and AVC (= AFC) narrows as output rises.</li>
+   <li><b>LAC</b> is the <b>envelope</b> or <b>planning curve</b>. It is U-shaped because of economies and diseconomies of scale.</li>
+   <li><b>Cost concepts:</b> explicit (paid out) vs implicit (owner's own resources) · <b>opportunity cost</b> (the next best alternative given up) · sunk cost · private vs social cost · accounting profit = revenue − explicit costs · economic profit = revenue − explicit − implicit costs.</li>
+   <li><b>Normal profit</b> is counted as part of cost.</li></ul></div>
+
+  <div class="card t6"><h3><span class="ch">Ch 4</span> Revenue &amp; the equilibrium of a firm</h3>
+   <div class="fgrid">
+    <span class="f">TR = P × Q</span><span class="f">AR = TR/Q = Price</span>
+    <span class="f">MR = ΔTR/ΔQ</span><span class="f">MR = AR × (e − 1)/e</span></div>
+   <ul><li>If e = 1, then MR = 0 and TR is at its maximum. If e &gt; 1, MR is positive. If e &lt; 1, MR is negative.</li>
+   <li><b>Equilibrium of a firm:</b> (1) <span class="f">MR = MC</span> and (2) MC cuts MR <b>from below</b> (MC is rising).</li>
+   <li><b>Short-run shutdown point:</b> P &lt; minimum AVC. The firm still covers its variable costs if P ≥ AVC.</li>
+   <li>Normal profit: AR = AC. Supernormal profit: AR &gt; AC. Loss: AR &lt; AC.</li>
+   <li><b>Markets are classified</b> by the number of sellers, the nature of the product, entry and exit conditions, information, and the area covered (local, national, international).</li></ul></div>
+
+  <div class="card t6"><h3><span class="ch">Ch 4</span> Market forms compared</h3>
+   <table><tr><th>Feature</th><th>Perfect competition</th><th>Monopoly</th><th>Monopolistic competition</th><th>Oligopoly</th></tr>
+    <tr><td>Sellers</td><td>Very many</td><td>One</td><td>Many</td><td>Few</td></tr>
+    <tr><td>Product</td><td>Homogeneous</td><td>No close substitutes</td><td><b>Differentiated</b></td><td>Homogeneous or differentiated</td></tr>
+    <tr><td>Entry</td><td>Free</td><td>Barred</td><td>Fairly free</td><td>Difficult</td></tr>
+    <tr><td>Firm's demand curve</td><td>Horizontal: AR = MR</td><td>Downward, less elastic</td><td>Downward, more elastic</td><td><b>Kinked</b> or indeterminate</td></tr>
+    <tr><td>Price</td><td>Price taker</td><td>Price maker</td><td>Some control</td><td>Interdependent</td></tr>
+    <tr><td>Long-run profit</td><td>Normal</td><td>Can be supernormal</td><td>Normal</td><td>Can be supernormal</td></tr>
+    <tr><td>Selling costs</td><td>None</td><td>Some</td><td><b>Heavy</b></td><td>Heavy</td></tr></table></div>
+
+  <div class="card t6"><h3><span class="ch">Ch 4</span> Key results for each market</h3>
+   <ul><li><b>Perfect competition, long run:</b> <span class="f">P = MR = MC = AC = minimum LAC</span>. Firms earn only normal profit and produce at <b>optimum capacity</b>. The industry sets the price; the firm takes it.</li>
+   <li><b>Monopoly:</b> MR lies below AR (for a straight-line AR, MR has <b>twice the slope</b>). A monopolist never produces where demand is <b>inelastic</b>. Price &gt; MC. A monopoly firm has <b>no supply curve</b>.</li>
+   <li><b>Price discrimination:</b> 1st degree (perfect: each buyer pays their maximum) · 2nd degree (price falls with quantity) · 3rd degree (separate markets: charge <b>more where demand is less elastic</b>). <b>Conditions:</b> markets can be separated, elasticities differ, and resale isn't possible. Equilibrium: <span class="f">MR₁ = MR₂ = MC</span>.</li>
+   <li><b>Monopolistic competition</b> (Chamberlin): in the long run, AR is <b>tangent</b> to LAC to the left of its minimum, so firms have <b>excess capacity</b>.</li>
+   <li><b>Oligopoly:</b> firms are interdependent. <b>Sweezy's kinked demand curve</b> explains <b>price rigidity</b> (MR has a gap). Other models: cartels (e.g. OPEC), price leadership, collusive and non-collusive behaviour.</li>
+   <li><b>Others:</b> duopoly (2 sellers) · monopsony (one buyer) · bilateral monopoly (one seller and one buyer).</li></ul></div>
+
+  <div class="trap"><h4>🪤 Part A traps</h4><ul style="padding-left:12px">
+   <li>A rise in the good's <b>own price</b> is a movement along the curve, never a shift.</li>
+   <li>A <b>rectangular hyperbola</b> appears twice: unitary-elastic demand and the AFC curve.</li>
+   <li>Stage II of production is where rational producers operate, even though returns are diminishing.</li>
+   <li>MC passes through the <b>minimum</b> of AC, not its maximum.</li>
+   <li>The perfectly competitive <b>firm's</b> demand curve is horizontal, but the <b>industry's</b> slopes down.</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ PART B: MACRO ============ -->
+<section class="sec">
+ <div class="band" style="background:linear-gradient(90deg,#7c3aed,#0891b2)"><div><h2>Part B · Macroeconomics &amp; the Indian Economy</h2><div class="sub">Chapters 5–10 · business cycles → national income → public finance → money → trade → India</div></div><div class="wt">Ch 5–10</div></div>
+ <div class="cols">
+
+  <div class="card t7"><h3><span class="ch">Ch 5</span> Business cycles</h3>
+   <div class="flow"><span class="step">Expansion (boom)</span><span class="arr">→</span><span class="step">Peak</span><span class="arr">→</span><span class="step">Contraction (recession)</span><span class="arr">→</span><span class="step">Trough (depression)</span><span class="arr">→</span><span class="step">Recovery</span></div>
+   <ul><li><b>Features:</b> recurring but <b>not periodic</b> (the length varies) · affect the whole economy · spread from one sector to others · investment and durable goods swing the most.</li>
+   <li><b>At the peak:</b> full employment, inflation, shortages. <b>At the trough:</b> mass unemployment, falling prices, idle capacity.</li></ul>
+   <table><tr><th>Indicator type</th><th>Examples</th></tr>
+    <tr><td><b>Leading</b> (change before the cycle)</td><td>Stock prices, new orders, building permits, money supply</td></tr>
+    <tr><td>Coincident (change with it)</td><td>GDP, industrial production, retail sales</td></tr>
+    <tr><td><b>Lagging</b> (change after it)</td><td>Unemployment rate, interest rates, inventory, labour cost per unit</td></tr></table>
+   <table style="margin-top:3px"><tr><th>Theory</th><th>Cause of the cycle</th></tr>
+    <tr><td>Sunspot (Jevons)</td><td>Weather affecting agriculture</td></tr>
+    <tr><td>Hawtrey</td><td>A purely <b>monetary</b> phenomenon (bank credit)</td></tr>
+    <tr><td>Hayek</td><td>Over-investment caused by monetary factors</td></tr>
+    <tr><td><b>Keynes</b></td><td>Fluctuations in <b>aggregate demand</b></td></tr>
+    <tr><td>Schumpeter</td><td><b>Innovations</b></td></tr>
+    <tr><td>Pigou</td><td>Psychological waves of optimism and pessimism</td></tr></table></div>
+
+  <div class="card t1"><h3><span class="ch">Ch 6</span> National income accounting</h3>
+   <div class="fgrid">
+    <span class="f">GNP = GDP + NFIA</span><span class="f">NDP = GDP − Depreciation</span>
+    <span class="f">FC = MP − NIT</span><span class="f">NIT = Indirect taxes − Subsidies</span></div>
+   <div class="fbig" style="font-size:9pt">National Income = NNP at factor cost = GNP<sub>MP</sub> − Depreciation − NIT</div>
+   <ul><li><b>NFIA</b> (net factor income from abroad) = factor income received from abroad − factor income paid abroad.</li>
+   <li><b>GVA at basic prices</b> = GVA at factor cost + production taxes − production subsidies.</li>
+   <li><b>Personal income</b> = NI − undistributed corporate profits − corporate tax − social security contributions + transfer payments.</li>
+   <li><b>Personal disposable income</b> = personal income − personal direct taxes.</li>
+   <li><b>GDP deflator</b> = nominal GDP / real GDP × 100. Per capita income = NI / population.</li></ul>
+   <table><tr><th>Method</th><th>Measures</th></tr>
+    <tr><td><b>Product</b> (value added)</td><td>Value of output − intermediate consumption. Avoid <b>double counting</b>.</td></tr>
+    <tr><td><b>Income</b></td><td>Rent + wages + interest + profit + mixed income</td></tr>
+    <tr><td><b>Expenditure</b></td><td class="f">GDP = C + I + G + (X − M)</td></tr></table>
+   <div style="margin-top:2px"><b>Excluded from national income:</b> transfer payments (pensions, scholarships), second-hand goods, sale of shares or bonds, intermediate goods, illegal activity, household work. Commission on a second-hand sale <b>is</b> included.</div></div>
+
+  <div class="card t1"><h3><span class="ch">Ch 6</span> Keynesian theory of income</h3>
+   <ul><li><b>Circular flow:</b> 2-sector (households + firms) → 3-sector (+ government) → 4-sector (+ the rest of the world). <b>Leakages:</b> saving, taxes, imports. <b>Injections:</b> investment, government spending, exports.</li>
+   <li><b>Equilibrium:</b> AD = AS, or equivalently <b>S = I</b> in a two-sector economy.</li>
+   <li><b>Consumption function:</b> <span class="f">C = a + bY</span>, where a is autonomous consumption and b is the MPC.</li></ul>
+   <div class="fgrid">
+    <span class="f">MPC + MPS = 1</span><span class="f">APC + APS = 1</span>
+    <span class="f">APC = C/Y · MPC = ΔC/ΔY</span><span class="f">APC &gt; MPC (Keynesian function)</span></div>
+   <div class="fbig">k = <span class="fr"><span>1</span><span>1 − MPC</span></span> = <span class="fr"><span>1</span><span>MPS</span></span> · ΔY = k × ΔI</div>
+   <ul><li><b>Equilibrium income</b> (two sectors): <span class="f">Y = (a + I) / (1 − b)</span></li>
+   <li>With a proportional tax and imports: <span class="f">k = 1 / [1 − b(1 − t) + m]</span>. Tax and import leakages make the multiplier <b>smaller</b>.</li>
+   <li><b>Inflationary gap:</b> AD exceeds AD at full employment. <b>Deflationary gap:</b> AD falls short of it.</li>
+   <li><b>Paradox of thrift:</b> when everyone tries to save more, income falls and total saving may not rise.</li>
+   <li><b>Say's law:</b> "supply creates its own demand". Keynes rejected it in favour of <b>effective demand</b>.</li></ul></div>
+
+  <div class="card t2"><h3><span class="ch">Ch 7</span> Public finance: functions &amp; market failure</h3>
+   <ul><li><b>Musgrave's three functions:</b> <b>allocation</b> (providing public goods) · <b>distribution</b> (equity) · <b>stabilisation</b> (employment and prices). Regulation is sometimes added as a fourth.</li></ul>
+   <table><tr><th>Market failure</th><th>Meaning / example</th></tr>
+    <tr><td><b>Market power</b></td><td>A monopoly restricts output</td></tr>
+    <tr><td><b>Externalities</b></td><td>Negative: pollution (overproduced). Positive: education (underproduced).</td></tr>
+    <tr><td><b>Public goods</b></td><td><b>Non-rival + non-excludable</b> (defence, street lights), leading to the <b>free-rider problem</b></td></tr>
+    <tr><td><b>Incomplete information</b></td><td><b>Adverse selection</b> (before the deal, e.g. used cars) · <b>moral hazard</b> (after the deal, e.g. an insured person taking more risk)</td></tr></table>
+   <ul><li><b>Fixes:</b> Pigouvian taxes and subsidies, tradable pollution permits, regulation, price controls, public provision, disclosure rules, minimum support prices.</li>
+   <li><b>Merit goods</b> (education, health) are under-consumed, so the state promotes them. <b>Demerit goods</b> (tobacco) are over-consumed, so the state taxes or bans them.</li>
+   <li><b>Common goods:</b> rival but non-excludable, which leads to the tragedy of the commons. <b>Club goods:</b> excludable but non-rival.</li></ul></div>
+
+  <div class="card t2"><h3><span class="ch">Ch 7</span> Budget, deficits &amp; fiscal policy</h3>
+   <ul><li><b>Budget</b> = Annual Financial Statement (<b>Art. 112</b>). It has a revenue account and a capital account.</li>
+   <li><b>Centre and states:</b> the Finance Commission (<b>Art. 280</b>, every 5 years) shares taxes between them. The <b>GST Council</b> (Art. 279A) governs GST, introduced on 1 July 2017.</li></ul>
+   <table><tr><th>Deficit</th><th>Formula</th></tr>
+    <tr><td>Revenue deficit</td><td class="f">Revenue expenditure − Revenue receipts</td></tr>
+    <tr><td><b>Fiscal deficit</b></td><td class="f">Total expenditure − (Revenue receipts + non-debt capital receipts)</td></tr>
+    <tr><td>Primary deficit</td><td class="f">Fiscal deficit − Interest payments</td></tr>
+    <tr><td>Effective revenue deficit</td><td class="f">Revenue deficit − Grants for creating capital assets</td></tr></table>
+   <ul><li>The fiscal deficit equals the government's <b>borrowing requirement</b>.</li>
+   <li><b>Expansionary fiscal policy</b> (spend more, tax less) is used in a recession. <b>Contractionary</b> policy is used against inflation.</li>
+   <li><b>Tools:</b> taxation, public expenditure, public debt, and budget surpluses or deficits.</li>
+   <li><b>Automatic stabilisers:</b> progressive taxes and unemployment benefits, which act without new decisions.</li>
+   <li><b>Crowding out:</b> government borrowing raises interest rates, which reduces private investment.</li>
+   <li><b>Policy lags:</b> recognition, decision and implementation lags. Fiscal policy has a long inside lag.</li>
+   <li><b>Taxes:</b> direct (income tax) vs indirect (GST) · progressive, proportional or regressive · <b>tax incidence</b> falls more heavily on the side of the market (buyers or sellers) that is <b>less elastic</b>.</li></ul></div>
+
+  <div class="card t5"><h3><span class="ch">Ch 8</span> Demand for money</h3>
+   <table><tr><th>Theory</th><th>Key idea</th></tr>
+    <tr><td><b>Fisher</b> (quantity theory)</td><td class="f">MV = PT</td></tr>
+    <tr><td>Fisher (extended)</td><td class="f">MV + M′V′ = PT</td></tr>
+    <tr><td><b>Cambridge</b> (cash balance)</td><td class="f">M = kPY (k = share of income held as cash)</td></tr>
+    <tr><td><b>Keynes</b> (liquidity preference)</td><td>Three motives: <b>transactions</b> + <b>precautionary</b> (both depend on income) + <b>speculative</b> (inversely related to the interest rate)</td></tr>
+    <tr><td>Baumol–Tobin (inventory)</td><td>Money is held like an inventory; demand varies with the square root of transactions</td></tr>
+    <tr><td>Friedman</td><td>Money is an asset; demand depends on permanent income</td></tr>
+    <tr><td>Tobin</td><td>Portfolio choice between money and bonds; risk aversion</td></tr></table>
+   <div style="margin-top:2px"><b>Liquidity trap:</b> at a very low interest rate, demand for money becomes perfectly elastic, so monetary policy stops working.</div></div>
+
+  <div class="card t5"><h3><span class="ch">Ch 8</span> Money supply</h3>
+   <ul><li><b>M0</b> (reserve money, high-powered money) = currency in circulation + bankers' deposits with the RBI + other deposits with the RBI.</li>
+   <li><b>M1</b> (narrow money) = currency with the public + demand deposits with banks + other deposits with the RBI.</li>
+   <li><b>M2</b> = M1 + savings deposits with post office savings banks.</li>
+   <li><b>M3</b> (broad money) = M1 + <b>time deposits</b> with banks.</li>
+   <li><b>M4</b> = M3 + all post office deposits (excluding National Savings Certificates).</li>
+   <li>Liquidity falls from M1 to M4.</li></ul>
+   <div class="fbig">Money multiplier m = <span class="fr"><span>1 + c</span><span>c + r</span></span> · M = m × M0</div>
+   <div>Here c is the currency–deposit ratio and r is the reserve ratio. The simple <b>credit multiplier</b> is 1/r. When c or r rises, the multiplier falls.</div>
+   <div style="margin-top:2px"><b>Sources of money supply:</b> the RBI (currency), commercial banks (credit creation), and the government (coins).</div></div>
+
+  <div class="card t5"><h3><span class="ch">Ch 8</span> Monetary policy (RBI)</h3>
+   <ul><li><b>Monetary Policy Committee (MPC):</b> 6 members (3 from the RBI, 3 external). It sets the <b>repo rate</b>. The <b>inflation target</b> is CPI inflation of <b>4% ± 2%</b>.</li></ul>
+   <table><tr><th>Instrument</th><th>Meaning</th></tr>
+    <tr><td><b>Repo rate</b></td><td>Rate at which banks borrow from the RBI against securities (the policy rate)</td></tr>
+    <tr><td>SDF</td><td>Standing Deposit Facility: banks park funds with the RBI <b>without collateral</b>. It is the floor of the interest-rate corridor.</td></tr>
+    <tr><td>Reverse repo</td><td>Rate at which the RBI absorbs liquidity against collateral</td></tr>
+    <tr><td><b>MSF</b></td><td>Marginal Standing Facility: emergency borrowing at a rate above repo. It is the ceiling of the corridor.</td></tr>
+    <tr><td>Bank rate</td><td>Long-term lending rate, aligned with the MSF rate</td></tr>
+    <tr><td><b>CRR</b></td><td>Share of deposits kept as cash with the RBI (earns no interest)</td></tr>
+    <tr><td><b>SLR</b></td><td>Share of deposits kept in liquid assets (gold, government securities)</td></tr>
+    <tr><td><b>OMO</b></td><td>Open market operations: the RBI buys securities to inject liquidity and sells to absorb it</td></tr>
+    <tr><td>Qualitative tools</td><td>Margin requirements, moral suasion, selective credit controls</td></tr></table>
+   <div style="margin-top:2px">🧠 <b>To fight inflation:</b> raise the repo rate, CRR and SLR, and sell securities through OMO. <b>To fight a recession:</b> do the reverse.</div></div>
+
+  <div class="card t3"><h3><span class="ch">Ch 9</span> Theories of international trade</h3>
+   <table><tr><th>Theory</th><th>Core idea</th></tr>
+    <tr><td>Mercantilism</td><td>Accumulate gold; export more than you import; trade is zero-sum</td></tr>
+    <tr><td><b>Absolute advantage</b> (Adam Smith)</td><td>Each country produces what it makes at lower absolute cost</td></tr>
+    <tr><td><b>Comparative advantage</b> (Ricardo)</td><td>Specialise in the good with the <b>lower opportunity cost</b>. Trade benefits both sides even if one country is better at everything.</td></tr>
+    <tr><td><b>Heckscher–Ohlin</b> (factor endowment)</td><td>Export goods that use the country's <b>abundant factor</b> intensively</td></tr>
+    <tr><td>New trade theory (Krugman)</td><td>Economies of scale and network effects explain trade between similar countries</td></tr></table>
+   <div style="margin-top:2px"><b>Terms of trade</b> = export price index / import price index × 100</div></div>
+
+  <div class="card t3"><h3><span class="ch">Ch 9</span> Trade policy &amp; negotiations</h3>
+   <ul><li><b>Tariffs:</b> specific (per unit), <b>ad valorem</b> (a % of value), compound, <b>anti-dumping</b> (against goods sold below their home price), <b>countervailing</b> (against foreign subsidies).</li>
+   <li><b>Non-tariff measures:</b> quotas, voluntary export restraints, export subsidies, SPS (health) and TBT (technical) standards, embargoes, local-content rules.</li>
+   <li><b>GATT</b> (1947) was replaced by the <b>WTO on 1 January 1995</b> after the Uruguay Round. Its headquarters are in Geneva.</li>
+   <li><b>WTO principles:</b> <b>MFN</b> (non-discrimination between members) · <b>national treatment</b> (imports treated like domestic goods) · transparency · reciprocity.</li>
+   <li><b>WTO agreements:</b> GATT (goods), GATS (services), <b>TRIPS</b> (intellectual property), <b>TRIMS</b> (investment measures), and the Dispute Settlement Body.</li>
+   <li><b>Doha Round</b> (2001): the "development round", largely stalled.</li>
+   <li><b>Regional trade agreements:</b> free trade areas, customs unions, common markets, economic unions.</li></ul></div>
+
+  <div class="card t3"><h3><span class="ch">Ch 9</span> Exchange rates &amp; capital flows</h3>
+   <ul><li><b>Direct quote:</b> ₹ per $1. <b>Indirect quote:</b> $ per ₹1.</li>
+   <li><b>Regimes:</b> fixed (pegged) · <b>floating</b> (set by the market) · <b>managed float</b> (India).</li>
+   <li><b>Depreciation or appreciation</b> happens through the market. <b>Devaluation or revaluation</b> is an official decision.</li>
+   <li><b>When the ₹ depreciates:</b> exports become cheaper, imports dearer, and the trade balance improves (after a lag, the <b>J-curve</b>).</li>
+   <li><b>Real exchange rate</b> = nominal rate × (foreign price level / domestic price level). <b>NEER</b> and <b>REER</b> are trade-weighted indices.</li>
+   <li><b>FDI:</b> lasting interest and control, generally ≥ <b>10%</b> of equity. <b>FPI:</b> a portfolio stake below 10% ("hot money", volatile).</li>
+   <li><b>Types of FDI:</b> horizontal, vertical, conglomerate · greenfield (new set-up) vs brownfield (acquisition).</li>
+   <li><b>Benefits of FDI:</b> capital, technology, jobs, exports. <b>Risks:</b> profits sent abroad, loss of control, crowding out local firms.</li></ul></div>
+
+  <div class="card t4"><h3><span class="ch">Ch 10</span> Indian economy: milestones</h3>
+   <table><tr><th>Era</th><th>Key points</th></tr>
+    <tr><td>Pre-1947</td><td>Colonial economy, de-industrialisation (handicrafts declined), <b>drain of wealth</b> (Dadabhai Naoroji), stagnant agriculture, the zamindari system</td></tr>
+    <tr><td>1950–1990</td><td>Planning Commission (1950) · <b>Five-Year Plans</b> (12 plans, 1951–2017) · Industrial Policy Resolutions <b>1948</b> and <b>1956</b> (public sector dominant) · licence raj · <b>Green Revolution</b> (mid-1960s) · bank nationalisation <b>1969</b> (14 banks) and 1980 (6) · MRTP Act 1969 · FERA 1973</td></tr>
+    <tr><td><b>1991 reforms</b></td><td>Balance-of-payments crisis led to <b>LPG reforms</b> (Liberalisation, Privatisation, Globalisation) · New Industrial Policy (de-licensing, fewer areas reserved for the public sector) · rupee devaluation · trade liberalisation</td></tr>
+    <tr><td>Later</td><td>FEMA 1999 (replaced FERA) · Competition Act 2002 (replaced MRTP) · <b>NITI Aayog on 1 January 2015</b> (replaced the Planning Commission) · Make in India (2014) · IBC 2016 · demonetisation (Nov 2016) · <b>GST on 1 July 2017</b> · PLI schemes (2020)</td></tr></table>
+   <ul><li><b>Sectors:</b> primary (agriculture), secondary (industry), tertiary (<b>services</b>, the largest share of GDP). Agriculture still employs the largest share of the workforce.</li>
+   <li><b>Persistent challenges:</b> unemployment and under-employment, informality, regional inequality, infrastructure gaps.</li></ul></div>
+
+  <div class="trap"><h4>🪤 Part B traps</h4><ul style="padding-left:12px">
+   <li>Transfer payments are <b>not</b> part of national income. Commission on a second-hand sale <b>is</b>.</li>
+   <li>A higher MPC means a <b>larger</b> multiplier. A higher MPS means a smaller one.</li>
+   <li>A rise in CRR or SLR <b>reduces</b> money supply. A rise in the currency–deposit ratio also reduces the multiplier.</li>
+   <li>Primary deficit = fiscal deficit <b>minus interest payments</b>.</li>
+   <li>Devaluation is an official act. Depreciation happens in the market.</li>
+   <li>Keynes's speculative demand for money is <b>inversely</b> related to the interest rate.</li></ul></div>
+ </div>
+ <div class="foot">Prepared for CA Foundation revision · syllabus per ICAI new scheme (Paper 4 Business Economics, 10 chapters) · Policy rates change often, so check the latest RBI figures before your exam.</div>
+</section>
+</body></html>

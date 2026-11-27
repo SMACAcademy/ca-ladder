@@ -68,6 +68,9 @@ files waits and retries.
   right in a later session (with bonus XP). Review serves the ten oldest; a question that has changed since is
   listed and left out of the review. After a miss you can tag "What went wrong?", and filter the list.
 - **Quick sheet** (`/topic/<id>/sheet/`): a printable one-page summary of a topic, built from its cards.
+- **Cheat sheets**: a revision cheat sheet for each paper as PDFs of A4 sheets (Accounting 8, Business Laws 12,
+  Quantitative Aptitude 8, Business Economics 7). Each topic page links to the sheets that cover it, one PDF a sheet,
+  and to the whole cheat sheet; they open online only. Sources and the map of sheets to topics: [docs/cheat-sheets/](docs/cheat-sheets/README.md).
 - **Keypad Coach** (`/numpad/`): number pad and simple-calculator fingering practice, taught like typewriting
   (home keys, then reaches), with 15 lessons, calculator technique drills (GT, memory, %, powers, discounting), games
   and speed tests; works offline. Reach it from **Practice > Calculator practice**, the sidebar's Practise group, or

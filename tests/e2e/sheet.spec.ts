@@ -60,3 +60,37 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(results.violations).toEqual([]);
   });
 }
+
+for (const width of [320, 1280]) {
+  test(`the topic page links to the cheat sheets that cover it, and each PDF is served (${width} px)`, async ({ page, request }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await seedLearner(page, { courseId: 'A' });
+    await page.goto('/topic/A09/');
+    const card = page.getByRole('region', { name: 'Cheat sheet' });
+    await expect(card).toBeVisible();
+    const sheets = card.getByRole('link', { name: /^Sheet \d+ of 8: / });
+    await expect(sheets).toHaveCount(2);
+    await expect(sheets.nth(0)).toHaveText(/^Sheet 3 of 8: Rectification of errors, bank reconciliation, inventories, depreciation \(PDF\)$/);
+    await expect(sheets.nth(1)).toHaveText(/^Sheet 4 of 8: Bills of exchange; final accounts and adjustments; Module 1 traps \(PDF\)$/);
+    const whole = card.getByRole('link', { name: 'The whole Accounting cheat sheet, 8 sheets (PDF)' });
+    const links = [sheets.nth(0), sheets.nth(1), whole];
+    const hrefs = await Promise.all(links.map((l) => l.getAttribute('href')));
+    expect(hrefs).toEqual([
+      '/cheat-sheets/accounting/accounting-cheat-sheet-3-of-8.pdf',
+      '/cheat-sheets/accounting/accounting-cheat-sheet-4-of-8.pdf',
+      '/cheat-sheets/accounting/accounting-cheat-sheet.pdf',
+    ]);
+    for (const link of links) await expect(link).toHaveAttribute('target', '_blank');
+    for (const href of hrefs) {
+      const response = await request.get(href!);
+      expect(response.status(), href!).toBe(200);
+      expect(response.headers()['content-type'], href!).toMatch(/^application\/pdf/);
+      expect((await response.body()).subarray(0, 5).toString('latin1')).toBe('%PDF-');
+    }
+    // Each link is a full touch target, and its long name wraps instead of widening the page.
+    for (const link of links) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expectNoHorizontalScroll(page);
+    const results = await new AxeBuilder({ page }).include('main').analyze();
+    expect(results.violations).toEqual([]);
+  });
+}

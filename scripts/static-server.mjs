@@ -25,6 +25,7 @@ export const CONTENT_TYPES = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
 };
 
 /** The file under `base` that `urlPath` names (a folder's index.html), or null when it is outside `base`. */

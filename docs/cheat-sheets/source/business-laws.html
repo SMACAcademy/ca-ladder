@@ -1,0 +1,711 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CA Foundation – Business Laws Cheat Sheet</title>
+<style>
+@page { size: A4; margin: 9mm 9mm 11mm 9mm; }
+:root{
+  --ink:#1f2333; --mute:#5b6075;
+  --c1:#4f46e5; --c1b:#eef0ff;
+  --c2:#e11d48; --c2b:#fff0f3;
+  --c3:#d97706; --c3b:#fff7e6;
+  --c4:#059669; --c4b:#e9faf3;
+  --c5:#0891b2; --c5b:#e6f8fc;
+  --c6:#7c3aed; --c6b:#f4eeff;
+  --c7:#2563eb; --c7b:#ebf2ff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, "Noto Color Emoji", sans-serif; color:var(--ink); font-size:8.4pt; line-height:1.38; margin:0; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+h1,h2,h3,h4{font-family:Poppins, Inter, "Noto Color Emoji", sans-serif; margin:0}
+b,strong{font-weight:700}
+.sec{ margin-top:6px; }
+.sec.t1{ break-before:page; }
+.band{break-after:avoid; break-inside:avoid}
+.sec.first{ break-before:auto; }
+.band{border-radius:14px; padding:10px 14px; color:#fff; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px}
+.band h2{font-size:17pt; line-height:1.1}
+.band .sub{font-size:8.5pt; opacity:.92; margin-top:2px}
+.band .wt{background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.6); border-radius:30px; padding:5px 12px; font-family:Poppins; font-weight:700; font-size:10pt; white-space:nowrap}
+.cols{column-count:2; column-gap:8px}
+.card{break-inside:avoid; border-radius:10px; padding:7px 9px 7px; margin:0 0 8px; background:var(--bg); border-left:5px solid var(--ac); display:inline-block; width:100%}
+.card h3{font-size:9.6pt; color:var(--ac); margin-bottom:3px}
+.card h3 .s{font-family:Inter; font-size:7.4pt; color:#fff; background:var(--ac); border-radius:20px; padding:1px 6px; margin-left:4px; vertical-align:1px}
+ul{margin:2px 0 0; padding-left:13px} li{margin:1px 0}
+ol{margin:2px 0 0; padding-left:15px}
+.s{font-weight:700}
+.sn{display:inline-block; font-weight:700; font-size:7.3pt; color:var(--ac); background:#fff; border:1px solid var(--ac); border-radius:4px; padding:0 3px; line-height:1.3}
+table{width:100%; border-collapse:collapse; font-size:7.8pt; margin-top:3px; background:#fff; border-radius:6px; overflow:hidden}
+th{background:var(--ac); color:#fff; text-align:left; padding:3px 5px; font-family:Poppins; font-weight:600}
+td{padding:2.5px 5px; border-bottom:1px solid #e7e8ef; vertical-align:top}
+tr:nth-child(even) td{background:#fafbfe}
+.memo{break-inside:avoid; display:inline-block; width:100%; background:#fff6a8; border-radius:4px 14px 4px 14px; padding:6px 9px; margin:0 0 8px; box-shadow:2px 3px 0 #e8d75a; transform:rotate(-.4deg)}
+.memo h4{font-size:9pt; color:#7a5d00}
+.memo .big{font-family:Poppins; font-weight:700; font-size:10pt; color:#8a3b00; letter-spacing:.5px}
+.case{break-inside:avoid; display:inline-block; width:100%; background:#fff; border:1.5px dashed var(--ac); border-radius:10px; padding:6px 9px; margin:0 0 8px}
+.case h4{font-size:9pt; color:var(--ac)}
+.trap{break-inside:avoid; display:inline-block; width:100%; background:#fff1f1; border:1.5px solid #f87171; border-radius:10px; padding:6px 9px; margin:0 0 8px}
+.trap h4{font-size:9pt; color:#b91c1c}
+.flow{display:flex; gap:3px; flex-wrap:wrap; align-items:center; margin:3px 0}
+.flow span.step{background:#fff; border:1.5px solid var(--ac); color:var(--ink); border-radius:8px; padding:2px 6px; font-size:7.6pt; font-weight:600}
+.flow span.arr{color:var(--ac); font-weight:700}
+.pill{display:inline-block; background:#fff; border:1px solid var(--ac); color:var(--ac); border-radius:20px; padding:0 6px; font-size:7.4pt; font-weight:600; margin:1px 1px}
+.k{color:var(--ac); font-weight:700}
+.foot{font-size:7pt; color:var(--mute); text-align:center; margin-top:4px}
+.t1{--ac:var(--c1); --bg:var(--c1b)} .t2{--ac:var(--c2); --bg:var(--c2b)} .t3{--ac:var(--c3); --bg:var(--c3b)}
+.t4{--ac:var(--c4); --bg:var(--c4b)} .t5{--ac:var(--c5); --bg:var(--c5b)} .t6{--ac:var(--c6); --bg:var(--c6b)} .t7{--ac:var(--c7); --bg:var(--c7b)}
+.full{column-span:all}
+/* cover */
+.hero{background:linear-gradient(120deg,#4f46e5 0%,#7c3aed 35%,#e11d48 70%,#f59e0b 100%); color:#fff; border-radius:18px; padding:18px 20px; position:relative; overflow:hidden}
+.hero h1{font-size:26pt; line-height:1.05}
+.hero .tag{font-size:10pt; opacity:.95; margin-top:5px}
+.hero .bub{position:absolute; border-radius:50%; background:rgba(255,255,255,.12)}
+.grid7{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:10px 0}
+.tile{border-radius:12px; padding:7px 6px; color:#fff; text-align:center}
+.tile .n{font-family:Poppins; font-weight:700; font-size:14pt; opacity:.85}
+.tile .t{font-family:Poppins; font-weight:600; font-size:8pt; line-height:1.15; min-height:28px}
+.tile .w{background:#fff; color:var(--ink); border-radius:20px; font-weight:700; font-size:8pt; margin-top:4px; padding:1px 0}
+.bar{height:16px; border-radius:8px; display:flex; overflow:hidden; margin:4px 0 2px}
+.bar div{height:100%}
+.legend{font-size:7.4pt; color:var(--mute)}
+.corr td:first-child{color:#b91c1c; text-decoration:line-through; text-decoration-color:#ef4444}
+.corr td:nth-child(2){color:#047857; font-weight:600}
+.hand{font-family:"Comic Sans MS", Poppins; }
+.two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+.lbl{font-size:7.3pt; text-transform:uppercase; letter-spacing:.8px; color:var(--mute); font-weight:700}
+</style></head><body>
+
+<!-- ============ COVER / ROADMAP ============ -->
+<section class="sec first">
+ <div class="hero">
+  <div class="bub" style="width:180px;height:180px;right:-40px;top:-60px"></div>
+  <div class="bub" style="width:90px;height:90px;right:120px;bottom:-40px"></div>
+  <div class="lbl" style="color:#fff;opacity:.85">CA Foundation · Paper 2 · Business Laws</div>
+  <h1>⚖️ Business Laws<br>Revision Cheat Sheet</h1>
+  <div class="tag">All 7 ICAI sections · key sections & definitions · case laws · mnemonics · exam traps</div>
+ </div>
+
+ <h3 style="margin:10px 0 2px;font-size:11pt">🗺️ The 7-section map &amp; ICAI weightage</h3>
+ <div class="grid7">
+  <div class="tile" style="background:var(--c1)"><div class="n">I</div><div class="t">Indian Regulatory Framework</div><div class="w">0–5%</div></div>
+  <div class="tile" style="background:var(--c2)"><div class="n">II</div><div class="t">Indian Contract Act, 1872</div><div class="w">20–30%</div></div>
+  <div class="tile" style="background:var(--c3)"><div class="n">III</div><div class="t">Sale of Goods Act, 1930</div><div class="w">15–20%</div></div>
+  <div class="tile" style="background:var(--c4)"><div class="n">IV</div><div class="t">Indian Partnership Act, 1932</div><div class="w">15–20%</div></div>
+  <div class="tile" style="background:var(--c5)"><div class="n">V</div><div class="t">LLP Act, 2008</div><div class="w">5–10%</div></div>
+  <div class="tile" style="background:var(--c6)"><div class="n">VI</div><div class="t">Companies Act, 2013</div><div class="w">15–20%</div></div>
+  <div class="tile" style="background:var(--c7)"><div class="n">VII</div><div class="t">Negotiable Instruments Act, 1881</div><div class="w">10–15%</div></div>
+ </div>
+ <div class="bar">
+  <div style="width:2.5%;background:var(--c1)"></div><div style="width:25%;background:var(--c2)"></div><div style="width:17.5%;background:var(--c3)"></div><div style="width:17.5%;background:var(--c4)"></div><div style="width:7.5%;background:var(--c5)"></div><div style="width:17.5%;background:var(--c6)"></div><div style="width:12.5%;background:var(--c7)"></div>
+ </div>
+ <div class="legend">Bar = mid-point of each range. ICAI allows a ±5% deviation. 👉 Contract Act alone ≈ ¼ of the paper — master it first.</div>
+
+ <div class="two" style="margin-top:10px">
+  <div>
+   <div class="card t2"><h3>🎯 How ICAI checks a case-study answer</h3>
+    <div class="flow"><span class="step">1. Provision (Act + Section)</span><span class="arr">→</span><span class="step">2. Apply to facts</span><span class="arr">→</span><span class="step">3. Conclusion</span></div>
+    <ul><li>Quote the <b>section number</b> + key words of the definition — that's where the marks are.</li>
+    <li>Answer the exact question asked ("Is the contract valid?" → say <b>valid / void / voidable</b>).</li>
+    <li>Use the case law name only if you're sure; the principle matters more.</li></ul></div>
+   <div class="memo"><h4>🧠 Revision rhythm</h4>Day 1 read → Day 3 recall from this sheet → Day 7 write 2 case studies → Day 21 full mock. Cover each tile above at least 3 times before the exam.</div>
+  </div>
+  <div>
+   <div class="card t1"><h3>✍️ Fixes to your class notes</h3>
+    <table class="corr"><tr><th>Notes said</th><th>Correct</th></tr>
+     <tr><td>Offer – 2(a), Acceptance – 2(b)</td><td>Proposal = 2(a); Acceptance &amp; Promise = 2(b)</td></tr>
+     <tr><td>Promise 2(b) "proposal"</td><td>Promise = an <i>accepted</i> proposal (2(b))</td></tr>
+     <tr><td>(not in notes)</td><td>Reciprocal promises 2(f), Void agreement 2(g), Contract 2(h), Voidable 2(i), Void contract 2(j)</td></tr>
+     <tr><td>Metropolitan court (&lt;10L)</td><td>Metropolitan Magistrates are <b>criminal</b> courts in metro cities; civil-court money limits differ state to state</td></tr>
+     <tr><td>Mistake listed with coercion etc.</td><td>Right that S.14 lists it — but the effect differs: bilateral mistake of fact → <b>void</b> (S.20); the other four → <b>voidable</b></td></tr>
+    </table></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SECTION I ============ -->
+<section class="sec t1">
+ <div class="band" style="background:linear-gradient(90deg,#4f46e5,#6d63ff)"><div><h2>I · Indian Regulatory Framework</h2><div class="sub">Where law comes from, how a Bill becomes an Act, who regulates business</div></div><div class="wt">0–5%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🎯 Purpose of law</h3>
+   <span class="pill">Maintain order</span><span class="pill">Protect individual rights</span><span class="pill">Resolve disputes</span><span class="pill">Promote justice</span><span class="pill">Regulate behaviour &amp; commerce</span>
+   <div style="margin-top:3px">Business law also gives <b>certainty</b> — parties can plan because promises are enforceable.</div></div>
+
+  <div class="card"><h3>📚 Sources of law</h3>
+   <table><tr><th>Source</th><th>Meaning</th></tr>
+    <tr><td><b>Constitution</b></td><td>Supreme, foundational document; all laws must conform</td></tr>
+    <tr><td><b>Statutes</b> (written law)</td><td>Acts passed by Parliament / State Legislature</td></tr>
+    <tr><td><b>Delegated legislation</b></td><td>Rules, regulations, notifications by govt / agencies (e.g., SEBI regulations) under a parent Act</td></tr>
+    <tr><td><b>Precedent</b> (case law)</td><td>Past court decisions; SC law binds all courts (<b>Art. 141</b>)</td></tr>
+    <tr><td><b>Custom</b></td><td>Long, continuous, reasonable practice recognised by courts</td></tr>
+    <tr><td><b>Justice, equity &amp; good conscience</b></td><td>Used where no law covers the point</td></tr>
+   </table></div>
+
+  <div class="card"><h3>🏛️ How a Bill becomes an Act (Parliament)</h3>
+   <ol>
+    <li><b>Drafting</b> by the ministry; legal vetting by Ministry of Law; Cabinet approval</li>
+    <li><b>1st reading</b> – introduced in Lok Sabha or Rajya Sabha; published in Gazette</li>
+    <li><b>2nd reading</b> – general discussion; may go to Select / Joint Committee; clause-by-clause consideration &amp; amendments</li>
+    <li><b>3rd reading</b> – debate limited to accepting / rejecting the Bill as a whole → <b>vote</b></li>
+    <li><b>Other House</b> repeats the 3 stages; deadlock → <b>Joint sitting</b> (Art. 108)</li>
+    <li><b>President's assent</b> (Art. 111) – assent / withhold / return once for reconsideration</li>
+    <li><b>Gazette notification</b> → becomes an Act; comes into force on notified date</li>
+   </ol>
+   <div style="margin-top:3px">Central law → <b>President</b> · State law → <b>Governor</b> (Art. 200; may reserve for President)</div></div>
+
+  <div class="card"><h3>📜 Types of Bills</h3>
+   <ul><li><b>Ordinary Bill</b> – either House</li>
+   <li><b>Money Bill</b> (Art. 110) – <b>only in Lok Sabha</b>; Speaker certifies; Rajya Sabha can only recommend within <b>14 days</b>; no joint sitting; President can't return it</li>
+   <li><b>Financial Bill</b> – money matters + other matters</li>
+   <li><b>Constitution Amendment Bill</b> (Art. 368) – special majority; no joint sitting</li></ul></div>
+
+  <div class="card"><h3>🏢 Regulatory bodies (syllabus list)</h3>
+   <table><tr><th>Body</th><th>What it governs</th></tr>
+    <tr><td><b>Ministry of Corporate Affairs (MCA)</b></td><td>Companies Act 2013, LLP Act 2008, IBC (with IBBI), Competition Act; Registrar of Companies (ROC)</td></tr>
+    <tr><td><b>Ministry of Finance</b></td><td>Depts of Economic Affairs, Revenue (tax), Expenditure, Financial Services, DIPAM; Union Budget</td></tr>
+    <tr><td><b>SEBI</b> (SEBI Act 1992)</td><td>Securities market – protects investors, regulates stock exchanges, brokers, mutual funds, listed cos</td></tr>
+    <tr><td><b>RBI</b> (RBI Act 1934; est. 1 Apr 1935)</td><td>Monetary policy, issues currency, banker to govt &amp; banks, regulates banks/NBFCs, manages FEMA</td></tr>
+    <tr><td><b>IBBI</b> (est. 2016 under IBC)</td><td>Insolvency professionals, agencies, information utilities; insolvency process</td></tr>
+    <tr><td><b>Ministry of Law &amp; Justice</b></td><td>Legislative Dept (drafts central Bills), Dept of Legal Affairs (legal advice), Dept of Justice</td></tr>
+   </table></div>
+
+  <div class="card"><h3>⚖️ Court hierarchy</h3>
+   <div class="flow"><span class="step">Supreme Court (Art.124)</span><span class="arr">→</span><span class="step">High Courts (Art.214)</span><span class="arr">→</span><span class="step">District &amp; Sessions Courts</span><span class="arr">→</span><span class="step">Subordinate civil courts / Magistrates</span></div>
+   <ul><li><b>Civil side</b>: District Judge → Civil Judge (Sr./Jr. Division)</li>
+   <li><b>Criminal side</b>: Sessions Judge → Chief Judicial / Metropolitan Magistrate → Judicial Magistrate</li>
+   <li>Specialised tribunals: <b>NCLT → NCLAT</b> (company &amp; insolvency), SAT (SEBI appeals)</li></ul></div>
+
+  <div class="memo"><h4>🧠 Mnemonic – regulators</h4><span class="big">"My Smart RBI Is Lawful"</span><br>MCA · SEBI · RBI · IBBI · Law Ministry (+ Ministry of Finance)</div>
+ </div>
+</section>
+
+<!-- ============ SECTION II ============ -->
+<section class="sec t2">
+ <div class="band" style="background:linear-gradient(90deg,#e11d48,#fb7185)"><div><h2>II · The Indian Contract Act, 1872</h2><div class="sub">Highest-weight chapter · 9 units: nature → consideration → other essentials → performance → breach → contingent &amp; quasi → indemnity &amp; guarantee → bailment &amp; pledge → agency</div></div><div class="wt">20–30%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🔤 Section 2 – the definition ladder</h3>
+   <table><tr><th>Sec</th><th>Term</th><th>Key words</th></tr>
+    <tr><td>2(a)</td><td>Proposal/Offer</td><td>signifies willingness to do/abstain, to obtain assent</td></tr>
+    <tr><td>2(b)</td><td>Acceptance → Promise</td><td>proposal accepted becomes a promise</td></tr>
+    <tr><td>2(c)</td><td>Promisor / Promisee</td><td>one who proposes / one who accepts</td></tr>
+    <tr><td>2(d)</td><td>Consideration</td><td>at the desire of promisor; promisee <i>or any other person</i>; did/does/promises</td></tr>
+    <tr><td>2(e)</td><td>Agreement</td><td>every promise &amp; set of promises forming consideration for each other</td></tr>
+    <tr><td>2(f)</td><td>Reciprocal promises</td><td>promises forming consideration for each other</td></tr>
+    <tr><td>2(g)</td><td>Void agreement</td><td>not enforceable by law</td></tr>
+    <tr><td>2(h)</td><td><b>Contract</b></td><td>an agreement enforceable by law</td></tr>
+    <tr><td>2(i)</td><td>Voidable contract</td><td>enforceable at option of one party only</td></tr>
+    <tr><td>2(j)</td><td>Void contract</td><td>ceases to be enforceable</td></tr>
+   </table>
+   <div style="margin-top:3px"><b>Agreement</b> = Offer + Acceptance + Consideration · <b>Contract</b> = Agreement + Enforceability. <i>All contracts are agreements, but not all agreements are contracts.</i></div></div>
+
+  <div class="card"><h3>✅ Essentials of a valid contract <span class="s">Sec 10</span></h3>
+   <ol><li>Offer &amp; acceptance (2 parties, lawful)</li>
+   <li><b>Intention to create legal relations</b> (social/domestic deals don't count – <i>Balfour v Balfour</i>)</li>
+   <li>Lawful consideration</li><li>Capacity – Sec 11 (major, sound mind, not disqualified)</li>
+   <li>Free consent – Sec 13/14</li><li>Lawful object – Sec 23</li>
+   <li>Not expressly declared void – Sec 24–30, 56</li><li>Certainty &amp; possibility of performance</li>
+   <li>Legal formalities (writing/registration) where required</li></ol></div>
+
+  <div class="memo"><h4>🧠 Vitiating factors of consent</h4><span class="big">"Can U Fool My Mind?"</span><br><b>C</b>oercion (S.15) · <b>U</b>ndue influence (S.16) · <b>F</b>raud (S.17) · <b>M</b>isrepresentation (S.18) · <b>M</b>istake (S.20–22)<br>First four → <b>voidable</b> (S.19, 19A) · Bilateral mistake of fact → <b>void</b> (S.20)</div>
+
+  <div class="card"><h3>📨 Offer &amp; acceptance rules</h3>
+   <ul><li><b>Types of offer</b>: express/implied, specific/<b>general</b> (to the world – <i>Carlill v Carbolic Smoke Ball</i>), cross offers (no contract), counter offer (= rejection), standing offer</li>
+   <li><b>Invitation to offer ≠ offer</b>: price lists, catalogues, display of goods, auctions, tenders – <i>Harvey v Facey</i></li>
+   <li>Offer must be <b>communicated</b> – <i>Lalman Shukla v Gauri Dutt</i></li>
+   <li>Acceptance must be <b>absolute &amp; unqualified</b> (S.7), in prescribed mode, by the offeree, while offer is alive</li>
+   <li><b>Silence ≠ acceptance</b> – <i>Felthouse v Bindley</i></li></ul></div>
+
+  <div class="card"><h3>📮 Communication &amp; revocation <span class="s">Sec 4–6</span></h3>
+   <table><tr><th>Communication complete…</th><th>When</th></tr>
+    <tr><td>of proposal</td><td>when it <b>comes to knowledge</b> of offeree</td></tr>
+    <tr><td>of acceptance – against proposer</td><td>when <b>put in course of transmission</b> (posted)</td></tr>
+    <tr><td>of acceptance – against acceptor</td><td>when it <b>comes to knowledge</b> of proposer</td></tr></table>
+   <ul><li>Proposal revocable any time <b>before</b> acceptance is complete against proposer (S.5)</li>
+   <li>Acceptance revocable before it is complete against acceptor</li>
+   <li>Offer lapses (S.6): notice of revocation, lapse of time, failure of condition, death/insanity of proposer (known to acceptor)</li></ul></div>
+
+  <div class="card"><h3>💰 Consideration</h3>
+   <ul><li>"<b>Quid pro quo</b>" – something in return; past, present or future (Indian law allows <b>past</b>)</li>
+   <li>Must move at the <b>desire of the promisor</b> (<i>Durga Prasad v Baldeo</i>)</li>
+   <li>May move from promisee <b>or any other person</b> → stranger to consideration can sue (<i>Chinnaya v Ramayya</i>)</li>
+   <li>Need <b>not be adequate</b>, but must be real &amp; lawful</li>
+   <li>Stranger to <b>contract</b> can't sue (privity) – exceptions: trust beneficiary, marriage settlement, family arrangement, acknowledgement, assignment, agent</li></ul>
+   <div class="lbl" style="margin-top:3px">No consideration = void · Exceptions (S.25)</div>
+   <span class="pill">Natural love &amp; affection – written + registered</span><span class="pill">Compensation for past voluntary service</span><span class="pill">Promise to pay time-barred debt – written + signed</span><span class="pill">Completed gift</span><span class="pill">Agency (S.185)</span></div>
+
+  <div class="card"><h3>👶 Capacity <span class="s">Sec 11–12</span></h3>
+   <ul><li><b>Minor</b> (under 18): agreement <b>void ab initio</b> – <i>Mohori Bibee v Dharmodas Ghose</i> (1903); no ratification on majority; no estoppel; minor can be a promisee/beneficiary; liable for <b>necessaries</b> only out of his property (S.68)</li>
+   <li><b>Unsound mind</b> (S.12): can't understand &amp; judge effects; lucid-interval contracts valid</li>
+   <li><b>Disqualified</b>: alien enemy, foreign sovereigns, insolvents, convicts</li></ul></div>
+
+  <div class="card"><h3>😟 Free consent – key definitions</h3>
+   <table><tr><th>Sec</th><th>Factor</th><th>Core idea</th></tr>
+    <tr><td>14</td><td>Consent</td><td>same thing, same sense – <i>consensus ad idem</i></td></tr>
+    <tr><td>15</td><td>Coercion</td><td>act forbidden by IPC (now BNS) / unlawful detaining property</td></tr>
+    <tr><td>16</td><td>Undue influence</td><td>position to dominate will + unfair advantage (trustee, doctor, parent)</td></tr>
+    <tr><td>17</td><td>Fraud</td><td>intentional deceit; mere silence isn't fraud unless duty to speak</td></tr>
+    <tr><td>18</td><td>Misrepresentation</td><td>innocent false statement</td></tr>
+    <tr><td>20–22</td><td>Mistake</td><td>bilateral of fact → void; of Indian law → no relief; unilateral → valid</td></tr></table></div>
+
+  <div class="card"><h3>🚫 Void agreements (expressly declared)</h3>
+   <table><tr><th>Sec</th><th>Agreement</th></tr>
+    <tr><td>23</td><td>Unlawful object/consideration (forbidden by law, fraudulent, injurious, immoral, <b>public policy</b>)</td></tr>
+    <tr><td>24</td><td>Part of consideration/object unlawful</td></tr>
+    <tr><td>25</td><td>Without consideration (subject to exceptions)</td></tr>
+    <tr><td>26</td><td>In restraint of marriage (of any person other than minor)</td></tr>
+    <tr><td>27</td><td>In restraint of trade (except sale of goodwill)</td></tr>
+    <tr><td>28</td><td>In restraint of legal proceedings</td></tr>
+    <tr><td>29</td><td>Uncertain meaning</td></tr>
+    <tr><td>30</td><td><b>Wagering</b> (betting) – except horse-race prize ≥ ₹500</td></tr>
+    <tr><td>36</td><td>Contingent on impossible event</td></tr>
+    <tr><td>56</td><td>To do an impossible act</td></tr></table>
+   <div style="margin-top:2px">+ Agreement with a <b>minor</b> (from S.11 + Mohori Bibee)</div></div>
+
+  <div class="card"><h3>📦 Types of contracts</h3>
+   <ul><li><b>Validity</b>: valid · void · voidable · illegal · unenforceable</li>
+   <li><b>Formation</b>: express · implied · quasi · e-contract</li>
+   <li><b>Performance</b>: executed · executory · unilateral · bilateral</li></ul>
+   <div style="margin-top:2px">⚠️ All illegal agreements are void, but not all void agreements are illegal (collateral transactions also tainted only if illegal).</div></div>
+
+  <div class="card"><h3>🏃 Performance <span class="s">Sec 37–67</span></h3>
+   <ul><li>Parties must perform or offer to perform (S.37); valid <b>tender</b> (S.38) – unconditional, right time/place, full quantity</li>
+   <li><b>Who performs</b>: promisor himself if personal skill (S.40); legal representatives otherwise; third party (S.41)</li>
+   <li><b>Joint promisors</b> liable jointly &amp; severally (S.43); release of one doesn't release others (S.44)</li>
+   <li>Time essential → voidable if late (S.55)</li>
+   <li><b>Reciprocal promises</b> (S.51–54); <b>appropriation of payments</b> (S.59–61: debtor → creditor → law, oldest first)</li>
+   <li><b>Anticipatory breach</b> (S.39) – refusal before due date; promisee may end contract</li></ul></div>
+
+  <div class="card"><h3>🌩️ Impossibility – Doctrine of Frustration <span class="s">Sec 56</span></h3>
+   Subsequent impossibility (destruction of subject matter, death/incapacity, change of law, war, non-occurrence of event) → contract <b>void</b>. <i>Taylor v Caldwell</i>; <i>Satyabrata Ghose v Mugneeram Bangur</i>.<br>❌ Not frustration: mere difficulty, higher cost, strikes, commercial hardship, failure of third party.</div>
+
+  <div class="card"><h3>🔚 Discharge of contract</h3>
+   <span class="pill">Performance</span><span class="pill">Mutual agreement – novation, rescission, alteration (S.62)</span><span class="pill">Remission (S.63)</span><span class="pill">Waiver</span><span class="pill">Impossibility (S.56)</span><span class="pill">Lapse of time (Limitation Act)</span><span class="pill">Operation of law (death, insolvency, merger)</span><span class="pill">Breach – actual / anticipatory</span></div>
+
+  <div class="card"><h3>🩹 Remedies for breach</h3>
+   <ul><li><b>Damages</b> (S.73): ordinary (natural course) + special (if known); <b>no remote/indirect loss</b> – <i>Hadley v Baxendale</i>. Also nominal, exemplary (rare), duty to mitigate</li>
+   <li><b>Liquidated damages / penalty</b> (S.74) – only reasonable compensation up to stated sum</li>
+   <li>Rescission (S.75) · <b>Quantum meruit</b> (as much as earned) · Specific performance · Injunction</li></ul></div>
+
+  <div class="card"><h3>🎲 Contingent contracts <span class="s">Sec 31–36</span></h3>
+   Do/not do something <b>if</b> a collateral event happens/doesn't. Happening of event → enforceable (S.32); not happening → enforceable when impossible (S.33); within fixed time (S.35); impossible event → void (S.36).<br>⚠️ Wagering is contingent but void; contingent contract isn't void.</div>
+
+  <div class="card"><h3>🤝 Quasi contracts <span class="s">Sec 68–72</span></h3>
+   <i>Relations resembling contracts</i> – no agreement, based on <b>unjust enrichment</b>:
+   <ol><li>S.68 Necessaries supplied to incapable person – reimbursed from his <b>property</b></li>
+   <li>S.69 Payment by interested person of another's dues</li>
+   <li>S.70 Non-gratuitous act – benefit enjoyed must be paid for</li>
+   <li>S.71 Finder of goods – responsibility of a bailee</li>
+   <li>S.72 Money paid / thing delivered by mistake or coercion – must be repaid</li></ol></div>
+
+  <div class="card"><h3>🛡️ Indemnity vs Guarantee</h3>
+   <table><tr><th></th><th>Indemnity (S.124)</th><th>Guarantee (S.126)</th></tr>
+    <tr><td>Parties</td><td>2 – indemnifier, indemnity-holder</td><td>3 – surety, principal debtor, creditor</td></tr>
+    <tr><td>Contracts</td><td>One</td><td>Three</td></tr>
+    <tr><td>Liability</td><td>Primary</td><td>Surety's is secondary</td></tr>
+    <tr><td>Purpose</td><td>Save from loss</td><td>Security for credit</td></tr>
+    <tr><td>Form</td><td>Express / implied</td><td>Oral or written</td></tr></table>
+   <ul><li>Indemnity-holder's rights (S.125): damages, costs of suits, sums paid under compromise</li>
+   <li>Surety's liability <b>co-extensive</b> with principal debtor (S.128)</li>
+   <li><b>Continuing guarantee</b> (S.129) – revoked by notice (S.130) / surety's death (S.131) for future transactions</li>
+   <li><b>Surety discharged</b>: variance in terms (S.133), release/discharge of debtor (S.134), composition/time to debtor (S.135), creditor impairing surety's remedy (S.139)</li>
+   <li><b>Surety's rights</b>: subrogation (S.140), benefit of securities (S.141), indemnity from debtor (S.145), contribution from co-sureties (S.146)</li></ul></div>
+
+  <div class="card"><h3>📦 Bailment <span class="s">Sec 148–171</span></h3>
+   Delivery of <b>goods</b> for a purpose, to be returned/disposed of as directed. Bailor → Bailee.
+   <ul><li><b>Bailor's duties</b>: disclose known faults (S.150), bear necessary expenses (gratuitous), indemnify bailee</li>
+   <li><b>Bailee's duties</b>: take reasonable care like his own goods (S.151), no unauthorised use (S.154), don't mix goods (S.155–157), return goods + accretions (S.160, 163)</li>
+   <li><b>Lien</b>: particular lien (S.170) for labour/skill on goods; <b>general lien</b> (S.171) – bankers, factors, wharfingers, High Court attorneys, policy brokers</li>
+   <li><b>Finder of goods</b> = bailee; may retain until compensated; may sell if perishable / charges ≥ ⅔ of value (S.168–169)</li></ul></div>
+
+  <div class="card"><h3>💍 Pledge <span class="s">Sec 172–181</span></h3>
+   Bailment of goods as <b>security for a debt</b>. Pawnor → Pawnee.
+   <ul><li>Pawnee may retain for debt + interest + expenses (S.173–174)</li>
+   <li>On default: sue, or <b>sell after reasonable notice</b> (S.176); surplus to pawnor, deficit recoverable</li>
+   <li><b>Pledge by non-owners</b> valid: mercantile agent (S.178), person with voidable title (S.178A), limited interest (S.179), co-owner, seller/buyer in possession</li></ul>
+   <div style="margin-top:2px">Pledge vs bailment: every pledge is a bailment, not vice versa; pawnee can <b>sell</b>, bailee can't.</div></div>
+
+  <div class="card"><h3>🕴️ Agency <span class="s">Sec 182–238</span></h3>
+   Agent = person employed to do any act for another / represent him with third persons. "<b>Qui facit per alium facit per se</b>" — who acts through another acts himself. No consideration needed (S.185); principal must be major &amp; sound (S.183).
+   <ul><li><b>Creation</b>: express · implied · by <b>necessity</b> · by <b>ratification</b> (S.196–200; acts done without authority, ratified with full knowledge) · by estoppel (S.237)</li>
+   <li><b>Sub-agent</b> (S.191) vs <b>substituted agent</b> (S.194) – latter is directly the principal's agent</li>
+   <li><b>Agent's duties</b>: follow instructions, reasonable skill, render accounts, not deal on own account, not make secret profit</li>
+   <li><b>Personal liability of agent</b> (S.230): foreign principal, undisclosed principal, principal can't be sued, agent signs in own name</li>
+   <li><b>Termination</b> (S.201): revocation, renunciation, completion, death/insanity/insolvency of either. <b>Irrevocable</b> where agent has an <b>interest</b> in subject-matter (S.202)</li></ul></div>
+
+  <div class="case"><h4>⚖️ Case-law quick list</h4>
+   Carlill v Carbolic (general offer) · Lalman Shukla (knowledge of offer) · Harvey v Facey (invitation to offer) · Felthouse v Bindley (silence) · Balfour v Balfour (domestic agreements) · Durga Prasad v Baldeo (desire of promisor) · Chinnaya v Ramayya (stranger to consideration) · Mohori Bibee (minor) · Taylor v Caldwell (frustration) · Hadley v Baxendale (remote damages)</div>
+
+  <div class="trap"><h4>🪤 Exam traps</h4>
+   <ul style="padding-left:12px"><li>Minor's agreement is <b>void</b>, not voidable.</li>
+   <li>Inadequate consideration ≠ no consideration (but may hint at undue influence/fraud).</li>
+   <li>Social invitation (dinner) → no legal intention → no contract.</li>
+   <li>Coercion can be by <b>any person</b>, even a stranger, against any person.</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ SECTION III ============ -->
+<section class="sec t3">
+ <div class="band" style="background:linear-gradient(90deg,#d97706,#f59e0b)"><div><h2>III · The Sale of Goods Act, 1930</h2><div class="sub">Formation · conditions &amp; warranties · transfer of ownership &amp; delivery · unpaid seller</div></div><div class="wt">15–20%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🛒 Contract of sale <span class="s">Sec 4</span></h3>
+   Seller transfers/agrees to transfer <b>property in goods</b> to buyer for a <b>price</b>. Can be absolute or conditional.
+   <ul><li><b>Essentials</b>: 2 parties · goods · price in <b>money</b> · transfer of property · all essentials of a valid contract</li>
+   <li>Goods (S.2(7)) = every <b>movable property</b> except actionable claims &amp; money; includes stock &amp; shares, growing crops, grass</li>
+   <li>Barter (goods for goods) is <b>not</b> a sale</li></ul></div>
+
+  <div class="card"><h3>⚖️ Sale vs Agreement to sell</h3>
+   <table><tr><th>Basis</th><th>Sale</th><th>Agreement to sell</th></tr>
+    <tr><td>Property</td><td>Passes immediately</td><td>Passes in future / on condition</td></tr>
+    <tr><td>Nature</td><td>Executed</td><td>Executory</td></tr>
+    <tr><td>Risk</td><td>Buyer</td><td>Seller</td></tr>
+    <tr><td>Right on breach</td><td>Seller can sue for <b>price</b></td><td>Only <b>damages</b></td></tr>
+    <tr><td>Rights</td><td>Jus in rem (against world)</td><td>Jus in personam</td></tr></table>
+   Agreement to sell <b>becomes</b> a sale when time elapses / conditions fulfilled.</div>
+
+  <div class="card"><h3>📦 Kinds of goods</h3>
+   <ul><li><b>Existing</b> – owned/possessed by seller: <span class="k">specific</span> (identified at contract), <span class="k">ascertained</span>, <span class="k">unascertained</span> (generic)</li>
+   <li><b>Future goods</b> (S.2(6)) – to be manufactured/acquired → only agreement to sell</li>
+   <li><b>Contingent goods</b> (S.6(2)) – acquisition depends on a contingency</li></ul>
+   <b>Perishing</b>: before contract, without seller's knowledge → <b>void</b> (S.7); after agreement to sell, before risk passes → <b>avoided</b> (S.8).</div>
+
+  <div class="card"><h3>💵 Price &amp; time</h3>
+   Price fixed by contract, agreed manner, or course of dealing; otherwise <b>reasonable price</b> (S.9). Third-party valuation fails → agreement void (S.10). Time of payment not of essence unless agreed; time of delivery usually is (S.11).</div>
+
+  <div class="card"><h3>🔑 Condition vs Warranty <span class="s">Sec 12</span></h3>
+   <table><tr><th>Basis</th><th>Condition</th><th>Warranty</th></tr>
+    <tr><td>Meaning</td><td>Essential to main purpose</td><td>Collateral to main purpose</td></tr>
+    <tr><td>Breach</td><td><b>Repudiate</b> + damages</td><td>Only <b>damages</b></td></tr>
+    <tr><td>Conversion</td><td>Can be treated as warranty</td><td>Can't become condition</td></tr></table>
+   <b>Condition treated as warranty</b> (S.13): buyer waives it; elects to treat it so; or contract not severable &amp; buyer has accepted goods.</div>
+
+  <div class="card"><h3>🧾 Implied conditions &amp; warranties</h3>
+   <div class="lbl">Implied conditions</div>
+   <ul><li>Title – right to sell (S.14(a))</li><li>Correspond with <b>description</b> (S.15)</li><li><b>Fitness for purpose</b> – buyer relies on seller's skill (S.16(1))</li><li><b>Merchantable quality</b> (S.16(2))</li><li><b>Sample</b> – bulk = sample, chance to compare, free from hidden defects (S.17)</li><li>Sample + description (S.15) · <b>Wholesomeness</b> for food</li></ul>
+   <div class="lbl" style="margin-top:3px">Implied warranties</div>
+   <ul><li>Quiet possession (S.14(b)) · Free from encumbrance (S.14(c)) · Disclose dangerous nature of goods · Usage of trade</li></ul></div>
+
+  <div class="card"><h3>👀 Caveat Emptor – "Let the buyer beware"</h3>
+   Buyer must examine goods; seller not liable for unfitness (S.16). <b>Exceptions</b>: <span class="pill">Fitness for purpose</span><span class="pill">Merchantable quality</span><span class="pill">Usage of trade</span><span class="pill">Consent by fraud</span><span class="pill">Sale by sample</span><span class="pill">Sale by description</span><span class="pill">Hidden defects</span></div>
+
+  <div class="card"><h3>🔄 When does property pass? <span class="s">Sec 18–24</span></h3>
+   <table><tr><th>Sec</th><th>Situation</th><th>Property passes</th></tr>
+    <tr><td>18</td><td>Unascertained goods</td><td>Not until ascertained</td></tr>
+    <tr><td>19</td><td>Specific/ascertained</td><td>When parties <b>intend</b></td></tr>
+    <tr><td>20</td><td>Specific, deliverable state</td><td>At <b>contract</b> (even if payment/delivery postponed)</td></tr>
+    <tr><td>21</td><td>Specific, to be put in deliverable state</td><td>When done + buyer has notice</td></tr>
+    <tr><td>22</td><td>To be weighed/measured for price</td><td>When done + buyer has notice</td></tr>
+    <tr><td>23</td><td>Unascertained/future, by description</td><td>On <b>unconditional appropriation</b> with assent</td></tr>
+    <tr><td>24</td><td>Sale on approval / return</td><td>On approval, act adopting, or retaining beyond time</td></tr></table>
+   <b>Risk follows property</b> (S.26) – <i>res perit domino</i>.</div>
+
+  <div class="card"><h3>🚫 Nemo dat quod non habet <span class="s">Sec 27</span></h3>
+   No one can give a better title than he has. <b>Exceptions</b> – buyer gets good title if in good faith:
+   <ol><li>Estoppel (owner's conduct)</li><li>Sale by <b>mercantile agent</b></li><li>Sale by one of joint owners (S.28)</li><li>Voidable contract not yet rescinded (S.29)</li><li><b>Seller in possession</b> after sale (S.30(1))</li><li><b>Buyer in possession</b> before property passes (S.30(2))</li><li>Finder of goods, pawnee, unpaid seller (S.54) – under special powers</li></ol></div>
+
+  <div class="card"><h3>🚚 Delivery <span class="s">Sec 2(2), 33–44</span></h3>
+   Voluntary transfer of <b>possession</b>.
+   <span class="pill">Actual</span><span class="pill">Symbolic (key, RR)</span><span class="pill">Constructive (attornment)</span>
+   <ul><li>Delivery &amp; payment are <b>concurrent</b> conditions (S.32)</li><li>Part delivery may amount to whole (S.34)</li><li>Seller needn't deliver until buyer applies (S.35); place = where goods are (S.36)</li><li>Wrong quantity (S.37): less → reject or accept &amp; pay pro rata; more → reject excess/whole; mixed → reject others</li><li>Instalment delivery – buyer needn't accept (S.38)</li></ul></div>
+
+  <div class="card"><h3>😤 Unpaid seller <span class="s">Sec 45–61</span></h3>
+   Whole price not paid/tendered, or negotiable instrument dishonoured.
+   <table><tr><th>Against goods</th><th>Against buyer personally</th></tr>
+    <tr><td>① <b>Lien</b> (S.47–49) – retain while in possession<br>② <b>Stoppage in transit</b> (S.50–52) – only if buyer <b>insolvent</b><br>③ <b>Resale</b> (S.54) – perishable / notice given / right reserved</td>
+    <td>Suit for <b>price</b> (S.55)<br>Damages for <b>non-acceptance</b> (S.56)<br>Repudiation before due date (S.60)<br><b>Interest</b> &amp; special damages (S.61)</td></tr></table>
+   <b>Lien lost</b> (S.49): delivery to carrier without reserving right, buyer obtains possession, waiver. (Not lost by decree for price.)</div>
+
+  <div class="memo"><h4>🧠 Mnemonic – unpaid seller's rights over goods</h4><span class="big">"L-S-R : Let Sellers Rest"</span><br>Lien → Stoppage in transit → Resale</div>
+
+  <div class="card"><h3>🛍️ Buyer's remedies</h3>
+   Damages for non-delivery (S.57) · Specific performance (S.58) · Breach of warranty – set off / sue (S.59) · Repudiation before due date (S.60) · Interest &amp; special damages (S.61)</div>
+
+  <div class="card"><h3>🔨 Auction sale <span class="s">Sec 64</span></h3>
+   <ul><li>Each lot = separate contract; sale complete on <b>fall of hammer</b></li><li>Bidder can retract before hammer falls</li><li>Seller may bid / reserve price only if <b>notified</b></li><li>Secret seller bids / <b>pretended bidding</b> → buyer may avoid sale</li><li>Knock-out (bidders' ring) agreements – valid in India</li></ul></div>
+
+  <div class="trap"><h4>🪤 Exam traps</h4>
+   <ul style="padding-left:12px"><li>Stoppage in transit needs buyer's <b>insolvency</b>; lien doesn't.</li><li>Goods perished before contract → void (S.7); after agreement to sell → avoided (S.8).</li><li>Exchange of goods for goods + money = sale; pure barter = not.</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ SECTION IV ============ -->
+<section class="sec t4">
+ <div class="band" style="background:linear-gradient(90deg,#059669,#34d399)"><div><h2>IV · The Indian Partnership Act, 1932</h2><div class="sub">Nature · rights &amp; duties · reconstitution · registration · dissolution</div></div><div class="wt">15–20%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🤝 Partnership <span class="s">Sec 4</span></h3>
+   "Relation between persons who have agreed to <b>share the profits</b> of a <b>business</b> carried on by <b>all or any of them acting for all</b>." Persons = partners; collectively = firm; name = firm name.
+   <div class="lbl" style="margin-top:3px">Essentials</div>
+   <span class="pill">Association of 2+ persons</span><span class="pill">Agreement (S.5 – not status)</span><span class="pill">Business</span><span class="pill">Sharing of profits</span><span class="pill"><b>Mutual agency</b> – the true test</span>
+   <div style="margin-top:3px">Max partners: <b>50</b> (Sec 464, Companies Act 2013 + Rule 10). Firm has <b>no separate legal entity</b>.</div></div>
+
+  <div class="card"><h3>🔍 Mode of determining existence <span class="s">Sec 6</span></h3>
+   Look at the <b>real relation</b> from all facts. Sharing profits alone ≠ partnership — e.g., lender sharing profits, servant/agent paid by share, widow/child of deceased partner, seller of goodwill paid by share of profits.</div>
+
+  <div class="card"><h3>📆 Kinds of partnership</h3>
+   <b>At will</b> (S.7) – no duration fixed; dissolve by notice · <b>Particular</b> (S.8) – single venture · <b>Fixed term</b>.</div>
+
+  <div class="card"><h3>👥 Types of partners</h3>
+   <table><tr><th>Partner</th><th>Feature</th></tr>
+    <tr><td>Active</td><td>Takes part in business</td></tr>
+    <tr><td>Sleeping/dormant</td><td>Shares profit, no active role; liable to outsiders</td></tr>
+    <tr><td>Nominal</td><td>Lends name, no capital/profit; liable to outsiders</td></tr>
+    <tr><td>By estoppel / <b>holding out</b> (S.28)</td><td>Represents himself as partner → liable to those who gave credit</td></tr>
+    <tr><td>Partner in profits only</td><td>Not liable for losses (internally)</td></tr>
+    <tr><td>Sub-partner</td><td>Shares a partner's profits; not a partner of the firm</td></tr>
+    <tr><td>Outgoing / incoming</td><td>Retiring / newly admitted</td></tr></table></div>
+
+  <div class="card"><h3>👶 Minor as partner <span class="s">Sec 30</span></h3>
+   Can't be a partner, but can be <b>admitted to benefits</b> with consent of all.
+   <ul><li>Share of profits &amp; inspect accounts; <b>liability limited to his share</b></li>
+   <li>On majority: elect within <b>6 months</b> (public notice) to become/not become partner</li>
+   <li>Becomes partner → <b>personally liable</b> from date of admission to benefits; doesn't give notice → deemed partner</li></ul></div>
+
+  <div class="card"><h3>⚖️ Rights &amp; duties <span class="s">Sec 9–17</span></h3>
+   <div class="lbl">Rights (subject to contract)</div>
+   <ul><li>Take part in business; be consulted; access books (S.12)</li>
+   <li>Share profits <b>equally</b>; <b>no salary</b>; interest on capital only if agreed (paid out of profits); interest on advances <b>6% p.a.</b> (S.13)</li>
+   <li>Indemnity for acts in emergency &amp; ordinary business (S.13(e)–(f))</li></ul>
+   <div class="lbl" style="margin-top:3px">Duties</div>
+   <ul><li>Carry on business to greatest common advantage; be just &amp; faithful; true accounts (S.9)</li>
+   <li>Indemnify firm for loss by fraud (S.10) / wilful neglect (S.13(f))</li>
+   <li>Account for <b>personal profits</b> and <b>competing business</b> profits (S.16)</li></ul></div>
+
+  <div class="card"><h3>✋ Implied authority <span class="s">Sec 19</span></h3>
+   Acts in the <b>usual way</b> of firm's business bind the firm. <b>Not</b> allowed without express authority (S.19(2)):
+   <ol><li>Submit dispute to arbitration</li><li>Open bank a/c in own name</li><li>Compromise / relinquish a claim</li><li>Withdraw a suit</li><li>Admit liability in a suit</li><li>Acquire immovable property</li><li>Transfer immovable property</li><li>Enter partnership on firm's behalf</li></ol>
+   Liability: <b>joint &amp; several</b> (S.25); for wrongful acts of a partner (S.26); misapplication of money (S.27).</div>
+
+  <div class="card"><h3>🔁 Reconstitution of firm</h3>
+   <ul><li><b>Admission</b> (S.31): consent of all; not liable for prior acts</li>
+   <li><b>Retirement</b> (S.32): consent / per agreement / notice (at will); liability continues till <b>public notice</b></li>
+   <li><b>Expulsion</b> (S.33): power in contract + good faith + majority</li>
+   <li><b>Insolvency</b> (S.34) → ceases to be partner</li>
+   <li><b>Death</b> (S.35) – estate not liable for later acts</li>
+   <li>Outgoing partner may carry on <b>competing business</b> (S.36) but not use firm name, solicit old customers</li>
+   <li>Outgoing partner's estate: share of <b>subsequent profits</b> or <b>6% interest</b> (S.37)</li></ul></div>
+
+  <div class="card"><h3>📝 Registration <span class="s">Sec 58–59</span></h3>
+   Not compulsory, but strongly advisable. Statement to Registrar of Firms with: firm name, place, other places, partners' names &amp; addresses, joining dates, duration.
+   <div class="lbl" style="margin-top:3px">Effects of non-registration (S.69)</div>
+   <ul><li>Partner can't sue firm/co-partners</li><li>Firm can't sue third parties</li><li>Firm can't claim <b>set-off</b> &gt; ₹100</li></ul>
+   <div class="lbl">But still allowed</div>
+   Third parties can sue firm · suit for dissolution/accounts · suits up to ₹100 · rights under Insolvency law · firms outside India.</div>
+
+  <div class="card"><h3>💥 Dissolution <span class="s">Sec 39–55</span></h3>
+   Dissolution of <b>partnership</b> (relation changes) ≠ dissolution of <b>firm</b> (all relations end).
+   <table><tr><th>Mode</th><th>Grounds</th></tr>
+    <tr><td>Agreement (S.40)</td><td>Consent of all</td></tr>
+    <tr><td>Compulsory (S.41)</td><td>All/all-but-one insolvent; business becomes <b>unlawful</b></td></tr>
+    <tr><td>Contingencies (S.42)</td><td>Expiry of term, completion of venture, death, insolvency</td></tr>
+    <tr><td>Notice (S.43)</td><td>Partnership at will</td></tr>
+    <tr><td>Court (S.44)</td><td>Insanity, permanent incapacity, misconduct, persistent breach, transfer of whole interest, <b>perpetual losses</b>, just &amp; equitable</td></tr></table></div>
+
+  <div class="card"><h3>🧮 Settlement of accounts <span class="s">Sec 48</span></h3>
+   <b>Losses</b> paid: profits → capital → partners individually in profit-sharing ratio.<br>
+   <b>Assets</b> applied in order:
+   <div class="flow"><span class="step">Outside debts</span><span class="arr">→</span><span class="step">Partners' advances</span><span class="arr">→</span><span class="step">Partners' capital</span><span class="arr">→</span><span class="step">Surplus in PSR</span></div>
+   Goodwill included in assets; may be sold (S.55).</div>
+
+  <div class="trap"><h4>🪤 Exam traps</h4><ul style="padding-left:12px"><li>Partners get <b>no remuneration</b> unless agreed.</li><li>Interest on capital ≠ interest on loan (6%).</li><li>Retiring partner stays liable until <b>public notice</b> is given.</li><li>HUF members / co-owners aren't partners — no agreement, no mutual agency.</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ SECTION V ============ -->
+<section class="sec t5">
+ <div class="band" style="background:linear-gradient(90deg,#0891b2,#22d3ee)"><div><h2>V · Limited Liability Partnership Act, 2008</h2><div class="sub">Nature · features · incorporation · LLP vs other forms</div></div><div class="wt">5–10%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🏗️ What is an LLP?</h3>
+   An alternative corporate business form — flexibility of a partnership + limited liability of a company. <b>Body corporate</b> with legal entity separate from partners (S.3).
+   <div class="lbl" style="margin-top:3px">Key features</div>
+   <ul><li>Separate legal entity · <b>perpetual succession</b> · common seal optional</li>
+   <li>Min <b>2 partners</b>; <b>no maximum</b></li>
+   <li>Min <b>2 designated partners</b> (individuals), at least <b>1 resident in India</b> (S.7)</li>
+   <li>Liability limited to agreed <b>contribution</b>; partner not liable for another partner's independent or unauthorised acts (S.27–28)</li>
+   <li>Every partner is <b>agent of the LLP</b>, not of other partners (S.26)</li>
+   <li>Internal governance by <b>LLP agreement</b>; if none, First Schedule applies</li>
+   <li>Partnership Act, 1932 does <b>not</b> apply (S.4)</li>
+   <li>Annual Statement of Account &amp; Solvency and Annual Return to Registrar</li></ul></div>
+
+  <div class="card"><h3>📝 Incorporation <span class="s">Sec 11–12</span></h3>
+   <div class="flow"><span class="step">Name reservation</span><span class="arr">→</span><span class="step">Incorporation document (FiLLiP)</span><span class="arr">→</span><span class="step">Certificate of incorporation</span><span class="arr">→</span><span class="step">LLP agreement within 30 days</span></div>
+   Incorporation document: name, business, registered office, partners' &amp; designated partners' details; subscribed by 2+ persons with a lawful business for profit. Statement of compliance by advocate/CA/CS/CMA. Name ends with "<b>LLP</b>"/"Limited Liability Partnership".</div>
+
+  <div class="card"><h3>🔄 Partners &amp; cessation</h3>
+   Any individual or body corporate can be a partner (not a person of unsound mind, undischarged insolvent). Ceases by agreement or <b>30 days' notice</b>, death, dissolution, unsound mind, insolvency. Only 1 partner left for &gt;6 months knowingly → that partner personally liable (S.6).</div>
+
+  <div class="card"><h3>📊 LLP vs Partnership vs Company</h3>
+   <table><tr><th>Basis</th><th>Partnership firm</th><th>LLP</th><th>Company</th></tr>
+    <tr><td>Law</td><td>IPA 1932</td><td>LLP Act 2008</td><td>CA 2013</td></tr>
+    <tr><td>Legal entity</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Liability</td><td>Unlimited</td><td>Limited to contribution</td><td>Limited to shares/guarantee</td></tr>
+    <tr><td>Members</td><td>2–50</td><td>2 – no max</td><td>Pvt 2–200 · Pub 7+ · OPC 1</td></tr>
+    <tr><td>Registration</td><td>Optional</td><td>Compulsory</td><td>Compulsory</td></tr>
+    <tr><td>Succession</td><td>Affected by death etc.</td><td>Perpetual</td><td>Perpetual</td></tr>
+    <tr><td>Mutual agency</td><td>Partners agents of each other</td><td>Agents of LLP only</td><td>No</td></tr>
+    <tr><td>Management</td><td>Partners</td><td>Designated partners</td><td>Board of directors</td></tr>
+    <tr><td>Charter</td><td>Partnership deed</td><td>LLP agreement</td><td>MoA &amp; AoA</td></tr></table></div>
+
+  <div class="card"><h3>🔀 Conversion &amp; winding up</h3>
+   Firm, private company and unlisted public company can <b>convert into an LLP</b> (S.55–58, Schedules II–IV). Foreign LLPs may set up a place of business in India. Winding up: <b>voluntary</b> or by the <b>Tribunal (NCLT)</b>.</div>
+
+  <div class="memo"><h4>🧠 Remember the LLP "2-2-1"</h4><span class="big">2 partners · 2 designated partners · 1 resident</span><br>…and <b>zero</b> cap on the maximum number of partners.</div>
+ </div>
+</section>
+
+<!-- ============ SECTION VI ============ -->
+<section class="sec t6">
+ <div class="band" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"><div><h2>VI · The Companies Act, 2013</h2><div class="sub">Features · corporate veil · classes · share capital · incorporation · MoA · AoA · indoor management</div></div><div class="wt">15–20%</div></div>
+ <div class="cols">
+  <div class="card"><h3>🏢 Company <span class="s">Sec 2(20)</span></h3>
+   A company incorporated under this Act or any previous company law.
+   <div class="lbl" style="margin-top:3px">Features</div>
+   <span class="pill">Incorporated association</span><span class="pill"><b>Separate legal entity</b></span><span class="pill">Limited liability</span><span class="pill">Perpetual succession</span><span class="pill">Separate property</span><span class="pill">Transferability of shares</span><span class="pill">Common seal – <b>optional</b> (since 2015)</span><span class="pill">Capacity to sue &amp; be sued</span><span class="pill">Separation of ownership &amp; management</span></div>
+
+  <div class="case"><h4>⚖️ Salomon v Salomon &amp; Co. (1897)</h4>Company is a person distinct from its members, even where one person holds almost all shares. Foundation of the <b>separate legal entity</b> principle.</div>
+
+  <div class="card"><h3>🎭 Lifting / piercing the corporate veil</h3>
+   Courts ignore the separate entity to see the real persons behind it.
+   <div class="lbl">Judicial grounds</div>
+   <ul><li>Fraud / improper conduct – <i>Gilford Motor v Horne</i>, <i>Jones v Lipman</i></li>
+   <li>Determining <b>enemy character</b> – <i>Daimler Co v Continental Tyre</i></li>
+   <li>Tax evasion – <i>Re Sir Dinshaw Maneckjee Petit</i></li>
+   <li>Company is a sham / agent of members; avoid welfare legislation; protect public policy</li></ul>
+   <div class="lbl">Statutory grounds</div>
+   Misstatement in prospectus (S.34–35) · fraudulent conduct of business (S.339) · members below minimum &gt; 6 months (S.3A) · failure to refund application money · ultra vires acts.</div>
+
+  <div class="card"><h3>🗂️ Classes of companies</h3>
+   <table><tr><th>Basis</th><th>Types</th></tr>
+    <tr><td>Liability</td><td>Limited by <b>shares</b> · limited by <b>guarantee</b> · <b>unlimited</b></td></tr>
+    <tr><td>Members</td><td><b>Private</b> (S.2(68)): min 2, max 200, restricts share transfer, no public invitation · <b>Public</b> (S.2(71)): min 7 · <b>OPC</b> (S.2(62)): 1 member – a natural person, Indian citizen &amp; resident</td></tr>
+    <tr><td>Control</td><td><b>Holding</b> &amp; <b>subsidiary</b> (S.2(87) – controls board composition / &gt;50% of total voting power) · <b>Associate</b> (S.2(6) – significant influence, ≥20%)</td></tr>
+    <tr><td>Capital access</td><td>Listed · Unlisted</td></tr>
+    <tr><td>Others</td><td><b>Government co.</b> (S.2(45) – ≥51% govt) · <b>Foreign co.</b> (S.2(42)) · <b>Small co.</b> (S.2(85)) · <b>Section 8 co.</b> (charitable, licence, no dividend) · <b>Dormant</b> (S.455) · Producer co. · Nidhi</td></tr></table>
+   <div style="margin-top:3px">💡 <b>Small company</b> (private, not a holding/subsidiary/Sec 8 co.): paid-up capital ≤ <b>₹10 crore</b> and turnover ≤ <b>₹100 crore</b> (raised from ₹4 cr/₹40 cr, effective 1 Dec 2025). Check your attempt's ICAI cut-off.</div></div>
+
+  <div class="card"><h3>💹 Share capital</h3>
+   <div class="flow"><span class="step">Authorised (nominal)</span><span class="arr">⊇</span><span class="step">Issued</span><span class="arr">⊇</span><span class="step">Subscribed</span><span class="arr">⊇</span><span class="step">Called-up</span><span class="arr">⊇</span><span class="step">Paid-up</span></div>
+   <ul><li><b>Reserve capital</b> – uncalled capital callable only on winding up (special resolution)</li>
+   <li><b>Equity shares</b> (S.43): with voting rights / with <b>differential rights</b></li>
+   <li><b>Preference shares</b>: preferential right to (a) <b>fixed dividend</b> and (b) <b>repayment of capital</b> on winding up. Types: cumulative/non-cumulative, redeemable/irredeemable (only redeemable allowed), participating, convertible</li></ul></div>
+
+  <div class="card"><h3>📝 Incorporation <span class="s">Sec 7</span></h3>
+   <div class="flow"><span class="step">Name approval (SPICe+ Part A)</span><span class="arr">→</span><span class="step">File docs with ROC</span><span class="arr">→</span><span class="step">Certificate of Incorporation + CIN</span><span class="arr">→</span><span class="step">Commencement of business (S.10A)</span></div>
+   Documents: <b>MoA &amp; AoA</b> signed by subscribers · declaration by professional (CA/CS/CMA/advocate) · subscribers' &amp; first directors' declarations · registered office address · particulars of subscribers &amp; directors (DIN).
+   <ul><li>Certificate of incorporation is <b>conclusive evidence</b> (S.7(2))</li>
+   <li>S.10A: declaration within <b>180 days</b> that subscribers have paid for shares (cos with share capital)</li>
+   <li>Promoters; <b>pre-incorporation contracts</b> not binding on company unless adopted</li></ul></div>
+
+  <div class="card"><h3>📜 Memorandum of Association <span class="s">Sec 4</span></h3>
+   The <b>charter</b>; defines scope &amp; relation with outsiders.
+   <table><tr><th>Clause</th><th>Contents</th></tr>
+    <tr><td><b>N</b>ame</td><td>"Limited" / "Private Limited"; not undesirable or identical</td></tr>
+    <tr><td><b>R</b>egistered office</td><td>State where situated</td></tr>
+    <tr><td><b>O</b>bject</td><td>Objects for which incorporated</td></tr>
+    <tr><td><b>L</b>iability</td><td>Limited / unlimited</td></tr>
+    <tr><td><b>C</b>apital</td><td>Authorised capital &amp; division into shares</td></tr>
+    <tr><td><b>S</b>ubscription</td><td>Subscribers &amp; shares taken</td></tr></table></div>
+
+  <div class="memo"><h4>🧠 MoA clauses</h4><span class="big">"Never Run Out, Learn Corporate Stuff"</span><br>Name · Registered office · Object · Liability · Capital · Subscription</div>
+
+  <div class="card"><h3>🚧 Doctrine of Ultra Vires</h3>
+   Act beyond the object clause of MoA → <b>void ab initio</b>, can't be ratified even by all shareholders – <i>Ashbury Railway Carriage &amp; Iron Co. v Riche</i> (1875). Directors personally liable; injunction available.</div>
+
+  <div class="card"><h3>📘 Articles of Association <span class="s">Sec 5</span></h3>
+   <b>Internal rules</b> for management (bye-laws). Must be consistent with MoA &amp; Act. Model articles in <b>Schedule I</b> (Table F – co. limited by shares). <b>Entrenchment</b> provisions: stricter conditions for altering specified articles. Altered by <b>special resolution</b> (S.14).</div>
+
+  <div class="card"><h3>📊 MoA vs AoA</h3>
+   <table><tr><th>Basis</th><th>MoA</th><th>AoA</th></tr>
+    <tr><td>Nature</td><td>Charter – constitution</td><td>Internal rules</td></tr>
+    <tr><td>Relation</td><td>Company ↔ outsiders</td><td>Company ↔ members</td></tr>
+    <tr><td>Supremacy</td><td>Supreme; subordinate to Act</td><td>Subordinate to MoA</td></tr>
+    <tr><td>Ultra vires acts</td><td>Void; can't be ratified</td><td>Can be ratified by members</td></tr>
+    <tr><td>Alteration</td><td>Difficult; sometimes govt/ROC approval</td><td>Special resolution</td></tr></table></div>
+
+  <div class="card"><h3>👁️ Constructive notice vs Indoor management</h3>
+   <ul><li><b>Constructive notice</b>: MoA &amp; AoA are public documents → outsiders <b>deemed to know</b> them. Protects the company.</li>
+   <li><b>Indoor management</b>: outsiders acting in good faith may <b>assume internal procedures</b> were duly followed – <i>Royal British Bank v Turquand</i> (1856). Protects outsiders.</li></ul>
+   <div class="lbl">Indoor management doesn't apply when</div>
+   <span class="pill">Outsider knew of irregularity</span><span class="pill">Negligence / suspicion</span><span class="pill">Forgery</span><span class="pill">Act void ab initio / ultra vires</span><span class="pill">Outsider didn't read the articles</span></div>
+
+  <div class="trap"><h4>🪤 Exam traps</h4><ul style="padding-left:12px"><li>Private company's 200 limit excludes employee-members &amp; ex-employees; joint holders = 1.</li><li>OPC cannot carry out NBFC investment activity; a person can incorporate only one OPC.</li><li>Shareholders ≠ owners of company's property (<i>Macaura v Northern Assurance</i>).</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ SECTION VII ============ -->
+<section class="sec t7">
+ <div class="band" style="background:linear-gradient(90deg,#2563eb,#60a5fa)"><div><h2>VII · The Negotiable Instruments Act, 1881</h2><div class="sub">Meaning · characteristics · classification · negotiation · presentment · compensation</div></div><div class="wt">10–15%</div></div>
+ <div class="cols">
+  <div class="card"><h3>💳 Negotiable instrument <span class="s">Sec 13</span></h3>
+   A <b>promissory note, bill of exchange or cheque</b> payable either to <b>order</b> or to <b>bearer</b>.
+   <div class="lbl" style="margin-top:3px">Characteristics</div>
+   <span class="pill">In writing &amp; signed</span><span class="pill">Freely transferable</span><span class="pill">HDC gets title free from defects</span><span class="pill">Holder sues in own name</span><span class="pill">No notice of transfer needed</span><span class="pill">Certain sum of money</span><span class="pill">Statutory presumptions (S.118)</span>
+   <div style="margin-top:3px"><b>S.118 presumptions</b>: consideration, date, time of acceptance, time of transfer, order of endorsements, stamp, holder is HDC.</div></div>
+
+  <div class="card"><h3>📃 The three instruments</h3>
+   <table><tr><th>Basis</th><th>Promissory note (S.4)</th><th>Bill of exchange (S.5)</th><th>Cheque (S.6)</th></tr>
+    <tr><td>Nature</td><td>Unconditional <b>undertaking</b> to pay</td><td>Unconditional <b>order</b> to pay</td><td>Bill drawn on a <b>specified banker</b>, payable <b>on demand</b></td></tr>
+    <tr><td>Parties</td><td>2 – maker, payee</td><td>3 – drawer, drawee, payee</td><td>3 – drawer, drawee bank, payee</td></tr>
+    <tr><td>Acceptance</td><td>Not needed</td><td>Needed (if after sight)</td><td>Not needed</td></tr>
+    <tr><td>Bearer?</td><td><b>Can't</b> be bearer (RBI Act S.31)</td><td>Can't be bearer on demand</td><td>Can be bearer</td></tr>
+    <tr><td>Grace days</td><td>3 (if time)</td><td>3 (if time)</td><td>None</td></tr>
+    <tr><td>Crossing</td><td>No</td><td>No</td><td>Yes</td></tr></table>
+   Cheque includes <b>electronic cheque</b> and <b>truncated cheque</b>.</div>
+
+  <div class="card"><h3>🗃️ Classification</h3>
+   <ul><li><b>Bearer / Order</b> (S.13)</li>
+   <li><b>Inland</b> (S.11) / <b>Foreign</b> (S.12)</li>
+   <li><b>Demand</b> (S.19 – at sight, on presentment, no time stated) / <b>Time</b> (after a fixed period/date)</li>
+   <li><b>Ambiguous</b> (S.17) – may be treated as note or bill, at holder's option</li>
+   <li><b>Inchoate</b> stamped instrument (S.20) – signed blank; holder can complete up to stamp value</li>
+   <li><b>Accommodation bill</b> – without consideration, to help a party raise funds</li>
+   <li>Trade bill · Clean bill · Documentary bill · Escrow</li></ul></div>
+
+  <div class="card"><h3>✂️ Crossing of cheques <span class="s">Sec 123–131</span></h3>
+   <table><tr><th>Type</th><th>Effect</th></tr>
+    <tr><td>General</td><td>Two parallel lines (± "&amp; Co.") – paid only through a bank</td></tr>
+    <tr><td>Special</td><td>Name of a bank – paid only to that bank</td></tr>
+    <tr><td>Account payee</td><td>Credited only to payee's account</td></tr>
+    <tr><td>Not negotiable</td><td>Transferable, but transferee gets <b>no better title</b> than transferor</td></tr></table></div>
+
+  <div class="card"><h3>👤 Holder vs Holder in Due Course</h3>
+   <table><tr><th>Basis</th><th>Holder (S.8)</th><th>HDC (S.9)</th></tr>
+    <tr><td>Who</td><td>Entitled in own name to possession &amp; to receive</td><td>Holder who took it <b>for consideration</b>, <b>before maturity</b>, in <b>good faith</b></td></tr>
+    <tr><td>Title</td><td>Subject to defects</td><td><b>Free from defects</b></td></tr></table>
+   <b>Privileges of HDC</b>: better title; all prior parties liable till paid (S.36); estoppel against denying validity (S.120–122); once through HDC, cured title passes to later holders (S.53).</div>
+
+  <div class="card"><h3>🔁 Negotiation <span class="s">Sec 14</span></h3>
+   Transfer so that transferee becomes <b>holder</b>.
+   <ul><li><b>Bearer</b> instrument → by <b>delivery</b> (S.47)</li>
+   <li><b>Order</b> instrument → by <b>endorsement + delivery</b> (S.48)</li></ul>
+   <div class="lbl">Kinds of endorsement</div>
+   <span class="pill">Blank – only signature</span><span class="pill">Special / full – names endorsee</span><span class="pill">Restrictive – stops further negotiation</span><span class="pill">Partial – <b>invalid</b> (S.56)</span><span class="pill">Conditional</span><span class="pill"><i>Sans recours</i> – excludes own liability</span><span class="pill">Facultative – waives a right</span></div>
+
+  <div class="card"><h3>📬 Presentment</h3>
+   <ul><li><b>For acceptance</b> (S.61): bill payable <b>after sight</b> must be presented; within reasonable time; drawee gets <b>48 hours</b> to decide (S.63)</li>
+   <li><b>For payment</b> (S.64): to maker/drawee/acceptor at proper place &amp; business hours; else other parties discharged</li>
+   <li>Demand note – reasonable time after delivery (S.66–74)</li>
+   <li>Presentment <b>excused</b> (S.76): maker prevents it, no business place, can't be found, waiver, promise to pay despite non-presentment</li></ul></div>
+
+  <div class="card"><h3>📅 Maturity <span class="s">Sec 22–25</span></h3>
+   Time instruments get <b>3 days of grace</b>. Maturity falling on a <b>public holiday</b> → <b>preceding</b> business day (S.25). "Month" = calendar month; exclude day of date/presentment (S.24).</div>
+
+  <div class="card"><h3>❌ Dishonour, noting &amp; protest</h3>
+   <ul><li>By <b>non-acceptance</b> (S.91) · by <b>non-payment</b> (S.92)</li>
+   <li><b>Notice of dishonour</b> (S.93) to all parties to be charged; not needed in cases under S.98 (waiver, drawer countermanded payment, etc.)</li>
+   <li><b>Noting</b> (S.99) – notary records dishonour · <b>Protest</b> (S.100) – notary's formal certificate; compulsory for foreign bills (S.104)</li></ul></div>
+
+  <div class="card"><h3>💸 Rules of compensation <span class="s">Sec 117</span></h3>
+   On dishonour, compensation payable to holder:
+   <ol><li>Holder gets <b>amount due + expenses</b> of presenting, noting &amp; protesting</li>
+   <li>Different place → amount at current rate of exchange</li>
+   <li>Endorser who paid → amount paid + <b>interest @ 18% p.a.</b> from date of payment + expenses</li>
+   <li>Party liable at a different place → with exchange rate</li>
+   <li>Party entitled may draw a <b>re-draft</b> on the party liable</li></ol></div>
+
+  <div class="card"><h3>🧾 Bonus: cheque bounce <span class="s">Sec 138</span></h3>
+   <div class="flow"><span class="step">Present within 3 months</span><span class="arr">→</span><span class="step">Bank returns unpaid</span><span class="arr">→</span><span class="step">Demand notice ≤ 30 days</span><span class="arr">→</span><span class="step">Drawer pays ≤ 15 days</span><span class="arr">→</span><span class="step">Complaint ≤ 1 month</span></div>
+   Punishment: up to <b>2 years</b> imprisonment and/or fine up to <b>twice</b> the cheque amount. <i>(Good context; core syllabus focuses on S.117 compensation.)</i></div>
+
+  <div class="memo"><h4>🧠 Holder in due course test</h4><span class="big">"C-M-G" — Cash · Maturity · Good faith</span><br>Paid consideration, before maturity, without reason to suspect defect.</div>
+
+  <div class="trap"><h4>🪤 Exam traps</h4><ul style="padding-left:12px"><li>A cheque is <b>always</b> a bill, but a bill isn't always a cheque.</li><li>No grace days for cheques / demand instruments.</li><li>Partial endorsement is not a valid negotiation.</li><li>"Not negotiable" crossing doesn't stop transfer — it only removes HDC protection.</li></ul></div>
+ </div>
+ <div class="foot">Prepared for CA Foundation revision · syllabus per ICAI 2026-27 (7 sections) · Always check the ICAI Study Guidelines for your attempt for amendments &amp; exclusions.</div>
+</section>
+</body></html>

@@ -123,6 +123,16 @@ describe('buildServiceWorker', () => {
     expect(second.files.some((f) => f.endsWith('.map'))).toBe(false);
   });
 
+  it('keeps the cheat sheet PDFs out of the precache and the version', async () => {
+    const before = await buildServiceWorker(outDir);
+    await put('cheat-sheets/accounting/accounting-cheat-sheet.pdf', Buffer.alloc(4_000_000));
+    await put('cheat-sheets/accounting/accounting-cheat-sheet-1-of-8.pdf', '%PDF-1.4');
+    const after = await buildServiceWorker(outDir);
+    expect(after.files.some((f) => f.startsWith('/cheat-sheets/'))).toBe(false);
+    expect(after.totalBytes).toBe(before.totalBytes);
+    expect(after.version).toBe(before.version);
+  });
+
   it('keeps the host control files _headers and _redirects out of the precache', async () => {
     await put('_headers', '/sw.js\n  Cache-Control: no-cache\n');
     await put('_redirects', '/old /new 301\n');

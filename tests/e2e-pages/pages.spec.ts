@@ -77,6 +77,11 @@ test('a level plays, and the topic page and its quick sheet open', async ({ page
     await expect(page.getByRole('heading', { level: 2, name: 'Correct' })).toBeVisible();
     await page.goto('topic/A09/');
     await expect(heading(page, 'Depreciation and amortisation')).toBeVisible();
+    // The cheat sheet links carry the base path, and the PDF is there.
+    const sheet = page.getByRole('link', { name: /^Sheet 3 of 8: / });
+    await expect(sheet).toHaveAttribute('href', `${PAGES_BASE}/cheat-sheets/accounting/accounting-cheat-sheet-3-of-8.pdf`);
+    const pdf = await page.request.get(`${PAGES_BASE}/cheat-sheets/accounting/accounting-cheat-sheet-3-of-8.pdf`);
+    expect(pdf.status()).toBe(200);
     await page.goto('topic/A09/sheet/');
     await expect(heading(page, 'Quick sheet: Depreciation and amortisation')).toBeVisible();
   });
