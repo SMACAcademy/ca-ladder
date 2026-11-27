@@ -1,0 +1,58 @@
+name: Report a mistake
+description: Something in a lesson, card, question, answer or explanation is wrong or out of date.
+title: "Mistake: "
+labels: [content-error]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A mistake is fixed fastest when it comes with evidence: please cite the source precisely.
+        Foundation Ladder is a free practice app provided as is; see the [disclaimer](https://github.com/SMACAcademy/ca-foundation-ladder/blob/main/DISCLAIMER.md).
+  - type: dropdown
+    id: paper
+    attributes:
+      label: Paper
+      options:
+        - Paper 1 Accounting
+        - Paper 2 Business Laws
+        - Paper 3 Quantitative Aptitude
+        - Paper 4 Business Economics
+        - Not sure / the whole app
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The topic and the question id (the app's "Report a mistake" link fills this in), or the lesson, card or page.
+      placeholder: "Depreciation and amortisation, question gen:A09.slm-annual:1:42"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Quote the text, figure or answer that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it be?
+      description: The corrected answer, figure or wording.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The source that supports the correction, precisely. For example the Act and section, the rule or notification with its date, or the official study material with chapter, unit and page.
+    validations:
+      required: true
+  - type: checkboxes
+    id: own-words
+    attributes:
+      label: Before you send
+      options:
+        - label: I described the problem in my own words and did not paste copyrighted study material.
+          required: true

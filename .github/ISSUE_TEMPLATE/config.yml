@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to fix a mistake yourself
+    url: https://github.com/SMACAcademy/ca-foundation-ladder/blob/main/CONTRIBUTING.md
+    about: Send the correction as a pull request, with the evidence.
