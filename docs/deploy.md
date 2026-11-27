@@ -8,7 +8,8 @@ worker keeps the app and any downloaded paper working offline.
 
 1. On `main`, run every test on this computer: `npm run release:check` (lint, types, unit tests, the originality
    audit with the denylist, the browser tests on the static export at the root and under the Pages base path, the
-   production build and its leak guard).
+   Pages production build and its leak guard). Locally the root browser run covers the phone and laptop viewports on
+   4 workers; the tablet viewport, which uses the phone's one-column layout, runs in CI with the rest on every push.
 2. Double-click `Deploy.bat` (or `node scripts/release.mjs`). It refuses to run on another branch, with unsaved
    changes, or within 24 hours of the last deploy (`--again` overrides), runs `npm run release:check` again on the
    exact commit, pushes `main`, starts `.github/workflows/pages.yml` and waits for it, then checks that the live

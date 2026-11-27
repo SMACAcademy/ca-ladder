@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, type ReactNode } from 'react';
 import { useHydrated, useMediaQuery } from '@/ui/components/useMediaQuery';
 import { startOutlineLoad } from '@/ui/outline';
@@ -8,6 +9,7 @@ import { useStoreStatus } from '@/ui/store/StoreProvider';
 import { InstallHint } from '@/ui/pwa/InstallHint';
 import { OnlineBadge } from '@/ui/pwa/OnlineBadge';
 import { UpdateToast } from '@/ui/pwa/UpdateToast';
+import { routes, samePath } from '@/ui/routes';
 import { BottomNav } from './BottomNav';
 import { CommandPalette } from './CommandPalette';
 import { OutlineGate } from './OutlineGate';
@@ -59,6 +61,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const wide = useMediaQuery('(min-width: 64rem)');
   const hydrated = useHydrated();
   const sidebar = wide || !hydrated;
+  // The landing page stands alone: no navigation, and nothing it shows waits on the store or the outline.
+  const bare = samePath(usePathname(), routes.welcome);
+  if (bare) return <>{children}</>;
   return (
     <ShortcutsHost>
       <PageTitleProvider>

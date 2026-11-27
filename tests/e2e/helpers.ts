@@ -36,8 +36,13 @@ export function firstTopicOf(courseId: string): { id: string; title: string; lev
 export const STORAGE_WARNING =
   'Progress will not be saved on this device after you close the app. Export a backup from Settings.';
 
-/** Fills the first-run form and waits for the home screen. */
+/**
+ * Fills the first-run form and waits for the home screen. A first visit to Home lands on the landing page first,
+ * whose "Start climbing" leads to the form.
+ */
 export async function createLearner(page: Page, nickname = 'Asha', course = 'Accounting'): Promise<void> {
+  await expect(page).toHaveURL(/\/(welcome|learners)\/$/);
+  if (/\/welcome\/$/.test(page.url())) await page.getByRole('link', { name: 'Start climbing' }).first().click();
   await expect(page).toHaveURL(/\/learners\/$/);
   await page.getByLabel('Nickname').fill(nickname);
   await page.getByLabel('Paper').selectOption({ label: course });

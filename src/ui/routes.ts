@@ -5,6 +5,8 @@ import type { PracticeMode } from '@/learning/practiceId';
 export const routes = {
   home: '/',
   learners: '/learners/',
+  /** The landing page: what the app is, for a first visit (no learner yet). It has no app chrome. */
+  welcome: '/welcome/',
   settings: '/settings/',
   offline: '/offline/',
   cards: '/cards/',

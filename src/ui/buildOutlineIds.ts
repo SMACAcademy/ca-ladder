@@ -14,3 +14,16 @@ export const TOPIC_IDS: readonly string[] = topics.map((t) => t.id);
 export function topicSummary(topicId: string): string | undefined {
   return topics.find((t) => t.id === topicId)?.summary;
 }
+
+/** The landing page's figures (app/welcome), counted from the generated outline at build time. */
+export function landingStats(): { papers: number; topics: number; levels: number; templates: number; cards: number; topicsByPaper: Record<CourseId, number> } {
+  const sum = (key: 'templates' | 'cards') => topics.reduce((total, t) => total + t.counts[key], 0);
+  return {
+    papers: outline.courses.length,
+    topics: topics.length,
+    levels: topics.reduce((total, t) => total + t.levels.length, 0),
+    templates: sum('templates'),
+    cards: sum('cards'),
+    topicsByPaper: Object.fromEntries(outline.courses.map((c) => [c.id, c.units.flatMap((u) => u.topics).length])) as Record<CourseId, number>,
+  };
+}

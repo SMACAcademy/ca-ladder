@@ -14,13 +14,14 @@
     "test:e2e": "playwright test",
     "test:e2e:static": "cross-env BASE=static playwright test",
     "check:full": "npm run check && npm run test:e2e && npm run build:test && npm run test:e2e:static && npm run build && node scripts/check-no-test-code.mjs",
-    "release:check": "npm run check && npm run audit:originality -- --require-denylist && npm run build:test && npm run test:e2e:static -- --workers=2 && npm run test:e2e:pages && npm run build:pages && node scripts/check-no-test-code.mjs",
+    "release:check": "npm run check:core && npm run audit:originality -- --require-denylist && npm run build:test && npm run test:e2e:static -- --project=phone --project=laptop --workers=4 && npm run test:e2e:pages && npm run build:pages && node scripts/check-no-test-code.mjs",
     "catalogue": "tsx scripts/catalogue.ts",
     "content:report": "tsx scripts/content-report.ts",
     "content:hash": "tsx scripts/content-hash.ts",
     "audit:originality": "tsx scripts/audit-originality.ts",
     "build:pages": "cross-env NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build",
-    "test:e2e:pages": "cross-env NEXT_PUBLIC_TEST_MODE=1 NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build && playwright test -c playwright.pages.config.ts"
+    "test:e2e:pages": "cross-env NEXT_PUBLIC_TEST_MODE=1 NEXT_PUBLIC_BASE_PATH=/ca-foundation-ladder npm run build && playwright test -c playwright.pages.config.ts",
+    "check:core": "npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
     "dexie": "^4.4.6",

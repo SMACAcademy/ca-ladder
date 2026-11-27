@@ -43,7 +43,8 @@ export function HomeScreen() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!learner) router.replace(routes.learners);
+    // A first visit (no learner yet) starts on the landing page, which leads on to making a learner.
+    if (!learner) router.replace(routes.welcome);
   }, [learner, router]);
 
   if (!learner || !progressByCourse) return <LoadingState label="Getting things ready…" />;

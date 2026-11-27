@@ -47,9 +47,12 @@ async function strayRequests(page: Page, run: () => Promise<void>): Promise<stri
 
 const heading = (page: Page, name: string | RegExp) => page.getByRole('heading', { level: 1, name });
 
-test('a new visitor is sent to make a learner, under the base path, and nothing is asked for outside it', async ({ page }) => {
+test('a new visitor sees the landing page, then makes a learner, under the base path, and nothing is asked for outside it', async ({ page }) => {
   const stray = await strayRequests(page, async () => {
     await page.goto('');
+    // A first visit lands on the landing page, which leads on to the form.
+    await expect(page).toHaveURL(new RegExp(`${PAGES_BASE}/welcome/$`));
+    await page.getByRole('link', { name: 'Start climbing' }).first().click();
     await expect(page).toHaveURL(new RegExp(`${PAGES_BASE}/learners/$`));
     await page.getByLabel('Nickname').fill('Asha');
     await page.getByLabel('Paper').selectOption({ label: 'Accounting' });
