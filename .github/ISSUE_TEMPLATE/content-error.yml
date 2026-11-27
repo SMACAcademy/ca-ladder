@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you. A mistake is fixed fastest when it comes with evidence: please cite the source precisely.
-        Foundation Ladder is a free practice app provided as is; see the [disclaimer](https://github.com/SMACAcademy/ca-ladder/blob/main/DISCLAIMER.md).
+        CA Ladder is a free practice app provided as is; see the [disclaimer](https://github.com/SMACAcademy/ca-ladder/blob/main/DISCLAIMER.md).
   - type: dropdown
     id: paper
     attributes:

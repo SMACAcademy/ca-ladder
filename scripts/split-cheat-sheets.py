@@ -34,7 +34,7 @@ def split(slug: str, name: str) -> None:
         single.insert_pdf(whole, from_page=i, to_page=i)
         single.set_metadata({
             "title": f"CA Foundation {name} cheat sheet, sheet {i + 1} of {total}",
-            "creator": "Foundation Ladder (SMAC Academy)",
+            "creator": "CA Ladder (SMAC Academy)",
         })
         single.save(folder / f"{slug}-cheat-sheet-{i + 1}-of-{total}.pdf", garbage=4, deflate=True)
     print(f"{slug}: {total} sheets")

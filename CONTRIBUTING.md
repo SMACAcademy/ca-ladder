@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping make Foundation Ladder accurate. The most valuable help is reporting and fixing mistakes in the
+Thank you for helping make CA Ladder accurate. The most valuable help is reporting and fixing mistakes in the
 content, with evidence.
 
 ## Report a mistake (no coding needed)

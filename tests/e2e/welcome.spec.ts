@@ -23,6 +23,19 @@ test('a learner opening the app goes to Home, not the landing page', async ({ pa
   await expect(page).not.toHaveURL(/\/welcome\//);
 });
 
+test('the brand at the top left leads to the landing page, which offers Continue to the learner', async ({ page }) => {
+  await seedLearner(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: greeting() })).toBeVisible();
+  // The sidebar's brand from 1024 px, the one above the greeting on phones: whichever is shown.
+  await page.getByRole('link', { name: 'CA Ladder' }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/welcome\/$/);
+  await expect(page.getByRole('link', { name: 'Choose another learner' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Start climbing' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Continue as Asha' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: greeting() })).toBeVisible();
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 

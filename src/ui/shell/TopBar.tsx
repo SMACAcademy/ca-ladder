@@ -53,7 +53,7 @@ const SECTION_TITLES: Record<Section, string> = {
 function fallbackTitle(pathname: string): string {
   if (/^\/learners(\/|$)/.test(pathname)) return 'Learners';
   const section = sectionOf(pathname);
-  return section ? SECTION_TITLES[section] : 'Foundation Ladder';
+  return section ? SECTION_TITLES[section] : 'CA Ladder';
 }
 
 /** The bar across the top of the content from 1024 px: the page title, the learner's figures, the theme and the learner. */

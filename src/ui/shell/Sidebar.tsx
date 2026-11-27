@@ -140,15 +140,20 @@ export function Sidebar() {
       aria-label="Main"
       className="fl-glass sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-divider px-3 py-4 print:hidden lg:flex"
     >
-      <div className="flex items-center gap-3 px-2">
+      {/* The brand leads back to the landing page, which offers the way back in. */}
+      <Link
+        href={routes.welcome}
+        title="About CA Ladder"
+        className="-mx-1 flex items-center gap-3 rounded-control px-3 py-1 transition-colors hover:bg-surface-2"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- the app's own mark, already in the offline shell */}
         <img src={withBase('/icons/icon.svg')} alt="" width={32} height={32} className="shrink-0 rounded-control" />
-        <div className="min-w-0">
+        <span className="min-w-0">
           {/* Wraps rather than truncates in the 216 px sidebar, so the whole name shows. */}
-          <p className="font-display leading-tight font-bold">Foundation Ladder</p>
-          <p className="text-xs text-muted">CA exams, step by step</p>
-        </div>
-      </div>
+          <span className="block font-display leading-tight font-bold">CA Ladder</span>
+          <span className="block text-xs text-muted">CA exams, step by step</span>
+        </span>
+      </Link>
 
       <ExamSwitcher />
 

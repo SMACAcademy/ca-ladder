@@ -27,6 +27,8 @@ test.describe('at 1280 px', () => {
     const nav = mainNav(page);
     await expect(nav).toHaveCount(1);
     await expect(nav.getByRole('link')).toHaveText([
+      // The brand, leading to the landing page.
+      /^CA Ladder/,
       /^Home$/,
       /^Learn$/,
       /^Cards/,

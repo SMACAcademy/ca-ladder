@@ -1,6 +1,6 @@
 # Disclaimer
 
-Foundation Ladder is a free, independent practice app for the CA Foundation examination. Please read this before you
+CA Ladder is a free, independent practice app for the CA Foundation examination. Please read this before you
 rely on it.
 
 1. **For practice only.** The app helps you practise and revise. It is not official study material, and it does not

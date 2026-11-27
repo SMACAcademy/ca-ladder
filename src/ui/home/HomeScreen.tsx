@@ -20,6 +20,7 @@ import { ProgressRing } from '@/ui/components/ProgressRing';
 import { LearnerAvatar } from '@/ui/learners/LearnerAvatar';
 import { readyCourseTitles } from '@/ui/learners/learnerFields';
 import { courseById, topicById, topicsOf, type OutlineCourse } from '@/ui/outline';
+import { withBase } from '@/ui/basePath';
 import { routes } from '@/ui/routes';
 import { LoadingState } from '@/ui/store/StoreGate';
 import { useDailyState, useLocalDay, type DailyState } from '@/ui/practice/daily/useDailyState';
@@ -49,6 +50,21 @@ export function HomeScreen() {
 
   if (!learner || !progressByCourse) return <LoadingState label="Getting things ready…" />;
   return <Home learner={learner} progressByCourse={progressByCourse} />;
+}
+
+/** On phones (no sidebar), the app's name at the top left, leading back to the landing page. */
+function BrandLink() {
+  return (
+    <Link
+      href={routes.welcome}
+      title="About CA Ladder"
+      className="-mb-2 inline-flex min-h-11 items-center gap-2 self-start rounded-control pr-2 font-display font-bold lg:hidden"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- the app's own mark, already in the offline shell */}
+      <img src={withBase('/icons/icon.svg')} alt="" width={28} height={28} className="shrink-0 rounded-control" />
+      CA Ladder
+    </Link>
+  );
 }
 
 /** The greeting for the time of day: morning until noon, afternoon until 5 pm, then evening. */
@@ -133,6 +149,7 @@ function Home({ learner, progressByCourse }: { learner: Learner; progressByCours
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
+      <BrandLink />
       <Greeting learner={learner} progress={progress} answered={stats.answered} accuracy={stats.accuracy} mastery={mastery} />
       <PapersOverview learner={learner} progressByCourse={progressByCourse} unlockAll={unlockAll} aside={<ExamCountdown learner={learner} />} />
       <ReadinessRow progressByCourse={progressByCourse} />

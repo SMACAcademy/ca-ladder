@@ -1,6 +1,6 @@
 {
-  "name": "Foundation Ladder",
-  "short_name": "Ladder",
+  "name": "CA Ladder",
+  "short_name": "CA Ladder",
   "description": "Practice the CA Foundation syllabus one small step at a time.",
   "start_url": "./",
   "scope": "./",

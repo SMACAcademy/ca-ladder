@@ -1,8 +1,7 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { CourseId } from '@/content/types';
 import { DISCLAIMER_SHORT, DISCLAIMER_URL, REPO_URL, reportMistakeUrl } from '@/ui/about';
-import { routes } from '@/ui/routes';
+import { BarEntryLink, EntryLink, SwitchLearnerNote } from './WelcomeEntry';
 import { WelcomeMotion } from './WelcomeMotion';
 import s from './welcome.module.css';
 
@@ -21,7 +20,7 @@ const grouped = (n: number) => n.toLocaleString('en-IN');
 const DRIFT = ['₹ 1,20,000', 'Dr  Cash A/c', 'Section 138', 'x̄ = 42.5', 'MPC = 0.8', 'Cr  Sales A/c', 'nCr', 'P = MC', '−¼', 'Balance c/d'];
 
 /**
- * The landing page (route /welcome/): what Foundation Ladder is, for a first visit. Everything is rendered at build
+ * The landing page (route /welcome/): what CA Ladder is, for a first visit. Everything is rendered at build
  * time; the motion is CSS (scroll reveals use scroll-driven animations where the browser has them) plus the small
  * WelcomeMotion script for counting the figures up. All of it stops for reduced motion.
  */
@@ -35,11 +34,9 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
       <header className={s.bar}>
         <span className={s.brand}>
           <LadderMark />
-          Foundation Ladder
+          CA Ladder
         </span>
-        <Link href={routes.learners} className={s.barCta}>
-          Open the app
-        </Link>
+        <BarEntryLink className={s.barCta} />
       </header>
 
       <main id="welcome-main" tabIndex={-1} className={s.main}>
@@ -61,13 +58,12 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
               Quantitative Aptitude and Business Economics. Free, open source, no sign-in, and it works offline.
             </p>
             <div className={s.ctas}>
-              <Link href={routes.learners} className={s.primary}>
-                Start climbing <span aria-hidden="true">→</span>
-              </Link>
+              <EntryLink className={s.primary} firstVisit="Start climbing" />
               <a href="#papers" className={s.secondary}>
                 See the four papers
               </a>
             </div>
+            <SwitchLearnerNote className={s.switchNote} linkClassName={s.footLink} />
             <dl className={s.stats}>
               <Stat value={stats.topics} label="topics across the syllabus" />
               <Stat value={stats.levels} label="levels to climb" />
@@ -173,9 +169,7 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
             The first rung takes five minutes.
           </h2>
           <p className={s.lede}>Pick a paper, make a learner and start with the first lesson. Nothing to install, nothing to pay.</p>
-          <Link href={routes.learners} className={s.primary}>
-            Start climbing <span aria-hidden="true">→</span>
-          </Link>
+          <EntryLink className={s.primary} firstVisit="Start climbing" />
         </section>
       </main>
 

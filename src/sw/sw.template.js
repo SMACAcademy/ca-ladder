@@ -1,5 +1,5 @@
 /*
- * Foundation Ladder service worker. scripts/build-sw.mjs turns this template into out/sw.js,
+ * CA Ladder service worker. scripts/build-sw.mjs turns this template into out/sw.js,
  * filling in the version and the list of files to save for offline use.
  *
  * - Install saves the app shell (every exported file except the topics' own code) in a cache named

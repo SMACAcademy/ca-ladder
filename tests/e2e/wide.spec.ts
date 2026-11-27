@@ -279,7 +279,7 @@ test('the brand shows in full in the narrow sidebar', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await seedLearner(page, SEEDED);
   await open(page, '/', greeting());
-  const brand = page.getByRole('navigation', { name: 'Main' }).getByText('Foundation Ladder', { exact: true });
+  const brand = page.getByRole('navigation', { name: 'Main' }).getByText('CA Ladder', { exact: true });
   await expect(brand).toBeVisible();
   expect(await brand.evaluate((el) => el.scrollWidth <= el.clientWidth && getComputedStyle(el).textOverflow !== 'ellipsis')).toBe(true);
 });

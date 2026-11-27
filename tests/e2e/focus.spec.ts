@@ -69,7 +69,7 @@ test('keyboard focus on Settings stays clear of the bottom navigation and the to
   // Every item of the navigation, Practice included, is a tab stop too.
   expect([...navSeen].filter((name) => name.startsWith('a '))).toEqual(
     sidebar
-      ? ['a Home', 'a Learn', 'a Cards', 'a Practice', 'a Mock papers', 'a Smart practice', 'a Marathon', 'a Daily mission', 'a Daily challenge', 'a Calculator practice', 'a Mistakes', 'a Progress', 'a Settings']
+      ? ['a CA LadderCA exams, step by step', 'a Home', 'a Learn', 'a Cards', 'a Practice', 'a Mock papers', 'a Smart practice', 'a Marathon', 'a Daily mission', 'a Daily challenge', 'a Calculator practice', 'a Mistakes', 'a Progress', 'a Settings']
       : ['a Home', 'a Learn', 'a Practice', 'a Cards', 'a Settings'],
   );
 });

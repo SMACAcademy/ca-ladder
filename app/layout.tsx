@@ -7,7 +7,7 @@ import { THEME_COLORS, themeScript } from '@/ui/theme/themeScript';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Foundation Ladder',
+  title: 'CA Ladder',
   description: 'Practice the CA Foundation syllabus one small step at a time.',
   manifest: withBase('/manifest.webmanifest'),
   icons: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     ],
     apple: withBase('/icons/apple-touch-icon.png'),
   },
-  appleWebApp: { capable: true, title: 'Ladder', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'CA Ladder', statusBarStyle: 'default' },
 };
 
 // Self-hosted variable fonts (SIL OFL, see public/fonts/OFL.txt), so the build needs no network

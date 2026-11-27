@@ -1,4 +1,4 @@
-# CA Foundation learning app (working title: Foundation Ladder)
+# CA Ladder: CA Foundation learning app
 
 An exam-focused, gamified progressive web app for the ICAI Chartered Accountancy Foundation Course: Accounting,
 Business Laws, Quantitative Aptitude and Business Economics. Lessons, flashcards, seeded and verified question
