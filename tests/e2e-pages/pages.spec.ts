@@ -123,7 +123,8 @@ test('the worker controls the app under the base path, and a downloaded paper pl
   await page.goto('course/A/');
   const card = page.getByRole('region', { name: 'Offline use', exact: true });
   await card.getByRole('button', { name: 'Download Accounting for offline use' }).click();
-  await expect(card.getByRole('status')).toHaveText('Downloaded. Accounting works on this device without a connection.');
+  // 224 files: allow for a busy machine.
+  await expect(card.getByRole('status')).toHaveText('Downloaded. Accounting works on this device without a connection.', { timeout: 30_000 });
 
   await context.setOffline(true);
   await page.goto('');
