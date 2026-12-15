@@ -42,9 +42,10 @@ const HOST_CONTROL_FILES = new Set(['_headers', '_redirects']);
 const NOT_FOUND_PAGES = new Set(['404.html', '404/index.html']);
 /**
  * The cheat sheet PDFs (public/cheat-sheets/, about 11 MB): opened from a link when online, never saved at
- * install or in a paper download, and left out of the version so a new PDF alone does not update the worker.
+ * install or in a paper download, and left out of the version so a new PDF alone does not update the worker. The
+ * link-preview picture (public/share/) is only for other sites, so it is left out the same way.
  */
-const LINKED_ONLY = /^cheat-sheets\//;
+const LINKED_ONLY = /^(cheat-sheets|share)\//;
 const CHUNK_DIR = '_next/static/chunks/';
 const CHUNK_URL_DIR = `/${CHUNK_DIR}`;
 /** Every file under a topic's own folder (its page, the page's payload files, later its sheet) is that topic's page file. */

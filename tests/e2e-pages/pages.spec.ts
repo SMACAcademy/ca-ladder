@@ -112,6 +112,23 @@ test('the manifest, its icons and the Keypad Coach are found under the base path
   await expect(page).toHaveURL(new RegExp(`${PAGES_BASE}/$`));
 });
 
+test('a shared link shows a preview: full addresses to the picture, which is served', async ({ request }) => {
+  const live = `https://smacacademy.github.io${PAGES_BASE}`;
+  for (const path of ['', 'welcome/']) {
+    // Other sites read the built HTML without running it, so the tags must be there, with the live address.
+    const html = await (await request.get(path)).text();
+    const meta = (key: string) => new RegExp(`<meta (property|name)="${key}" content="([^"]*)"`).exec(html)?.[2];
+    expect(meta('og:image')).toBe(`${live}/share/ca-ladder.png`);
+    expect(meta('og:image:width')).toBe('1200');
+    expect(meta('og:url')).toBe(`${live}/`);
+    expect(meta('og:title')).toMatch(/^CA Ladder/);
+    expect(meta('twitter:card')).toBe('summary_large_image');
+  }
+  const picture = await request.get('share/ca-ladder.png');
+  expect(picture.status()).toBe(200);
+  expect(picture.headers()['content-type']).toBe('image/png');
+});
+
 test('the worker controls the app under the base path, and a downloaded paper plays offline', async ({ page, context }) => {
   await seedLearner(page, [passed('A09.L01'), passed('A09.L02')]);
   await page.goto('?__sw=1');

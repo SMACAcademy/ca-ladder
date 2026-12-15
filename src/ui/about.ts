@@ -1,5 +1,8 @@
 import type { Question } from '@/content/types';
 
+/** Where the site is served (GitHub Pages); the base path comes on top. Link previews need full addresses. */
+export const SITE_ORIGIN = 'https://smacacademy.github.io';
+
 /** The public repository: source code, licences, the disclaimer, and where mistakes are reported. */
 export const REPO_URL = 'https://github.com/SMACAcademy/ca-ladder';
 

@@ -133,6 +133,15 @@ describe('buildServiceWorker', () => {
     expect(after.version).toBe(before.version);
   });
 
+  it('keeps the link-preview picture out of the precache and the version', async () => {
+    const before = await buildServiceWorker(outDir);
+    await put('share/ca-ladder.png', Buffer.alloc(200_000));
+    const after = await buildServiceWorker(outDir);
+    expect(after.files.some((f) => f.startsWith('/share/'))).toBe(false);
+    expect(after.totalBytes).toBe(before.totalBytes);
+    expect(after.version).toBe(before.version);
+  });
+
   it('keeps the host control files _headers and _redirects out of the precache', async () => {
     await put('_headers', '/sw.js\n  Cache-Control: no-cache\n');
     await put('_redirects', '/old /new 301\n');
