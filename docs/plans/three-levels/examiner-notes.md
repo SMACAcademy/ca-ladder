@@ -62,3 +62,4 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **X03–X07** examined 23 December 2026, 85 questions worked. X05 (three wrong day-counts, a lesson example against its own claim) corrected; section 14 is now taught there. Voucher rules left the chapter's sections 12 and 13, so they are not taught.
 - **X18–X22** examined 23 December 2026, 69 questions worked and 19 added. X18: both conditions of section 122(1A) are needed, corrected. The May 2027 GST statutory update is still unread.
 - **X23–X27** examined 23 December 2026, 86 questions worked. X27: One Star needs exports in all three preceding years; the relaxed test of 21 August 2026 comes after the exam's cut-off and is left out. To recheck: the export remission scheme after 31 December 2026.
+- **R31–R35** examined 23 December 2026, 82 questions worked and 9 added. R35: units and vouchers were printed with a rupee sign, corrected.
