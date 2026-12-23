@@ -22,7 +22,10 @@ export function checkGuidePaper(paper: CourseId): void {
     });
 
     it.each(ids)('%s passes the guide checks', async (id) => {
-      const { pack, templates } = (await import(`../../../src/content/${paper}/${id}.pack.ts`)) as { pack: TopicPack; templates: Template[] };
+      // A plain path, not a pattern: a pattern is turned into a fixed list of files, which the test cache then keeps
+      // after a new topic is added.
+      const file = join(dir, `${id}.pack.ts`).replace(/\\/g, '/');
+      const { pack, templates } = (await import(/* @vite-ignore */ file)) as { pack: TopicPack; templates: Template[] };
       expect(pack.topic.id).toBe(id);
       expect(guideIssues(pack, templates, denylist)).toEqual([]);
     });

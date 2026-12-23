@@ -95,6 +95,7 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'playwright-report/**',
     'test-results/**',
+    '.work/**',
     'next-env.d.ts',
     // Flat config does not read .gitignore: private and scratch folders are
     // listed here so they are never linted.
