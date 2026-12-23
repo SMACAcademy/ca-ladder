@@ -20,7 +20,7 @@ export const { pack, templates } = defineGuide('G03', {
   lesson: [
     {
       type: 'text',
-      md: 'A toll gate has three questions: which road are you on, what are you carrying and who pays. The **charge** of GST asks the same.\n\n**Which tax:** section 9 of the CGST Act charges CGST on intra-State supplies; section 5 of the IGST Act charges IGST on inter-State supplies. **On what:** on the value found under section 15. **Not on:** alcoholic liquor for human consumption, or un-denatured extra neutral alcohol and rectified spirit used to make it. Petroleum crude, high speed diesel, petrol, natural gas and aviation turbine fuel are charged only from a date to be notified.\n\nThe CGST and IGST Acts extend to the whole of India, including its territorial waters and the sea zones up to the exclusive economic zone. State laws cover their States and the Union territories with legislatures; the UTGST Act covers those without.\n\n**Rates** are notified on the Council’s advice. Goods are classified by HSN codes, read with the rules of interpretation of the customs tariff; services by service codes under chapter 99. Present IGST rates are 0.25, 1.5, 3, 5, 18 and 40% for goods and 1.5, 5, 7.5, 18 and 40% for services, and some items are nil. CGST is half. Many 5% services, such as restaurants outside specified premises and hotel rooms up to ₹ 7,500, allow no credit.',
+      md: 'A toll gate has three questions: which road are you on, what are you carrying and who pays. The **charge** of GST asks the same.\n\n**Which tax:** section 9 of the CGST Act charges CGST on intra-State supplies; section 5 of the IGST Act charges IGST on inter-State supplies. **On what:** on the value found under section 15. **Not on:** alcoholic liquor for human consumption, or un-denatured extra neutral alcohol and rectified spirit used to make it. Petroleum crude, high speed diesel, petrol, natural gas and aviation turbine fuel are charged only from a date to be notified.\n\nThe CGST and IGST Acts extend to the whole of India, including its territorial waters and the sea zones up to the exclusive economic zone. State laws cover their States and the Union territories with legislatures; the UTGST Act covers those without.\n\n**Rates** are notified on the Council’s advice. Goods are classified by HSN codes, read with the rules of interpretation of the customs tariff; services by service codes under chapter 99. Present IGST rates are 0.25, 1.5, 3, 5, 18 and 40% for goods and 1.5, 5, 7.5, 18 and 40% for services, and some items are nil. CGST is half. Many 5% services, such as restaurants outside specified premises and hotel rooms up to ₹ 7,500, allow the supplier no credit. From 1 November 2026 those two may take limited credit on the same kind of service bought in.',
     },
     {
       type: 'table',
@@ -41,7 +41,7 @@ export const { pack, templates } = defineGuide('G03', {
           ['Copyright: music, art; literary work', 'Composer, artist; author', 'Music company or producer; the firm that publishes the work'],
           ['Banking support', 'Individual direct selling agent; business facilitator; agent of business correspondent', 'Bank or NBFC; bank; business correspondent'],
           ['Overseeing committee member; securities lending', 'Member; lender', 'Reserve Bank; borrower'],
-          ['Security personnel', 'Anyone but a body corporate', 'Registered person'],
+          ['Security personnel', 'Anyone but a body corporate', 'Registered person not under composition (nor a government body registered only to deduct tax)'],
           ['Renting passenger vehicle, fuel included, no 18% charged', 'Anyone but a body corporate', 'Body corporate'],
           ['Import of services (IGST)', 'Person outside India', 'Recipient in India (not an online consumer)'],
         ],
@@ -88,13 +88,17 @@ export const { pack, templates } = defineGuide('G03', {
           ['Hotel, guest house and similar lodging', 'The supplier is liable to register'],
           ['Housekeeping such as plumbing or carpentry', 'The supplier is liable to register'],
           ['Restaurant', 'The restaurant is at specified premises'],
-          ['Local delivery', 'The supplier is liable to register'],
+          ['Local delivery (from 1 November 2026: any delivery except post and courier)', 'The supplier is liable to register'],
         ],
       },
     },
     {
       type: 'why',
-      md: '**Composition in short:** pay a small flat rate, but charge no tax, take no credit, issue a **bill of supply**, and print “composition taxable person, not eligible to collect tax on supplies”. A composition dealer still pays reverse charge at normal rates. All registrations on one PAN must choose it together. A registered person files the intimation before the financial year begins; a new applicant may opt while registering. On leaving, tell the department within 7 days. Wrong use of the scheme brings tax and penalty.',
+      md: '**Specified premises** decides who pays on a restaurant bill. For a financial year it means a place that supplies hotel rooms where any one of these is true:\n\n1. in the preceding year some room was supplied at more than ₹ 7,500 a day;\n2. the registered hotel declared the place as specified between 1 January and 31 March of the preceding year;\n3. a person applying for registration, or adding the place to it, declared so within 15 days of the acknowledgement.\n\nA restaurant there charges 18% with credit and pays the tax itself, even on orders through an app.\n\n**An operator with no presence in India** pays through its representative here. If it has none, it must appoint a person to pay.',
+    },
+    {
+      type: 'why',
+      md: '**Composition in short:** pay a small flat rate, but charge no tax, take no credit, issue a **bill of supply**, and print “composition taxable person, not eligible to collect tax on supplies” on it. Signboards at the place of business must say “composition taxable person”. Tax is paid every quarter, with one return a year. A composition dealer still pays reverse charge at normal rates. All registrations on one PAN must choose it together. A registered person files the intimation before the financial year begins; a new applicant may opt while registering. On leaving, tell the department within 7 days. Wrong use of the scheme brings tax and penalty.',
     },
     { type: 'why', md: 'Exam questions often hide the payer. A transport bill, a lawyer’s fee or a director’s fee changes who owes the tax, and composition changes the whole computation.' },
   ],
@@ -122,14 +126,14 @@ export const { pack, templates } = defineGuide('G03', {
   questions: [
     mcq({
       c: 'c1', d: 'easy',
-      ask: 'Which of these is not charged to GST at all?',
+      ask: 'Which of these does section 9(1) itself keep out of the charge of GST?',
       right: 'Alcoholic liquor for drinking',
       wrong: [
         ['Cigarettes and cigars', 'Excise taken as exclusion', 'Tobacco is within GST and also bears excise.'],
-        ['Aviation turbine fuel', 'Deferred item taken as excluded', 'The fuel waits for a notified date; it is not excluded by definition.'],
+        ['Aviation turbine fuel', 'Deferred item taken as excluded', 'Section 9(1) covers the fuel; section 9(2) only delays the tax to a notified date.'],
         ['Services of a lawyer', 'Reverse charge taken as exclusion', 'Legal services are taxed, often on reverse charge.'],
       ],
-      hint: 'Which one has no date to be notified?',
+      hint: 'Read the exception written into section 9(1).',
       work: [['Section 9(1)', 'Tax on all intra-State supplies except alcoholic liquor for human consumption']],
       why: 'Liquor for drinking is kept out of the charge itself.',
     }),
@@ -192,7 +196,7 @@ export const { pack, templates } = defineGuide('G03', {
       ask: (v) => `A trader under composition in Gujarat has in the year: taxable sales ${inr(v.taxable)}, exempt sales ${inr(v.exempt)} and interest on a deposit ${inr(v.loans)}. What composition tax is payable?`,
       unit: 'rupees',
       answer: (v) => v.taxable * 0.01,
-      check: (v) => (v.taxable + v.exempt - v.exempt) / 100,
+      check: (v) => (v.taxable * 0.5) / 100 + (v.taxable * 0.5) / 100,
       wrong: [
         [(v) => (v.taxable + v.exempt) * 0.01, 'Exempt sales taxed', 'A trader pays 1% on taxable supplies only.'],
         [(v) => (v.taxable + v.exempt + v.loans) * 0.01, 'Exempt sales and interest taxed', 'Neither enters the trader’s tax base.'],
@@ -250,7 +254,7 @@ export const { pack, templates } = defineGuide('G03', {
     }),
     mcq({
       c: 'c4', d: 'medium',
-      ask: 'A partnership firm owned by Nisha sponsors a music festival run by a company. Who pays the GST on the sponsorship service?',
+      ask: 'Nisha & Co., a partnership firm, sponsors a music festival run by a company. Who pays the GST on the sponsorship service?',
       right: 'The company, under forward charge',
       wrong: [
         ['The firm, under reverse charge', 'Supplier’s status ignored', 'Reverse charge applies only when the supplier is not a body corporate.'],
@@ -287,9 +291,9 @@ export const { pack, templates } = defineGuide('G03', {
     mcq({
       c: 'c6', d: 'medium',
       ask: 'Which registered person can opt for composition under section 10(1), assuming turnover is within the limit?',
-      right: 'A trader of pan masala selling only within the State',
+      right: 'A trader of ice cream selling only within the State',
       wrong: [
-        ['A maker of aerated waters selling only within the State', 'Notified maker treated as eligible', 'Making aerated waters bars the scheme.'],
+        ['A maker of roofing tiles selling only within the State', 'Notified maker treated as eligible', 'Making roofing tiles bars the scheme.'],
         ['A furniture maker who also sells into another State', 'Inter-State supply overlooked', 'Any inter-State outward supply bars it.'],
         ['A grocer who also sells petrol at a small pump', 'Non-taxable supply overlooked', 'Supplying a non-taxable item bars it.'],
       ],
@@ -299,7 +303,7 @@ export const { pack, templates } = defineGuide('G03', {
     }),
     caseSet({
       c: 'c8', d: 'complex',
-      facts: 'Lotus Appliances, registered in Maharashtra, trades in bathroom fittings and pays under composition. Last year its aggregate turnover was ₹ 1,34,00,000, all taxable and within Maharashtra. This year, on 12 February, its aggregate turnover crosses ₹ 1.5 crore. Its owner also has a second registration in the same State under the same PAN.',
+      facts: 'Lotus Appliances, registered in Maharashtra, trades in bathroom fittings and pays under composition. Last year its aggregate turnover was ₹ 1,34,00,000, all taxable and within Maharashtra. This year, on 12 February 2027, its aggregate turnover crosses ₹ 1.5 crore. It also has a second registration in the same State under the same PAN.',
       parts: [
         {
           ask: 'From when must Lotus pay tax in the normal way?',
@@ -312,12 +316,12 @@ export const { pack, templates } = defineGuide('G03', {
           why: 'The option lapses from the day the aggregate turnover exceeds the limit.',
         },
         {
-          ask: 'By when must Lotus intimate withdrawal?',
-          right: 'Within 7 days of the event',
+          ask: 'By which date must Lotus intimate its withdrawal?',
+          right: '19 February 2027',
           wrong: [
-            ['Within 30 days of the event', 'Stock statement period used', '30 days is for the stock statement.'],
-            ['Before the next quarter begins', 'Quarterly payment cycle used', 'The limit is 7 days.'],
-            ['With the annual return', 'Annual return used', 'It cannot wait that long.'],
+            ['14 March 2027', 'Stock statement period used', '30 days is for the stock statement.'],
+            ['31 March 2027', 'Year end used', 'The limit is 7 days from the crossing.'],
+            ['30 June 2027', 'Annual return date used', 'The intimation cannot wait for the annual return.'],
           ],
           why: 'The intimation is filed within 7 days of crossing the limit.',
         },
@@ -333,12 +337,12 @@ export const { pack, templates } = defineGuide('G03', {
         },
       ],
       hint: 'Aggregate turnover is counted for the whole PAN.',
-      work: [['Crossing', '12 February'], ['Intimation', '7 days'], ['PAN', 'One option for all']],
+      work: [['Crossing', '12 February'], ['Intimation', '7 days: 19 February'], ['PAN', 'One option for all']],
       why: 'Crossing the limit ends the option at once and for every registration on the PAN.',
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'Sagar Infra Ltd., a registered company, takes these in July: (1) security guards from a proprietor, Arun; (2) a passenger car with fuel on monthly rent from an individual, Bela, who does not charge GST on the bill; (3) a residential flat rented from an unregistered owner for a manager; (4) a licence from a municipal authority to use a municipal building.',
+      facts: 'Sagar Infra Ltd., a registered company, takes these in July: (1) security guards from a proprietor, Arun; (2) a passenger car with fuel on monthly rent from an individual, Bela, who does not charge GST on the bill; (3) a residential flat rented from an unregistered owner for two site engineers; (4) a licence from a municipal authority to use a municipal building.',
       parts: [
         {
           ask: 'For the guards, who pays the GST?',
@@ -415,6 +419,23 @@ export const { pack, templates } = defineGuide('G03', {
       hint: 'IGST ceiling is twice the CGST ceiling.',
       work: [['Section 5 of the IGST Act', 'Not exceeding 40%']],
       why: 'The law caps IGST at 40%.',
+    }),
+    calc({
+      c: 'c7', d: 'complex',
+      vars: { x: range(500000, 2500000, 100000) },
+      ask: (v) => `A new repair service in Nagpur opens on 1 April. When its turnover reaches ₹ 20,00,000 it becomes liable to register, registers at once and opts for section 10(2A). It then bills ${inr(v.x)} more by 31 March. What composition tax does it pay for the year?`,
+      unit: 'rupees',
+      answer: (v) => v.x * 0.06,
+      check: (v) => ((2000000 + v.x) * 6) / 100 - 120000,
+      wrong: [
+        [(v) => (2000000 + v.x) * 0.06, 'Earlier bills taxed too', 'Supplies before the liability to register are left out of the tax base.'],
+        [(v) => v.x * 0.01, 'Trader’s rate used', 'Section 10(2A) has a rate of 6%.'],
+        [(v) => v.x * 0.18, 'Normal rate used', 'Under the scheme the flat rate replaces the normal rate.'],
+      ],
+      hint: 'Which part of the turnover came before the liability to register?',
+      work: (v) => [['Left out', '₹ 20,00,000 billed before the liability to register'], ['Base', inr(v.x)], ['Tax', `${inr(v.x)} × 6%`]],
+      why: 'Early supplies count towards the ₹ 50 lakh limit but are not taxed under the scheme.',
+      note: COMP,
     }),
   ],
   glossary: [

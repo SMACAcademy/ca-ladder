@@ -310,19 +310,6 @@ export const { pack, templates } = defineGuide('F06', {
       work: [['Near break-even', '1.25 ÷ 0.25 = 5'], ['Far above', '5 ÷ 4 = 1.25']],
       why: 'Operating leverage is the reciprocal of the margin of safety, which grows as sales grow.',
     }),
-    mcq({
-      c: 'c5', d: 'medium',
-      ask: 'In a bad year a firm’s contribution is ₹ 6 lakh and its fixed cost is ₹ 8 lakh. What is its operating leverage, and what does it show?',
-      right: '−3: it sells less than break-even',
-      wrong: [
-        ['3: it sells more than break-even', 'Sign of EBIT ignored', 'EBIT is a loss of ₹ 2 lakh, so the figure is negative.'],
-        ['0.75: it has very little leverage', 'Contribution divided by fixed cost', 'The divisor is EBIT. Leverage never lies between 0 and 1.'],
-        ['Nil: it has no leverage in a loss', 'Loss read as no leverage', 'It is nil only when contribution itself is nil.'],
-      ],
-      hint: 'Find EBIT first, with its sign.',
-      work: [['EBIT', '6 − 8 = −₹ 2 lakh'], ['Operating leverage', '6 ÷ (−2) = −3']],
-      why: 'Below the break-even point EBIT is a loss, and operating leverage is negative.',
-    }),
     caseSet({
       c: 'c4', d: 'medium',
       facts: 'Two companies make the same steel furniture and each has sales of ₹ 50 lakh. Anvil Ltd. owns automated machines. Birch Ltd. gives most of its work to small workshops and pays per piece. Both pay tax at the same rate and neither has preference shares.',
@@ -444,6 +431,19 @@ export const { pack, templates } = defineGuide('F06', {
       hint: 'Take the two risks one at a time, then join them.',
       work: [['Example', 'Leverages of 4 and 2.5 make 10: a 10% fall in sales takes EPS to nil.']],
       why: 'Total risk is the product of the two leverages, so a risky business balances it with less debt.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'In a bad year a firm’s contribution is ₹ 6 lakh and its fixed cost is ₹ 8 lakh. What is its operating leverage, and what does it show?',
+      right: '−3: it sells less than break-even',
+      wrong: [
+        ['3: it sells more than break-even', 'Sign of EBIT ignored', 'EBIT is a loss of ₹ 2 lakh, so the figure is negative.'],
+        ['0.75: it has very little leverage', 'Contribution divided by fixed cost', 'The divisor is EBIT. Leverage never lies between 0 and 1.'],
+        ['Nil: it has no leverage in a loss', 'Loss read as no leverage', 'It is nil only when contribution itself is nil.'],
+      ],
+      hint: 'Find EBIT first, with its sign.',
+      work: [['EBIT', '6 − 8 = −₹ 2 lakh'], ['Operating leverage', '6 ÷ (−2) = −3']],
+      why: 'Below the break-even point EBIT is a loss, and operating leverage is negative.',
     }),
   ],
   glossary: [

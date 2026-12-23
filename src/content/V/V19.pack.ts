@@ -335,7 +335,7 @@ export const { pack, templates } = defineGuide('V19', {
           wrong: [
             ['So that the company can save on audit fees', 'Unrelated benefit', 'Custody concerns evidence.'],
             ['So the suspects cannot see the final report', 'Secrecy mistaken for custody', 'Custody records who held the evidence.'],
-            ['So the books are closed without adjustment', 'Accounting step confused', 'Custody is about integrity of proof.'],
+            ['So the accounts close without adjustment', 'Accounting step confused', 'Custody is about integrity of proof.'],
           ],
           why: 'Gaps in custody can make evidence inadmissible.',
         },

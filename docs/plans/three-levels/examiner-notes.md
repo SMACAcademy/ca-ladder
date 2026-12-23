@@ -3,23 +3,16 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **F02** founding years of the institutions left out. Check the public deposit ceiling, external borrowing terms and commercial paper limits against the regulators' current rules.
-- **F04** check yield to maturity and convertible questions (given factors, rounding).
-- **F05** levered cost of equity taught as Keu + (Keu − Kd) × D(1−t)/E: check.
-- **F07** block depreciation and capital gains taught as the chapter's treatment with rates given in the question.
-- **F08** tax on dividends, capital gains and buy-backs left out (the chapter's text is outdated). Check the reverse-Walter question's wrong options.
-- **F10** Miller-Orr spread formula left out; commercial paper written as 7 days to a year.
-- **F11** ABC analysis and just-in-time from general knowledge (compare K02); check the factoring sums (interest in advance).
-- **R02** physical capital maintenance: the chapter deducts drawings twice; the right method is taught. Check.
-- **R03** check covenant and classification dates (amended Ind AS 1).
-- **R04** interim impairment reversal taught for goodwill only. Check effective-tax-rate and overhead sums.
-- **R05** first-year reliefs for supplier finance disclosures left out. Check interest, lease and acquisition classification.
 - **R07** loan waiver after the year end taught by the ruling (stays current). Check covenants.
 - **R09** a market fall after the year end taught as non-adjusting. Check the spare-parts long answer.
 - **R10** ceiling on a fall in a decommissioning liability under revaluation: check, and the last long answer. Mine stripping costs left out.
-- **G02** gifts to employees over ₹50,000: whole or excess? Later Schedule III entries left out.
-- **G03** check specified premises and the rate lists.
-- **G04** check bill-to-ship-to and advertising rules.
+- **V16** NBFC registration exemption from 1 July 2026, prudential rates, and which RBI direction governs the Board report: check.
+- **V17** appointment timelines and s.143(6) limits left out.
+- **V18** internal audit standards: the ruling names the 100 and 200 series, the topic also teaches 310 and 320.
+- **V20** 2026 Code Volume III card, SSAE 3000 dates and assurance step order: check.
+- **V12** SAE 3402 and 3420 taught as reasonable assurance, though the chapter calls all SAE work moderate: check.
+- **V14** foreign auditor's competence and report wording: check.
+- **V15** asset-classification date sum, drawing power and investment categories: check. Bulk-deposit limit, foreign-currency deposit exemptions and provision rates left out.
 
 ## Settled
 
@@ -42,3 +35,7 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **G05–G08** examined 23 December 2026, 64 questions worked. G08: credit on machines invoiced over a year before leaving composition was allowed wrongly, corrected. Section 14 is taught in X05.
 - **U06–U10** examined 23 December 2026, 66 questions worked. Private-company internal controls test: both limits must be met (2017 corrigendum). Rule 13 periods and the section 143(15) penalty confirmed on secondary sites only.
 - **S01–S06** examined 23 December 2026, 100 questions worked, no marked answer wrong. Case facts that gave the answer away rewritten.
+- **F07–F11** examined 23 December 2026, 88 questions worked. F08 q01 had two right answers, corrected.
+- **F01–F06** examined 23 December 2026, 110 questions worked. F02 limits (deposits, external borrowing, commercial paper, packing credit) brought up to date; deposit limits read on a private copy of the Rules, certificate-of-deposit and export-credit terms on search results only. F03–F05: not every end-of-chapter solution was compared for copied figures.
+- **R01–R05** examined 23 December 2026, 88 questions worked. R01 (one case answer) and R03 (meaning of a current liability) corrected.
+- **G01–G04** examined 23 December 2026, 70 questions worked. G02: whether a gift over ₹50,000 is taxed on the whole or the excess is not settled, so no value is computed. G03: two notes dated 1 November 2026 (delivery services under section 9(5); credit for 5% hotels and restaurants) rest on search summaries of Notifications 09/2026 and 06/2026, so check them against the May 2027 statutory update.

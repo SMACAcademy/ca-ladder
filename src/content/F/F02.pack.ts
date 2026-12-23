@@ -375,19 +375,6 @@ export const { pack, templates } = defineGuide('F02', {
       why: 'Export needs use bank export credit; strong companies can also borrow from the money market.',
       note: 'Assume all usual conditions are met.',
     }),
-    mcq({
-      c: 'c5', d: 'medium',
-      ask: 'Through an online platform, 400 people each lend ₹ 5,000 to a small bakery and will be repaid with interest. What is this?',
-      right: 'Peer-to-peer lending',
-      wrong: [
-        ['Equity crowdfunding', 'Loan taken as a stake', 'In equity crowdfunding the investors get shares, not interest.'],
-        ['Donation crowdfunding', 'Loan taken as a gift', 'A donor expects no repayment.'],
-        ['Venture capital finance', 'Small lenders taken as a fund', 'A venture capital fund invests large sums, mostly in equity, in risky new firms.'],
-      ],
-      hint: 'What do the 400 people get back?',
-      work: [['Who provides the money', 'Many people, small sums, online'], ['What they get', 'Repayment with interest']],
-      why: 'Peer-to-peer lending is the form of crowdfunding in which people lend and are repaid with interest.',
-    }),
     long({
       c: 'c2', d: 'medium',
       ask: 'State the advantages and disadvantages of raising funds by issuing equity shares.',
@@ -442,6 +429,19 @@ export const { pack, templates } = defineGuide('F02', {
       hint: 'How do lenders view money that ranks behind them?',
       work: [['Ranking', 'Below institutional loans'], ['Ratio', 'Counted with equity']],
       why: 'Because it ranks behind lenders and cannot be withdrawn freely, it counts as equity.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Through an online platform, 400 people each lend ₹ 5,000 to a small bakery and will be repaid with interest. What is this?',
+      right: 'Peer-to-peer lending',
+      wrong: [
+        ['Equity crowdfunding', 'Loan taken as a stake', 'In equity crowdfunding the investors get shares, not interest.'],
+        ['Donation crowdfunding', 'Loan taken as a gift', 'A donor expects no repayment.'],
+        ['Venture capital finance', 'Small lenders taken as a fund', 'A venture capital fund invests large sums, mostly in equity, in risky new firms.'],
+      ],
+      hint: 'What do the 400 people get back?',
+      work: [['Who provides the money', 'Many people, small sums, online'], ['What they get', 'Repayment with interest']],
+      why: 'Peer-to-peer lending is the form of crowdfunding in which people lend and are repaid with interest.',
     }),
   ],
   glossary: [

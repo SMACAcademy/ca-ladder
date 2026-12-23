@@ -453,6 +453,19 @@ export const { pack, templates } = defineGuide('F03', {
       work: [['Method', 'State the identity, explain each part, conclude.']],
       why: 'It separates return earned by operations from return created by borrowing.',
     }),
+    mcq({
+      c: 'c4', d: 'complex',
+      ask: 'A lender finds a company’s debt service coverage ratio is 0.8. Which conclusion is right?',
+      right: 'The year’s earnings do not meet its debt dues',
+      wrong: [
+        ['The company has no debt to service at all', 'Ratio read as absent', 'A ratio with debt dues means debt exists.'],
+        ['Its interest alone is 80% of its earnings', 'Interest cover confused', 'DSCR includes instalments too.'],
+        ['It has 80% of its assets funded by lenders', 'Debt ratio confused', 'That is a capital structure ratio.'],
+      ],
+      hint: 'What does a value under 1 mean?',
+      work: [['Available ÷ service', '0.8, so dues exceed what is earned']],
+      why: 'A DSCR below 1 shows a shortfall that must be met from other sources.',
+    }),
     long({
       c: 'c5', d: 'complex',
       ask: 'From these figures of Nandi Stores Ltd., find each item and prepare its balance sheet in summary form. Net working capital ₹ 8,00,000; current ratio 3; quick ratio 1.8; inventory turnover (on cost of goods sold) 5 times; gross profit 25% of sales; collection period 45 days; total assets turnover (on sales) 1.6 times; long-term debt is 0.25 of shareholders’ funds.',
@@ -469,19 +482,6 @@ export const { pack, templates } = defineGuide('F03', {
       work: [['Order', 'Current items first, then sales, then total assets, then the split of long-term funds.']],
       why: 'Each ratio with one unknown gives a figure, and that figure opens the next ratio.',
       note: ['Use a year of 360 days.', 'All sales are on credit, there are no prepaid expenses or bank borrowings, and closing figures are used.'],
-    }),
-    mcq({
-      c: 'c4', d: 'complex',
-      ask: 'A lender finds a company’s debt service coverage ratio is 0.8. Which conclusion is right?',
-      right: 'The year’s earnings do not meet its debt dues',
-      wrong: [
-        ['The company has no debt to service at all', 'Ratio read as absent', 'A ratio with debt dues means debt exists.'],
-        ['Its interest alone is 80% of its earnings', 'Interest cover confused', 'DSCR includes instalments too.'],
-        ['It has 80% of its assets funded by lenders', 'Debt ratio confused', 'That is a capital structure ratio.'],
-      ],
-      hint: 'What does a value under 1 mean?',
-      work: [['Available ÷ service', '0.8, so dues exceed what is earned']],
-      why: 'A DSCR below 1 shows a shortfall that must be met from other sources.',
     }),
   ],
   glossary: [

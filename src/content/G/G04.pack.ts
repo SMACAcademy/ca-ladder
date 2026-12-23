@@ -55,11 +55,13 @@ export const { pack, templates } = defineGuide('G04', {
           ['Admission to event or park', 'Where held or located', 'Same'],
           ['Organising events, and sponsorship', 'Recipient’s location', 'Where held (abroad: recipient’s location)'],
           ['Goods transport, mail, courier', 'Recipient’s location', 'Where goods are handed over'],
-          ['Passenger transport', 'Recipient’s location', 'Where the passenger boards; return is a separate journey'],
+          ['Passenger transport', 'Recipient’s location', 'Where the passenger boards; return is a separate journey. A pass whose boarding point is not yet known: general rule'],
           ['Services on board', 'First scheduled departure point', 'Same'],
           ['Banking, financial, stock broking', 'Recipient’s location on supplier’s records; else supplier’s', 'Same'],
           ['Insurance', 'Recipient’s location', 'Location on the insurer’s records'],
-          ['Advertising for government', 'Each State named in the contract, by share', 'Not applicable'],
+          ['Advertising for government', 'Each State named in the contract, by share', 'Same'],
+          ['Hoarding: right to use the space', 'Where the hoarding stands', 'Same'],
+          ['Hoarding: vendor keeps it and only displays the advertisement', 'Recipient’s location', 'Address on record; else supplier’s location'],
         ],
       },
     },
@@ -75,7 +77,7 @@ export const { pack, templates } = defineGuide('G04', {
           ['Pre-paid sold to the final user', 'Where payment is received or voucher sold'],
           ['Pre-paid recharge paid electronically', 'Recipient’s location on record'],
           ['Other telecom', 'Recipient’s address on record; else supplier’s location'],
-          ['Hotel stays in several States', 'By number of nights'],
+          ['Hotel stays in several States', 'By number of nights (one hotel lying across a border: by area)'],
           ['Other property services', 'By area in each State'],
           ['House boat or vessel', 'By time in each State'],
           ['Leased circuit', 'By number of points in each State'],
@@ -109,6 +111,7 @@ export const { pack, templates } = defineGuide('G04', {
     ['c4', 'What if a service is received at several establishments?', 'Take the one most directly concerned with the receipt; with none, the usual place of residence.', 'A head office and a branch both use software.', 'Always using the registered head office.'],
     ['c5', 'Which services follow the property?', 'Architects, surveyors, engineers, agents, grant of rights, construction, lodging, and halls for functions.', 'A Delhi architect’s plan for a Pune plot is supplied in Maharashtra.', 'Using the architect’s office.'],
     ['c5', 'What if the property is outside India, with both parties in India?', 'The place is the recipient’s location.', 'A Chennai client, a property in Dubai, a Kochi surveyor: Chennai.', 'Naming the foreign country.'],
+    ['c5', 'Advertising on a hoarding: where?', 'Where it stands, if the advertiser buys the right to use the space; by the general rule, if the vendor keeps it and only displays the advertisement.', 'Space taken for a year on a board in Dehradun: Uttarakhand.', 'Using the property rule in both cases.'],
     ['c5', 'Restaurant, salon and health services: where?', 'Where the service is actually performed, registered or not.', 'A haircut in Goa.', 'Using the customer’s home State.'],
     ['c6', 'Events: admission against organisation.', 'Admission: where held. Organisation: registered recipient’s location, else where held.', 'A ticket to a fair against hiring a firm to run the fair.', 'Giving both the same rule.'],
     ['c6', 'Goods transport and passengers for unregistered persons.', 'Where goods are handed over; where the passenger boards.', 'A courier booked at Agra.', 'Using the destination.'],
@@ -182,11 +185,11 @@ export const { pack, templates } = defineGuide('G04', {
     }),
     mcq({
       c: 'c6', d: 'medium',
-      ask: 'A Delhi event firm arranges an annual day in Goa for a company registered in Karnataka. The place of supply is',
+      ask: 'A Kochi event firm arranges an annual day in Goa for a company registered in Karnataka. The place of supply is',
       right: 'Karnataka',
       wrong: [
         ['Goa', 'Venue used for a registered recipient', 'The venue rule is for unregistered recipients of organising services.'],
-        ['Delhi', 'Supplier’s location used', 'The supplier’s location does not decide.'],
+        ['Kerala', 'Supplier’s location used', 'The supplier’s location does not decide.'],
         ['Goa and Karnataka equally', 'Split invented', 'No split applies to a registered recipient.'],
       ],
       hint: 'The client is registered.',
@@ -223,9 +226,9 @@ export const { pack, templates } = defineGuide('G04', {
     }),
     calc({
       c: 'c8', d: 'medium',
-      vars: { value: range(1800000, 9000000, 360000), x: [6000, 9000, 12000], y: [3000, 4000, 6000, 8000] },
+      vars: { value: range(1800000, 9000000, 360000), x: [4500, 6000, 9000], y: [1500, 3000, 3600] },
       when: (v) => v.x !== v.y && (v.value * v.x) % (v.x + v.y) === 0,
-      ask: (v) => `Site work is done on one plot: ${v.x.toLocaleString('en-IN')} square metres lie in State P and ${v.y.toLocaleString('en-IN')} in State Q. The contract value of ${inr(v.value)} gives no split. What value goes to State P?`,
+      ask: (v) => `One contract covers boundary walls and drains for a factory plot: ${v.x.toLocaleString('en-IN')} square metres lie in State P and ${v.y.toLocaleString('en-IN')} in State Q. The contract value of ${inr(v.value)} gives no split. What value goes to State P?`,
       unit: 'rupees',
       answer: (v) => (v.value * v.x) / (v.x + v.y),
       check: (v) => v.value - (v.value * v.y) / (v.x + v.y),
@@ -286,7 +289,7 @@ export const { pack, templates } = defineGuide('G04', {
     }),
     caseSet({
       c: 'c6', d: 'medium',
-      facts: 'Fastline Carriers is registered in Gujarat. (1) It moves goods for a company registered in Rajasthan from Surat to Jaipur. (2) Anil, not registered, gives a parcel at Vadodara to be delivered in Bhopal. (3) Meena, not registered, with a Kerala address on record, buys a bus ticket from Ahmedabad to Udaipur and back, both sold together.',
+      facts: 'Fastline Carriers is registered in Gujarat. (1) It moves goods for a company registered in Rajasthan from Surat to Jaipur. (2) Anil, not registered, gives a parcel at Vadodara to be delivered in Bhopal. (3) Meena, not registered, with a Kerala address on record, buys a bus ticket from Fastline for Ahmedabad to Udaipur and back, both sold together.',
       parts: [
         {
           ask: 'What is the place of supply for (1)?',
@@ -304,7 +307,7 @@ export const { pack, templates } = defineGuide('G04', {
           wrong: [
             ['Madhya Pradesh', 'Destination used', 'For an unregistered person, the handing-over point applies.'],
             ['Anil’s home State, whatever it is', 'Address used', 'Goods transport uses the handing-over point.'],
-            ['Rajasthan', 'Unrelated State chosen', 'Nothing happens in Rajasthan.'],
+            ['Rajasthan', 'Unrelated State chosen', 'Rajasthan is the client’s State in (1); it has no link with this parcel.'],
           ],
           why: 'The parcel was handed over at Vadodara.',
         },
@@ -326,7 +329,7 @@ export const { pack, templates } = defineGuide('G04', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'Zenith Machines, registered in Tamil Nadu, (A) supplies and installs a generator for a Kerala company at its Mysuru (Karnataka) unit; (B) sells storage racks standing in a godown in Hyderabad to the godown’s owner, without moving them; (C) sells a pump over its Chennai counter to an unregistered visitor, writing no address on the invoice.',
+      facts: 'Zenith Machines, registered in Tamil Nadu, (A) supplies and installs a generator for a Kerala company at its Mysuru (Karnataka) unit; (B) sells storage racks standing in a godown in Hyderabad to the godown’s owner, a registered company, without moving them; (C) sells a pump over its Chennai counter to an unregistered visitor, writing no address on the invoice.',
       parts: [
         {
           ask: 'What is the place of supply of the generator?',
@@ -339,14 +342,14 @@ export const { pack, templates } = defineGuide('G04', {
           why: 'Goods installed at site take the site as the place of supply.',
         },
         {
-          ask: 'What tax applies to the sale of the racks?',
-          right: 'IGST',
+          ask: 'What is the place of supply of the racks?',
+          right: 'Telangana',
           wrong: [
-            ['CGST and Tamil Nadu SGST', 'Supplier’s State used', 'The racks are in Telangana, so the place of supply is there.'],
-            ['CGST and Telangana SGST', 'Both ends placed in Telangana', 'The supplier is in Tamil Nadu.'],
-            ['No GST as nothing moves', 'Movement thought necessary', 'A sale without movement is still supply.'],
+            ['Tamil Nadu', 'Supplier’s State used', 'With no movement, the place is where the goods lie.'],
+            ['The State of the buyer’s head office', 'Buyer’s address used', 'The address matters for an unregistered buyer, not here.'],
+            ['No State, as nothing moves', 'Movement thought necessary', 'Goods that do not move have their own rule.'],
           ],
-          why: 'Place is where the goods are at delivery, Telangana; the supplier is in Tamil Nadu.',
+          why: 'The racks do not move, so the place is where they are at delivery: Hyderabad, in Telangana.',
         },
         {
           ask: 'What is the place of supply of the pump?',
@@ -360,7 +363,7 @@ export const { pack, templates } = defineGuide('G04', {
         },
       ],
       hint: 'Test each sale under section 10 separately.',
-      work: [['A', 'Site: Karnataka'], ['B', 'Goods location: Telangana, so IGST'], ['C', 'Supplier’s location']],
+      work: [['A', 'Site: Karnataka'], ['B', 'Goods location: Telangana'], ['C', 'Supplier’s location']],
       why: 'Installation, no-movement and unregistered-buyer rules each look at a different fact.',
     }),
     long({
@@ -403,6 +406,19 @@ export const { pack, templates } = defineGuide('G04', {
       hint: 'Advertising for a government has its own rule.',
       work: [['Rule', 'Each State named, value in proportion']],
       why: 'Value is shared by what is spread in each State, under the contract.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Bright Soaps, registered in Punjab, pays a Delhi agency for the right to use the space on a roadside hoarding in Dehradun for a year. The place of supply is',
+      right: 'Uttarakhand, where the hoarding stands',
+      wrong: [
+        ['Punjab, where Bright Soaps is registered', 'General rule applied to a right over property', 'That rule applies if the vendor keeps the hoarding and only displays the advertisement.'],
+        ['Delhi, where the agency is registered', 'Supplier’s location used', 'The supplier’s location does not decide here.'],
+        ['each State whose people pass by it', 'Government advertising rule borrowed', 'Sharing by State is for campaigns bought by a government.'],
+      ],
+      hint: 'Is a right over property being given?',
+      work: [['Supply', 'Right to use a structure fixed to land'], ['Section 12(3)', 'Where the property is']],
+      why: 'A right to use the space on a hoarding is a service linked to immovable property.',
     }),
   ],
   glossary: [

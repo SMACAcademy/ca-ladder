@@ -32,6 +32,7 @@ export const { pack, templates } = defineGuide('G02', {
           ['Subsidy from Central or State Government', 'Not consideration'],
           ['Deposit', 'Not payment until the supplier applies it towards the supply'],
           ['Donation with only a plaque of thanks', 'No supply: nothing is owed in return and no business is advertised'],
+          ['No-claim bonus from an insurer', 'No supply by the insured: a year without claims is not something done for the insurer'],
           ['Business', 'Trade, commerce, profession, vocation and similar, even without profit, regularity or volume; incidental acts; club facilities to members; entry to premises for a fee; race club activities; winding-up and start-up dealings'],
           ['Private sale by an individual', 'Not in the course of business, so usually no supply'],
         ],
@@ -53,7 +54,7 @@ export const { pack, templates } = defineGuide('G02', {
     {
       type: 'example',
       title: 'One firm, one month',
-      md: '**Meena Tiles**, registered in Jaipur, does four things with no money changing hands.\n\n1. Sends tiles to its own showroom registered in Surat: **supply** (distinct persons).\n2. Moves tiles to a second godown in Jaipur under the same registration: **not supply**.\n3. Gives an old computer, on which credit was taken, to a school: **supply**.\n4. Gives a Diwali gift of ₹ 30,000 to an employee: **not supply**, being within ₹ 50,000 in the year.\n\n**Related persons** include officers or directors of each other’s business, partners, employer and employee, members of a family, one controlling the other, both controlled by a third person, or together controlling a third, and a third person holding 25% or more of the voting shares of both. A sole agent, sole distributor or sole concessionaire is related to the other. **Distinct persons** are separate registrations of one person, or establishments of one person in different States.',
+      md: '**Meena Tiles**, registered in Jaipur, does four things with no money changing hands.\n\n1. Sends tiles to its own showroom registered in Surat: **supply** (distinct persons).\n2. Moves tiles to a second godown in Jaipur under the same registration: **not supply**.\n3. Gives an old computer, on which credit was taken, to a school: **supply**.\n4. Gives a Diwali gift of ₹ 30,000 to an employee: **not supply**, being within ₹ 50,000 in the year.\n\n**Related persons** include officers or directors of each other’s business, partners, employer and employee, members of a **family**, one controlling the other, both controlled by a third person, or together controlling a third, and a third person holding 25% or more of the voting shares of both. A sole agent, sole distributor or sole concessionaire is related to the other.\n\n**Family** means the spouse and children always; parents, grandparents, brothers and sisters only if wholly or mainly **dependent** on the person.\n\n**Distinct persons** are separate registrations of one person. Where one establishment is registered or must be, the person’s establishments in other States are distinct from it too.',
     },
     {
       type: 'steps',
@@ -197,7 +198,7 @@ export const { pack, templates } = defineGuide('G02', {
     calc({
       c: 'c1', d: 'complex',
       vars: { sale: range(200000, 600000, 50000), sal: range(40000, 90000, 5000), land: range(500000, 900000, 100000), hire: range(20000, 80000, 5000), imp: range(10000, 50000, 5000) },
-      ask: (v) => `Find the value of supplies from these transactions of Rahul in a month.`,
+      ask: (v) => `Some of Rahul’s transactions this month, listed below, are supplies under GST. What is the total value of those that are?`,
       table: (v) => ({
         head: ['Transaction', 'Amount'],
         rows: [
@@ -264,7 +265,7 @@ export const { pack, templates } = defineGuide('G02', {
     mcq({
       c: 'c6', d: 'medium',
       ask: 'Which transaction is outside the scope of supply?',
-      right: 'Sale of a flat after its completion certificate',
+      right: 'Sale of a finished flat, all of it paid after completion',
       wrong: [
         ['Booking of a flat while it is still being built', 'Under-construction sale taken as sale of building', 'Construction for sale before completion is a service.'],
         ['Lease of a plot of land to a factory owner', 'Lease mixed up with sale of land', 'Leasing land is a supply of services; only sale is outside.'],
@@ -276,7 +277,7 @@ export const { pack, templates } = defineGuide('G02', {
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'Sona Fabrics of Ahmedabad is registered in Gujarat. In April it: (1) appointed Harish in Indore as agent and sent sarees to Harish, which Harish sells in Harish’s own name; (2) gave an employee a mixer worth ₹ 60,000 as a gift; (3) took free design advice for its business from its own branch in Dubai; (4) gave free samples of sarees to unrelated shoppers, with credit taken on the inputs.',
+      facts: 'Sona Fabrics of Ahmedabad is registered in Gujarat. In April it: (1) appointed Harish in Indore as agent and sent sarees to Harish, which Harish sells to buyers on invoices in Harish’s own name; (2) gave an employee a mixer worth ₹ 60,000 as a gift; (3) took free design advice for its business from its own branch in Dubai; (4) gave free samples of sarees to unrelated shoppers, having taken no credit on the cloth used in them.',
       parts: [
         {
           ask: 'Is the sending of sarees to Harish a supply?',
@@ -303,7 +304,7 @@ export const { pack, templates } = defineGuide('G02', {
           right: 'Only the design advice from the Dubai branch',
           wrong: [
             ['Only the free samples given to shoppers', 'Samples taken as supply', 'Shoppers are not related, and samples given free are not supply.'],
-            ['Both the advice and the free samples', 'Credit on inputs taken as making samples a supply', 'The samples do not fit Schedule I on these facts.'],
+            ['Both the advice and the free samples', 'Every free item taken as a supply', 'The samples do not fit Schedule I on these facts.'],
             ['Neither of the two, as both are free', 'Import from own branch overlooked', 'Import from own establishment abroad in business is a supply.'],
           ],
           why: 'Paragraph 4 covers the free import from the branch; free samples to outsiders are not supply.',
@@ -311,13 +312,13 @@ export const { pack, templates } = defineGuide('G02', {
         },
       ],
       hint: 'Test each item against the four paragraphs of Schedule I.',
-      work: [['(1)', 'Principal to agent: supply'], ['(2)', 'Above ₹ 50,000: supply'], ['(3)', 'Own establishment abroad: supply'], ['(4)', 'No Schedule I entry: not supply']],
+      work: [['(1)', 'Principal to agent: supply'], ['(2)', 'Above ₹ 50,000: supply'], ['(3)', 'Own establishment abroad: supply'], ['(4)', 'Outsiders, no credit taken: not supply']],
       why: 'Each free transaction must fit a Schedule I entry to be a supply.',
       note: 'Sarees and mixer are goods on which the usual rules apply.',
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'A home store sells: (A) a water purifier (₹ 32,500, 18%) with its fitting kit (₹ 4,000, 40% if sold alone), supplied as one set as is usual in the trade; (B) a basket of perfume (18%), a fizzy drink (40%) and a diary (5%) at one price of ₹ 1,600; (C) a painting bill that shows paint ₹ 7,000 (18%) and labour ₹ 4,000 (5%) separately. All rates are assumed.',
+      facts: 'A home store sells: (A) a water purifier (₹ 32,500, 18%) with its fitting kit (₹ 4,000, 40% if sold alone), supplied as one set as is usual in the trade; (B) a basket of perfume (18%), a fizzy drink (40%) and a diary (5%) at one price of ₹ 1,600; (C) a repair bill for a customer’s washing machine that shows spare parts ₹ 7,000 (18%) and labour ₹ 4,000 (5%) separately. All rates are assumed.',
       parts: [
         {
           ask: 'What GST is charged on (A)?',
@@ -344,7 +345,7 @@ export const { pack, templates } = defineGuide('G02', {
           right: '₹ 1,460',
           wrong: [
             ['₹ 1,980', 'Highest rate applied to the bill', 'With separate values, each item takes its own rate.'],
-            ['₹ 550', 'Lower rate applied to the bill', 'The paint carries 18%.'],
+            ['₹ 550', 'Lower rate applied to the bill', 'The parts carry 18%.'],
             ['₹ 1,260', 'Labour left out', 'Labour of ₹ 4,000 at 5% also bears tax.'],
           ],
           why: '18% of 7,000 = 1,260; 5% of 4,000 = 200.',
@@ -421,6 +422,19 @@ export const { pack, templates } = defineGuide('G02', {
       hint: 'It is a special notified case.',
       work: [['Notified', 'Grant of alcoholic liquor licence by a State is neither goods nor services']],
       why: 'This treatment applies only to the liquor licence, not to other licences or privileges.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'Leela runs a design studio in Jaipur. Leela’s sister, who lives in Canada on a separate income and does not depend on Leela, gives the studio business advice free of charge. Is this import of services a supply?',
+      right: 'No, as this sister is not a related person',
+      wrong: [
+        ['Yes, as a sister always counts as family', 'Dependence test forgotten', 'A sister is family under GST only if wholly or mainly dependent on the person.'],
+        ['Yes, as every import of services is a supply', 'Consideration ignored', 'A free import is supply only from a related person or own establishment abroad.'],
+        ['No, as a free service can never be a supply', 'Schedule I forgotten', 'Free services from a related person abroad for business are a supply.'],
+      ],
+      hint: 'When is a sister part of the family?',
+      work: [['Consideration', 'None, so Schedule I must apply'], ['Family', 'Sister not dependent: not family'], ['Result', 'Not a supply']],
+      why: 'Spouse and children are always family; parents, grandparents, brothers and sisters only when dependent.',
     }),
   ],
   glossary: [
