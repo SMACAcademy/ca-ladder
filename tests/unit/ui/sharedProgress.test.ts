@@ -62,14 +62,14 @@ describe('shared progress', () => {
     for (const p of seen) expect(p).toBe(seen[0]);
   });
 
-  it('derives every paper once for every useProgressByCourse caller', () => {
+  it('derives each used paper, and the unused ones together, once for every useProgressByCourse caller', () => {
     const seen: (Record<CourseId, Progress> | null)[] = [];
     const All = () => {
       seen.push(useProgressByCourse());
       return null;
     };
     render(ready([xp('A', 10), xp('Q', 5)]), [createElement(All, { key: 1 }), createElement(All, { key: 2 }), createElement(All, { key: 3 })]);
-    expect(derive.mock.calls.map((c) => c[2]?.courseId).sort()).toEqual(['A', 'E', 'L', 'Q']);
+    expect(derive.mock.calls.map((c) => c[2]?.courseId).sort()).toEqual(['A', 'L', 'Q']);
     for (const p of seen) expect(p).toBe(seen[0]);
   });
 

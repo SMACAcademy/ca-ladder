@@ -1,3 +1,4 @@
+import { HIGHER_UNITS } from './syllabusHigher';
 import type { CourseId } from './types';
 
 /** One topic of the full syllabus, whether or not its pack is written yet. */
@@ -370,8 +371,18 @@ const UNITS: SyllabusUnit[] = [
   { courseId: 'E', unitId: 'E-U10', unitTitle: 'Indian Economy', topics: [['E23', 'Indian economy', questions('3–6')]] },
 ];
 
-/** Every topic of the four papers, paper by paper, in syllabus order. */
-export const SYLLABUS: readonly SyllabusTopic[] = UNITS.flatMap(({ courseId, unitId, unitTitle, topics }) =>
+/** The Intermediate and Final units in the same form. */
+const HIGHER: SyllabusUnit[] = HIGHER_UNITS.flatMap(([courseId, units]) =>
+  units.map(([unitTitle, ...topics], i) => ({
+    courseId,
+    unitId: `${courseId}-U${i + 1}`,
+    unitTitle,
+    topics: topics.map(([id, title, range]): [string, string, string] => [id, title, marks(range)]),
+  })),
+);
+
+/** Every topic of every paper, paper by paper, in syllabus order. */
+export const SYLLABUS: readonly SyllabusTopic[] = [...UNITS, ...HIGHER].flatMap(({ courseId, unitId, unitTitle, topics }) =>
   topics.map(([id, title, weight]) => ({ id, courseId, unitId, unitTitle, title, weight })),
 );
 

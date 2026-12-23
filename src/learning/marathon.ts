@@ -3,7 +3,7 @@ import { makeRng } from '@/generators/rng';
 import type { StoredEvent } from '@/storage/types';
 import { conceptKey } from './conceptKey';
 import { CONFIG } from './config';
-import { drawGenerated } from './ladder';
+import { drawGenerated, spentTemplates } from './ladder';
 import type { LoadedTopic } from './load';
 import { weightedIndex } from './practice';
 import { practiceLevelId } from './practiceId';
@@ -140,13 +140,14 @@ export function nextMarathonBatch(
   };
   const rng = makeRng(`${seed}:${answered.length}`);
   const used = new Set(answered.map((a) => a.questionId));
+  const spent = spentTemplates(used);
   let lastTemplateId = templateOfId(answered[answered.length - 1]?.questionId);
   const batch: Question[] = [];
 
   while (batch.length < CONFIG.marathon.batch) {
     const position = answered.length + batch.length;
     const authored = atDifficulty(handwritten.filter((q) => !used.has(q.id)), wanted.difficulty, !wanted.fixed);
-    const generated = atDifficulty(templates, wanted.difficulty, !wanted.fixed);
+    const generated = atDifficulty(templates.filter((t) => !(t.fixed && spent.has(t.id))), wanted.difficulty, !wanted.fixed);
     const authoredTurn = (position + 1) % CONFIG.marathon.handwrittenEvery === 0;
 
     let question: Question;
@@ -165,6 +166,7 @@ export function nextMarathonBatch(
     used.add(question.id);
     batch.push(question);
     lastTemplateId = question.templateId;
+    spent.add(question.templateId);
   }
   return batch;
 }

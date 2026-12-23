@@ -51,6 +51,12 @@ export function paletteItems(input: {
     page('settings', 'Settings', routes.settings, 'theme backup exam'),
     page('learners', 'Learners', routes.learners, 'switch learner'),
   ];
+  items.push(
+    page('path', 'CA path', routes.path, 'route registration training articleship spom exam dates'),
+    page('plan', 'Study plan', routes.plan, 'order schedule revision weeks'),
+    page('compare', 'One idea, three levels', routes.compare, 'compare cross reference as ind as difference cheat sheet'),
+    page('links', 'Official links', routes.links, 'icai portal results past papers rtp mtp bare act'),
+  );
   for (const way of PRACTICE) {
     const href = practice[way.id]?.href;
     if (href) items.push({ id: `practice:${way.id}`, label: way.label, group: 'Practice', href, keywords: way.keywords });

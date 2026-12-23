@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRENT_EXAM } from '@/content/exams';
+import { EXAMS } from '@/content/exams';
 import type { Learner } from '@/storage';
 import { deriveProgress } from '@/learning/progress';
 import { courseById, type OutlineCourse } from '@/ui/outline';
@@ -9,7 +9,7 @@ import { paletteItems, searchPalette, type PaletteItem } from '@/ui/shell/palett
 
 const NOW = Date.UTC(2026, 9, 21, 6, 0, 0);
 const learner: Learner = { id: 'L1', nickname: 'Asha', courseId: 'A', createdAt: 0, dailyGoalXp: 50, avatar: 0 };
-const courses = CURRENT_EXAM.papers.flatMap((id) => courseById(id) ?? []) as OutlineCourse[];
+const courses = EXAMS[0].papers.flatMap((id) => courseById(id) ?? []) as OutlineCourse[];
 const practice = practiceLinks({ learner, progress: deriveProgress([], NOW, { courseId: 'A', tz: 'Asia/Kolkata' }), focusTopic: null, daily: null, now: NOW });
 const items = paletteItems({ courses, practice });
 
@@ -17,7 +17,7 @@ const labels = (list: PaletteItem[]) => list.map((i) => i.label);
 
 describe('paletteItems', () => {
   it('lists the pages, the ways of practising, every paper and every topic with a pack', () => {
-    expect(labels(items.filter((i) => i.group === 'Pages'))).toEqual(['Home', 'Practice', 'Cards', 'Mistakes', 'Progress', 'Settings', 'Learners']);
+    expect(labels(items.filter((i) => i.group === 'Pages'))).toEqual(['Home', 'Practice', 'Cards', 'Mistakes', 'Progress', 'Settings', 'Learners', 'CA path', 'Study plan', 'One idea, three levels', 'Official links']);
     expect(labels(items.filter((i) => i.group === 'Practice'))).toEqual([
       'Topic practice',
       'Fresh questions',

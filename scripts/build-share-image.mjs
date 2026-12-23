@@ -16,10 +16,10 @@ const INTER = await font('Inter-Variable.woff2');
 const OUTFIT = await font('Outfit-Variable.woff2');
 
 const PAPERS = [
-  ['Accounting', '#f59e0b'],
-  ['Business Laws', '#34d399'],
-  ['Quantitative Aptitude', '#38bdf8'],
-  ['Business Economics', '#f472b6'],
+  ['Foundation', '#f59e0b'],
+  ['Intermediate', '#34d399'],
+  ['Training', '#38bdf8'],
+  ['Final', '#f472b6'],
 ];
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -48,8 +48,8 @@ h1 span { background: linear-gradient(90deg, #a5b4fc, #f0abfc); -webkit-backgrou
 </svg>
 <div class="wrap">
   <div class="brand"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>CA Ladder</div>
-  <h1>Climb CA Foundation, <span>one rung at a time</span></h1>
-  <p class="lede">Free practice for all four papers · works offline · no sign-in</p>
+  <h1>Climb the CA course, <span>one rung at a time</span></h1>
+  <p class="lede">Every paper, Foundation to Final · works offline · no sign-in</p>
   <div class="papers">${PAPERS.map(([name, c]) => `<span class="paper" style="--c:${c}">${name}</span>`).join('')}</div>
 </div>
 <p class="url">smacacademy.github.io/ca-ladder</p>

@@ -1,15 +1,18 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
+import { EXAMS, type ExamId } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import type { Learner } from '@/storage';
 import { Button } from '@/ui/components/Button';
-import { ChoiceGroup } from '@/ui/components/ChoiceGroup';
+import { ChoiceGroup, type Choice } from '@/ui/components/ChoiceGroup';
 import { useToast } from '@/ui/components/Toast';
-import { getOutline } from '@/ui/outline';
+import { courseTitle } from '@/ui/outline';
 import { createAndActivateLearner } from '@/ui/store/actions';
 import { useRefresh, useStore } from '@/ui/store/StoreProvider';
-import { checkNickname, GOAL_OPTIONS, goalXp, NICKNAME_MAX, readyCourseTitles, type GoalValue } from './learnerFields';
+import { checkNickname, GOAL_OPTIONS, goalXp, NICKNAME_MAX, type GoalValue } from './learnerFields';
+
+const LEVELS: readonly Choice<ExamId>[] = EXAMS.map((e) => ({ value: e.id, label: e.title.replace('CA ', '') }));
 
 export function CreateLearnerForm({ onCreated }: { onCreated: (learner: Learner) => void }) {
   const store = useStore();
@@ -17,10 +20,18 @@ export function CreateLearnerForm({ onCreated }: { onCreated: (learner: Learner)
   const toast = useToast();
   const id = useId();
   const [nickname, setNickname] = useState('');
+  const [examId, setExamId] = useState<ExamId>('foundation');
   const [courseId, setCourseId] = useState<CourseId>('A');
   const [goal, setGoal] = useState<GoalValue>('20');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const papers = EXAMS.find((e) => e.id === examId)?.papers ?? [];
+
+  /** A new level starts on its first paper. */
+  function pickExam(next: ExamId) {
+    setExamId(next);
+    setCourseId(EXAMS.find((e) => e.id === next)?.papers[0] ?? 'A');
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -74,6 +85,8 @@ export function CreateLearnerForm({ onCreated }: { onCreated: (learner: Learner)
         ) : null}
       </div>
 
+      <ChoiceGroup legend="Level" options={LEVELS} value={examId} onChange={pickExam} columns={3} />
+
       <div className="flex flex-col gap-1">
         <label htmlFor={`${id}-course`} className="font-semibold">
           Paper
@@ -85,14 +98,14 @@ export function CreateLearnerForm({ onCreated }: { onCreated: (learner: Learner)
           aria-describedby={`${id}-course-hint`}
           className="min-h-11 rounded-xl border border-control bg-surface px-3 py-2 text-base"
         >
-          {getOutline().courses.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.title}
+          {papers.map((c) => (
+            <option key={c} value={c}>
+              {courseTitle(c)}
             </option>
           ))}
         </select>
         <p id={`${id}-course-hint`} className="text-sm text-muted">
-          Ready now: {readyCourseTitles().join(' and ')}. More topics are on the way. You can switch paper any time.
+          The paper to start with. You can switch paper or level any time.
         </p>
       </div>
 

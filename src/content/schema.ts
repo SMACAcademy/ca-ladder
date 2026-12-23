@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PACK_RULES, levelId } from './pack';
+import { COURSE_IDS } from './types';
 import type { Question, TopicPack } from './types';
 
 const str = z.string();
@@ -196,8 +197,8 @@ const levelSchema = z.strictObject({
 
 const rawPackSchema = z.strictObject({
   topic: z.strictObject({
-    id: z.string().regex(/^[ALQE]\d{2}$/, 'must look like A09'),
-    courseId: z.enum(['A', 'L', 'Q', 'E']),
+    id: z.string().regex(/^[A-Z]\d{2}$/, 'must look like A09'),
+    courseId: z.enum(COURSE_IDS),
     unitId: text,
     unitTitle: text,
     title: text,

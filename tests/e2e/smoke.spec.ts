@@ -55,7 +55,7 @@ test('the exam sitting is kept after reload and can be cleared', async ({ page }
   await expect.poll(() => storedSitting(page)).toBeNull();
   await page.reload();
   await expect(sitting.getByRole('radio', { name: 'Not set' })).toBeChecked();
-  await expect(sitting.getByRole('radio', { name: 'May 2027 (dates to be announced)' })).not.toBeChecked();
+  await expect(sitting.getByRole('radio', { name: /^May 2027 \(/ })).not.toBeChecked();
 });
 
 test('the sound switch is off, cannot be changed and says it is coming soon', async ({ page }) => {

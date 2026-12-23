@@ -1,7 +1,7 @@
 import { samePath } from '@/ui/routes';
 
 /** The parts of the app the main navigation marks as current. */
-export type Section = 'home' | 'learn' | 'practice' | 'cards' | 'progress' | 'settings';
+export type Section = 'home' | 'learn' | 'practice' | 'cards' | 'progress' | 'settings' | 'path';
 
 /** The section a page belongs to, shared by the bottom navigation and the sidebar; null for pages in none. */
 export function sectionOf(pathname: string): Section | null {
@@ -9,6 +9,7 @@ export function sectionOf(pathname: string): Section | null {
   if (/^\/(course|topic|play)(\/|$)/.test(pathname)) return 'learn';
   if (/^\/(practice|mistakes|mock)(\/|$)/.test(pathname)) return 'practice';
   if (/^\/cards(\/|$)/.test(pathname)) return 'cards';
+  if (/^\/path(\/|$)/.test(pathname)) return 'path';
   if (/^\/progress(\/|$)/.test(pathname)) return 'progress';
   if (/^\/(settings|learners)(\/|$)/.test(pathname)) return 'settings';
   return null;

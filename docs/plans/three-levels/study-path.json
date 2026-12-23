@@ -1,0 +1,904 @@
+{
+  "paperOrder": [
+    { "exam": "intermediate", "group": 1, "order": ["B", "T", "G", "C"], "why": "Start with Advanced Accounting. It is the longest paper and needs daily practice. Income-tax comes next, then GST, because they are the two halves of one paper. Read company law a little every day from the start and finish it last, so the memory work is fresh." },
+    { "exam": "intermediate", "group": 2, "order": ["K", "F", "U", "S"], "why": "Costing comes first because it takes the most practice. Financial Management follows while the calculator habit is strong. Auditing is easier once you know the accounting standards. Strategic Management is short, so finish with it, just before Financial Management revision." },
+    { "exam": "final", "group": 1, "order": ["R", "M", "V"], "why": "Financial Reporting is the largest paper and the audit paper keeps leaning on it. Alternate it with Advanced Financial Management to rest the memory. Study audit last, but begin its ethics chapters early and repeat them." },
+    { "exam": "final", "group": 2, "order": ["D", "X", "I"], "why": "Direct tax is the longest and changes every year, so begin there. Indirect tax follows. The integrated paper draws on the other Final papers, so practise full cases at the end. Solve one short case a week from the first month." }
+  ],
+  "papers": {
+    "A": {
+      "startWith": ["A01", "A03", "A04", "A05", "A02", "A06", "A07", "A08", "A09", "A10", "A11", "A12", "A13", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22", "A21", "A23", "A24"],
+      "why": "Learn to record first, then to correct, then to prepare full accounts. Partnership and company accounts come last because they use everything before them.",
+      "hours": "160-200",
+      "howItIsExamined": "A written paper with short theory, true or false statements with reasons, and practical problems. Working notes carry marks.",
+      "habit": "Solve one full problem on paper every day, with the format and the working notes complete.",
+      "trap": "Reading a solution and believing it is learnt. The format then breaks down in the exam hall."
+    },
+    "L": {
+      "startWith": ["L02", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "L20", "L01"],
+      "why": "The law of contract supports sale of goods and partnership, so it comes first. The regulatory framework is light and can be read near the end.",
+      "hours": "110-140",
+      "howItIsExamined": "A written paper of short cases and direct questions. The answer needs the rule, its application to the facts and a conclusion.",
+      "habit": "Write every case answer in the same three parts: the law, the facts, the decision.",
+      "trap": "Giving only the decision, with no rule behind it."
+    },
+    "Q": {
+      "startWith": ["Q01", "Q02", "Q03", "Q05", "Q10", "Q06", "Q07", "Q19", "Q20", "Q21", "Q08", "Q09", "Q22", "Q23", "Q24", "Q25", "Q26", "Q15", "Q16", "Q17", "Q18", "Q04", "Q11", "Q12", "Q13", "Q14"],
+      "why": "Ratios and equations support finance and statistics, which carry many questions. Reasoning gives quick marks, and calculus can wait until the end.",
+      "hours": "120-160",
+      "howItIsExamined": "An objective paper with negative marking for wrong answers. Speed and choice of question matter as much as method.",
+      "habit": "Do a timed set every day and keep a list of the questions that took too long.",
+      "trap": "Fighting one hard question and leaving five easy ones unread."
+    },
+    "E": {
+      "startWith": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E13", "E14", "E12", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "E22", "E23"],
+      "why": "Finish the single buyer, firm and market first. Then study the whole economy, with business cycles after national income because the terms are the same.",
+      "hours": "80-110",
+      "howItIsExamined": "An objective paper with negative marking for wrong answers. Many questions test an exact definition or the direction of a change.",
+      "habit": "Draw each graph from memory and say what moves, which way and why.",
+      "trap": "Mixing up a movement along a curve with a shift of the curve."
+    },
+    "B": {
+      "startWith": ["B01", "B02", "B07", "B08", "B10", "B12", "B13", "B11", "B09", "B21", "B20", "B19", "B15", "B16", "B14", "B17", "B18", "B24", "B03", "B05", "B06", "B04", "B25", "B27", "B26", "B22", "B23", "B28"],
+      "why": "Take the asset, income and liability standards first, because company accounts apply them. Amalgamation comes just before consolidation, so that the cost of control idea carries over.",
+      "hours": "200-250",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Standards appear as short problems, and company accounts and consolidation as long ones.",
+      "habit": "For every standard, write the rule in one line and solve two problems before moving on.",
+      "trap": "Practising only the long problems and leaving the standards for the last week."
+    },
+    "C": {
+      "startWith": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C16", "C14", "C15"],
+      "why": "Follow the life of a company from birth to its accounts and audit. The other laws are separate, so they come after it.",
+      "hours": "130-160",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Most questions give facts and ask whether an act is valid.",
+      "habit": "Keep one sheet per chapter with limits, days, majorities and exceptions, and recite it weekly.",
+      "trap": "Knowing the main rule but missing the exception for a private, small or government company."
+    },
+    "T": {
+      "startWith": ["T01", "T02", "T04", "T03", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14"],
+      "why": "House property is short and gives an easy first head of income. The full computation comes last because it joins every earlier topic.",
+      "hours": "110-140",
+      "howItIsExamined": "Half of a combined paper with GST. Expect case-based objective questions, short computations by head and a full total income problem.",
+      "habit": "State the tax year, the residential status and the tax regime before writing any figure.",
+      "trap": "Allowing a deduction or set-off that the chosen tax regime does not permit."
+    },
+    "G": {
+      "startWith": ["G01", "G02", "G03", "G05", "G04", "G06", "G07", "G08", "G09", "G10", "G11", "G12", "G13"],
+      "why": "Ask first whether there is a taxable supply, then where, when and on what value. Credit follows, and the procedures make sense only after that.",
+      "hours": "70-90",
+      "howItIsExamined": "Half of a combined paper with income-tax. Expect a value and credit computation, plus short cases on supply, registration and invoices.",
+      "habit": "Give a one-line reason beside every item in a computation, including items taken as nil.",
+      "trap": "Omitting an item silently instead of showing it as nil with the reason."
+    },
+    "K": {
+      "startWith": ["K01", "K02", "K03", "K04", "K06", "K05", "K08", "K09", "K10", "K11", "K07", "K13", "K14", "K12"],
+      "why": "Learn the elements of cost and the cost sheet before the methods. Budgets come before standard costing because variances compare actual cost with a flexed plan.",
+      "hours": "150-190",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Nearly every chapter gives a practical problem, with some short theory.",
+      "habit": "Write units beside every figure, such as per unit, per hour or per batch.",
+      "trap": "Mixing total and per-unit figures, or treating a fixed cost as if it changed with output."
+    },
+    "U": {
+      "startWith": ["U01", "U13", "U02", "U03", "U04", "U05", "U07", "U06", "U08", "U09", "U10", "U11", "U12"],
+      "why": "The order follows a real audit: accept, plan, assess risk, collect evidence, conclude and report. Special entities come last because they add to the normal audit.",
+      "hours": "120-150",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Written questions give a situation and ask what the auditor should do.",
+      "habit": "Name the standard on auditing, state its requirement, then apply it to the facts.",
+      "trap": "Writing general common sense without the words of the standard."
+    },
+    "F": {
+      "startWith": ["F01", "F02", "F03", "F04", "F06", "F05", "F07", "F08", "F09", "F11", "F10"],
+      "why": "Cost of capital must come before investment decisions. Leverages come before capital structure because both use earnings before interest and tax.",
+      "hours": "90-120",
+      "howItIsExamined": "Half of a combined paper with Strategic Management. Mostly numerical questions, with short theory on methods and their limits.",
+      "habit": "Write the formula, then the figures, then one sentence that states the decision.",
+      "trap": "Stopping at the number and never advising."
+    },
+    "S": {
+      "startWith": ["S01", "S02", "S03", "S04", "S05", "S06"],
+      "why": "The chapters already follow the way strategy is made: aim, analyse, choose, act and review. Study them in that order.",
+      "hours": "50-70",
+      "howItIsExamined": "Half of a combined paper with Financial Management. Short business cases ask you to identify a concept and explain it.",
+      "habit": "Name the framework first, then use at least two facts from the case.",
+      "trap": "Describing a framework in full without linking it to the business in the question."
+    },
+    "R": {
+      "startWith": ["R01", "R02", "R03", "R06", "R08", "R09", "R10", "R11", "R13", "R12", "R14", "R15", "R16", "R18", "R07", "R17", "R20", "R19", "R24", "R23", "R26", "R27", "R28", "R25", "R29", "R30", "R31", "R05", "R04", "R22", "R21", "R32", "R33", "R34", "R35"],
+      "why": "Learn presentation, other comprehensive income and fair value first, because many later standards use them. Financial instruments and deferred tax come before business combinations, which need both.",
+      "hours": "240-300",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Questions often mix two or three standards in one set of facts.",
+      "habit": "For every standard, write recognition, measurement, disclosure and the difference from the earlier accounting standard on one page.",
+      "trap": "Answering from the Intermediate standard when the Ind AS rule has changed."
+    },
+    "M": {
+      "startWith": ["M05", "M04", "M03", "M06", "M08", "M09", "M10", "M12", "M11", "M13", "M14", "M07", "M15", "M02", "M01"],
+      "why": "Valuation is the base for portfolios, business valuation and mergers. Derivatives come before currency and interest rate risk, which use the same tools.",
+      "hours": "180-230",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Mostly numerical, with theory on risk, securitisation, start-ups and strategy.",
+      "habit": "Draw the cash flows or the position before using a formula.",
+      "trap": "Buying at the bid rate or selling at the ask rate, or hedging in the wrong direction."
+    },
+    "V": {
+      "startWith": ["V21", "V22", "V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V14", "V13", "V11", "V10", "V12", "V09", "V15", "V16", "V17", "V18", "V19", "V20"],
+      "why": "Ethics carries steady marks and needs many readings, so start it early. Then follow the audit from quality to reporting before the special areas.",
+      "hours": "160-200",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Almost every written question is a case that needs a standard, clause or section.",
+      "habit": "Write the provision, the analysis of the facts and a firm conclusion, in three short paragraphs.",
+      "trap": "Reaching the right conclusion without naming the clause or standard."
+    },
+    "D": {
+      "startWith": ["D01", "D03", "D04", "D05", "D02", "D06", "D07", "D08", "D09", "D10", "D13", "D20", "D21", "D24", "D22", "D23", "D25", "D12", "D11", "D14", "D15", "D16", "D17", "D18", "D19"],
+      "why": "Compute income first, then apply it to companies and other entities. International tax and procedure are separate blocks and are easier once the charge to tax is clear.",
+      "hours": "220-280",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Expect long computations, decided cases, and problems on non-residents and procedure.",
+      "habit": "Add a one-line reason, with its section where you know it, to every adjustment.",
+      "trap": "Mixing old section numbers with the new Act, or using a rate from the wrong tax year."
+    },
+    "X": {
+      "startWith": ["X01", "X02", "X04", "X03", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12", "X13", "X14", "X15", "X16", "X17", "X18", "X19", "X20", "X21", "X23", "X22", "X24", "X25", "X26", "X27"],
+      "why": "GST follows the path from supply to credit, return, refund and dispute. Customs is a second, shorter path: levy, classification, duty, value and clearance.",
+      "hours": "160-210",
+      "howItIsExamined": "Case-based objective questions for 30 marks and written answers for 70. Expect GST computations, cross-border cases and customs valuation and duty problems.",
+      "habit": "Test each transaction in one fixed order: supply, exemption, place, time, value, credit.",
+      "trap": "Rushing to the rate before checking who must pay and whether the supply is taxable."
+    },
+    "I": {
+      "startWith": ["I01", "I02", "I03", "I05", "I04", "I06", "I07", "I08"],
+      "why": "Learn how to read a case before solving one. Then practise pairs of subjects, and finish with full timed cases.",
+      "hours": "60-90, after the other Final papers",
+      "howItIsExamined": "A four-hour open-book paper with five case studies, of which you attempt four. Each mixes subjects and has 10 marks of objective and 15 marks of written questions.",
+      "habit": "Read the questions first, then mark each fact with the subject it belongs to.",
+      "trap": "Trusting the open book and searching for answers that should already be known."
+    }
+  },
+  "prerequisites": {
+    "B01": ["A01", "A02"],
+    "B02": ["A01", "A02", "B01"],
+    "B03": ["A05", "A11", "B24"],
+    "B04": ["B02", "B24"],
+    "B05": ["A20", "A22", "B24"],
+    "B06": ["B02", "B24"],
+    "B07": ["A08", "A12"],
+    "B08": ["A02", "A09"],
+    "B09": ["A20", "A21"],
+    "B10": ["A02", "B08"],
+    "B11": ["Q06", "A09", "B08"],
+    "B12": ["A09", "B08"],
+    "B13": ["Q06", "B08", "B12"],
+    "B14": ["Q06"],
+    "B15": ["A02", "Q06"],
+    "B16": ["A02", "A06", "B02"],
+    "B17": ["E21", "A11"],
+    "B18": ["A09", "B08"],
+    "B19": ["A01", "B20"],
+    "B20": ["A01", "L13"],
+    "B21": ["A02", "B08"],
+    "B22": ["A20", "B09", "B26"],
+    "B23": ["B09", "B22"],
+    "B24": ["A11", "A12", "A20", "A21"],
+    "B25": ["A20", "A23", "B24"],
+    "B26": ["A16", "A19", "A20", "B24"],
+    "B27": ["A19", "A20", "A21", "B24"],
+    "B28": ["A11", "A14", "B17"],
+    "C01": ["L19", "L01"],
+    "C02": ["L10", "L19", "C01"],
+    "C03": ["L04", "L19", "C02"],
+    "C04": ["A20", "A21", "L19", "C03"],
+    "C05": ["C01", "C04"],
+    "C06": ["L09", "C04"],
+    "C07": ["C02", "C04"],
+    "C08": ["C01", "C07"],
+    "C09": ["A20", "C08"],
+    "C10": ["C01", "C08", "C09"],
+    "C11": ["C08", "C10"],
+    "C12": ["C01", "C02"],
+    "C13": ["L15", "L16", "L18"],
+    "C14": ["L01"],
+    "C15": ["L01", "C14"],
+    "C16": ["E21", "E22"],
+    "T02": ["T01"],
+    "T03": ["T01", "T02"],
+    "T04": ["T01"],
+    "T05": ["A02", "A11", "T01"],
+    "T06": ["A09", "T05"],
+    "T07": ["T01", "T06"],
+    "T08": ["T01"],
+    "T09": ["T03", "T04", "T07", "T08"],
+    "T10": ["T04", "T06", "T07", "T08"],
+    "T11": ["T01", "T10"],
+    "T12": ["T01", "T03", "T08"],
+    "T13": ["T11", "T12"],
+    "T14": ["T09", "T10", "T11", "T13"],
+    "G01": ["A03", "E16"],
+    "G02": ["L02", "L11", "G01"],
+    "G03": ["G01", "G02"],
+    "G04": ["G02", "G03"],
+    "G05": ["G02", "G03"],
+    "G06": ["G02", "G03"],
+    "G07": ["G02", "G03"],
+    "G08": ["A03", "G03", "G05", "G07"],
+    "G09": ["G02", "G03", "G05"],
+    "G10": ["G06", "G07", "G09"],
+    "G11": ["G09", "G10"],
+    "G12": ["G07", "G08"],
+    "G13": ["G08", "G10", "G12"],
+    "K01": ["E07"],
+    "K02": ["A08", "K01"],
+    "K03": ["K01"],
+    "K04": ["E07", "K03"],
+    "K05": ["K04"],
+    "K06": ["A12", "K02", "K03", "K04"],
+    "K07": ["A04", "A11", "K04", "K06"],
+    "K08": ["K04", "K06"],
+    "K09": ["K04", "K06"],
+    "K10": ["K09"],
+    "K11": ["K04", "K06"],
+    "K12": ["K02", "K03", "K04", "K14"],
+    "K13": ["E07", "Q03", "K04"],
+    "K14": ["K04", "K13"],
+    "U01": ["A01"],
+    "U02": ["U01", "U13"],
+    "U03": ["U01", "U02"],
+    "U04": ["Q19", "U03"],
+    "U05": ["B04", "F03", "U04"],
+    "U06": ["B07", "B08", "U04", "U05"],
+    "U07": ["U02", "U04"],
+    "U08": ["B16", "U04", "U05"],
+    "U09": ["U04", "U08"],
+    "U10": ["C11", "U09"],
+    "U11": ["A13", "L18", "U03", "U04"],
+    "U12": ["U03", "U04", "U06"],
+    "U13": ["U01"],
+    "F01": ["A01"],
+    "F02": ["A20", "A21", "F01"],
+    "F03": ["Q01", "A11"],
+    "F04": ["Q06", "Q07", "F02"],
+    "F05": ["F04", "F06"],
+    "F06": ["E07", "F03"],
+    "F07": ["Q06", "A09", "F04"],
+    "F08": ["Q06", "F04"],
+    "F09": ["F02", "F03"],
+    "F10": ["A05", "F09"],
+    "F11": ["Q06", "F09"],
+    "S01": ["E01"],
+    "S02": ["E08", "E11", "S01"],
+    "S03": ["S01", "S02"],
+    "S04": ["S02", "S03"],
+    "S05": ["S04"],
+    "S06": ["S04", "S05"],
+    "R01": ["B01"],
+    "R02": ["A01", "B01", "R01"],
+    "R03": ["B02", "B24", "R02"],
+    "R04": ["B06", "R03"],
+    "R05": ["B03", "R03"],
+    "R06": ["A06", "B16", "R03"],
+    "R07": ["B16", "R03", "R18"],
+    "R08": ["Q06", "R02"],
+    "R09": ["B07", "R08"],
+    "R10": ["B08", "R03", "R08"],
+    "R11": ["B10", "R10"],
+    "R12": ["B13", "R08", "R10", "R13"],
+    "R13": ["B12", "R10"],
+    "R14": ["B09", "R08", "R10"],
+    "R15": ["B06", "R08", "R10", "R12"],
+    "R16": ["Q06", "B11", "R10"],
+    "R17": ["B14", "R03"],
+    "R18": ["Q06", "B15", "R10"],
+    "R19": ["B18", "R03", "R10", "R18"],
+    "R20": ["B17", "B28", "R03"],
+    "R21": ["B04", "R03"],
+    "R22": ["B05", "R03", "R27"],
+    "R23": ["B19", "B20", "R02"],
+    "R24": ["B21", "R08", "R10"],
+    "R25": ["R03", "R08", "R27"],
+    "R26": ["Q06", "B09", "R08"],
+    "R27": ["A21", "A23", "R26"],
+    "R28": ["B17", "R20", "R26", "R27"],
+    "R29": ["B26", "R08", "R19", "R27"],
+    "R30": ["B22", "R12", "R29"],
+    "R31": ["B23", "R26", "R30"],
+    "R32": ["R06", "R10", "R26", "R29"],
+    "R33": ["F03", "B24", "R03", "R05"],
+    "R34": ["U13", "R03", "R06"],
+    "R35": ["R01"],
+    "M01": ["F01", "S01", "S04"],
+    "M02": ["Q21", "Q23", "M06"],
+    "M03": ["Q21", "Q22", "F07"],
+    "M04": ["E12", "F03", "Q24"],
+    "M05": ["Q07", "F04", "F08"],
+    "M06": ["Q21", "Q24", "F04", "M05"],
+    "M07": ["F02", "M05"],
+    "M08": ["M05", "M06"],
+    "M09": ["Q02", "Q22", "Q23", "M05"],
+    "M10": ["E21", "C16", "M09"],
+    "M11": ["F07", "M03", "M10"],
+    "M12": ["M05", "M09"],
+    "M13": ["F04", "M05", "M06"],
+    "M14": ["B26", "M05", "M13"],
+    "M15": ["F02", "M13"],
+    "V01": ["U02", "U07", "V21"],
+    "V02": ["U01", "U03", "V01"],
+    "V03": ["U02", "V02"],
+    "V04": ["U03", "V03"],
+    "V05": ["U04", "U05", "V04"],
+    "V06": ["B16", "U08", "V05"],
+    "V07": ["U09", "V06"],
+    "V08": ["C10", "C11", "U10", "V07"],
+    "V09": ["U09", "V07"],
+    "V10": ["U13", "V03"],
+    "V11": ["U05", "V05", "V07"],
+    "V12": ["V07", "V11"],
+    "V13": ["U03", "V04", "V05"],
+    "V14": ["B22", "U05", "V04", "V07"],
+    "V15": ["U12", "V04", "V05"],
+    "V16": ["R26", "V05", "V08"],
+    "V17": ["U11", "V03", "V05"],
+    "V18": ["U03", "V04", "V05"],
+    "V19": ["U04", "V02", "V05"],
+    "V20": ["C10", "V12"],
+    "V21": ["U13"],
+    "V22": ["U13", "V21"],
+    "D01": ["T01", "T02"],
+    "D02": ["T01", "D01"],
+    "D03": ["T05", "T06", "D01"],
+    "D04": ["T07", "D01"],
+    "D05": ["T08", "D01"],
+    "D06": ["T09", "T10", "D03", "D04"],
+    "D07": ["T11", "D06"],
+    "D08": ["T14", "D03", "D07"],
+    "D09": ["A15", "C13", "D03", "D07"],
+    "D10": ["A13", "D01", "D02"],
+    "D11": ["T14", "D03", "D08"],
+    "D12": ["D04", "D05", "D13", "D23"],
+    "D13": ["T12", "T13", "D01"],
+    "D14": ["T13"],
+    "D15": ["T13", "D14"],
+    "D16": ["D14", "D15"],
+    "D17": ["D13", "D15"],
+    "D18": ["D11", "D15"],
+    "D19": ["T06", "D03", "V21"],
+    "D20": ["T02", "C16", "D04", "D13"],
+    "D21": ["T14", "D20"],
+    "D22": ["B04", "D20"],
+    "D23": ["D20", "D22", "D24"],
+    "D24": ["C15", "D20", "D21"],
+    "D25": ["D22", "D23"],
+    "X01": ["G02"],
+    "X02": ["G03", "X01"],
+    "X03": ["G04", "X01", "X02"],
+    "X04": ["G05", "X01", "X02"],
+    "X05": ["G06", "X01", "X02"],
+    "X06": ["G07", "X01", "X02"],
+    "X07": ["G08", "X02", "X04", "X06"],
+    "X08": ["G09", "X01", "X02"],
+    "X09": ["G10", "G11", "X05", "X06"],
+    "X10": ["G12", "X07"],
+    "X11": ["G12", "X02", "X08"],
+    "X12": ["G13", "X07", "X10"],
+    "X13": ["X03", "X04", "X07"],
+    "X14": ["X07", "X12", "X13"],
+    "X15": ["X01", "X07"],
+    "X16": ["G13", "X12"],
+    "X17": ["X07", "X10", "X16"],
+    "X18": ["X16", "X17"],
+    "X19": ["X16", "X17"],
+    "X20": ["X08", "X12"],
+    "X21": ["E19", "G01", "X13"],
+    "X22": ["X21", "X23"],
+    "X23": ["C15", "X21"],
+    "X24": ["G07", "X21", "X22"],
+    "X25": ["X21", "X24"],
+    "X26": ["X21", "X25"],
+    "X27": ["E19", "X13", "X21"],
+    "I01": ["R03", "V07", "D08", "X02"],
+    "I02": ["I01"],
+    "I03": ["R19", "D08", "I02"],
+    "I04": ["R29", "M13", "M14", "I02"],
+    "I05": ["V07", "V21", "V22", "I02"],
+    "I06": ["K13", "S04", "M02", "I02"],
+    "I07": ["D20", "X13", "X24", "I02"],
+    "I08": ["I03", "I04", "I05", "I07"]
+  },
+  "threads": [
+    {
+      "id": "inventories",
+      "title": "Inventories: from closing stock to a full measurement rule",
+      "idea": "Inventory is carried at cost or net realisable value, whichever is lower. Each level asks more about what cost means.",
+      "steps": [
+        { "topic": "A08", "what": "Value closing stock with FIFO or weighted average and take the lower of cost and net realisable value." },
+        { "topic": "B07", "what": "Build cost under AS 2. Fixed production overhead is absorbed on normal capacity, and abnormal waste and selling costs stay out." },
+        { "topic": "R09", "what": "Apply Ind AS 2 to deferred payment terms, reversals of write-downs and the difference between net realisable value and fair value." }
+      ],
+      "thinkDifferently": "The lower-of rule does not change. What changes is the detail around it. AS 2 does not deal with reversing a write-down. Ind AS 2 allows the reversal, but only up to the original write-down. If payment is deferred beyond normal credit terms, Ind AS 2 treats the extra price as interest, not as cost.",
+      "trap": "Spreading fixed overhead over a low actual output, which hides the cost of idle capacity in stock."
+    },
+    {
+      "id": "property-plant-equipment",
+      "title": "Fixed assets: from one depreciation rate to parts, revaluation and sale",
+      "idea": "The cost of a long-lived asset is spread over the years that use it. The higher the level, the more carefully cost, parts and later values are defined.",
+      "steps": [
+        { "topic": "A09", "what": "Charge depreciation by the straight line or written down value method on the whole asset." },
+        { "topic": "B08", "what": "Decide what enters cost, depreciate each significant part separately and choose the cost or revaluation model." },
+        { "topic": "R10", "what": "Apply Ind AS 16, with revaluation gains normally in other comprehensive income and dismantling cost at present value." },
+        { "topic": "R14", "what": "Treat property held for rent or capital growth separately, using the cost model with fair value disclosed." },
+        { "topic": "R15", "what": "Move an asset held for sale out of this standard and stop depreciating it." }
+      ],
+      "thinkDifferently": "At Foundation the question is how much depreciation to charge. From Intermediate, ask first what the asset is made of and why it is held. An asset retired and held for disposal stays in AS 10, at the lower of carrying amount and net realisable value. Under Ind AS it moves to Ind AS 105, at the lower of carrying amount and fair value less costs to sell.",
+      "trap": "Using one rate for the whole asset, or continuing depreciation after the asset is classified as held for sale."
+    },
+    {
+      "id": "leases",
+      "title": "Leases: when rent becomes an asset and a liability",
+      "idea": "A lease gives the right to use an asset in return for payments. The levels differ on when that right appears in the balance sheet.",
+      "steps": [
+        { "topic": "B11", "what": "Classify the lease as finance or operating by risks and rewards. A lessee keeps an operating lease out of its balance sheet." },
+        { "topic": "R16", "what": "Record a right-of-use asset and a lease liability for almost every lease of a lessee." }
+      ],
+      "thinkDifferently": "Under AS 19 a lessee charges operating lease rent to profit or loss, usually on a straight line basis. Under Ind AS 116 a lessee no longer classifies leases. It records an asset and a liability, then charges depreciation and interest. Only short-term leases and leases of low-value assets may be kept out. A lessor still classifies leases as finance or operating.",
+      "trap": "Starting a lessee answer with the finance or operating test. In Ind AS that test belongs to the lessor."
+    },
+    {
+      "id": "goodwill",
+      "title": "Goodwill: from a partner's share to an annual test",
+      "idea": "Goodwill is what a buyer pays above the value of the net assets received. The treatment after purchase changes sharply by level.",
+      "steps": [
+        { "topic": "A16", "what": "Value goodwill from past profits and adjust it between partners in their gaining and sacrificing ratios." },
+        { "topic": "B26", "what": "Find goodwill on an amalgamation in the nature of purchase and amortise it." },
+        { "topic": "R29", "what": "Compute goodwill from consideration, non-controlling interest and net assets, mostly at fair value." },
+        { "topic": "R12", "what": "Allocate goodwill to cash-generating units and test it every year." }
+      ],
+      "thinkDifferently": "AS 14 amortises goodwill on a purchase, normally over not more than five years. Ind AS 103 never amortises it. It is tested for impairment at least once a year. An impairment loss on goodwill is never reversed under Ind AS 36, while AS 28 allows a reversal in rare external cases.",
+      "trap": "Charging yearly amortisation on goodwill in an Ind AS question."
+    },
+    {
+      "id": "impairment",
+      "title": "Impairment: no asset above what it can recover",
+      "idea": "An asset must not be carried above its recoverable amount. That amount is the higher of value in use and what a sale would bring after costs.",
+      "steps": [
+        { "topic": "B13", "what": "Look for signs of impairment, find the recoverable amount and record the loss for an asset or a cash-generating unit." },
+        { "topic": "R12", "what": "Add compulsory yearly tests, allocate goodwill to units and use fair value less costs of disposal." }
+      ],
+      "thinkDifferently": "Under AS 28 the test normally starts with a sign that value has fallen. Under Ind AS 36, goodwill, intangible assets with an indefinite life and those not yet ready for use are tested every year, even with no sign. AS 26 also presumes a life of not more than ten years for an intangible asset, while Ind AS 38 lets the life be indefinite, with no amortisation.",
+      "trap": "Taking the lower of value in use and selling value. Recoverable amount is always the higher of the two."
+    },
+    {
+      "id": "provisions",
+      "title": "Provisions: present duty, probable payment, fair estimate",
+      "idea": "A provision needs a present obligation, a probable outflow and a reliable estimate. Without all three, the item is only disclosed or ignored.",
+      "steps": [
+        { "topic": "A02", "what": "Tell a provision from a contingent liability and a contingent asset." },
+        { "topic": "B15", "what": "Apply the three conditions of AS 29 to warranties, claims and restructuring." },
+        { "topic": "R18", "what": "Add present value, defined constructive obligations and disclosure of probable contingent assets." }
+      ],
+      "thinkDifferently": "AS 29 does not discount a provision, except dismantling and similar costs that form part of an asset. Ind AS 37 requires discounting whenever the time value of money is material. AS 29 keeps contingent assets out of the financial statements. Ind AS 37 requires disclosure in the notes when the inflow is probable.",
+      "trap": "Leaving a long-dated provision undiscounted at Final, or recording a contingent asset as income."
+    },
+    {
+      "id": "events-after-year-end",
+      "title": "Events after the year end: does the event prove an old condition?",
+      "idea": "If a later event shows a condition that existed at the year end, adjust the accounts. If the condition arose later, do not adjust for it.",
+      "steps": [
+        { "topic": "B16", "what": "Separate adjusting from non-adjusting events under AS 4, including going concern and proposed dividend." },
+        { "topic": "R07", "what": "Do the same under Ind AS 10 and disclose material non-adjusting events in the financial statements." }
+      ],
+      "thinkDifferently": "AS 4 sends important non-adjusting events to the report of the approving authority. Ind AS 10 puts them in the notes. Many expect a difference on dividends, but the main rule is now the same. A dividend declared after the year end is not a liability at the year end under AS 4 or Ind AS 10. It is disclosed in the notes.",
+      "trap": "Providing for a proposed dividend because an old solved paper did so. That rule was changed in 2016."
+    },
+    {
+      "id": "errors-and-policies",
+      "title": "Errors and policy changes: from a correcting entry to restated years",
+      "idea": "A mistake and a change of mind are different things. Each has its own place in the accounts.",
+      "steps": [
+        { "topic": "A06", "what": "Correct an error through a journal entry, a suspense account or a profit and loss adjustment account." },
+        { "topic": "B16", "what": "Show prior period items separately in the current year and tell a policy change from an estimate change." },
+        { "topic": "R06", "what": "Restate the earlier years for a material error or a policy change." }
+      ],
+      "thinkDifferently": "Under AS 5 a prior period item goes through the current year's profit, shown separately. Under Ind AS 8 a material prior period error is corrected by restating the comparative figures. If the opening balance sheet of the earlier year changes materially, a third balance sheet is also given. A change in estimate affects only the current and future periods in both.",
+      "trap": "Charging a past error to the current year's profit in an Ind AS answer."
+    },
+    {
+      "id": "revenue",
+      "title": "Revenue: from risk and reward to control",
+      "idea": "Revenue is recorded when it is earned, not when cash arrives. The test for earned grows sharper at each level.",
+      "steps": [
+        { "topic": "A01", "what": "Learn the realisation and accrual concepts behind every sale." },
+        { "topic": "B20", "what": "Recognise a sale of goods when significant risks and rewards pass, and services as they are performed." },
+        { "topic": "B19", "what": "Recognise contract revenue by stage of completion when the outcome can be estimated reliably." },
+        { "topic": "R23", "what": "Use one five-step model for all customer contracts and split the price between separate promises." }
+      ],
+      "thinkDifferently": "AS 9 asks whether risks and rewards have passed, and AS 7 has its own rules for construction. Ind AS 115 replaces both tests with one question: has control passed to the customer? Construction is not automatically recognised over time. The contract must meet one of the conditions for transfer over time, or revenue waits for one point in time.",
+      "trap": "Treating one contract as one sale. A phone with a service plan holds two promises, and each needs its share of the price."
+    },
+    {
+      "id": "employee-cost",
+      "title": "Employee cost: from salary paid to promises made",
+      "idea": "The cost of an employee belongs to the years in which the work is done. Some of that cost is a promise paid years later, or in shares.",
+      "steps": [
+        { "topic": "B14", "what": "Separate defined contribution from defined benefit plans and send actuarial gains and losses to profit or loss." },
+        { "topic": "R17", "what": "Split the movement of the plan between profit or loss and other comprehensive income." },
+        { "topic": "R25", "what": "Record an expense for shares and options given to employees over the vesting period." }
+      ],
+      "thinkDifferently": "Under AS 15 actuarial gains and losses go at once to the statement of profit and loss. Under Ind AS 19 they are remeasurements in other comprehensive income, and they never return to profit or loss. Past service cost not yet vested is spread under AS 15, but is expensed when the plan is amended under Ind AS 19, or earlier with a related restructuring.",
+      "trap": "Putting actuarial gains in profit or loss at Final."
+    },
+    {
+      "id": "foreign-currency-accounts",
+      "title": "Foreign currency in the books: whose currency is the real one?",
+      "idea": "A foreign currency item is recorded at one rate and settled or reported at another. The difference must go somewhere.",
+      "steps": [
+        { "topic": "E21", "what": "Understand what an exchange rate is and how to read a rise or a fall." },
+        { "topic": "B17", "what": "Restate monetary items at the closing rate and choose the treatment of the exchange difference." },
+        { "topic": "B28", "what": "Translate the trial balance of a foreign branch, by the type of its operation." },
+        { "topic": "R20", "what": "Find the functional currency of each entity, then translate into the presentation currency." }
+      ],
+      "thinkDifferently": "AS 11 asks whether a foreign operation is integral or non-integral. Ind AS 21 drops those labels and asks for the functional currency, the currency of the main economic environment. AS 11 also gives an option to defer or capitalise differences on some long-term monetary items. Ind AS 21 gives no such option, except for old items continued on first-time adoption.",
+      "trap": "Assuming that the functional currency must be the rupee because the company is Indian."
+    },
+    {
+      "id": "deferred-tax",
+      "title": "Deferred tax: from the profit statement to the balance sheet",
+      "idea": "Accounts and tax law often record the same item at different times. Deferred tax carries the tax effect of that gap.",
+      "steps": [
+        { "topic": "B18", "what": "Compare accounting income with taxable income and record tax on timing differences." },
+        { "topic": "R19", "what": "Compare the carrying amount of each asset and liability with its tax base and record tax on temporary differences." },
+        { "topic": "R29", "what": "Record deferred tax on fair value adjustments in a business combination, which changes goodwill." },
+        { "topic": "I03", "what": "Use reporting and tax rules together on one set of facts." }
+      ],
+      "thinkDifferently": "AS 22 looks at income and uses timing differences. Ind AS 12 looks at the balance sheet and uses temporary differences. So an upward revaluation can create deferred tax under Ind AS 12, though it is not a timing difference. For unused losses, AS 22 needs virtual certainty with convincing evidence. Ind AS 12 needs probable future taxable profit, with convincing evidence where recent losses exist.",
+      "trap": "Listing timing differences from the profit statement and missing the assets that were revalued."
+    },
+    {
+      "id": "earnings-per-share",
+      "title": "Earnings per share: count the right shares for the right time",
+      "idea": "Earnings per share divides the profit for equity holders by the weighted average number of shares. Dilution asks what happens if promises become shares.",
+      "steps": [
+        { "topic": "A22", "what": "Learn how bonus and rights issues change the number of shares." },
+        { "topic": "B05", "what": "Compute basic and diluted figures, with bonus and rights adjustments." },
+        { "topic": "R22", "what": "Rank several diluting items and treat complex shares and contracts correctly." }
+      ],
+      "thinkDifferently": "AS 20 also asks for a figure that leaves out extraordinary items. Ind AS has no extraordinary items, so the split is between continuing and discontinued operations. Under Ind AS 33, shares from a mandatorily convertible instrument enter basic earnings per share from the date of the contract. AS 20 has no specific rule on this.",
+      "trap": "Time-weighting a bonus issue. Bonus shares are counted as if they had always existed."
+    },
+    {
+      "id": "cash-flow",
+      "title": "Cash flow: from the cash book to the story of the year",
+      "idea": "Profit is an opinion built on accruals. Cash flow shows where the money came from and where it went.",
+      "steps": [
+        { "topic": "A05", "what": "Record receipts and payments in the cash book." },
+        { "topic": "B03", "what": "Sort cash flows into operating, investing and financing, by the direct or indirect method." },
+        { "topic": "R05", "what": "Handle groups, overdrafts, lease payments and changes in ownership." }
+      ],
+      "thinkDifferently": "The three headings stay the same. AS 3 shows cash flows from extraordinary items separately, while Ind AS 7 has no such heading. Ind AS 7 includes bank overdrafts repayable on demand in cash and cash equivalents when they are part of cash management, and AS 3 is silent. A lessee's payment towards the lease liability is a financing flow under Ind AS 7.",
+      "trap": "Showing lease principal as an operating payment at Final because it feels like rent."
+    },
+    {
+      "id": "presentation",
+      "title": "Final accounts: from two statements to total comprehensive income",
+      "idea": "Financial statements must tell the reader what happened, in a form that can be compared. The form grows stricter with the size of the entity.",
+      "steps": [
+        { "topic": "A11", "what": "Prepare a trading account, a profit and loss account and a balance sheet with adjustments." },
+        { "topic": "B24", "what": "Use the company format, with notes and current and non-current headings." },
+        { "topic": "R03", "what": "Prepare a full Ind AS set, with other comprehensive income and a statement of changes in equity." }
+      ],
+      "thinkDifferently": "Under the earlier standards, performance ends at net profit, and AS 5 shows extraordinary items separately. Under Ind AS 1 nothing may be called extraordinary. Performance continues below profit into other comprehensive income, which holds items such as revaluation gains. Changes in equity need a statement of their own.",
+      "trap": "Sending every gain to profit or loss, or keeping an extraordinary items line at Final."
+    },
+    {
+      "id": "consolidation",
+      "title": "Consolidation: from counting votes to finding control",
+      "idea": "A parent and its subsidiaries are shown as if they were one entity. The first question is always who is inside the group.",
+      "steps": [
+        { "topic": "A20", "what": "Understand share capital, reserves and what a shareholder owns." },
+        { "topic": "B22", "what": "Compute cost of control and minority interest, and remove dealings and unrealised profit within the group." },
+        { "topic": "R30", "what": "Judge control by power and variable returns, and account for changes in ownership." },
+        { "topic": "V14", "what": "Audit the group accounts and use the work of the auditors of its parts." }
+      ],
+      "thinkDifferently": "AS 21 finds control through more than half of the voting power or control of the board. Ind AS 110 looks for power, variable returns and the ability to use that power, so control can exist below half. Reporting dates may differ by six months under AS 21, but only three months under Ind AS 110. Minority losses beyond the minority interest generally fall on the majority under AS 21. Under Ind AS 110 they stay with the non-controlling interest, even if it turns negative.",
+      "trap": "Recording a profit when a small stake is sold but control remains. Ind AS 110 treats that as a dealing with owners, inside equity."
+    },
+    {
+      "id": "associates-and-joint-ventures",
+      "title": "Associates and joint ventures: a share of influence",
+      "idea": "Between a simple investment and full control lie influence and shared control. The method must fit the strength of the link.",
+      "steps": [
+        { "topic": "B09", "what": "Record a simple investment at cost or at a lower value." },
+        { "topic": "B23", "what": "Use the equity method for associates and proportionate consolidation for jointly controlled entities." },
+        { "topic": "R31", "what": "Separate joint operations from joint ventures and use the equity method for joint ventures." }
+      ],
+      "thinkDifferently": "AS 27 brings in the investor's share of each asset and liability of a jointly controlled entity, line by line. Ind AS 111 first asks what rights the parties have. Rights to the net assets make a joint venture, which uses the equity method. Rights to the assets and duties for the liabilities make a joint operation, where each party records its own share.",
+      "trap": "Using proportionate consolidation for a joint venture at Final."
+    },
+    {
+      "id": "amalgamation-to-business-combination",
+      "title": "Amalgamation: from legal merger to buying control",
+      "idea": "When businesses join, someone usually takes charge. Accounting must show what was paid and what was received.",
+      "steps": [
+        { "topic": "A19", "what": "Close the books of a firm and settle all its accounts." },
+        { "topic": "B26", "what": "Decide between merger and purchase, then use pooling of interests or the purchase method." },
+        { "topic": "R29", "what": "Find the acquirer and the acquisition date, and measure net assets mainly at fair value." },
+        { "topic": "M14", "what": "Judge whether the deal creates value and what exchange ratio both sides can accept." }
+      ],
+      "thinkDifferently": "AS 14 gives two methods, chosen by whether the amalgamation is in the nature of merger or purchase. Ind AS 103 gives one, the acquisition method. Pooling survives only for businesses under common control. Purchase of shares that gives control is also a business combination under Ind AS 103, even if no company is wound up. At M14 the question changes again, from how to record the deal to whether to do it.",
+      "trap": "Checking the merger conditions of AS 14 in an Ind AS 103 question."
+    },
+    {
+      "id": "financial-instruments",
+      "title": "Financial instruments: from cost to business model, from name to substance",
+      "idea": "One party's financial asset is another party's liability or equity. What matters is the cash the contract promises, not its title.",
+      "steps": [
+        { "topic": "A21", "what": "Record debentures, interest and discount in the issuer's books." },
+        { "topic": "B09", "what": "Carry current investments at the lower of cost and fair value, and long-term ones at cost less a lasting fall." },
+        { "topic": "R26", "what": "Classify financial assets by business model and cash flows, and provide for expected credit losses." },
+        { "topic": "R27", "what": "Decide whether an issued instrument is a liability, equity or both." },
+        { "topic": "R28", "what": "Measure derivatives at fair value and apply hedge accounting when its conditions are met." }
+      ],
+      "thinkDifferently": "AS 13 classifies investments by how long they will be held. Ind AS 109 asks how the asset is managed and whether its cash flows are only principal and interest. Fair value gains, which AS 13 ignores on current investments, can now be recorded. For the issuer, preference shares are share capital in the company format, but redeemable ones with a fixed dividend are a financial liability under Ind AS 32.",
+      "trap": "Classifying by the name of the instrument, or waiting for a default before recording a credit loss."
+    },
+    {
+      "id": "company-law",
+      "title": "Company law: from what a company is to who answers for it",
+      "idea": "A company is a separate legal person that acts through people. The law protects those who deal with it and those who fund it.",
+      "steps": [
+        { "topic": "L19", "what": "Learn separate legal personality, kinds of company and the basic documents." },
+        { "topic": "C02", "what": "Work through incorporation, with its conditions, forms and effects." },
+        { "topic": "C09", "what": "Test whether a dividend is lawful, step by step." },
+        { "topic": "C11", "what": "Appoint, rotate and remove auditors, and know their duties." },
+        { "topic": "V08", "what": "Turn the same Act into statements in the auditor's report." },
+        { "topic": "I05", "what": "Find governance failures inside a long business case." }
+      ],
+      "thinkDifferently": "At Foundation you explain a concept, such as the corporate veil. At Intermediate you test an act against conditions, limits and dates, then say valid or invalid. At Final you must notice the breach yourself, because the question may not point to it, and then say who must report it and how.",
+      "trap": "Writing a general essay on a concept when the question needs the condition that was broken."
+    },
+    {
+      "id": "firm-and-llp",
+      "title": "Partnership and LLP: who is liable, and who is taxed?",
+      "idea": "People can do business together with or without a separate legal person. That choice decides liability, accounts and tax.",
+      "steps": [
+        { "topic": "L15", "what": "Test whether a partnership exists and remember that partners bind one another." },
+        { "topic": "L18", "what": "See how an LLP is a separate person with limited liability." },
+        { "topic": "C13", "what": "Apply the LLP Act to formation, partners, extent of liability and winding up." },
+        { "topic": "D09", "what": "Compute the income of the firm and the limits on partners' pay and interest." }
+      ],
+      "thinkDifferently": "In the law of partnership a firm is not a separate person from its partners, but an LLP is. Income tax does not follow that split. Both the firm and the LLP are taxed as units of their own, and the partner's share of taxed profit is not taxed again in the partner's hands.",
+      "trap": "Carrying the rule that a firm is not a legal person into income tax and taxing only the partners."
+    },
+    {
+      "id": "reading-the-law",
+      "title": "Reading law: from remembering words to interpreting them",
+      "idea": "Law is written in words, and words can be doubtful. Rules of interpretation say how to settle the doubt.",
+      "steps": [
+        { "topic": "L01", "what": "Know the sources of law and who makes and enforces them." },
+        { "topic": "C14", "what": "Use common definitions and rules on time, notice and repeal." },
+        { "topic": "C15", "what": "Apply the literal, mischief and other rules, with internal and external aids." },
+        { "topic": "D24", "what": "Interpret a tax treaty, where two countries must agree on the meaning." },
+        { "topic": "X23", "what": "Classify goods by applying the rules of interpretation in order." }
+      ],
+      "thinkDifferently": "For an Indian Act, start with the plain words and use other rules only when they fail. A treaty is an agreement between countries, so read it in good faith and in the light of its purpose. Where a treaty applies, the taxpayer may use the Act if it is more beneficial. For customs goods, the rules must be applied in their fixed sequence.",
+      "trap": "Choosing the meaning that seems fair and then looking for a rule to support it."
+    },
+    {
+      "id": "audit-risk",
+      "title": "Audit risk: from knowing the parts to designing the response",
+      "idea": "An auditor cannot check everything, so effort goes where a material misstatement is most likely.",
+      "steps": [
+        { "topic": "U03", "what": "Learn inherent, control and detection risk, materiality and internal control." },
+        { "topic": "U04", "what": "Match evidence to assertions and choose samples." },
+        { "topic": "V04", "what": "Find the risks in a given business and set materiality in a real situation." },
+        { "topic": "V05", "what": "Choose procedures that answer those risks and judge whether the evidence is enough." },
+        { "topic": "V13", "what": "Extend the same thinking to automated systems and data tools." }
+      ],
+      "thinkDifferently": "At Intermediate the question often asks what a risk or procedure is. At Final the facts are given and the risk is hidden in them. Name the risk, the account and the assertion, then give a procedure that fits. A list of standard procedures scores little if it ignores the facts.",
+      "trap": "Raising detection risk when the other risks are high. High risk of misstatement needs low detection risk, so it needs more or better work."
+    },
+    {
+      "id": "audit-reporting",
+      "title": "The audit report: from knowing opinions to choosing one",
+      "idea": "The report is the only part of the audit that readers see. Its words must match the evidence exactly.",
+      "steps": [
+        { "topic": "U09", "what": "Learn the four opinions, emphasis of matter and key audit matters." },
+        { "topic": "U10", "what": "Know the extra statements that company law requires." },
+        { "topic": "V07", "what": "Choose and draft the right opinion for difficult facts." },
+        { "topic": "V11", "what": "Give a limited assurance conclusion after a review." }
+      ],
+      "thinkDifferently": "Use two tests: is it a misstatement or a lack of evidence, and is it pervasive? A material misstatement gives a qualified opinion, or an adverse one if pervasive. Lack of evidence gives a qualified opinion, or a disclaimer if pervasive. At Final you must justify each step and often draft the paragraph. A review report is different again, with a conclusion that nothing has come to notice.",
+      "trap": "Using an emphasis of matter paragraph in place of a qualification. Emphasis is only for matters that are properly presented or disclosed."
+    },
+    {
+      "id": "professional-ethics",
+      "title": "Ethics: from five principles to the exact clause",
+      "idea": "The public relies on the profession because its members put honesty and independence before a client's wish.",
+      "steps": [
+        { "topic": "U13", "what": "Learn the principles, threats to independence and safeguards." },
+        { "topic": "V21", "what": "Identify the threat in a situation and judge whether any safeguard is enough." },
+        { "topic": "V22", "what": "Name the schedule, part and clause for misconduct and state the result." },
+        { "topic": "R34", "what": "Face pressure to change the accounts, as a preparer." },
+        { "topic": "D19", "what": "Certify and advise on tax without helping a false claim." },
+        { "topic": "I05", "what": "Spot an ethical issue that the case does not name." }
+      ],
+      "thinkDifferently": "At Intermediate it is enough to name the principle and the threat. At Final a misconduct answer needs the schedule and clause, the facts that match it and a clear finding. Ethics also leaves the audit paper. It applies to a member in service who prepares accounts and to one who signs a tax audit report.",
+      "trap": "Writing that the conduct is wrong or right, with no clause and no reason."
+    },
+    {
+      "id": "business-income",
+      "title": "Business income: from accounting profit to tax, for bigger taxpayers",
+      "idea": "Tax starts from accounting profit and adjusts it by the Act. The adjustments grow with the size and type of the taxpayer.",
+      "steps": [
+        { "topic": "A11", "what": "Find accounting profit for a business." },
+        { "topic": "T05", "what": "Add back what is not allowed and deduct what is allowed." },
+        { "topic": "T06", "what": "Use depreciation on blocks of assets, disallowances and presumptive income." },
+        { "topic": "D03", "what": "Apply the income computation standards, special deductions and decided cases." },
+        { "topic": "D08", "what": "Compute company tax and check minimum alternate tax on book profit where it applies." }
+      ],
+      "thinkDifferently": "In accounts, each asset is depreciated and a sale gives a profit or loss. In tax, the sale value normally reduces a block, and depreciation continues while the block and its value last. The Income-tax Act, 2025 speaks of one tax year, so do not write previous year and assessment year for it. At Final, also ask which rate regime a company has chosen, because some regimes are outside minimum alternate tax.",
+      "trap": "Taking the accounting profit on sale of a machine into business income without reversing it."
+    },
+    {
+      "id": "cross-border-income",
+      "title": "Cross-border income: residence, source, treaty, price",
+      "idea": "A country taxes people linked to it and income arising in it. When two countries claim the same income, a treaty shares it.",
+      "steps": [
+        { "topic": "T02", "what": "Find residential status and the income that falls within scope." },
+        { "topic": "D20", "what": "Tax a non-resident on income that arises, or is treated as arising, in India." },
+        { "topic": "D21", "what": "Give relief for tax paid in another country." },
+        { "topic": "D22", "what": "Price dealings between linked enterprises as if they were independent." },
+        { "topic": "D24", "what": "Read the treaty and compare it with the Act." }
+      ],
+      "thinkDifferently": "At Intermediate the work often ends with status and scope. At Final it only begins there. Follow four steps: is the income taxable under the Act, what does the treaty say, which is better for the taxpayer, and is the price at arm's length? Citizenship and residence are also different facts. A foreign citizen may be resident and an Indian citizen non-resident.",
+      "trap": "Going straight to the treaty rate without checking that the income is taxable in India and that treaty conditions are met."
+    },
+    {
+      "id": "input-tax-credit",
+      "title": "Input tax credit: from a ledger balance to a right with conditions",
+      "idea": "GST taxes value added, so tax paid on purchases is credited against tax on sales. The credit is lost when the chain breaks.",
+      "steps": [
+        { "topic": "A03", "what": "Record input and output GST in the journal." },
+        { "topic": "G08", "what": "Check the conditions, time limits and blocked items before taking credit." },
+        { "topic": "X07", "what": "Split common credit between taxable and exempt supplies and handle special cases." },
+        { "topic": "X14", "what": "Claim a refund when credit cannot be used, as with exports." }
+      ],
+      "thinkDifferently": "In accounting entries, input tax is simply an asset. In GST law it is a right that must be earned through conditions. At Intermediate, decide whether an item is eligible. At Final, common credit must also be apportioned by formula and later adjusted. Note the contrast: exempt supplies cost you credit, while zero-rated exports keep it.",
+      "trap": "Treating exports as exempt and reversing the credit on them."
+    },
+    {
+      "id": "goods-crossing-borders",
+      "title": "Goods crossing borders: GST and customs together",
+      "idea": "GST is tax at the place of consumption. So imports are taxed here and exports are freed from tax.",
+      "steps": [
+        { "topic": "E19", "what": "Learn why countries trade and why they charge tariffs." },
+        { "topic": "G04", "what": "Find the place of supply for dealings within India." },
+        { "topic": "X03", "what": "Find it when the supplier or the recipient is outside India." },
+        { "topic": "X13", "what": "Treat imports and zero-rated exports under GST." },
+        { "topic": "X24", "what": "Value the goods for customs duty." },
+        { "topic": "I07", "what": "Solve a case where customs, GST and foreign exchange rules meet." }
+      ],
+      "thinkDifferently": "GST is charged on supply. Customs duty is charged on import into, or export from, India, whether or not there is a sale. So imported goods can attract customs duty and integrated tax together. Both laws use transaction value when the price is the sole consideration and the parties are not related, but customs value for imports is taken at the place of importation and adds costs such as freight and insurance.",
+      "trap": "Calculating integrated tax on the invoice price alone and leaving customs duty out of its base."
+    },
+    {
+      "id": "time-value-to-project-appraisal",
+      "title": "Time value: from a formula to a project under risk",
+      "idea": "Money today is worth more than the same money later. Discounting puts all cash flows on one date so that they can be compared.",
+      "steps": [
+        { "topic": "Q06", "what": "Find the present value of a sum or an annuity when the rate is given." },
+        { "topic": "F07", "what": "Build after-tax project cash flows and compute net present value and internal rate of return." },
+        { "topic": "M03", "what": "Bring in inflation, probability, sensitivity and replacement timing." },
+        { "topic": "M13", "what": "Value a whole business from its future cash flows." }
+      ],
+      "thinkDifferently": "At Foundation the cash flows and rate are given. At Intermediate you must build the cash flows and leave financing costs out, since the rate already covers them. At Final both are uncertain. Match nominal cash flows with a nominal rate and real cash flows with a real rate. Adjust for risk either in the cash flow or in the rate, not in both.",
+      "trap": "Deducting interest from project cash flows and then discounting at the cost of capital, which counts finance cost twice."
+    },
+    {
+      "id": "cost-of-capital-to-valuation",
+      "title": "Cost of capital: the same rate seen from two sides",
+      "idea": "The return an investor wants is the cost a company pays. One rate links the price of a security to the choice of projects.",
+      "steps": [
+        { "topic": "Q07", "what": "Find bond values and simple returns." },
+        { "topic": "F04", "what": "Compute the cost of debt, preference and equity, then the weighted average." },
+        { "topic": "M05", "what": "Turn the same formula round to value shares and bonds." },
+        { "topic": "M13", "what": "Choose the right rate and cash flow for a whole business." }
+      ],
+      "thinkDifferently": "At Intermediate the market price is known and you solve for the rate. At Final the required return is known and you solve for the value. Pair them correctly. Cash flow to the firm is discounted at the weighted average cost of capital, while cash flow to equity is discounted at the cost of equity.",
+      "trap": "Discounting equity cash flows at the weighted average cost, or forgetting to deduct debt from firm value."
+    },
+    {
+      "id": "statistics-to-portfolio",
+      "title": "Statistics to portfolio: spread becomes risk",
+      "idea": "Standard deviation measures spread. In finance, spread of returns is risk, and correlation decides how much of it can be removed.",
+      "steps": [
+        { "topic": "Q21", "what": "Compute standard deviation for a set of data." },
+        { "topic": "Q24", "what": "Measure how two sets of data move together." },
+        { "topic": "F04", "what": "Meet beta and the capital asset pricing model as one way to find the cost of equity." },
+        { "topic": "M06", "what": "Combine securities, separate the two kinds of risk and judge performance." },
+        { "topic": "M02", "what": "Use the normal curve to estimate value at risk." }
+      ],
+      "thinkDifferently": "In statistics, spread only describes data. In portfolios it affects a decision. Portfolio return is the weighted average of returns, but portfolio risk is not the weighted average of risks unless correlation is plus one. For a well-spread portfolio, beta matters more than total standard deviation, because specific risk has been spread away.",
+      "trap": "Averaging the standard deviations of two shares and ignoring correlation."
+    },
+    {
+      "id": "exchange-rates-to-hedging",
+      "title": "Exchange rates: from why they move to what to do",
+      "idea": "An exchange rate is the price of one currency in another. A business cannot control it, but can control its own exposure.",
+      "steps": [
+        { "topic": "E21", "what": "Learn what makes a currency gain or lose value." },
+        { "topic": "C16", "what": "Know which foreign exchange dealings the law allows." },
+        { "topic": "M09", "what": "Learn how forwards, futures and options pay off." },
+        { "topic": "M10", "what": "Measure the exposure and compare ways to hedge it." },
+        { "topic": "M11", "what": "Raise money and appraise projects across countries." }
+      ],
+      "thinkDifferently": "At Foundation one rate is enough. At Final every quote has two rates, and the bank takes the better side. The parity rules also give a rate implied by interest or inflation, not a promise about the future. The aim of a hedge is certainty. Compare the net rupee result of every choice on the same date.",
+      "trap": "Judging a hedge by whether the market later moved in its favour."
+    },
+    {
+      "id": "costs-to-decisions",
+      "title": "Cost behaviour: from curves to decisions",
+      "idea": "Some costs change with a decision and some do not. Only those that change should guide the choice.",
+      "steps": [
+        { "topic": "E07", "what": "Learn fixed, variable and marginal cost and the shape of the curves." },
+        { "topic": "K04", "what": "Absorb overheads into product cost by a fair base." },
+        { "topic": "K13", "what": "Use contribution, break-even and the limiting factor to choose." },
+        { "topic": "K12", "what": "Explain why actual cost differed from the standard." },
+        { "topic": "I06", "what": "Advise a business, joining cost figures with strategy and risk." }
+      ],
+      "thinkDifferently": "Economists draw a marginal cost curve that bends, and include opportunity cost and normal profit. In costing, variable cost per unit is taken as steady within a range. Full cost is for valuing stock and setting long-run prices. For a short-run choice, use contribution. When a resource is scarce, rank products by contribution per unit of that resource, not per unit of product.",
+      "trap": "Rejecting a special order because its price is below full cost, though it covers variable cost and spare capacity exists."
+    },
+    {
+      "id": "markets-to-strategy",
+      "title": "Markets to strategy: from price taker to position",
+      "idea": "The structure of a market limits what a firm can earn. Strategy is the search for a place where it can earn more.",
+      "steps": [
+        { "topic": "E11", "what": "Compare monopolistic competition and oligopoly, and see why rivals react." },
+        { "topic": "S02", "what": "Study the forces and trends outside the business." },
+        { "topic": "S04", "what": "Choose between low cost, difference, focus, growth or retreat." },
+        { "topic": "M01", "what": "Link the strategy to finance and sustainable growth." },
+        { "topic": "I06", "what": "Recommend one strategy for a real set of facts, with numbers." }
+      ],
+      "thinkDifferently": "In economics the market form is given and the result follows. In strategy the firm tries to change its position. At Intermediate you name and apply one framework. At Final a good answer chooses, rejects the alternatives and shows how the choice will be funded.",
+      "trap": "Listing strengths, weaknesses, opportunities and threats without reaching any decision."
+    },
+    {
+      "id": "one-case-many-subjects",
+      "title": "The integrated case: one set of facts, many subjects",
+      "idea": "Real business problems do not carry the name of a paper. The skill is to see which rules a fact awakens.",
+      "steps": [
+        { "topic": "A14", "what": "Build full accounts from incomplete facts." },
+        { "topic": "T14", "what": "Join all heads of income into one computation." },
+        { "topic": "R30", "what": "Bring many standards into one set of group accounts." },
+        { "topic": "I02", "what": "Read a long case and sort facts, issues and evidence." },
+        { "topic": "I08", "what": "Solve a full case under time, across subjects." }
+      ],
+      "thinkDifferently": "In every other paper you know the subject before you read the question. Here you must find it. One lease can raise a reporting entry, a tax deduction, a GST charge and an audit risk. Advise first, then support with rules. An open book helps to confirm a rule. It does not help to discover one.",
+      "trap": "Answering from the favourite subject and missing the others in the same facts."
+    }
+  ],
+  "revision": [
+    { "exam": "foundation", "weeksBefore": "8-6", "do": "Finish every topic. Solve one accounting problem and one law case a day, and one timed objective set in mathematics or economics. Keep an error list." },
+    { "exam": "foundation", "weeksBefore": "5-4", "do": "First full revision, two papers at a time. Redo only the questions you got wrong, then the high-weight topics." },
+    { "exam": "foundation", "weeksBefore": "3-2", "do": "Write one full mock of each paper at the exam hour. Practise leaving hard objective questions, because wrong answers cost marks." },
+    { "exam": "foundation", "weeksBefore": "1", "do": "Read formulas, formats, law points and the error list. Start nothing new. Sleep at normal hours." },
+    { "exam": "intermediate", "weeksBefore": "8-6", "do": "First revision of the practical papers. Mix chapters every day so that you must choose the method. Read law and audit for one fixed hour daily." },
+    { "exam": "intermediate", "weeksBefore": "5-4", "do": "First revision of law, audit and strategy, with written answers. Update tax papers for the amendments that apply to your attempt." },
+    { "exam": "intermediate", "weeksBefore": "3", "do": "One three-hour mock for each paper, with case-based objective questions included. Mark it strictly and list the lost marks by cause." },
+    { "exam": "intermediate", "weeksBefore": "2", "do": "Second revision from short notes. Redo mock mistakes. Give the weakest paper an extra day, not the favourite one." },
+    { "exam": "intermediate", "weeksBefore": "1", "do": "Go through each paper in the order of the timetable. Revise standards, limits, formulas and formats. Plan the time between papers hour by hour." },
+    { "exam": "final", "weeksBefore": "8-6", "do": "First full revision, starting with reporting and direct tax. Solve mixed questions that join two or three standards or chapters. Read ethics clauses daily." },
+    { "exam": "final", "weeksBefore": "5-4", "do": "Revise the remaining papers. Freeze your amendment notes and case law list. Solve two integrated cases a week with your own indexed open-book file." },
+    { "exam": "final", "weeksBefore": "3", "do": "Full mocks for each paper, including one full integrated case paper under time. Check conclusions, reasons and presentation, not only figures." },
+    { "exam": "final", "weeksBefore": "2", "do": "Second revision from summary pages. Redo wrong answers only. Practise drafting audit reports and tax computation notes." },
+    { "exam": "final", "weeksBefore": "1", "do": "Read summaries in timetable order. Check the open-book file, its tabs and the exam rules on what may be carried. Protect sleep." }
+  ],
+  "duringTraining": [
+    "Fix a small daily slot that office work cannot take, such as one hour before leaving home.",
+    "Use office days for short reading and objective questions. Keep long problems for weekends.",
+    "Match study to work. Read the audit chapters during an audit and the tax chapters in the filing season.",
+    "After each assignment, write three lines: the rule used, the evidence seen and what surprised you.",
+    "Look at real financial statements at work and find one standard in them each week. Keep client information private.",
+    "Finish the compulsory self-paced modules and other course requirements early. Check the current rules and dates yourself.",
+    "Begin Financial Reporting and direct tax in the first year of training. They are too long for the last study break.",
+    "Ask early about leave for the exam, and plan the last three months around the days you will really get.",
+    "Do not wait for the study break to begin. Enter it with one full reading complete, and use it for revision and mocks.",
+    "Learn one office tool well, such as spreadsheets. It saves time at work and helps in digital audit topics.",
+    "Keep one weekend slot free for rest. A tired month costs more than a missed evening."
+  ]
+}

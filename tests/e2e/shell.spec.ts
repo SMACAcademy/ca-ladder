@@ -40,10 +40,14 @@ test.describe('at 1280 px', () => {
       /^Daily challenge$/,
       /^Calculator practice$/,
       /^Mistakes/,
+      /^CA path$/,
+      /^Study plan$/,
+      /^One idea, three levels$/,
+      /^Official links$/,
       /^Progress$/,
       /^Settings$/,
     ]);
-    for (const group of ['Study', 'Practise', 'You']) await expect(nav.getByText(group, { exact: true })).toBeVisible();
+    for (const group of ['Study', 'Practise', 'The course', 'You']) await expect(nav.getByText(group, { exact: true })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Learn' })).toHaveAttribute('href', '/course/A/');
     await expect(nav.getByRole('link', { name: 'Smart practice' })).toHaveAttribute('href', '/practice/play/?mode=smart&scope=A');
     await expect(nav.getByRole('link', { name: 'Daily challenge' })).toHaveAttribute('href', '/practice/play/?mode=challenge&scope=A');
@@ -51,15 +55,14 @@ test.describe('at 1280 px', () => {
     await expect(nav.getByRole('link', { name: 'Calculator practice' })).toHaveAttribute('href', '/numpad/');
     await expect(nav.getByRole('link', { name: 'Mock papers' })).toHaveAttribute('href', '/mock/');
 
-    // The exam switcher: Foundation now, the others shown but not to be chosen.
+    // The exam switcher: the three exams, the current one ticked.
     const exam = nav.getByRole('button', { name: 'Exam: CA Foundation' });
     await expect(exam).toHaveAttribute('aria-expanded', 'false');
     await exam.click();
     await expect(exam).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.getByRole('button', { name: /^CA Foundation/ })).toHaveAttribute('aria-current', 'true');
     for (const title of ['CA Intermediate', 'CA Final']) {
-      const later = nav.getByRole('button', { name: new RegExp(`^${title}`) });
-      await expect(later).toContainText('Coming later');
-      await expect(later).toHaveAttribute('aria-disabled', 'true');
+      await expect(nav.getByRole('button', { name: new RegExp(`^${title}`) })).not.toHaveAttribute('aria-current');
     }
     await page.keyboard.press('Escape');
     await expect(nav.getByRole('button', { name: /^CA Final/ })).toBeHidden();

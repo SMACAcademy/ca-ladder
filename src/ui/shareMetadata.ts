@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import { SITE_ORIGIN } from '@/ui/about';
 import { withBase } from '@/ui/basePath';
 
-const TITLE = 'CA Ladder · Climb CA Foundation, one rung at a time';
+const TITLE = 'CA Ladder · Climb the CA course, one rung at a time';
 const TEXT =
-  'Free practice for all four CA Foundation papers: short lessons, fresh questions every attempt and exam-style mocks. Works offline, no sign-in.';
+  'Free lessons and practice for CA Foundation, Intermediate and Final, with the whole path in one place. Works offline, no sign-in.';
 const IMAGE = {
   url: withBase('/share/ca-ladder.png'),
   width: 1200,
   height: 630,
-  alt: 'CA Ladder: climb CA Foundation, one rung at a time. Accounting, Business Laws, Quantitative Aptitude, Business Economics.',
+  alt: 'CA Ladder: climb the CA course, one rung at a time. Foundation, Intermediate, Final.',
 };
 
 /**

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { COURSE_IDS } from '@/content/types';
 import { packOutline } from '@/content/outlineWire';
 import type { Outline } from '@/content/types';
 import { TOPIC_MARKER_PREFIX } from '../../../scripts/build-sw.mjs';
@@ -44,7 +45,8 @@ describe('generateCatalogue', () => {
     const outline = await generateCatalogue(root, out);
     expect(JSON.parse(read('outline.json'))).toEqual(outline);
 
-    expect(outline.courses.map((c) => [c.id, c.title])).toEqual([
+    expect(outline.courses.map((c) => c.id)).toEqual([...COURSE_IDS]);
+    expect(outline.courses.slice(0, 4).map((c) => [c.id, c.title])).toEqual([
       ['A', 'Accounting'],
       ['L', 'Business Laws'],
       ['Q', 'Quantitative Aptitude'],
@@ -147,7 +149,7 @@ describe('generateCatalogue', () => {
     const empty = join(work, 'empty');
     mkdirSync(empty);
     const outline = await generateCatalogue(empty, out);
-    expect(outline.courses.map((c) => c.id)).toEqual(['A', 'L', 'Q', 'E']);
+    expect(outline.courses.map((c) => c.id)).toEqual([...COURSE_IDS]);
     expect(outline.courses.every((c) => c.units.length === 0)).toBe(true);
     const text = read('catalogue.ts');
     expect(text).toContain('export const catalogue: Record<string, CatalogueEntry> = {};');

@@ -8,7 +8,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 /** The build fails when the app shell (everything the worker saves at install) is larger than this. */
-export const PRECACHE_BUDGET_BYTES = 3_000_000;
+export const PRECACHE_BUDGET_BYTES = 3_200_000;
 /** The build fails when the chunks and pages of any one topic are larger than this. */
 export const TOPIC_BUDGET_BYTES = 1_000_000;
 /** The build fails when /outline.2.json and /offline-packs.2.json together cost more than this per topic. */
@@ -50,6 +50,13 @@ const CHUNK_DIR = '_next/static/chunks/';
 const CHUNK_URL_DIR = `/${CHUNK_DIR}`;
 /** Every file under a topic's own folder (its page, the page's payload files, later its sheet) is that topic's page file. */
 const TOPIC_PAGE = /^topic\/([^/]+)\//;
+/**
+ * The catalogue page of an Intermediate or Final paper: part of that paper's download, listed with its first
+ * topic. The four Foundation papers' pages stay in the shell, where a first visit starts.
+ */
+const HIGHER_PAPER_PAGE = /^course\/([^ALQE])\//;
+/** The pages about the whole course (/path/...): long reading, saved when opened and never at install. */
+const OPENED_PAGE = /^path\//;
 const TOPIC_MARKER = new RegExp(`${TOPIC_MARKER_PREFIX}([A-Z]\\d{2})`, 'g');
 /** The list of chunks a lazy loader fetches together: ["static/chunks/a.js","static/chunks/b.js"]. */
 const LOADER_LIST = /\[("static\/chunks\/[^"\]]+\.js"(?:,"static\/chunks\/[^"\]]+\.js")*)\]/g;
@@ -339,6 +346,11 @@ export async function buildServiceWorker(outDir, opts = {}) {
     const id = TOPIC_PAGE.exec(relPath)?.[1];
     if (id !== undefined) (packFiles[id] ??= []).push(relPath);
   }
+  for (const relPath of relPaths) {
+    const paper = HIGHER_PAPER_PAGE.exec(relPath)?.[1];
+    const first = paper === undefined ? undefined : Object.keys(topics).filter((id) => id.startsWith(paper)).sort()[0];
+    if (first !== undefined) (packFiles[first] ??= []).push(relPath);
+  }
   const topicFiles = new Set(Object.values(packFiles).flat());
 
   // The worker's own code is part of the version, so a change to it alone gets a new cache name.
@@ -372,7 +384,7 @@ export async function buildServiceWorker(outDir, opts = {}) {
   );
   const packs = packsListing(version, topicUrls);
   assertIndexesCompact(sizes.get(OUTLINE_FILE), Buffer.byteLength(packs), Object.keys(topicUrls).length, indexBytesPerTopic);
-  const shell = relPaths.filter((p) => !topicFiles.has(p));
+  const shell = relPaths.filter((p) => !topicFiles.has(p) && !OPENED_PAGE.test(p));
   const strays = shell.filter((p) => p.startsWith('topic/'));
   if (strays.length > 0) {
     throw new Error(

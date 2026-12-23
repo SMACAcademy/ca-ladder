@@ -1,14 +1,29 @@
+import { COURSE_IDS } from './types';
 import type { CourseId, LevelKind, LevelSpec, QuestionSource, TopicPack } from './types';
 
-/** Courses in display order. */
+/** Courses in display order: Foundation, then Intermediate, then Final. */
 export const COURSES: { id: CourseId; title: string }[] = [
   { id: 'A', title: 'Accounting' },
   { id: 'L', title: 'Business Laws' },
   { id: 'Q', title: 'Quantitative Aptitude' },
   { id: 'E', title: 'Business Economics' },
+  { id: 'B', title: 'Advanced Accounting' },
+  { id: 'C', title: 'Corporate and Other Laws' },
+  { id: 'T', title: 'Income-tax Law' },
+  { id: 'G', title: 'Goods and Services Tax' },
+  { id: 'K', title: 'Cost and Management Accounting' },
+  { id: 'U', title: 'Auditing and Ethics' },
+  { id: 'F', title: 'Financial Management' },
+  { id: 'S', title: 'Strategic Management' },
+  { id: 'R', title: 'Financial Reporting' },
+  { id: 'M', title: 'Advanced Financial Management' },
+  { id: 'V', title: 'Advanced Auditing, Assurance and Professional Ethics' },
+  { id: 'D', title: 'Direct Tax Laws and International Taxation' },
+  { id: 'X', title: 'Indirect Tax Laws' },
+  { id: 'I', title: 'Integrated Business Solutions' },
 ];
 
-export const COURSE_ORDER: readonly CourseId[] = COURSES.map((c) => c.id);
+export const COURSE_ORDER: readonly CourseId[] = COURSE_IDS;
 
 /** Pack rule limits, shared by the schema and the authoring helpers. */
 export const PACK_RULES = {

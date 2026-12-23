@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CourseId } from '@/content/types';
+import { COURSE_IDS, type CourseId } from '@/content/types';
 import { deriveStats } from '@/learning/stats';
 import type { StoredEvent } from '@/storage/types';
 
@@ -119,13 +119,13 @@ describe('deriveStats', () => {
     expect(stats.xpByDay).toEqual({ '2026-10-17': 5 });
   });
 
-  it('counts an attempt in a paper outside the exam nowhere, so the papers add up to the totals', () => {
+  it('counts an attempt in an unknown paper nowhere, so the papers add up to the totals', () => {
     const stray = { ...attempt(NOW + 1, 'A', true), courseId: 'Z' as CourseId };
     const stats = deriveStats([attempt(NOW, 'A', false), stray], L, TZ);
     expect(stats.answered).toBe(1);
     expect(stats.correct).toBe(0);
     expect(stats.byPaper.A).toEqual({ answered: 1, correct: 0, accuracy: 0 });
-    expect(Object.keys(stats.byPaper)).toEqual(['A', 'L', 'Q', 'E']);
+    expect(Object.keys(stats.byPaper)).toEqual([...COURSE_IDS]);
   });
 
   it('turns a practice session into one activity item from its attempts', () => {

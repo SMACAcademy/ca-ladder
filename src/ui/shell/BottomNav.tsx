@@ -8,8 +8,8 @@ import { routes } from '@/ui/routes';
 import { useStoreStatus } from '@/ui/store/StoreProvider';
 import { ariaCurrentFor, sectionOf, type Section } from './sections';
 
-/** The bottom navigation's five tabs; Progress has no tab of its own here. */
-type Tab = Exclude<Section, 'progress'>;
+/** The bottom navigation's five tabs; Progress and the CA path have no tab of their own here. */
+type Tab = Exclude<Section, 'progress' | 'path'>;
 
 const ICON_PROPS = {
   'aria-hidden': true,

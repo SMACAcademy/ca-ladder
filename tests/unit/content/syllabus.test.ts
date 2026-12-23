@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { COURSE_IDS, type CourseId } from '@/content/types';
 import { SYLLABUS, syllabusOf } from '@/content/syllabus';
 import type { TopicPack } from '@/content/types';
 
@@ -26,13 +27,15 @@ async function loadPacks(): Promise<TopicPack[]> {
 }
 
 describe('syllabus', () => {
-  it('syllabus lists 93 topics across four papers', () => {
-    expect(SYLLABUS).toHaveLength(93);
+  it('lists 93 Foundation topics across four papers, and every paper of Intermediate and Final', () => {
+    expect(['A', 'L', 'Q', 'E'].flatMap((id) => syllabusOf(id as CourseId))).toHaveLength(93);
+    const sizes = Object.fromEntries(COURSE_IDS.slice(4).map((id) => [id, syllabusOf(id).length]));
+    expect(sizes).toEqual({ B: 28, C: 16, T: 14, G: 13, K: 14, U: 13, F: 11, S: 6, R: 35, M: 15, V: 22, D: 25, X: 27, I: 8 });
     expect(syllabusOf('A')).toHaveLength(24);
     expect(syllabusOf('L')).toHaveLength(20);
     expect(syllabusOf('Q')).toHaveLength(26);
     expect(syllabusOf('E')).toHaveLength(23);
-    expect(new Set(SYLLABUS.map((t) => t.id)).size).toBe(93);
+    expect(new Set(SYLLABUS.map((t) => t.id)).size).toBe(SYLLABUS.length);
     expect(SYLLABUS.find((t) => t.id === 'L01')?.weight).toBe('Up to 6 marks');
     expect(SYLLABUS.find((t) => t.id === 'A11')?.weight).toBe('15–20 marks');
     for (const t of SYLLABUS) {
@@ -43,7 +46,7 @@ describe('syllabus', () => {
   });
 
   it('keeps topics in id order and each unit together', () => {
-    for (const course of ['A', 'L', 'Q', 'E'] as const) {
+    for (const course of COURSE_IDS) {
       const ids = syllabusOf(course).map((t) => t.id);
       expect(ids).toEqual([...ids].sort());
       const units = syllabusOf(course).map((t) => t.unitId);

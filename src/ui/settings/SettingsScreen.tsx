@@ -10,7 +10,9 @@ import { useToast } from '@/ui/components/Toast';
 import { Toggle } from '@/ui/components/Toggle';
 import { useOptimisticValue } from '@/ui/components/useOptimisticValue';
 import { checkNickname, GOAL_OPTIONS, goalValue, goalXp, NICKNAME_MAX } from '@/ui/learners/learnerFields';
-import { getOutline, topicsOf } from '@/ui/outline';
+import { courseById, courseTitle, getOutline, topicsOf } from '@/ui/outline';
+import { examOf, EXAMS } from '@/content/exams';
+import type { CourseId } from '@/content/types';
 import { DownloadPaper, useOfflineDownloadAvailable } from '@/ui/pwa/DownloadPaper';
 import { routes } from '@/ui/routes';
 import { usePageTitle } from '@/ui/shell/TopBar';
@@ -77,7 +79,7 @@ export function SettingsScreen() {
         )}
         <DisplaySection />
         <PracticeSection />
-        <OfflineSection />
+        <OfflineSection courseId={learner?.courseId ?? 'A'} />
         <BackupSection />
         <AboutSection />
         {learner ? <LearnerDangerZone learner={learner} /> : null}
@@ -113,10 +115,14 @@ function LearnerSection({ learner }: { learner: Learner }) {
             aria-describedby={`${id}-course-hint`}
             className="min-h-11 rounded-xl border border-control bg-surface px-3 py-2 text-base"
           >
-            {getOutline().courses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
+            {EXAMS.map((exam) => (
+              <optgroup key={exam.id} label={exam.title}>
+                {exam.papers.map((c) => (
+                  <option key={c} value={c}>
+                    {courseTitle(c)}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <p id={`${id}-course-hint`} className="text-sm text-muted">
@@ -150,6 +156,7 @@ function ExamSection({ learner }: { learner: Learner }) {
     <Card title="Your exam">
       <div className="mt-4">
         <ExamSittingChoice
+          examId={examOf(learner.courseId).id}
           value={learner.examSitting}
           onChange={(examSitting) => save(() => store.updateLearner(learner.id, { examSitting }))}
         />
@@ -298,9 +305,10 @@ function AboutSection() {
   );
 }
 
-function OfflineSection() {
+/** The papers of the exam in use, each with its offline download. */
+function OfflineSection({ courseId }: { courseId: CourseId }) {
   const available = useOfflineDownloadAvailable();
-  const papers = getOutline().courses.filter((c) => topicsOf(c).length > 0);
+  const papers = examOf(courseId).papers.flatMap((id) => courseById(id) ?? []).filter((c) => topicsOf(c).length > 0);
   return (
     <Card title="Offline">
       {available === false ? (

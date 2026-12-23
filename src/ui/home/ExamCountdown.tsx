@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { EXAM_SITTINGS, sittingCountdown, type ExamSitting } from '@/content/exams';
+import { EXAM_SITTINGS, examOf, sittingCountdown, type ExamId, type ExamSitting } from '@/content/exams';
 import type { Learner } from '@/storage';
 import { Icon } from '@/ui/components/Icon';
 import { useLocalDay } from '@/ui/practice/daily/useDailyState';
@@ -13,10 +13,10 @@ export interface CountdownCopy {
   settingsLink: string | null;
 }
 
-/** The countdown's words for the learner's sitting on `today` ('YYYY-MM-DD', the local day). */
-export function countdownCopy(sitting: ExamSitting | undefined, today: string): CountdownCopy {
+/** The countdown's words for the learner's sitting of an exam on `today` ('YYYY-MM-DD', the local day). */
+export function countdownCopy(sitting: ExamSitting | undefined, examId: ExamId, today: string): CountdownCopy {
   if (!sitting) return { text: '', settingsLink: 'Set your exam date' };
-  const countdown = sittingCountdown(sitting, today);
+  const countdown = sittingCountdown(sitting, examId, today);
   const { label } = EXAM_SITTINGS[sitting];
   switch (countdown.kind) {
     case 'days':
@@ -25,6 +25,8 @@ export function countdownCopy(sitting: ExamSitting | undefined, today: string): 
       return { text: 'Your exams are under way. Good luck.', settingsLink: null };
     case 'tba':
       return { text: `${label}: dates to be announced`, settingsLink: null };
+    case 'not-held':
+      return { text: '', settingsLink: 'Set your exam date' };
     case 'over':
       return { text: `${label} is over.`, settingsLink: 'Choose your next sitting.' };
   }
@@ -32,7 +34,7 @@ export function countdownCopy(sitting: ExamSitting | undefined, today: string): 
 
 /** How far off the learner's exam sitting is, or a link to choose one in Settings. */
 export function ExamCountdown({ learner }: { learner: Learner }) {
-  const { text, settingsLink } = countdownCopy(learner.examSitting, useLocalDay());
+  const { text, settingsLink } = countdownCopy(learner.examSitting, examOf(learner.courseId).id, useLocalDay());
   const link = settingsLink ? (
     <Link href={routes.settings} className="font-semibold text-accent underline underline-offset-4">
       {settingsLink}

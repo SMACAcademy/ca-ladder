@@ -8,7 +8,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'CA Ladder',
-  description: 'Practice the CA Foundation syllabus one small step at a time.',
+  description: 'Learn and practise the whole CA course, Foundation to Final, one small step at a time.',
   manifest: withBase('/manifest.webmanifest'),
   icons: {
     icon: [

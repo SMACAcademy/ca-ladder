@@ -48,6 +48,7 @@ const SECTION_TITLES: Record<Section, string> = {
   cards: 'Cards',
   progress: 'Progress',
   settings: 'Settings',
+  path: 'CA path',
 };
 
 function fallbackTitle(pathname: string): string {

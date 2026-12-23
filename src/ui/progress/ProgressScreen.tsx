@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { lazy, Suspense, useEffect, useId, useState } from 'react';
-import { CURRENT_EXAM, paperNumber } from '@/content/exams';
-import type { CourseId } from '@/content/types';
+import { examOf, paperNumber } from '@/content/exams';
+import { COURSE_IDS, type CourseId } from '@/content/types';
 import { conceptKey } from '@/learning/conceptKey';
 import { weakConcepts } from '@/learning/mastery';
 import type { Progress } from '@/learning/progress';
@@ -56,13 +56,15 @@ function ProgressPage({ learner, progressByCourse }: { learner: Learner; progres
   const stats = useLearnerStats(learner.id);
   const today = useLocalDay();
   const progress = progressByCourse[learner.courseId];
-  const [paper, setPaper] = useState<CourseId>(learner.courseId);
-  const papers = CURRENT_EXAM.papers;
+  const { papers, id: examId } = examOf(learner.courseId);
+  const [chosen, setPaper] = useState<CourseId>(learner.courseId);
+  // A paper chosen before the exam was switched gives way to the learner's own.
+  const paper = papers.includes(chosen) ? chosen : learner.courseId;
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <h1 className="text-2xl font-bold">Your progress</h1>
-      <Totals stats={stats} progressByCourse={progressByCourse} xp={progress.xpTotal} papers={papers} />
+      <Totals stats={stats} progressByCourse={progressByCourse} xp={progress.xpTotal} />
       <PaperCards stats={stats} progressByCourse={progressByCourse} papers={papers} />
       <ReadinessRow progressByCourse={progressByCourse} detail />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
@@ -75,7 +77,7 @@ function ProgressPage({ learner, progressByCourse }: { learner: Learner; progres
         </Card>
         <RecentActivity activity={stats.activity} limit={ACTIVITY_PAGE} more />
       </div>
-      <MockPapers />
+      {examId === 'foundation' ? <MockPapers /> : null}
     </div>
   );
 }
@@ -109,16 +111,14 @@ function Totals({
   stats,
   progressByCourse,
   xp,
-  papers,
 }: {
   stats: LearnerStats;
   progressByCourse: Record<CourseId, Progress>;
   xp: number;
-  papers: readonly CourseId[];
 }) {
   const id = useId();
-  const corrected = papers.reduce((sum, c) => sum + progressByCourse[c].mistakesCorrected, 0);
-  const known = papers.reduce((sum, c) => sum + Object.values(progressByCourse[c].cards).filter((card) => card.state === 'known').length, 0);
+  const corrected = COURSE_IDS.reduce((sum, c) => sum + progressByCourse[c].mistakesCorrected, 0);
+  const known = COURSE_IDS.reduce((sum, c) => sum + Object.values(progressByCourse[c].cards).filter((card) => card.state === 'known').length, 0);
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="sr-only">

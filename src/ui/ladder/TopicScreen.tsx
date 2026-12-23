@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { TopicCheatSheets } from '@/content/cheatSheets';
+import type { TopicPlace } from '@/content/path/study';
 import { ButtonLink } from '@/ui/components/Button';
 import { Card } from '@/ui/components/Card';
 import { EmptyState } from '@/ui/components/EmptyState';
@@ -17,16 +18,20 @@ import { useRequiredLearner } from '@/ui/store/useRequiredLearner';
 import { paperHue } from '@/ui/theme/hues';
 import { CheatSheetCard } from './CheatSheetCard';
 import { LadderView } from './LadderView';
+import { TopicPlaceCards } from './TopicPlaceCards';
 
 export function TopicScreen({
   topicId,
   summary,
   cheatSheets = null,
+  place,
 }: {
   topicId: string;
   summary: string | undefined;
   /** The cheat sheet sheets that cover the topic (worked out on the server, so the data travels in this page only). */
   cheatSheets?: TopicCheatSheets | null;
+  /** The topic's place in the course (worked out on the server too). */
+  place: TopicPlace;
 }) {
   const active = useRequiredLearner();
   const { unlockAll } = useSettings();
@@ -68,6 +73,7 @@ export function TopicScreen({
             </ButtonLink>
           </Card>
           {cheatSheets ? <CheatSheetCard cheatSheets={cheatSheets} /> : null}
+          <TopicPlaceCards topicId={topic.id} place={place} />
         </div>
       </div>
     </div>

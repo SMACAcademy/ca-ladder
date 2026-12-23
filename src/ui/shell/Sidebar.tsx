@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useId, type ReactNode } from 'react';
-import { CURRENT_EXAM, EXAMS } from '@/content/exams';
+import { EXAMS, type Exam } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import { cardsDueFromOutline } from '@/learning/practice';
 import type { PracticeMode } from '@/learning/practiceId';
@@ -14,6 +14,7 @@ import { Icon, type IconName } from '@/ui/components/Icon';
 import { useDisclosure } from '@/ui/components/useDisclosure';
 import { courseById, topicsOf, useOutline } from '@/ui/outline';
 import { needsFullLoad, routes, samePath } from '@/ui/routes';
+import { useExamChoice } from '@/ui/store/examChoice';
 import { useProgress, useProgressByCourse, useSnapshot, useStoreStatus } from '@/ui/store/StoreProvider';
 import { ariaCurrentFor, type Section } from './sections';
 import { useModKeyLabel, useOpenPalette } from './useShortcuts';
@@ -155,7 +156,7 @@ export function Sidebar() {
         </span>
       </Link>
 
-      <ExamSwitcher />
+      {learner ? <ExamSwitcher /> : <div className="h-4" />}
 
       <GoToButton />
 
@@ -200,6 +201,14 @@ export function Sidebar() {
         )}
       </ul>
 
+      <GroupLabel id={`${id}-course`}>The course</GroupLabel>
+      <ul aria-labelledby={`${id}-course`} className="flex flex-col gap-0.5">
+        <NavItem href={routes.path} icon="flag" label="CA path" current={own(routes.path)} />
+        <SubItem href={routes.plan} label="Study plan" current={own(routes.plan)} />
+        <SubItem href={routes.compare} label="One idea, three levels" current={own(routes.compare)} />
+        <SubItem href={routes.links} label="Official links" current={own(routes.links)} />
+      </ul>
+
       <GroupLabel id={`${id}-you`}>You</GroupLabel>
       <ul aria-labelledby={`${id}-you`} className="flex flex-col gap-0.5">
         <NavItem href={mine(routes.progress)} icon="chart" label="Progress" current={at(mine(routes.progress), 'progress')} />
@@ -231,10 +240,19 @@ function GoToButton() {
   );
 }
 
-/** The exam in use, opening the list of exams; those still to come cannot be chosen. */
+/** The exam in use, opening the list of exams to choose from. */
 function ExamSwitcher() {
+  const choice = useExamChoice();
   const { open, setOpen, rootRef, buttonRef } = useDisclosure();
   const id = useId();
+  if (!choice) return null;
+
+  const pick = (exam: Exam) => {
+    setOpen(false);
+    buttonRef.current?.focus();
+    void choice.choose(exam);
+  };
+
   return (
     <div ref={rootRef} className="relative my-4">
       <button
@@ -250,30 +268,29 @@ function ExamSwitcher() {
             {/* Read as "Exam: CA Foundation"; a zero-size colon joins the two lines without a space before it. */}
             Exam<span className="text-[0px]">:</span>
           </span>
-          <span className="block truncate font-semibold">{CURRENT_EXAM.title}</span>
+          <span className="block truncate font-semibold">{choice.exam.title}</span>
         </span>
         <Icon name="chevron" size={16} />
       </button>
       <ul id={`${id}-exams`} hidden={!open} className="fl-card absolute inset-x-0 top-full z-30 mt-1 flex flex-col gap-1 bg-surface p-2">
-        {EXAMS.map((exam) =>
-          exam.id === CURRENT_EXAM.id ? (
-            <li key={exam.id} aria-current="true" className="flex min-h-10 items-center justify-between rounded-control bg-accent-soft px-3 text-sm font-semibold text-accent">
-              {exam.title}
-              <Icon name="check" size={16} />
-            </li>
-          ) : (
+        {EXAMS.map((exam) => {
+          const current = exam.id === choice.exam.id;
+          return (
             <li key={exam.id}>
               <button
                 type="button"
-                aria-disabled="true"
-                className="flex min-h-10 w-full cursor-not-allowed items-center justify-between gap-2 rounded-control px-3 text-left text-sm font-medium text-muted"
+                aria-current={current ? 'true' : undefined}
+                onClick={() => pick(exam)}
+                className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-control px-3 text-left text-sm ${
+                  current ? 'bg-accent-soft font-semibold text-accent' : 'font-medium hover:bg-surface-2'
+                }`}
               >
                 {exam.title}
-                <span className="text-xs">{exam.status === 'planned' ? 'Coming later' : null}</span>
+                {current ? <Icon name="check" size={16} /> : null}
               </button>
             </li>
-          ),
-        )}
+          );
+        })}
       </ul>
     </div>
   );

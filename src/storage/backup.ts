@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { CourseId, Response } from '@/content/types';
+import { SITTING_IDS } from '@/content/exams';
+import { COURSE_IDS, type CourseId, type Response } from '@/content/types';
 import { omitId } from './events';
 import type { DeviceSettings, Learner, Store, StoredEvent } from './types';
 
@@ -26,7 +27,7 @@ const MAX_TIME = 8.64e15;
 
 // --- Schemas -------------------------------------------------------------------------
 
-const courseId = z.enum(['A', 'L', 'Q', 'E']);
+const courseId = z.enum(COURSE_IDS);
 const optionId = z.enum(['a', 'b', 'c', 'd']);
 const entryLine = z.object({ account: z.string(), side: z.enum(['dr', 'cr']), amount: z.number() });
 
@@ -63,7 +64,7 @@ const learner = z.object({
   dailyGoalXp: z.union([z.literal(20), z.literal(50), z.literal(100), z.literal(200)]),
   avatar: z.number(),
   // Added after the first backups were made; absent means no sitting is chosen.
-  examSitting: z.enum(['jan-2027', 'may-2027']).optional(),
+  examSitting: z.enum(SITTING_IDS).optional(),
 });
 
 const stars = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]);

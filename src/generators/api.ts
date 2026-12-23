@@ -16,6 +16,8 @@ export interface Template<Q extends Question = Question> {
   difficulty: Difficulty;
   version: number;
   marks: number;
+  /** The same question whatever the seed (only its options move): a session asks it once at most. */
+  fixed?: true;
   /** Return null to reject this attempt (for example an awkward number combination). */
   generate(rng: Rng, ctx: GenContext): Omit<Q, StaticKeys> | null;
   /** Independent check that the generated question is internally consistent. */

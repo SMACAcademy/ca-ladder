@@ -1,10 +1,12 @@
-import type { CourseId } from '@/content/types';
+import { COURSE_IDS, type CourseId } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import { dayKey, deriveProgress, type Progress } from '@/learning/progress';
 import { addDays } from '@/learning/streak';
 import type { StoredEvent } from '@/storage';
 
-const COURSE_IDS: readonly CourseId[] = ['A', 'L', 'Q', 'E'];
+/** A record with a fresh value for every paper. */
+const perCourse = <T>(make: (id: CourseId) => T): Record<CourseId, T> =>
+  Object.fromEntries(COURSE_IDS.map((id) => [id, make(id)])) as Record<CourseId, T>;
 
 /**
  * What a derived paper depends on besides its events: the read time (xp today, the streak and the
@@ -19,20 +21,24 @@ type Derive = (events: StoredEvent[], now: number, opts: { courseId: CourseId; t
 const ANSWER_DAYS_BACK = CONFIG.streak.repairWindowDays + 1;
 
 /**
- * The events a paper's progress is derived from, for every paper in one pass over the log: the
- * paper's own events, and the xp and level results of the other papers, which count towards the
- * learner's xp today and streak in every paper (see `deriveProgress`).
+ * The events each paper's progress is derived from, in one pass over the log: the paper's own events,
+ * and the xp and level results of the other papers, which count towards the learner's xp today and
+ * streak in every paper (see `deriveProgress`). Only papers with events of their own get a slice; `idle`
+ * is the slice of every other paper.
  */
-function slicesOf(events: readonly StoredEvent[]): Record<CourseId, StoredEvent[]> {
-  const slices: Record<CourseId, StoredEvent[]> = { A: [], L: [], Q: [], E: [] };
+function slicesOf(events: readonly StoredEvent[]): { own: Map<CourseId, StoredEvent[]>; idle: StoredEvent[] } {
+  const own = new Map<CourseId, StoredEvent[]>();
+  for (const e of events) if (!own.has(e.courseId)) own.set(e.courseId, []);
+  const idle: StoredEvent[] = [];
   for (const e of events) {
     if (e.type === 'xp' || e.type === 'level_result') {
-      for (const id of COURSE_IDS) slices[id].push(e);
+      for (const slice of own.values()) slice.push(e);
+      idle.push(e);
     } else {
-      slices[e.courseId]?.push(e);
+      own.get(e.courseId)?.push(e);
     }
   }
-  return slices;
+  return { own, idle };
 }
 
 type ForeignCounts = Record<CourseId, Record<string, number>>;
@@ -47,7 +53,7 @@ function countForeignAnswers(events: readonly StoredEvent[], tz: string, seen: {
   const last = seen.count > 0 ? events[seen.count - 1] : undefined;
   const continues = seen.count > 0 && seen.tz === tz && last !== undefined && last.id !== undefined && last.id === seen.lastId;
   if (!continues) {
-    seen.result = { A: {}, L: {}, Q: {}, E: {} };
+    seen.result = perCourse(() => ({}));
     seen.count = 0;
   }
   for (let i = seen.count; i < events.length; i += 1) {
@@ -78,13 +84,15 @@ interface Cached {
  * Derives the progress of every paper from the log, remembering each paper's result: a paper whose
  * slice of the log did not change (same learner, same last event id and count, same timezone, same
  * hour) is not derived again, so a write in one paper, or a read after switching paper, derives only
- * what moved. Events without an id (not from the store) cannot be told apart, so they are derived
+ * what moved. The papers without a single event all have the same progress (the learner's xp and streak,
+ * nothing else), so it is derived once and shared: most of the course's 18 papers are idle at any time.
+ * Events without an id (not from the store) cannot be told apart, so they are derived
  * every time. Create one per screen; `derive` is for tests.
  */
 export function createProgressByCourse(derive: Derive = deriveProgress) {
-  const cache = new Map<CourseId, Cached>();
+  const cache = new Map<CourseId | 'idle', Cached>();
   let learnerId = '';
-  const seen = { count: 0, lastId: undefined as number | undefined, tz: '', result: { A: {}, L: {}, Q: {}, E: {} } as ForeignCounts };
+  const seen = { count: 0, lastId: undefined as number | undefined, tz: '', result: perCourse(() => ({})) as ForeignCounts };
 
   return function progressByCourse(learner: string, events: readonly StoredEvent[], readAt: number, tz: string): Record<CourseId, Progress> {
     if (learner !== learnerId) {
@@ -92,22 +100,27 @@ export function createProgressByCourse(derive: Derive = deriveProgress) {
       seen.count = 0;
       learnerId = learner;
     }
-    const slices = slicesOf(events);
+    const { own, idle } = slicesOf(events);
     const foreign = countForeignAnswers(events, tz, seen);
     const hour = Math.floor(readAt / HOUR_MS);
     // The learner's calendar day moves xp today and the streak on at local midnight, which can fall inside an hour.
     const day = dayKey(readAt, tz);
-    const by = (courseId: CourseId): Progress => {
-      const slice = slices[courseId];
+    const by = (slot: CourseId | 'idle', courseId: CourseId, slice: StoredEvent[]): Progress => {
       const lastId = slice.at(-1)?.id;
       const key = lastId === undefined && slice.length > 0 ? null : `${tz}|${day}|${hour}|${lastId ?? 'none'}|${slice.length}|${recentKey(foreign[courseId], day)}`;
-      const hit = cache.get(courseId);
+      const hit = cache.get(slot);
       if (key !== null && hit?.key === key) return hit.progress;
       const progress = derive(slice, readAt, { courseId, tz, foreignAnswers: foreign[courseId] });
-      if (key === null) cache.delete(courseId);
-      else cache.set(courseId, { key, progress });
+      if (key === null) cache.delete(slot);
+      else cache.set(slot, { key, progress });
       return progress;
     };
-    return { A: by('A'), L: by('L'), Q: by('Q'), E: by('E') };
+    let shared: Progress | null = null;
+    return perCourse((courseId) => {
+      const slice = own.get(courseId);
+      if (slice) return by(courseId, courseId, slice);
+      shared ??= by('idle', courseId, idle);
+      return shared;
+    });
   };
 }

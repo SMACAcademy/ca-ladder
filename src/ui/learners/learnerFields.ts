@@ -1,6 +1,5 @@
 import type { Learner } from '@/storage';
 import type { Choice } from '@/ui/components/ChoiceGroup';
-import { getOutline } from '@/ui/outline';
 
 export const NICKNAME_MAX = 20;
 
@@ -27,11 +26,4 @@ export function checkNickname(raw: string): { ok: true; nickname: string } | { o
   if (nickname.length === 0) return { ok: false, message: 'Enter a nickname.' };
   if (nickname.length > NICKNAME_MAX) return { ok: false, message: `Use ${NICKNAME_MAX} characters or fewer.` };
   return { ok: true, nickname };
-}
-
-/** Courses with at least one topic ready, for the note under the course picker. */
-export function readyCourseTitles(): string[] {
-  return getOutline()
-    .courses.filter((c) => c.units.some((u) => u.topics.length > 0))
-    .map((c) => c.title);
 }

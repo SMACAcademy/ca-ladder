@@ -8,6 +8,8 @@
  * - A topic's code and pages (/topic/<id>/...) are not part of the shell. They are saved when the
  *   topic is first opened, or ahead of time when the page asks (a paper downloaded for offline use:
  *   the CACHE_URLS message, listed in /offline-packs.2.json).
+ *   The pages of the Intermediate and Final papers (/course/<id>/) travel and are saved the same way, and the
+ *   pages about the whole course (/path/...) are saved when opened.
  * - A completed paper download is recorded in the cache (PAPERS_RECORD).
  * - Install also saves every file of the papers older versions recorded as downloaded (failing the
  *   install when one cannot be saved, so the old version stays), copying
@@ -151,7 +153,7 @@ async function topicFiles(cache) {
   }
 }
 
-/** A course id, as the page names a paper: A, L, Q or E. */
+/** A course id, as the page names a paper: one capital letter. */
 function isPaperId(id) {
   return typeof id === 'string' && /^[A-Z]$/.test(id);
 }
@@ -325,13 +327,15 @@ async function fromCache(cache, paths) {
   return undefined;
 }
 
-/** A topic page is saved the first time it is opened online, as a topic's code is: it is not in the shell. */
-function isTopicPage(pathname) {
-  return local(pathname).startsWith('/topic/');
+/** The pages left out of the shell: saved the first time they are opened online, as a topic's code is. */
+const SAVED_WHEN_OPENED = /^\/(?:topic|path|course\/[^ALQE])\//;
+
+function isSavedWhenOpened(pathname) {
+  return SAVED_WHEN_OPENED.test(local(pathname));
 }
 
 /**
- * Answers a page from the saved copy, else from the network (saving a topic page), else with the
+ * Answers a page from the saved copy, else from the network (saving a page left out of the shell), else with the
  * offline page. `saved()` settles once a copy of a network page has been stored (or given up on),
  * so the caller can hand it to waitUntil while the fetch event is still being dispatched.
  */
@@ -345,7 +349,7 @@ function handleNavigation(request) {
     if (saved) return saved;
     try {
       const network = await fetch(request);
-      if (network.status === 200 && isTopicPage(pathname)) {
+      if (network.status === 200 && isSavedWhenOpened(pathname)) {
         const copy = network.clone();
         save = Promise.resolve()
           .then(async () => cache.put(candidates[0], await plain(copy)))
@@ -360,13 +364,13 @@ function handleNavigation(request) {
 }
 
 /**
- * The page a topic page's payload file belongs to, as its exported file (/topic/A09/index.html for
+ * The page that the payload file of a page left out of the shell belongs to, as its exported file (/topic/A09/index.html for
  * /topic/A09/__next._tree.txt or /topic/A09/index.txt), or null for any other file. Client-side
  * navigation fetches only the payload, so the page itself is saved alongside it: a later full
  * navigation to the page then works offline too.
  */
 function topicPageOfPayload(pathname) {
-  const match = /^(\/topic\/.+?\/)(?:__next[^/]*|index\.txt)(?:\/|$)/.exec(local(pathname));
+  const match = /^(\/(?:topic|path|course\/[^ALQE])\/(?:.+?\/)?)(?:__next[^/]*|index\.txt)(?:\/|$)/.exec(local(pathname));
   return match ? BASE + match[1] + 'index.html' : null;
 }
 

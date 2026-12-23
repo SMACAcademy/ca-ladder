@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { CURRENT_EXAM, paperNumber } from '@/content/exams';
+import { examOf, paperNumber } from '@/content/exams';
+import type { PaperPlan } from '@/content/path/study';
 import type { CourseId } from '@/content/types';
 import { Button } from '@/ui/components/Button';
 import { EmptyState } from '@/ui/components/EmptyState';
@@ -13,6 +14,7 @@ import { usePageTitle } from '@/ui/shell/TopBar';
 import { useRequiredLearner } from '@/ui/store/useRequiredLearner';
 import { paperHue } from '@/ui/theme/hues';
 import { catalogueTopics, filterTopics, type CatalogueTopic, type StatusFilter } from './catalogueData';
+import { PaperPlanCard } from './PaperPlanCard';
 import { CatalogueFilters } from './CatalogueFilters';
 import { TopicCard } from './TopicCard';
 
@@ -34,14 +36,14 @@ function byUnit(topics: CatalogueTopic[]): UnitGroup[] {
 }
 
 /** Every topic of a paper's syllabus, by unit, with search and status filters. */
-export function CatalogueScreen({ courseId }: { courseId: CourseId }) {
+export function CatalogueScreen({ courseId, plan }: { courseId: CourseId; plan: PaperPlan }) {
   const active = useRequiredLearner();
   const progress = useProgressIn(courseId);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<StatusFilter>('all');
   const topics = useMemo(() => (progress ? catalogueTopics(courseId, progress) : []), [courseId, progress]);
   // The paper is the page's own title, so the line above it names the exam and the paper's number.
-  usePageTitle(courseTitle(courseId), `${CURRENT_EXAM.title} · Paper ${paperNumber(courseId)}`);
+  usePageTitle(courseTitle(courseId), `${examOf(courseId).title} · Paper ${paperNumber(courseId)}`);
 
   if (!active || !progress) return <LoadingState label="Getting things ready…" />;
 
@@ -64,6 +66,7 @@ export function CatalogueScreen({ courseId }: { courseId: CourseId }) {
           <p className="mt-1 text-sm text-muted">Topics for this paper are being written. The full list is below.</p>
         ) : null}
       </header>
+      <PaperPlanCard plan={plan} topics={topics} />
       <CatalogueFilters query={query} onQuery={setQuery} status={status} onStatus={setStatus} />
       <p role="status" className="text-sm text-muted">
         Showing {shown.length} of {topics.length} topics

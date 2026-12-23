@@ -54,10 +54,12 @@ describe('createProgressByCourse', () => {
     expect(got.A.xpToday).toBe(15);
   });
 
-  it('derives a paper only from its own events (and the xp and results that count for the learner)', () => {
+  it('derives a paper only from its own events, and the papers without any once between them', () => {
     const { derive, progressOf } = spied();
-    progressOf('u1', events, NOW, TZ);
-    expect(derive).toHaveBeenCalledTimes(4);
+    const got = progressOf('u1', events, NOW, TZ);
+    // A and Q have events; the other sixteen papers share one derivation.
+    expect(derive).toHaveBeenCalledTimes(3);
+    expect(got.R).toBe(got.L);
     const byCourse = new Map(derive.mock.calls.map((c) => [c[2]?.courseId, c[0]]));
     const attemptsIn = (c: CourseId) => (byCourse.get(c) ?? []).filter((e) => e.type === 'attempt').map((e) => e.courseId);
     expect(attemptsIn('A')).toEqual(['A']);
@@ -88,12 +90,22 @@ describe('createProgressByCourse', () => {
     for (const courseId of ['L', 'Q', 'E'] as const) expect(next[courseId]).toBe(first[courseId]);
   });
 
+  it('a paper’s first event gives it a progress of its own', () => {
+    const { progressOf } = spied();
+    const first = progressOf('u1', events, NOW, TZ);
+    const next = progressOf('u1', [...events, attempt('R', 'R05', true)], NOW + 1000, TZ);
+    expect(next.R).not.toBe(next.L);
+    expect(next.R.conceptMastery['R05:c1']?.attempts).toBe(1);
+    expect(first.R.conceptMastery).toEqual({});
+    for (const courseId of ['L', 'R', 'I'] as const) expect(next[courseId].xpToday).toBe(15);
+  });
+
   it('xp and results earned in another paper still reach every paper', () => {
     const { calledFor, derive, progressOf } = spied();
     progressOf('u1', events, NOW, TZ);
     derive.mockClear();
     const next = progressOf('u1', [...events, xp('Q', 20)], NOW + 1000, TZ);
-    expect(calledFor().sort()).toEqual(['A', 'E', 'L', 'Q']);
+    expect(calledFor().sort()).toEqual(['A', 'L', 'Q']);
     expect(next.A.xpToday).toBe(35);
   });
 
@@ -102,7 +114,7 @@ describe('createProgressByCourse', () => {
     progressOf('u1', events, NOW, TZ);
     derive.mockClear();
     const next = progressOf('u1', [...events, attempt('A', 'A09', true)], NOW + 1000, TZ);
-    expect(calledFor().sort()).toEqual(['A', 'E', 'L', 'Q']);
+    expect(calledFor().sort()).toEqual(['A', 'L', 'Q']);
     expect(next.L.xpToday).toBe(15);
   });
 
@@ -128,13 +140,13 @@ describe('createProgressByCourse', () => {
     progressOf('u1', events, NOW, TZ);
     derive.mockClear();
     progressOf('u2', events, NOW, TZ);
-    expect(derive).toHaveBeenCalledTimes(4);
+    expect(derive).toHaveBeenCalledTimes(3);
     derive.mockClear();
     progressOf('u2', events, NOW + 24 * 3_600_000, TZ);
-    expect(derive).toHaveBeenCalledTimes(4);
+    expect(derive).toHaveBeenCalledTimes(3);
     derive.mockClear();
     progressOf('u2', events, NOW + 24 * 3_600_000, 'UTC');
-    expect(derive).toHaveBeenCalledTimes(4);
+    expect(derive).toHaveBeenCalledTimes(3);
   });
 
   it('derives every time when events have no ids', () => {
@@ -146,7 +158,7 @@ describe('createProgressByCourse', () => {
     });
     progressOf('u1', unnumbered, NOW, TZ);
     progressOf('u1', unnumbered, NOW, TZ);
-    expect(derive).toHaveBeenCalledTimes(8);
+    expect(derive).toHaveBeenCalledTimes(6);
   });
 });
 
@@ -162,7 +174,7 @@ describe('createProgressByCourse across local midnight', () => {
     derive.mockClear();
     // Same events, same UTC hour: only the learner's day differs.
     const after = progressOf('u1', log, justAfter, KOLKATA);
-    expect(derive).toHaveBeenCalledTimes(4);
+    expect(derive).toHaveBeenCalledTimes(2);
     expect(after.A.xpToday).toBe(0);
     // A read a little later on the same local day uses the stored result.
     derive.mockClear();

@@ -17,6 +17,7 @@
   --hue-l: #f472b6;
   --hue-q: #34d399;
   --hue-e: #fbbf24;
+  --hue-t: #a78bfa;
   position: relative;
   /* Keeps the sticky bar's top margin inside the page, so no light strip shows above it. */
   display: flow-root;
@@ -489,6 +490,65 @@
 
 .hue-e {
   --hue: var(--hue-e);
+}
+
+.hue-t {
+  --hue: var(--hue-t);
+}
+
+.levels {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .levels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.level {
+  padding: 24px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 24px;
+  background: var(--glass);
+}
+
+.levelName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.levelCount {
+  margin: 4px 0 16px;
+  color: var(--ink-soft);
+}
+
+.levelPapers {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levelPapers li {
+  display: flex;
+  align-items: baseline;
+}
+
+.levelNumber {
+  flex: 0 0 2rem;
+  color: var(--hue-a);
+  font-weight: 700;
+}
+
+.pathLine {
+  max-width: 44rem;
+  margin: 24px 0 0;
+  color: var(--ink-soft);
 }
 
 .paper {

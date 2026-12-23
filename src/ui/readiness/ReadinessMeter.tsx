@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useMemo, useState } from 'react';
-import { CURRENT_EXAM, paperNumber } from '@/content/exams';
+import { examOf, paperNumber, type Exam } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import type { Progress } from '@/learning/progress';
@@ -61,17 +61,17 @@ export function ReadinessMeter({ readiness: r, detail = false }: { readiness: Re
 }
 
 /** Every paper's readiness at `now`, from its live topics in the outline and the log (no topic code is loaded). */
-function usePapersReadiness(progressByCourse: Record<CourseId, Progress>): Readiness[] {
+function usePapersReadiness(exam: Exam, progressByCourse: Record<CourseId, Progress>): Readiness[] {
   const { events } = useSnapshot();
   // Counted as of opening the screen.
   const [now] = useState(() => Date.now());
   return useMemo(
     () =>
-      CURRENT_EXAM.papers.map((courseId) => {
+      exam.papers.map((courseId) => {
         const course = courseById(courseId);
         return readiness(courseId, progressByCourse[courseId], course ? topicsOf(course) : [], events, now);
       }),
-    [progressByCourse, events, now],
+    [exam, progressByCourse, events, now],
   );
 }
 
@@ -82,7 +82,9 @@ function usePapersReadiness(progressByCourse: Record<CourseId, Progress>): Readi
  */
 export function ReadinessRow({ progressByCourse, detail = false }: { progressByCourse: Record<CourseId, Progress>; detail?: boolean }) {
   const id = useId();
-  const papers = usePapersReadiness(progressByCourse);
+  const { learner } = useSnapshot();
+  const exam = examOf(learner?.courseId ?? 'A');
+  const papers = usePapersReadiness(exam, progressByCourse);
   return (
     <section aria-labelledby={id}>
       <h2
@@ -99,8 +101,18 @@ export function ReadinessRow({ progressByCourse, detail = false }: { progressByC
       </ul>
       {detail ? (
         <p className="mt-2 text-sm text-muted">
-          The band comes from your mastery of the topics ready so far; a topic not ready yet counts nothing. A full or practice mock paper from the last {mockDays} days
-          counts for most of it. To pass you need {passMark} in every paper and {Math.round(aggregateShare * 100)}% of all the marks together, in one sitting.
+          The band comes from your mastery of the topics ready so far; a topic not ready yet counts nothing.{' '}
+          {exam.groups.length === 1 ? (
+            <>
+              A full or practice mock paper from the last {mockDays} days counts for most of it. To pass you need {passMark} in every paper and{' '}
+              {Math.round(aggregateShare * 100)}% of all the marks together, in one sitting.
+            </>
+          ) : (
+            <>
+              To pass a group you need {passMark}% in every paper of the group and {Math.round(aggregateShare * 100)}% of the group’s marks together.
+              {exam.id === 'intermediate' ? ' Papers 3A and 3B are one paper of 100 marks, and so are 6A and 6B: the two halves are added up.' : null}
+            </>
+          )}
         </p>
       ) : null}
     </section>

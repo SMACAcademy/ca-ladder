@@ -18,11 +18,11 @@ export interface ChoiceGroupProps<T extends string> {
   /** May return a save promise; the pick shows at once and is dropped if it resolves to false. */
   onChange: (value: T) => SaveResult;
   /** Lay options out in a grid of this many columns from the small breakpoint up. */
-  columns?: 1 | 2 | 4;
+  columns?: 1 | 2 | 3 | 4;
   disabled?: boolean;
 }
 
-const COLUMNS = { 1: '', 2: 'sm:grid-cols-2', 4: 'grid-cols-2 sm:grid-cols-4' } as const;
+const COLUMNS = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' } as const;
 
 /** A radio group drawn as large tappable tiles. Arrow keys move between options. */
 export function ChoiceGroup<T extends string>({ legend, options, value, onChange, columns = 1, disabled }: ChoiceGroupProps<T>) {

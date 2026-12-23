@@ -5,9 +5,9 @@ import { WelcomePage } from '@/ui/welcome/WelcomePage';
 
 export const metadata: Metadata = {
   ...shareMetadata,
-  title: 'CA Ladder · Climb CA Foundation, one rung at a time',
+  title: 'CA Ladder · Climb the CA course, one rung at a time',
   description:
-    'Lessons, fresh questions every attempt and exam-style mocks for all four CA Foundation papers. Free, open source, no sign-in, and it works offline.',
+    'Lessons, cards and practice for every paper of CA Foundation, Intermediate and Final, with the whole path from registration to membership. Free, open source, no sign-in, and it works offline.',
 };
 
 export default function Welcome() {

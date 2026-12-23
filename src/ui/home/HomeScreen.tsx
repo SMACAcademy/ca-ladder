@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { CURRENT_EXAM } from '@/content/exams';
+import { examOf } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import { cardsDueFromOutline } from '@/learning/practice';
@@ -18,7 +18,6 @@ import { EmptyState } from '@/ui/components/EmptyState';
 import { Icon, type IconName } from '@/ui/components/Icon';
 import { ProgressRing } from '@/ui/components/ProgressRing';
 import { LearnerAvatar } from '@/ui/learners/LearnerAvatar';
-import { readyCourseTitles } from '@/ui/learners/learnerFields';
 import { courseById, topicById, topicsOf, type OutlineCourse } from '@/ui/outline';
 import { withBase } from '@/ui/basePath';
 import { routes } from '@/ui/routes';
@@ -64,6 +63,30 @@ function BrandLink() {
       <img src={withBase('/icons/icon.svg')} alt="" width={28} height={28} className="shrink-0 rounded-control" />
       CA Ladder
     </Link>
+  );
+}
+
+/** The way to the pages about the whole course; phones have no sidebar to find them in. */
+function CoursePathCard() {
+  const link = buttonClass('secondary', false, 'px-3 text-sm');
+  return (
+    <Card title="The whole CA course" className="lg:hidden">
+      <p className="mt-1 text-sm text-muted">What to do next, what to study first, and every official link.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link href={routes.path} className={link}>
+          CA path
+        </Link>
+        <Link href={routes.plan} className={link}>
+          Study plan
+        </Link>
+        <Link href={routes.compare} className={link}>
+          One idea, three levels
+        </Link>
+        <Link href={routes.links} className={link}>
+          Official links
+        </Link>
+      </div>
+    </Card>
   );
 }
 
@@ -137,8 +160,8 @@ function Home({ learner, progressByCourse }: { learner: Learner; progressByCours
 
   const stats = useLearnerStats(learner.id);
   const mastery = useMemo(
-    () => meanMastery(CURRENT_EXAM.papers.flatMap((id) => paperStanding(id, progressByCourse[id]).startedMastery)),
-    [progressByCourse],
+    () => meanMastery(examOf(learner.courseId).papers.flatMap((id) => paperStanding(id, progressByCourse[id]).startedMastery)),
+    [progressByCourse, learner.courseId],
   );
   const links = practiceLinks({ learner, progress, focusTopic: null, daily, now });
   // Quick sheets open the first started topic's sheet, or the paper's topics before any is started.
@@ -152,6 +175,7 @@ function Home({ learner, progressByCourse }: { learner: Learner; progressByCours
       <BrandLink />
       <Greeting learner={learner} progress={progress} answered={stats.answered} accuracy={stats.accuracy} mastery={mastery} />
       <PapersOverview learner={learner} progressByCourse={progressByCourse} unlockAll={unlockAll} aside={<ExamCountdown learner={learner} />} />
+      <CoursePathCard />
       <ReadinessRow progressByCourse={progressByCourse} />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[3fr_2fr] lg:items-start">
         {course ? (
@@ -201,7 +225,7 @@ function NextStepCard({
   if (!place) {
     return (
       <EmptyState title={`Topics for ${course.title} are on the way`}>
-        Ready now: {readyCourseTitles().join(' and ')}. Pick one of your papers above.
+        Pick one of your papers above.
       </EmptyState>
     );
   }

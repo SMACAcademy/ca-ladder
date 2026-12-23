@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
-import { CURRENT_EXAM } from '@/content/exams';
+import { examOf } from '@/content/exams';
 import { Icon } from '@/ui/components/Icon';
 import { Sheet } from '@/ui/components/Sheet';
 import { courseById, useOutline } from '@/ui/outline';
@@ -57,7 +57,7 @@ function LearnerPlaces(props: SearchProps) {
   const progress = useProgress();
   const outline = useOutline();
   const items = useMemo(() => {
-    const courses = outline ? CURRENT_EXAM.papers.flatMap((id) => courseById(id) ?? []) : [];
+    const courses = outline && learner ? examOf(learner.courseId).papers.flatMap((id) => courseById(id) ?? []) : [];
     const practice = learner && progress ? practiceLinks({ learner, progress, focusTopic: null, daily: null, now: readAt }) : null;
     return paletteItems({ courses, practice });
   }, [outline, learner, progress, readAt]);

@@ -4,7 +4,7 @@ import type { Template } from '@/generators/api';
 import { makeRng, type Rng } from '@/generators/rng';
 import { CONFIG } from './config';
 import { conceptKey } from './conceptKey';
-import { drawGenerated, rebuildQuestions, type SessionPlan } from './ladder';
+import { drawGenerated, rebuildQuestions, withSpares, type SessionPlan } from './ladder';
 import type { LoadedTopic } from './load';
 import { topicMastery } from './mastery';
 import type { OpenMistake } from './mistakes';
@@ -111,7 +111,7 @@ export function planTopicPractice(pack: TopicPack, templates: Template[], progre
     order.push(group[(served[i] as number) % group.length] as Template);
     served[i] = (served[i] as number) + 1;
   }
-  return practicePlan(levelId, seed, drawGenerated(order, count, rng, new Set(), `Topic practice ${topicId}`));
+  return practicePlan(levelId, seed, drawGenerated(withSpares(order, pool, rng), count, rng, new Set(), `Topic practice ${topicId}`));
 }
 
 /**
@@ -150,7 +150,7 @@ export function planFreshQuestions(
   for (let n = 0; n < CONFIG.practice.freshCount; n++) {
     order.push(rng.pick((sources[weightedIndex(weights, rng)] as (typeof sources)[number]).templates));
   }
-  return practicePlan(levelId, seed, drawGenerated(order, order.length, rng, new Set(), 'Fresh questions'));
+  return practicePlan(levelId, seed, drawGenerated(withSpares(order, sources.flatMap((s) => s.templates), rng), order.length, rng, new Set(), 'Fresh questions'));
 }
 
 const DIFFICULTY_RANK: Record<Difficulty, number> = { easy: 0, medium: 1, complex: 2 };
@@ -240,7 +240,7 @@ export function planSmartPractice(packs: LoadedTopic[], progress: Progress, now:
     const least = Math.min(...sources.map((s) => served.get(s) ?? 0));
     take(sources.filter((s) => (served.get(s) ?? 0) === least), count);
   }
-  return practicePlan(levelId, seed, rng.shuffle(drawGenerated(order, order.length, rng, new Set(), 'Smart practice')));
+  return practicePlan(levelId, seed, rng.shuffle(drawGenerated(withSpares(order, sources.flatMap((s) => s.templates), rng), order.length, rng, new Set(), 'Smart practice')));
 }
 
 /**

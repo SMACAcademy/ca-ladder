@@ -9,6 +9,14 @@ export const routes = {
   welcome: '/welcome/',
   settings: '/settings/',
   offline: '/offline/',
+  /** The CA path: every step from joining to membership, with dates and deadlines. */
+  path: '/path/',
+  /** One idea followed through the levels, and what changes in the way of thinking. */
+  compare: '/path/compare/',
+  /** How to study each paper, the order of the topics, and revision by the week. */
+  plan: '/path/plan/',
+  /** Official pages for students. */
+  links: '/path/links/',
   cards: '/cards/',
   practice: '/practice/',
   /** Open mistakes and how many have been put right; reached from the Practice screen. */

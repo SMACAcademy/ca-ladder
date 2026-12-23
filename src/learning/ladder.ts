@@ -89,15 +89,42 @@ export function planSession(
   return { ...plan, questions };
 }
 
+/** The template ids of the generated questions among `ids`. */
+export function spentTemplates(ids: Iterable<string>): Set<string> {
+  const out = new Set<string>();
+  for (const id of ids) {
+    const template = /^gen:(.+):\d+:\d+$/.exec(id)?.[1];
+    if (template !== undefined) out.add(template);
+  }
+  return out;
+}
+
+/**
+ * `order` and, when it holds fixed templates, every other template after it: a set drawn from it stays full although a
+ * fixed template asked for twice is asked once. Left as it is otherwise.
+ */
+export function withSpares(order: readonly Template[], all: readonly Template[], rng: Rng): readonly Template[] {
+  return order.some((t) => t.fixed) ? [...order, ...rng.shuffle(all)] : order;
+}
+
 /**
  * `count` generated questions, going round `order` (so no template repeats until each has been
  * used), each built from a fresh seed drawn from `rng` and with an id not in `used`. `used` gains
- * every id drawn. `label` names the caller in the error thrown when a template yields nothing usable.
+ * every id drawn. A `fixed` template gives one question at most (`used` counts); when only spent ones are left the
+ * result is shorter than `count`. `label` names the caller in the error thrown when a template yields nothing usable.
  */
 export function drawGenerated(order: readonly Template[], count: number, rng: Rng, used: Set<string>, label: string): Question[] {
   const drawn: Question[] = [];
-  for (let i = 0; drawn.length < count && order.length > 0; i++) {
+  const spent = spentTemplates(used);
+  let passed = 0; // templates passed over in a row, all spent
+  for (let i = 0; drawn.length < count && passed < order.length; i++) {
     const template = order[i % order.length] as Template;
+    if (template.fixed && spent.has(template.id)) {
+      passed += 1;
+      continue;
+    }
+    passed = 0;
+    if (template.fixed) spent.add(template.id);
     let built: Question | null = null;
     for (let tries = 0; built === null && tries < SEED_RETRIES; tries++) {
       const questionSeed = rng.int(1, MAX_SEED);

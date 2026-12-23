@@ -1,5 +1,5 @@
 {
-  "generatedAt": "content-c382492e96a4",
+  "generatedAt": "content-c000b599bd94",
   "courses": [
     {
       "id": "A",
@@ -9652,6 +9652,240 @@
           ]
         }
       ]
+    },
+    {
+      "id": "B",
+      "title": "Advanced Accounting",
+      "units": []
+    },
+    {
+      "id": "C",
+      "title": "Corporate and Other Laws",
+      "units": []
+    },
+    {
+      "id": "T",
+      "title": "Income-tax Law",
+      "units": []
+    },
+    {
+      "id": "G",
+      "title": "Goods and Services Tax",
+      "units": []
+    },
+    {
+      "id": "K",
+      "title": "Cost and Management Accounting",
+      "units": []
+    },
+    {
+      "id": "U",
+      "title": "Auditing and Ethics",
+      "units": [
+        {
+          "id": "U-U2",
+          "title": "Gathering Evidence",
+          "topics": [
+            {
+              "id": "U07",
+              "title": "Audit documentation",
+              "summary": "What an auditor writes down, how much, by when, for how long it is kept, and who owns it.",
+              "order": 7,
+              "levels": [
+                {
+                  "id": "U07.L01",
+                  "kind": "lesson",
+                  "title": "Learn: Audit documentation"
+                },
+                {
+                  "id": "U07.L02",
+                  "kind": "cards",
+                  "title": "Key ideas on cards"
+                },
+                {
+                  "id": "U07.L03",
+                  "kind": "recognition",
+                  "title": "First questions"
+                },
+                {
+                  "id": "U07.L04",
+                  "kind": "guided",
+                  "title": "Apply it, with hints"
+                },
+                {
+                  "id": "U07.L05",
+                  "kind": "complex",
+                  "title": "Case scenarios"
+                },
+                {
+                  "id": "U07.L06",
+                  "kind": "mixed",
+                  "title": "Exam mix"
+                },
+                {
+                  "id": "U07.L07",
+                  "kind": "long",
+                  "title": "Write the answer"
+                }
+              ],
+              "concepts": [
+                {
+                  "id": "c1",
+                  "title": "Meaning, objective and purpose"
+                },
+                {
+                  "id": "c2",
+                  "title": "Form, content and extent"
+                },
+                {
+                  "id": "c3",
+                  "title": "Significant matters and judgements"
+                },
+                {
+                  "id": "c4",
+                  "title": "The audit file: assembly and changes"
+                },
+                {
+                  "id": "c5",
+                  "title": "Retention and ownership"
+                },
+                {
+                  "id": "c6",
+                  "title": "Completion memorandum"
+                }
+              ],
+              "counts": {
+                "concepts": 6,
+                "cards": 17,
+                "handwritten": 0,
+                "templates": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Financial Management",
+      "units": [
+        {
+          "id": "F-U2",
+          "title": "Financing Decisions",
+          "topics": [
+            {
+              "id": "F06",
+              "title": "Leverages",
+              "summary": "How fixed costs and fixed interest magnify a change in sales into a bigger change in profit and in earnings per share.",
+              "order": 6,
+              "levels": [
+                {
+                  "id": "F06.L01",
+                  "kind": "lesson",
+                  "title": "Learn: Leverages"
+                },
+                {
+                  "id": "F06.L02",
+                  "kind": "cards",
+                  "title": "Key ideas on cards"
+                },
+                {
+                  "id": "F06.L03",
+                  "kind": "recognition",
+                  "title": "First questions"
+                },
+                {
+                  "id": "F06.L04",
+                  "kind": "guided",
+                  "title": "Apply it, with hints"
+                },
+                {
+                  "id": "F06.L05",
+                  "kind": "complex",
+                  "title": "Case scenarios"
+                },
+                {
+                  "id": "F06.L06",
+                  "kind": "mixed",
+                  "title": "Exam mix"
+                },
+                {
+                  "id": "F06.L07",
+                  "kind": "long",
+                  "title": "Write the answer"
+                }
+              ],
+              "concepts": [
+                {
+                  "id": "c1",
+                  "title": "Business risk and financial risk"
+                },
+                {
+                  "id": "c2",
+                  "title": "Operating leverage"
+                },
+                {
+                  "id": "c3",
+                  "title": "Financial leverage"
+                },
+                {
+                  "id": "c4",
+                  "title": "Combined leverage"
+                },
+                {
+                  "id": "c5",
+                  "title": "Break-even, margin of safety and leverage"
+                },
+                {
+                  "id": "c6",
+                  "title": "Trading on equity"
+                }
+              ],
+              "counts": {
+                "concepts": 6,
+                "cards": 13,
+                "handwritten": 0,
+                "templates": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "title": "Strategic Management",
+      "units": []
+    },
+    {
+      "id": "R",
+      "title": "Financial Reporting",
+      "units": []
+    },
+    {
+      "id": "M",
+      "title": "Advanced Financial Management",
+      "units": []
+    },
+    {
+      "id": "V",
+      "title": "Advanced Auditing, Assurance and Professional Ethics",
+      "units": []
+    },
+    {
+      "id": "D",
+      "title": "Direct Tax Laws and International Taxation",
+      "units": []
+    },
+    {
+      "id": "X",
+      "title": "Indirect Tax Laws",
+      "units": []
+    },
+    {
+      "id": "I",
+      "title": "Integrated Business Solutions",
+      "units": []
     }
   ]
 }

@@ -1,4 +1,13 @@
-export type CourseId = 'A' | 'L' | 'Q' | 'E';
+/**
+ * A paper (or half of a split paper), by its letter; a topic id is the letter and two digits.
+ * Foundation: A Accounting, L Business Laws, Q Quantitative Aptitude, E Business Economics.
+ * Intermediate: B Advanced Accounting, C Corporate and Other Laws, T Income-tax, G GST, K Costing, U Auditing,
+ * F Financial Management, S Strategic Management.
+ * Final: R Financial Reporting, M Advanced Financial Management, V Advanced Auditing, D Direct Tax, X Indirect Tax,
+ * I Integrated Business Solutions.
+ */
+export const COURSE_IDS = ['A', 'L', 'Q', 'E', 'B', 'C', 'T', 'G', 'K', 'U', 'F', 'S', 'R', 'M', 'V', 'D', 'X', 'I'] as const;
+export type CourseId = (typeof COURSE_IDS)[number];
 export type Difficulty = 'easy' | 'medium' | 'complex';
 export type QuestionKind = 'mcq' | 'tf' | 'numeric' | 'entry' | 'format' | 'set' | 'long';
 

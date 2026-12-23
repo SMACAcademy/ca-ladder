@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { lazy, Suspense, useEffect, useId, useState, type ReactNode } from 'react';
-import { CURRENT_EXAM, paperNumber } from '@/content/exams';
+import { examOf, paperNumber } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import { paperCoverage, type MockKind } from '@/learning/mock';
@@ -29,11 +29,12 @@ type Objective = 'Q' | 'E';
 const ONLY: Record<Objective, readonly Objective[]> = { Q: ['Q'], E: ['E'] };
 const isObjective = (courseId: CourseId): courseId is Objective => courseId === 'Q' || courseId === 'E';
 
-/** The paper the hub opens on: the one in the link, else the learner's own when it has mocks, else Paper 3. */
+/** The paper the hub opens on: the one in the link, else the learner's own; a Foundation learner on a paper without mocks starts on Paper 3. */
 function firstPaper(paper: string | null, learner: Learner): CourseId {
-  const asked = CURRENT_EXAM.papers.find((c) => c === paper);
+  const exam = examOf(learner.courseId);
+  const asked = exam.papers.find((c) => c === paper);
   if (asked) return asked;
-  return isObjective(learner.courseId) ? learner.courseId : 'Q';
+  return exam.id === 'foundation' && !isObjective(learner.courseId) ? 'Q' : learner.courseId;
 }
 
 /** The time now, by the mock clock, again every few seconds, for the time left on an open paper. */
@@ -74,7 +75,7 @@ function Hub({ learner, initial }: { learner: Learner; initial: CourseId }) {
           Paper
         </h2>
         <div role="radiogroup" aria-labelledby={`${id}-paper`} className="flex flex-wrap gap-2">
-          {CURRENT_EXAM.papers.map((c) => (
+          {examOf(learner.courseId).papers.map((c) => (
             <PaperChip key={c} name={`${id}-papers`} checked={paper === c} onSelect={() => setPaper(c)}>
               Paper {paperNumber(c)} · {courseTitle(c)}
             </PaperChip>
@@ -85,8 +86,26 @@ function Hub({ learner, initial }: { learner: Learner; initial: CourseId }) {
       {isObjective(paper) ? (
         <ObjectivePaper key={paper} learner={learner} courseId={paper} />
       ) : (
-        <p className="fl-card border-dashed border-control p-4 text-muted">Written-paper mocks come later.</p>
+        <WrittenPaper courseId={paper} />
       )}
+    </div>
+  );
+}
+
+/** A written paper has no timed mock yet: Foundation says so, and the higher papers point to their exam-style levels. */
+function WrittenPaper({ courseId }: { courseId: CourseId }) {
+  if (examOf(courseId).id === 'foundation') {
+    return <p className="fl-card border-dashed border-control p-4 text-muted">Written-paper mocks come later.</p>;
+  }
+  return (
+    <div className="fl-card flex flex-col items-start gap-3 border-dashed border-control p-4">
+      <p className="text-muted">
+        This paper has 30% case-scenario questions and 70% written answers. Timed mocks for it come later. Until then, each topic’s “Case scenarios” and “Write
+        the answer” levels are set in the exam’s style.
+      </p>
+      <ButtonLink href={routes.course(courseId)} variant="secondary">
+        Choose a topic
+      </ButtonLink>
     </div>
   );
 }

@@ -1,5 +1,4 @@
-import { CURRENT_EXAM } from '@/content/exams';
-import type { CourseId } from '@/content/types';
+import { COURSE_IDS, type CourseId } from '@/content/types';
 import type { StoredEvent } from '@/storage/types';
 import { CONFIG } from './config';
 import type { MockKind } from './mock';
@@ -52,13 +51,13 @@ const PRACTICE_PASS_SHARE = 0.5;
 /**
  * The learner's answers and accuracy (from `attempt` events, right when `result.correct`) per paper
  * by each event's `courseId`, with totals that are the sum of the papers; recent activity; and XP per
- * local day in `tz`. Only `learnerId`'s events in the current exam's papers count. Recent activity is
+ * local day in `tz`. Only `learnerId`'s events count, over the papers of every exam. Recent activity is
  * each ladder level's `level_result` plus one item per practice session, built from its attempts
  * (practice sets write no level result), plus one item per handed-in mock paper, at its hand-in, from
  * its attempts. Read-only: nothing here changes scoring, XP or streaks.
  */
 export function deriveStats(events: readonly StoredEvent[], learnerId: string, tz?: string): LearnerStats {
-  const papers: readonly CourseId[] = CURRENT_EXAM.papers;
+  const papers = COURSE_IDS;
   const counts = new Map(papers.map((id) => [id, { answered: 0, correct: 0 }]));
   const activity: ActivityItem[] = [];
   const practice = new Map<string, ActivityItem>();

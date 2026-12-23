@@ -17,8 +17,8 @@ import { validatePack } from '../src/content/schema';
 import type { CourseId, GeneratedOutline, TopicPack } from '../src/content/types';
 import type { Template } from '../src/generators/api';
 
-const PACK_FILE = /^[ALQE]\d{2}\.pack\.ts$/;
-const GENERATOR_FILE = /^[ALQE]\d{2}\.ts$/;
+const PACK_FILE = /^[A-Z]\d{2}\.pack\.ts$/;
+const GENERATOR_FILE = /^[A-Z]\d{2}\.ts$/;
 /** Folder of the generated topic modules, inside the output folder. */
 const TOPICS_DIR = 'topics';
 
@@ -99,8 +99,10 @@ async function loadTopics(rootDir: string, errors: string[]): Promise<LoadedTopi
         continue;
       }
       let exported: unknown;
+      let packModule: Record<string, unknown>;
       try {
-        exported = (await loadModule(file)).pack;
+        packModule = await loadModule(file);
+        exported = packModule.pack;
       } catch (e) {
         errors.push(`${where}: could not be imported: ${e instanceof Error ? e.message : String(e)}`);
         continue;
@@ -121,7 +123,8 @@ async function loadTopics(rootDir: string, errors: string[]): Promise<LoadedTopi
       }
       packIds.add(fileId);
 
-      const generatorFile = generators.get(fileId);
+      // A topic written with defineGuide (src/content/guide.ts) exports its templates beside its pack.
+      const generatorFile = generators.get(fileId) ?? (packModule.templates === undefined ? undefined : file);
       let templates: Template[] = [];
       if (generatorFile !== undefined) {
         const at = shown(generatorFile);

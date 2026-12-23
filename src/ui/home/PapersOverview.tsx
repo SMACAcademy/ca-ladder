@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { CURRENT_EXAM, paperNumber } from '@/content/exams';
+import { examOf, EXAMS, paperNumber } from '@/content/exams';
 import type { CourseId } from '@/content/types';
 import { cardsDueFromOutline } from '@/learning/practice';
 import type { Progress } from '@/learning/progress';
@@ -16,6 +16,7 @@ import { useOptimisticValue } from '@/ui/components/useOptimisticValue';
 import { courseById, courseTitle, topicById } from '@/ui/outline';
 import { routes } from '@/ui/routes';
 import { serialSwitcher } from '@/ui/store/actions';
+import { useExamChoice } from '@/ui/store/examChoice';
 import { useRefresh, useStore } from '@/ui/store/StoreProvider';
 import { paperHue } from '@/ui/theme/hues';
 import { continueTarget } from './continueTarget';
@@ -35,8 +36,27 @@ function waitingIn(progress: Progress, startedTopicIds: readonly string[], now: 
   return parts.filter(Boolean).join(' · ') || 'Nothing waiting';
 }
 
+/** Foundation, Intermediate or Final: a real radio button for each, drawn as a chip. */
+function ExamChips() {
+  const id = useId();
+  const choice = useExamChoice();
+  if (!choice) return null;
+  return (
+    <div role="radiogroup" aria-label="Exam" className="flex flex-wrap gap-2">
+      {EXAMS.map((exam) => (
+        <label key={exam.id} className="relative inline-flex cursor-pointer">
+          <input type="radio" name={id} checked={exam.id === choice.exam.id} onChange={() => void choice.choose(exam)} className="peer sr-only" />
+          <span className="fl-chip peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus">
+            {exam.title.replace('CA ', '')}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 /**
- * Every paper of the exam. On phones each is a tile that makes it the learner's paper (each paper keeps
+ * Every paper of the learner's exam, under its groups. On phones each is a tile that makes it the learner's paper (each paper keeps
  * its own progress); from 1024 px the tile also shows its mastery ring and what is waiting in it, with
  * Continue (which makes it current and opens its next level) and its topics. 2 columns, 4 from 1280 px.
  */
@@ -62,6 +82,7 @@ export function PapersOverview({
   const switchTo = useMemo(() => serialSwitcher(store), [store]);
   // What is due is counted as of opening the screen.
   const [now] = useState(() => Date.now());
+  const { groups } = examOf(current);
 
   /** Switches the paper; only a failed switch says so. */
   const switchPaper = async (courseId: CourseId): Promise<boolean> => {
@@ -131,8 +152,14 @@ export function PapersOverview({
         </h2>
         {aside}
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-2 lg:gap-3 xl:grid-cols-4">
-        {CURRENT_EXAM.papers.map((courseId) => {
+      <div className="mt-2">
+        <ExamChips />
+      </div>
+      {groups.map((group) => (
+        <div key={group.title}>
+          {groups.length > 1 ? <h3 className="mt-3 text-sm font-semibold text-muted">{group.title}</h3> : null}
+          <div className={`mt-2 grid grid-cols-2 gap-2 lg:gap-3 ${group.papers.length === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-4'}`}>
+        {group.papers.map((courseId) => {
           const course = { id: courseId, title: courseTitle(courseId) };
           const progress = progressByCourse[course.id];
           const standing = paperStanding(course.id, progress);
@@ -197,7 +224,9 @@ export function PapersOverview({
             </article>
           );
         })}
-      </div>
+          </div>
+        </div>
+      ))}
     </section>
   );
 }

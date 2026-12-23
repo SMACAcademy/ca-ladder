@@ -197,6 +197,7 @@ h3 {
 
   .fl-chip[aria-pressed='true'],
   .fl-chip[aria-checked='true'],
+  .fl-chip[aria-current='page'],
   :checked + .fl-chip {
     border-color: var(--accent);
     background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);

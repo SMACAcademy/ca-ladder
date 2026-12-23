@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { EXAMS, paperNumber } from '@/content/exams';
+import { COURSES } from '@/content/pack';
 import type { CourseId } from '@/content/types';
 import { DISCLAIMER_SHORT, DISCLAIMER_URL, REPO_URL, reportMistakeUrl } from '@/ui/about';
 import { BarEntryLink, EntryLink, SwitchLearnerNote } from './WelcomeEntry';
@@ -16,8 +18,8 @@ export interface LandingStats {
 
 const grouped = (n: number) => n.toLocaleString('en-IN');
 
-/** Exam scraps that drift up behind the hero: one from each paper. */
-const DRIFT = ['₹ 1,20,000', 'Dr  Cash A/c', 'Section 138', 'x̄ = 42.5', 'MPC = 0.8', 'Cr  Sales A/c', 'nCr', 'P = MC', '−¼', 'Balance c/d'];
+/** Exam scraps that drift up behind the hero, from papers of every level. */
+const DRIFT = ['₹ 1,20,000', 'Dr  Cash A/c', 'Section 138', 'NPV > 0', 'Ind AS 116', 'Cr  Sales A/c', 'SA 700', 'P = MC', '−¼', 'Balance c/d'];
 
 /**
  * The landing page (route /welcome/): what CA Ladder is, for a first visit. Everything is rendered at build
@@ -49,45 +51,71 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
             ))}
           </div>
           <div className={s.heroText}>
-            <p className={s.kicker}>CA Foundation · all four papers</p>
+            <p className={s.kicker}>Foundation · Intermediate · Final</p>
             <h1 id="welcome-title" className={s.title}>
-              Climb CA Foundation, <span className={s.shine}>one rung at a time</span>
+              Climb the CA course, <span className={s.shine}>one rung at a time</span>
             </h1>
             <p className={s.lede}>
-              Short lessons, fresh questions on every attempt and exam-style mocks for Accounting, Business Laws,
-              Quantitative Aptitude and Business Economics. Free, open source, no sign-in, and it works offline.
+              Every paper of all three exams: short lessons, revision cards, case scenarios and questions that change on every attempt. Plus the whole path,
+              from registration to membership. Free, open source, no sign-in, and it works offline.
             </p>
             <div className={s.ctas}>
               <EntryLink className={s.primary} firstVisit="Start climbing" />
-              <a href="#papers" className={s.secondary}>
-                See the four papers
+              <a href="#levels" className={s.secondary}>
+                See all three levels
               </a>
             </div>
             <SwitchLearnerNote className={s.switchNote} linkClassName={s.footLink} />
             <dl className={s.stats}>
-              <Stat value={stats.topics} label="topics across the syllabus" />
-              <Stat value={stats.levels} label="levels to climb" />
-              <Stat value={stats.templates} label="question generators, new numbers every time" />
+              <Stat value={stats.topics} label="topics, Foundation to Final" />
+              <Stat value={stats.levels} label="rungs to climb" />
+              <Stat value={stats.templates} label="question makers, many with new figures each time" />
               <Stat value={stats.cards} label="revision cards" />
             </dl>
           </div>
           <HeroLadder />
         </section>
 
+        <section id="levels" className={s.section} aria-labelledby="levels-title">
+          <p className={s.eyebrow}>One place for the whole course</p>
+          <h2 id="levels-title" className={s.h2}>
+            Three exams, every paper
+          </h2>
+          <div className={s.levels}>
+            {EXAMS.map((exam) => (
+              <article key={exam.id} className={`${s.level} ${s.reveal}`} aria-labelledby={`level-${exam.id}`}>
+                <h3 id={`level-${exam.id}`} className={s.levelName}>
+                  {exam.title}
+                </h3>
+                <p className={s.levelCount}>{exam.papers.reduce((sum, id) => sum + (stats.topicsByPaper[id] ?? 0), 0)} topics</p>
+                <ul className={s.levelPapers}>
+                  {exam.papers.map((id) => (
+                    <li key={id}>
+                      <span className={s.levelNumber}>{paperNumber(id)}</span> {COURSES.find((c) => c.id === id)?.title}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className={s.pathLine}>
+            <strong>And everything between the exams:</strong> who can register and by when, the two years of training, the online modules, the order to study in, and every official link.
+          </p>
+        </section>
+
         <section id="papers" className={s.section} aria-labelledby="papers-title">
-          <p className={s.eyebrow}>Four papers, one ladder</p>
+          <p className={s.eyebrow}>Subjects that climb with you</p>
           <h2 id="papers-title" className={s.h2}>
             Every rung is a topic you can finish today
           </h2>
 
           <Paper
             hue="a"
-            number={1}
-            name="Accounting"
-            topics={stats.topicsByPaper.A}
+            papers="Accounting → Advanced Accounting → Financial Reporting"
+            name="Accounts"
             headline="Entries that balance, and formats marked line by line"
             points={[
-              'Journal to final accounts, partnerships, company accounts and more',
+              'From the first journal entry to consolidation under Ind AS',
               'Ledgers, statements and entries checked cell by cell',
               'The exact slip named when an answer is off',
             ]}
@@ -95,12 +123,11 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
           />
           <Paper
             hue="l"
-            number={2}
-            name="Business Laws"
-            topics={stats.topicsByPaper.L}
+            papers="Business Laws → Corporate Laws → Audit and Ethics"
+            name="Law and audit"
             headline="Read the facts, find the section, reach the answer"
             points={[
-              'Contracts, sale of goods, partnerships, LLPs, companies and negotiable instruments',
+              'Contracts and companies first, then audit evidence, reports and professional ethics',
               'Case questions answered the way examiners mark them',
               'Sections and limits kept to the law in force',
             ]}
@@ -109,30 +136,40 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
           />
           <Paper
             hue="q"
-            number={3}
-            name="Quantitative Aptitude"
-            topics={stats.topicsByPaper.Q}
-            headline="Maths, reasoning and statistics, against the clock"
+            papers="Quantitative Aptitude → Costing and Finance → Advanced Finance"
+            name="Numbers and finance"
+            headline="Work the figures, then make the decision"
             points={[
-              'From ratios and interest to calculus, series, seating and blood relations',
-              'Practise with −¼ negative marking, as in the exam',
+              'From ratios and interest to cost sheets, project appraisal, portfolios and derivatives',
+              'Foundation mocks with −¼ negative marking, as in the exam',
               'A calculator coach for the simple calculator you may take in',
             ]}
             demo={<ChartDemo />}
           />
           <Paper
             hue="e"
-            number={4}
-            name="Business Economics"
-            topics={stats.topicsByPaper.E}
-            headline="See the curve move before you learn the rule"
+            papers="Business Economics → Strategy → Integrated cases"
+            name="Economics and strategy"
+            headline="See how a market moves, then choose where to stand"
             points={[
-              'Demand, costs, markets, national income, money, trade and the Indian economy',
+              'Demand, markets and national income first, then strategy and full business cases',
               'Schedules and curves read in words and tables',
-              'Mixed mocks that weight each chapter as the exam does',
+              'One case, many subjects: practice for the open-book final paper',
             ]}
             demo={<CurveDemo />}
             flip
+          />
+          <Paper
+            hue="t"
+            papers="Income-tax and GST → Direct and Indirect Tax"
+            name="Tax"
+            headline="The law in force, worked line by line"
+            points={[
+              'The Income-tax Act, 2025, as the exams test it from May 2027',
+              'GST from supply and credit to refunds, demands and appeals',
+              'Customs, foreign trade and international taxation at Final',
+            ]}
+            demo={<TaxDemo />}
           />
         </section>
 
@@ -143,8 +180,8 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
           </h2>
           <ol className={s.steps}>
             <Step n="01" title="Learn" text="A short lesson with a worked example, then a quick check that it stuck." />
-            <Step n="02" title="Practise" text="Climb the levels. Every question is generated afresh, so you cannot learn the answers by heart." />
-            <Step n="03" title="Rehearse" text="Full and half mocks for Papers 3 and 4 on the real clock, with a coach that says when to skip." />
+            <Step n="02" title="Practise" text="Climb the levels. Figures change on every attempt, so you learn the method and not the answer." />
+            <Step n="03" title="Rehearse" text="Case scenarios and written answers at every level, and full mocks on the real clock for the objective papers." />
             <Step n="04" title="Review" text="Mistakes come back until they stick, and a quick sheet sums up each topic for the last days." />
           </ol>
         </section>
@@ -204,18 +241,17 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 function Paper({
   hue,
-  number,
+  papers,
   name,
-  topics,
   headline,
   points,
   demo,
   flip = false,
 }: {
-  hue: 'a' | 'l' | 'q' | 'e';
-  number: number;
+  hue: 'a' | 'l' | 'q' | 'e' | 't';
+  /** The papers the subject runs through, Foundation first. */
+  papers: string;
   name: string;
-  topics: number;
   headline: string;
   points: string[];
   demo: ReactNode;
@@ -225,7 +261,7 @@ function Paper({
     <article className={`${s.paper} ${s[`hue-${hue}`]} ${flip ? s.flip : ''} ${s.reveal}`} aria-labelledby={`paper-${hue}`}>
       <div className={s.paperText}>
         <p className={s.paperTag}>
-          Paper {number} · {topics} topics
+          {papers}
         </p>
         <h3 id={`paper-${hue}`} className={s.paperName}>
           {name}
@@ -276,13 +312,13 @@ function LadderMark() {
   );
 }
 
-/** The hero: a ladder whose four rungs light up in turn as a climber steps up them, one rung per paper. */
+/** The hero: a ladder whose four rungs light up in turn as a climber steps up them, one rung for each stage of the course. */
 function HeroLadder() {
   const rungs = [
-    { y: 262, label: 'Accounting', hue: 'a' },
-    { y: 194, label: 'Business Laws', hue: 'l' },
-    { y: 126, label: 'Quantitative Aptitude', hue: 'q' },
-    { y: 58, label: 'Business Economics', hue: 'e' },
+    { y: 262, label: 'Foundation', hue: 'a' },
+    { y: 194, label: 'Intermediate', hue: 'l' },
+    { y: 126, label: 'Training', hue: 'q' },
+    { y: 58, label: 'Final', hue: 'e' },
   ] as const;
   return (
     <div className={s.ladderWrap} aria-hidden="true">
@@ -352,6 +388,35 @@ function CaseDemo() {
         <li className={s.c3}>Conclusion</li>
       </ol>
       <span className={s.verdict}>Void: no consideration</span>
+    </div>
+  );
+}
+
+/** Tax: output tax less credit, the tax to pay. */
+function TaxDemo() {
+  return (
+    <div className={`${s.card} ${s.ledger}`}>
+      <div className={s.ledgerHead}>
+        <span>GST for the month</span>
+        <span />
+        <span>₹</span>
+      </div>
+      <div className={`${s.ledgerRow} ${s.l1}`}>
+        <span>Tax on sales</span>
+        <span />
+        <span>1,80,000</span>
+      </div>
+      <div className={`${s.ledgerRow} ${s.l2}`}>
+        <span>Less: credit on purchases</span>
+        <span />
+        <span>1,26,000</span>
+      </div>
+      <div className={`${s.ledgerTotal} ${s.l3}`}>
+        <span>Pay in cash</span>
+        <span />
+        <span>54,000</span>
+      </div>
+      <span className={s.stamp}>On time ✓</span>
     </div>
   );
 }
