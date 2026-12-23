@@ -38,7 +38,7 @@ export const { pack, templates } = defineGuide('X08', {
     {
       type: 'example',
       title: 'Which limit applies to Devika?',
-      md: 'Devika sells stationery from Kochi: taxable sales ₹ 31 lakh and exempt printed books ₹ 6 lakh. Devika also earns ₹ 1 lakh interest on a deposit.\n\nTurnover is ₹ 38 lakh, all goods apart from the deposit interest, so the limit is ₹ 40 lakh. Interest is exempt value and counts: ₹ 31 + 6 + 1 = ₹ 38 lakh. Devika is not yet liable. On starting paid repair work, the limit falls to ₹ 20 lakh and registration is due at once.',
+      md: 'Devika sells stationery from Kochi: taxable sales ₹ 31 lakh and exempt printed books ₹ 6 lakh. Devika also earns ₹ 1 lakh interest on a deposit.\n\nTurnover is ₹ 38 lakh, all goods apart from the deposit interest, so the limit is ₹ 40 lakh. Interest is exempt value and counts: ₹ 31 + 6 + 1 = ₹ 38 lakh. Devika is not yet liable. On starting paid repair work, the limit falls to ₹ 20 lakh and Devika becomes liable at once.',
     },
     {
       type: 'steps',
@@ -61,7 +61,9 @@ export const { pack, templates } = defineGuide('X08', {
           ['Casual or non-resident taxable person applies', 'At least 5 days before business starts'],
           ['Change in particulars', 'Within 15 days'],
           ['Person applies to cancel', 'Within 30 days of the event'],
-          ['Reply to cancellation show cause notice', 'Within 7 days'],
+          ['Reply to cancellation show cause notice', 'Within 7 working days'],
+          ['Give bank account details', '30 days from grant, or before filing GSTR-1 or IFF, if earlier'],
+          ['Business bought as a going concern', 'New owner liable from the date of transfer'],
           ['Apply for revocation', 'Within 90 days of service of the order, extendable by up to 180 days'],
           ['Suo motu temporary registration: apply or appeal', 'Within 90 days'],
         ],
@@ -74,7 +76,7 @@ export const { pack, templates } = defineGuide('X08', {
     ['c1', 'Whose turnover includes a supply taxed under reverse charge?', 'The supplier’s. The recipient who pays the tax does not add it to turnover.', 'A lawyer’s fee counts for the lawyer, not for the client firm.', 'Adding it to the recipient’s turnover because the recipient paid the tax.'],
     ['c1', 'Goods sent by a principal straight from a job worker: whose turnover?', 'The principal’s. It is left out of the registered job worker’s turnover.', 'Cloth dyed by a job worker is sold directly from the dye house.', 'Giving it to the job worker because the goods left from there.'],
     ['c1', 'Which four States have the ₹ 10 lakh limit?', 'Manipur, Mizoram, Nagaland and Tripura.', 'A taxable supplier in Agartala with ₹ 11 lakh must register.', 'Treating Uttarakhand or Sikkim as ₹ 10 lakh States.'],
-    ['c1', 'When does a ₹ 10 lakh State lower the limit for a multi-State business?', 'Only when a taxable supply is made from that State; an exempt or non-taxable supply there does not.', 'Only liquor sold from Nagaland leaves the limit at ₹ 20 lakh.', 'Reducing the limit for any office in such a State.'],
+    ['c1', 'When does a ₹ 10 lakh State lower the limit for a multi-State business?', 'Only when a taxable supply is made from that State; an exempt or non-taxable supply there does not.', 'Only petrol sold from Mizoram leaves the limit at ₹ 20 lakh.', 'Reducing the limit for any office in such a State.'],
     ['c2', 'Which inter-State suppliers can still use the ₹ 20 lakh limit?', 'Suppliers of services, and of notified handicraft or handmade goods (₹ 10 lakh in the four States), with PAN and e-way bill for the goods.', 'A consultant in Pune billing a Goa client with ₹ 14 lakh need not register.', 'Saying every inter-State supplier must register.'],
     ['c2', 'Name six cases of compulsory registration.', 'Casual and non-resident taxable persons, reverse-charge payers, tax deductors, agents supplying for others, input service distributors, and e-commerce operators collecting TCS or paying under section 9(5).', 'A public body required to deduct GST TDS registers separately for it.', 'Believing that a normal registration covers TDS.'],
     ['c3', 'Who is not liable under section 23(1)?', 'A person dealing exclusively in exempt or non-taxable supplies, and an agriculturist for produce out of cultivation of land.', 'A petrol-only dealer.', 'Excusing an agriculturist who also trades other goods.'],
@@ -87,9 +89,9 @@ export const { pack, templates } = defineGuide('X08', {
     ['c5', 'How long is a casual or non-resident registration valid?', 'The period applied for or 90 days, whichever is earlier; extendable by up to 90 days, with more advance tax.', 'A 20-day fair stall gets 20 days.', 'Giving 90 days whatever was asked.'],
     ['c6', 'Which changes need the officer’s approval?', 'Core fields: legal name without PAN change, stakeholders, and places of business (not a move to another State). Others change on submission.', 'A new mobile number needs no approval.', 'Saying every amendment needs approval.'],
     ['c7', 'Name grounds on which the officer may cancel on own motion.', 'Rule contraventions, returns not filed for the set period, no business within 6 months of voluntary registration, or fraud.', 'A monthly filer silent for 6 months.', 'Cancelling without a hearing.'],
-    ['c7', 'What may a suspended person not do?', 'Make a taxable supply (issue a tax invoice and charge tax) or need to file returns under section 39.', 'No tax invoices during suspension.', 'Thinking suspension cancels past dues.'],
+    ['c7', 'What may a suspended person not do?', 'Make a taxable supply, that is, issue a tax invoice and charge tax. Returns under section 39 are not needed for that time.', 'No tax invoices during suspension.', 'Thinking suspension cancels past dues.'],
     ['c8', 'Who may apply for revocation, and when?', 'Only a person cancelled on the officer’s own motion, within 90 days of service of the order (extendable up to 180 days more).', 'A voluntary surrender cannot be revoked.', 'Allowing revocation after the person asked for cancellation.'],
-    ['c8', 'What is paid on cancellation for capital goods?', 'The higher of credit for the remaining useful life (5 years, in months) and tax on the transaction value.', 'Used 30 months: half the credit remains.', 'Counting a part month as used in full.'],
+    ['c8', 'What is paid on cancellation for capital goods?', 'The higher of credit for the remaining useful life (5 years, in months) and tax on the transaction value.', 'Used 30 months: half the credit remains.', 'Counting a part of a month left as a full month.'],
   ],
   questions: [
     mcq({
@@ -108,7 +110,7 @@ export const { pack, templates } = defineGuide('X08', {
     mcq({
       c: 'c2', d: 'easy',
       ask: 'Which supplier must register even with a turnover of only ₹ 3 lakh?',
-      right: 'A trader selling goods to another State',
+      right: 'A trader selling phones to buyers in another State',
       wrong: [
         ['A tutor teaching online students in one State', 'Online work taken as compulsory', 'Services within the threshold do not force registration.'],
         ['A consultant billing clients in other States', 'All inter-State supply taken as compulsory', 'Inter-State services up to ₹ 20 lakh are exempt from compulsory registration.'],
@@ -176,29 +178,31 @@ export const { pack, templates } = defineGuide('X08', {
     calc({
       c: 'c8', d: 'medium',
       vars: { itc: range(120000, 600000, 30000), used: range(13, 47, 1), price: range(200000, 1200000, 50000), rate: [18] },
-      when: (v) => Math.abs((v.itc * (60 - v.used)) / 60 - (v.price * v.rate) / 100) > 2000 && ((v.itc * (60 - v.used)) / 60) % 1 === 0,
+      when: (v) => Math.abs((v.itc * (59 - v.used)) / 60 - (v.price * v.rate) / 100) > 2000 && ((v.itc * (59 - v.used)) / 60) % 1 === 0,
       ask: (v) => `A registration is cancelled. A machine on which credit of ${inr(v.itc)} was taken has been used for ${v.used} months and some days. Its transaction value now is ${inr(v.price)} and GST on such goods is ${v.rate}%. What amount is payable for this machine?`,
       unit: 'rupees',
-      answer: (v) => Math.max((v.itc * (60 - v.used)) / 60, (v.price * v.rate) / 100),
+      answer: (v) => Math.max((v.itc * (59 - v.used)) / 60, (v.price * v.rate) / 100),
       check: (v) => {
-        const unused = v.itc - (v.itc / 60) * v.used;
+        const unused = v.itc - (v.itc / 60) * (v.used + 1);
         const tax = v.price * (v.rate / 100);
         return unused > tax ? unused : tax;
       },
       wrong: [
-        [(v) => Math.min((v.itc * (60 - v.used)) / 60, (v.price * v.rate) / 100), 'The lower amount chosen', 'The law asks for the higher of the two.'],
+        [(v) => Math.min((v.itc * (59 - v.used)) / 60, (v.price * v.rate) / 100), 'The lower amount chosen', 'The law asks for the higher of the two.'],
+        [(v) => (v.itc * (60 - v.used)) / 60, 'Part month counted as remaining life', 'A part of a month still left is ignored; only whole months count.'],
         [(v) => v.itc, 'Whole credit reversed', 'Credit for the months already used is not paid back.'],
         [(v) => (v.itc * v.used) / 60, 'Used months taken as the credit to reverse', 'The remaining life, not the used period, is reversed.'],
-        [(v) => (v.itc * (60 - v.used)) / 60 + (v.price * v.rate) / 100, 'Both amounts added', 'Only one of them, the higher, is paid.'],
+        [(v) => (v.itc * (59 - v.used)) / 60 + (v.price * v.rate) / 100, 'Both amounts added', 'Only one of them, the higher, is paid.'],
       ],
-      hint: ['Useful life is 5 years, or 60 months.', 'Ignore part of a month.'],
+      hint: ['Useful life is 5 years, or 60 months.', 'Count only the whole months left.'],
       work: (v) => [
-        ['Credit for remaining life', `${inr(v.itc)} × ${60 - v.used}/60 = ${inr((v.itc * (60 - v.used)) / 60)}`],
+        ['Whole months left', `60 − ${v.used} − 1 part month = ${59 - v.used}`],
+        ['Credit for remaining life', `${inr(v.itc)} × ${59 - v.used}/60 = ${inr((v.itc * (59 - v.used)) / 60)}`],
         ['Tax on transaction value', `${inr(v.price)} × ${v.rate}% = ${inr((v.price * v.rate) / 100)}`],
-        ['Payable', `The higher: ${inr(Math.max((v.itc * (60 - v.used)) / 60, (v.price * v.rate) / 100))}`],
+        ['Payable', `The higher: ${inr(Math.max((v.itc * (59 - v.used)) / 60, (v.price * v.rate) / 100))}`],
       ],
       why: 'For capital goods, the higher of the credit for remaining life and the tax on transaction value is paid.',
-      note: 'Useful life is taken as 60 months; a part of a month used is ignored.',
+      note: 'Useful life is taken as 60 months; a part of a month left is ignored.',
     }),
     calc({
       c: 'c5', d: 'medium',
@@ -302,14 +306,14 @@ export const { pack, templates } = defineGuide('X08', {
       facts: 'The officer finds that Lotus Foods has not filed monthly returns for six months in a row. A show cause notice is served on 2 June and the registration is suspended from 2 June. Lotus Foods does not reply within the time given. The officer cancels the registration by order dated 24 June, effective from the same date. Lotus Foods has stock on hand.',
       parts: [
         {
-          ask: 'Within how many days of the notice was a reply expected?',
-          right: '7 days of service',
+          ask: 'Within what time of the notice was a reply expected?',
+          right: '7 working days of service',
           wrong: [
             ['15 days of service', 'Amendment limit used', '15 days relates to changes in particulars.'],
             ['30 days of service', 'Voluntary-cancellation limit used', '30 days is for a person applying to cancel.'],
             ['90 days of service', 'Revocation limit used', '90 days is for revocation after cancellation.'],
           ],
-          why: 'The reply to a cancellation notice is due within 7 days.',
+          why: 'The reply to a cancellation notice is due within 7 working days.',
         },
         {
           ask: 'During the suspension, what may Lotus Foods not do?',
@@ -345,21 +349,21 @@ export const { pack, templates } = defineGuide('X08', {
         },
       ],
       hint: 'Suspension, cancellation, then revocation: each has its own limit.',
-      work: [['Notice', '7 days to reply'], ['Suspension', 'No taxable supply'], ['Revocation', '90 days, returns filed first']],
+      work: [['Notice', '7 working days to reply'], ['Suspension', 'No taxable supply'], ['Revocation', '90 days, returns filed first']],
       why: 'Returns and dues must be cleared to restore a registration cancelled for non-filing.',
     }),
     long({
       c: 'c1', d: 'medium',
-      ask: 'Prakash of Assam supplies only goods (not excluded goods) from Assam. Turnover: taxable intra-State sales ₹ 33 lakh, exempt goods ₹ 5 lakh, interest on a fixed deposit ₹ 1 lakh. All figures exclude GST. Is Prakash liable to register? Would the answer change if Prakash also earned ₹ 2 lakh of commission as an agent for services within Assam?',
+      ask: 'Prakash of Assam supplies only goods (not excluded goods) from Assam. Turnover: taxable intra-State sales ₹ 33 lakh, exempt goods ₹ 5 lakh, interest on a fixed deposit ₹ 1 lakh. All figures exclude GST. Is Prakash liable to register? Would the answer change if Prakash also earned ₹ 2 lakh from repair services within Assam?',
       steps: [
         ['Aggregate turnover includes exempt supplies and the exempt interest: ₹ 39 lakh', 1],
         ['A supplier of goods only with exempt deposit interest is still treated as dealing exclusively in goods', 1],
         ['The goods-only limit is ₹ 40 lakh in Assam, so there is no liability on the first facts', 2],
-        ['Commission for services makes Prakash a supplier of goods and services, so the limit becomes ₹ 20 lakh', 1],
+        ['Repair work makes Prakash a supplier of goods and services, so the limit becomes ₹ 20 lakh', 1],
         ['Turnover becomes ₹ 41 lakh, above ₹ 20 lakh, so Prakash is liable', 1],
       ],
       hint: 'First total, then decide which limit.',
-      work: [['First facts', '33 + 5 + 1 = 39 lakh against 40 lakh'], ['With commission', '41 lakh against 20 lakh']],
+      work: [['First facts', '33 + 5 + 1 = 39 lakh against 40 lakh'], ['With repairs', '41 lakh against 20 lakh']],
       why: 'The nature of supply decides the limit, and even a small service changes it.',
     }),
     long({

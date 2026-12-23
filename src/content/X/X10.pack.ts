@@ -38,7 +38,7 @@ export const { pack, templates } = defineGuide('X10', {
       type: 'steps',
       title: 'Working an interest question',
       steps: [
-        { title: 'Find the cash shortfall', md: 'Tax due less credit used. For a late return, interest is only on the cash part.' },
+        { title: 'Find the cash shortfall', md: 'Tax due less credit used. For a late return, interest is only on the cash part. Tax left out of a return filed in time: the whole amount.' },
         { title: 'Remove early deposits', md: 'Cash already in the ledger on or before the due date carries no interest.' },
         { title: 'Count days', md: 'From the day after the due date up to the date of payment.' },
         { title: 'Apply the rate', md: 'Amount × rate × days ÷ 365.' },
@@ -53,6 +53,8 @@ export const { pack, templates } = defineGuide('X10', {
           ['Counter payment', 'Up to ₹ 10,000 per challan per tax period'],
           ['Challan validity', '15 days'],
           ['Blocked credit ledger', 'Lapses after 1 year'],
+          ['Interest on tax paid late', '18% a year'],
+          ['Interest on wrong credit that was used', '18% a year (the law allows up to 24%)'],
           ['Minimum cash payment', '1% of output tax when taxable supplies exceed ₹ 50 lakh a month'],
           ['TDS', '2% when contract value exceeds ₹ 2,50,000; pay by the 10th'],
         ],
@@ -76,9 +78,9 @@ export const { pack, templates } = defineGuide('X10', {
     ['c5', 'In what order are dues discharged?', 'Self-assessed tax and other dues of earlier periods, then current period dues, then other amounts including demands.', 'August tax clears before September tax.', 'Paying a demand before older return dues.'],
     ['c5', 'What is presumed about the tax paid?', 'Its burden is presumed passed to the recipient unless shown otherwise.', 'A refund claimant must show the price did not include the tax.', 'Thinking the presumption runs the other way.'],
     ['c6', 'On what is interest charged for a late return?', 'On the tax paid in cash, when the return is filed before any proceedings; cash already in the ledger on or before due date is left out.', 'Cash of ₹ 40,000 deposited early carries no interest.', 'Charging interest on the whole tax.'],
-    ['c6', 'When does interest start on wrongly availed credit?', 'When the credit is actually used, that is, when the ledger balance falls below the wrong amount.', 'Wrong credit kept unused costs no interest.', 'Charging interest from the date of availing.'],
+    ['c6', 'When does interest start on wrongly availed credit?', 'When the credit is actually used, that is, when the ledger balance falls below the wrong amount. The rate is 18% a year.', 'Wrong credit kept unused costs no interest.', 'Charging 24%, which is only the ceiling in the law.'],
     ['c6', 'Which balances count in testing use of wrong credit?', 'Integrated, central and State credit balances together.', 'A surplus of central credit can cover a wrong integrated entry.', 'Testing only one head.'],
-    ['c7', 'Who deducts tax at source?', 'Government departments, local authorities, governmental agencies and notified persons such as public sector undertakings.', 'A municipal corporation paying a contractor.', 'Thinking every company deducts.'],
+    ['c7', 'Who deducts tax at source?', 'Government departments, local authorities, governmental agencies, notified persons such as public sector undertakings, and registered buyers of metal scrap from a registered person.', 'A municipal corporation paying a contractor.', 'Deducting when one public sector undertaking pays another.'],
     ['c7', 'What are the TDS rate and trigger?', '1% central and 1% State (or 2% integrated) when the contract value exceeds ₹ 2,50,000, excluding tax.', 'A ₹ 3 lakh contract attracts ₹ 6,000.', 'Adding GST to test the limit.'],
     ['c7', 'What follows after deduction?', 'Pay by the 10th of the next month, file GSTR-7 and issue certificate GSTR-7A; the deductee claims the credit in the cash ledger.', 'Deducted in May, paid by 10 June.', 'Counting the credit before accepting it.'],
   ],
@@ -148,6 +150,7 @@ export const { pack, templates } = defineGuide('X10', {
         [(v) => v.oc + v.os - v.ex, 'Central and State credit not used', 'Both are used against their own heads.'],
         [(v) => v.oc + v.os - v.ic - v.is + v.oi, 'Integrated credit ignored altogether', 'Integrated credit is used first.'],
       ],
+      note: 'Use integrated tax credit fully before any other credit, and in the way that leaves the least cash to pay.',
       hint: 'Integrated credit first, then each own credit.',
       work: (v) => [
         ['Integrated', `${inr(v.oi)} paid by credit, ${inr(v.ex)} left over`],
@@ -169,6 +172,7 @@ export const { pack, templates } = defineGuide('X10', {
         [(v) => (v.cash * 24 * v.days) / 36500, '24% rate used', 'The rate given is 18%.'],
       ],
       hint: 'Amount × rate × days ÷ 365.',
+      note: 'Count the days from the day after the due date to the day of payment. A year has 365 days.',
       work: (v) => [
         ['Base', inr(v.cash)],
         ['Interest', `${inr(v.cash)} × 18% × ${v.days} ÷ 365 = ${inr((v.cash * 18 * v.days) / 36500)}`],
@@ -208,6 +212,7 @@ export const { pack, templates } = defineGuide('X10', {
         [(v) => (v.value * v.rate) / 100, 'Whole GST deducted', 'Only 2% of the value is deducted.'],
       ],
       hint: 'Which base, and how many halves?',
+      note: 'Total tax deducted means central and State tax together.',
       work: (v) => [
         ['Base', `Value without GST ${inr(v.value)}`],
         ['TDS', `${inr(v.value)} × 2% = ${inr((v.value * 2) / 100)}`],
@@ -227,6 +232,7 @@ export const { pack, templates } = defineGuide('X10', {
         [(v) => (v.sales * v.rate) / 100, 'Whole output tax paid in cash', 'Credit may meet 99%.'],
       ],
       hint: '1% of which figure?',
+      note: 'Take the minimum the rule on the use of credit requires in cash.',
       work: (v) => [
         ['Output tax', `${inr(v.sales)} × ${v.rate}% = ${inr((v.sales * v.rate) / 100)}`],
         ['Cash at least', `1% = ${inr((v.sales * v.rate) / 10000)}`],
@@ -263,7 +269,7 @@ export const { pack, templates } = defineGuide('X10', {
           wrong: [
             ['₹ 1,95,000', 'Surplus integrated credit not used', 'It is used against central and State tax.'],
             ['₹ 1,60,000', 'Own credits not used', 'Central and State credit are also used.'],
-            ['₹ 95,000', 'State credit left out', 'State credit of ₹ 55,000 is used.'],
+            ['₹ 1,20,000', 'State credit left out', 'State credit of ₹ 55,000 is used.'],
           ],
           why: '(1,45,000 − 40,000) + (1,45,000 − 55,000) − 1,30,000 = 65,000.',
         },

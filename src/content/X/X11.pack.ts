@@ -26,7 +26,7 @@ export const { pack, templates } = defineGuide('X11', {
           ['What it does', 'Pays the full tax as if the supplier', 'Collects 0.5% from the supplier’s money'],
           ['Invoice', 'Issued by the operator', 'Issued by the supplier'],
           ['Credit use', 'Cannot pay this tax from credit', 'Cash payment only'],
-          ['Examples', 'Cab rides, restaurant food, some home services', 'Clothes, gadgets, books sold by traders'],
+          ['Examples', 'Cab rides, restaurant food, some home services', 'Clothes, gadgets, furniture sold by traders'],
         ],
       },
     },
@@ -60,6 +60,10 @@ export const { pack, templates } = defineGuide('X11', {
         { title: 'Apply the rate and dates', md: '0.5% in all; pay and file by the 10th.' },
       ],
     },
+    {
+      type: 'text',
+      md: '**Two platforms in one sale.** One app may serve the buyer and another the seller. The operator that finally releases the money to the supplier collects at source. If the seller-side operator is itself the supplier, the buyer-side operator collects.\n\n**Composition dealers** may sell goods, not services, through an app, and only within the State. The operator collects at source and reports these sales in GSTR-8.\n\n**Month of collection** is the month of the supply, even if the buyer’s money comes later. GSTR-8 cannot be filed once three years from its due date have passed.',
+    },
     { type: 'why', md: 'Many small sellers reach buyers through apps. Collecting at the gate, or taxing the gate itself, stops sales from vanishing from the records and lets a seller’s return be checked against the platform’s.' },
   ],
   cards: [
@@ -69,9 +73,9 @@ export const { pack, templates } = defineGuide('X11', {
     ['c2', 'What if a non-resident operator has no presence in India?', 'Its representative pays; if none, it must appoint a person in the taxable territory to pay.', 'A foreign app appoints an agent here.', 'Assuming no one pays.'],
     ['c2', 'Who issues the invoice for notified services?', 'The operator.', 'The ride receipt comes from the app.', 'Expecting the driver to issue it.'],
     ['c3', 'Does the operator pay tax on restaurant food?', 'Yes, for restaurant service other than at specified premises, including restaurants not registered.', 'A home kitchen listed on a delivery app.', 'Collecting 0.5% on the food as well.'],
-    ['c3', 'What is a specified premise?', 'Hotel premises whose room value was above ₹ 7,500 per day in the preceding year, or declared as such.', 'A restaurant inside a costly hotel pays its own tax.', 'Treating it like any street restaurant.'],
+    ['c3', 'What are specified premises?', 'Hotel premises whose room value was above ₹ 7,500 per day in the preceding year, or declared as such.', 'A restaurant inside a costly hotel pays its own tax.', 'Treating them like any street restaurant.'],
     ['c4', 'When is tax collected at source?', 'When the operator, not being an agent, collects the price of taxable supplies made by others through it.', 'The app receives the buyer’s money and pays the trader.', 'Collecting on its own sales on its own site.'],
-    ['c4', 'What is the rate of collection?', '0.5% in all: 0.25% central and 0.25% State, or 0.5% integrated.', '₹ 1,000 on ₹ 2 lakh.', 'Using 1% or 2% as before.'],
+    ['c4', 'What is the rate of collection?', '0.5% in all: 0.25% central and 0.25% State, or 0.5% integrated.', '₹ 1,000 on ₹ 2 lakh.', 'Using 1%, the older rate.'],
     ['c4', 'What is net value of taxable supplies?', 'Taxable supplies of other registered suppliers, excluding notified services, less returns in the same month; a negative figure is ignored.', 'Sales ₹ 9 lakh, returns ₹ 1 lakh: ₹ 8 lakh.', 'Netting one supplier’s loss against another’s sales.'],
     ['c4', 'Which supplies carry no collection?', 'Exempt supplies, reverse charge supplies, imports and a person’s own sales on its own website.', 'Unbranded exempt grain sold on an app.', 'Collecting on exempt goods.'],
     ['c5', 'When is the collection paid and reported?', 'By the 10th of the next month, in cash, with GSTR-8; only where there was collection.', 'May collections by 10 June.', 'Paying it from input tax credit.'],
@@ -147,6 +151,7 @@ export const { pack, templates } = defineGuide('X11', {
         [(v) => (v.sales - v.ret) / 100, '1% used', 'The rate is 0.5% in all.'],
       ],
       hint: 'Net taxable value first.',
+      note: 'All values are before tax. The rate given is the total of central and State tax.',
       work: (v) => [
         ['Net value', `${inr(v.sales)} − ${inr(v.ret)} = ${inr(v.sales - v.ret)}`],
         ['Collection', `0.5% of ${inr(v.sales - v.ret)} = ${inr((v.sales - v.ret) / 200)}`],
@@ -166,6 +171,7 @@ export const { pack, templates } = defineGuide('X11', {
         [(v) => (v.a - v.ar + v.b) / 200, 'B taken without its returns', 'B’s returns exceed its sales, so B counts as nil.'],
       ],
       hint: 'Work each supplier apart.',
+      note: 'All values are before tax. Nothing is carried from one supplier to another.',
       work: (v) => [
         ['Supplier A', `${inr(v.a)} − ${inr(v.ar)} = ${inr(v.a - v.ar)}`],
         ['Supplier B', `Returns exceed sales, so nil and not carried forward`],
@@ -186,6 +192,7 @@ export const { pack, templates } = defineGuide('X11', {
         [(v) => (v.fare * v.rate) / 200, 'Half the tax taken', 'The operator pays the whole tax.'],
       ],
       hint: 'Can credit be used here?',
+      note: 'The rides are a service on which the platform itself is liable to pay the tax.',
       work: (v) => [
         ['Tax', `${inr(v.fare)} × ${v.rate}% = ${inr((v.fare * v.rate) / 100)}`],
         ['Cash', 'All of it; own credit cannot be used for this tax'],
@@ -195,7 +202,7 @@ export const { pack, templates } = defineGuide('X11', {
     calc({
       c: 'c3', d: 'medium',
       vars: { food: range(100000, 600000, 20000), goods: range(40000, 260000, 20000) },
-      ask: (v) => `Through an app a restaurant, not at specified premises, sells food worth ${inr(v.food)} and also bills packed goods of ${inr(v.goods)} on the orders. The app collects all the money. What tax does the app collect at source at 0.5%?`,
+      ask: (v) => `Through an app a registered restaurant, not at specified premises, sells food worth ${inr(v.food)} and also bills taxable packed goods of ${inr(v.goods)} on the orders. The app collects all the money. What tax does the app collect at source at 0.5%?`,
       unit: 'rupees',
       answer: (v) => v.goods / 200,
       check: (v) => (v.goods * 0.5) / 100,
@@ -205,6 +212,7 @@ export const { pack, templates } = defineGuide('X11', {
         [(v) => v.goods / 100, '1% used', 'The rate is 0.5% in all.'],
       ],
       hint: 'Which part is notified?',
+      note: 'All values are before tax. Work out only what is collected at source, not the tax the app pays itself.',
       work: (v) => [
         ['Food', 'Tax paid by the app; no collection'],
         ['Goods', `0.5% × ${inr(v.goods)} = ${inr(v.goods / 200)}`],
@@ -225,6 +233,7 @@ export const { pack, templates } = defineGuide('X11', {
         [(v) => (v.days > 50 ? v.days * 200 : 10000), 'Ceiling mishandled', 'The fee is the lower of the daily total and ₹ 10,000.'],
       ],
       hint: '₹ 200 a day with a ceiling.',
+      note: 'Total late fee means central and State fee together, with their ceilings.',
       work: (v) => [
         ['Daily', `${v.days} × ₹ 200 = ${inr(v.days * 200)}`],
         ['Ceiling', `₹ 10,000; payable ${inr(Math.min(v.days * 200, 10000))}`],
@@ -341,7 +350,7 @@ export const { pack, templates } = defineGuide('X11', {
             ['Nobody, as Anil is below the threshold', 'Threshold taken as exempting', 'The operator is taxable.'],
             ['The householder, under reverse charge', 'Reverse charge assumed', 'It is the operator.'],
           ],
-          why: 'Housekeeping services by unregistered suppliers are notified.',
+          why: 'Housekeeping services are notified where the supplier is not liable to register.',
           c: 'c2',
         },
       ],
@@ -375,6 +384,19 @@ export const { pack, templates } = defineGuide('X11', {
       hint: 'Threshold, territory, identity, app’s role.',
       work: [['Conditions', 'Threshold, intra-State, one State, PAN and enrolment'], ['App', 'No collection; reporting']],
       why: 'The relief lets small craft sellers use platforms without registration.',
+    }),
+    mcq({
+      c: 'c4', d: 'complex',
+      ask: 'A buyer pays the app KartOne. KartOne keeps its fee and passes the rest to the app SellHub, which pays Imran, a registered seller of lamps. Who collects tax at source?',
+      right: 'SellHub, as it releases the money to the seller',
+      wrong: [
+        ['KartOne, as it receives the money from the buyer', 'First receipt taken as the test', 'The test is who finally pays the supplier.'],
+        ['Both apps, each on half of the net value', 'Collection split between operators', 'Only one operator collects for a supply.'],
+        ['Neither, as two apps are involved in the sale', 'Two platforms thought to remove the duty', 'The duty stays with one of them.'],
+      ],
+      hint: 'Follow the money to the last hand before the seller.',
+      work: [['Buyer side', 'KartOne passes the money on'], ['Seller side', 'SellHub pays Imran, so it collects']],
+      why: 'With two operators, the one that finally pays the supplier collects.',
     }),
   ],
   glossary: [

@@ -4,6 +4,7 @@
  * that fails its own check. `check-guide.ts` finds what is broken; this finds what only some draws spoil.
  *
  *     npx tsx scripts/sweep-draws.ts M06 M07        (all guide topics when none is named)
+ *     npx tsx scripts/sweep-draws.ts R M            (whole papers: run several side by side to finish sooner)
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -23,10 +24,11 @@ const figure = (text: string): number | null => {
 };
 
 const named = process.argv.slice(2);
-const ids = named.length > 0 ? named : PAPERS.flatMap((p) => {
+const papers = named.length > 0 ? named.filter((n) => n.length === 1) : PAPERS;
+const ids = named.filter((n) => n.length > 1).concat(papers.flatMap((p) => {
   const dir = join(ROOT, 'src/content', p);
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.pack.ts')).map((f) => f.slice(0, 3)) : [];
-});
+}));
 
 let found = 0;
 let looked = 0;
@@ -50,7 +52,7 @@ for (const id of ids) {
       if (right === null || right === undefined) continue;
       compared++;
       const wrong = values.filter((v, i): v is number => i !== at && v !== null);
-      if (right >= 0 && wrong.some((v) => v < 0)) note('negative');
+      if (right >= 0 && wrong.some((v) => v < 0 && v !== -right)) note('negative');
       if (right !== 0 && wrong.some((v) => v === 0)) note('nil');
       if (right !== 0 && wrong.some((v) => Math.abs(v - right) < Math.abs(right) * NEAR)) note('near');
     }

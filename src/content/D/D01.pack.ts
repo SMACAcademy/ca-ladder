@@ -86,7 +86,7 @@ export const { pack, templates } = defineGuide('D01', {
     ['c3', 'Nature of compensation for losing one of many agencies?', 'Revenue, as it arises in the ordinary course of business. Loss of the only source is capital, though taxed by a special provision.', 'A trader with twelve agencies loses one.', 'Calling all such compensation capital.'],
     ['c3', 'Damages for late supply of a plant: capital or revenue?', 'Capital, as they are tied to getting the profit-making asset.', 'Damages from a machinery supplier for delay.', 'Treating them as trading receipts.'],
     ['c4', 'What is the test for diversion of income?', 'Whether the obligation attaches to the source, so that the amount never reaches the person as that person’s own income.', 'A charge on a business taken over by sale deed.', 'Looking only at who receives the cash.'],
-    ['c5', 'Name the five cases of assessment within the tax year.', 'Non-resident’s shipping, persons leaving India, short-lived AOP, BOI or artificial juridical person, transfer of assets to avoid tax, and discontinued business (at the officer’s discretion).', 'A concert association formed for one event.', 'Thinking discontinuance makes it compulsory.'],
+    ['c5', 'Name the five cases of assessment within the tax year.', 'Non-resident’s shipping, persons leaving India, short-lived AOP, BOI or artificial juridical person, transfer of assets to avoid tax, and discontinued business (at the officer’s discretion).', 'An association formed only to run one trade fair.', 'Thinking discontinuance makes it compulsory.'],
     ['c6', 'State the rebate under the default regime.', 'Resident individual with total income up to ₹ 12,00,000: the tax or ₹ 60,000, whichever is less. Just above, tax is limited to the income above ₹ 12,00,000.', 'Income of ₹ 11,00,000: tax nil.', 'Allowing it against tax on gains of sections 196 to 198.'],
     ['c6', 'State the rebate under the optional regime.', 'Total income up to ₹ 5,00,000: the tax or ₹ 12,500, whichever is less; not against tax on section 198 gains.', 'Income of ₹ 4,80,000: tax nil.', 'Denying it against section 196 tax.'],
     ['c7', 'What is marginal relief?', 'It limits tax plus surcharge to the amount at the threshold plus the income above the threshold.', 'Income of ₹ 50,10,000: the rise in tax cannot exceed ₹ 10,000 before cess.', 'Computing it after adding cess.'],
@@ -94,6 +94,8 @@ export const { pack, templates } = defineGuide('D01', {
     ['c8', 'Surcharge for a domestic company?', '7% above ₹ 1 crore up to ₹ 10 crore and 12% above ₹ 10 crore; a flat 10% under section 200 or 201 with no threshold.', 'A section 200 company with ₹ 5 lakh pays 10% surcharge.', 'Giving marginal relief to a section 200 company.'],
     ['c8', 'Rates for domestic companies?', '25% if turnover of tax year 2024-25 is up to ₹ 400 crore; 22% under section 200; 15% for eligible manufacturers under section 201; otherwise 30%.', 'Turnover of ₹ 250 crore in 2024-25: 25%.', 'Testing the turnover of the current year.'],
     ['c8', 'What rate applies to unexplained income?', '30% under section 195, with surcharge of 25% and cess of 4%, in all 39%. No deduction or set-off is allowed.', 'Unexplained cash of ₹ 1 lakh costs ₹ 39,000.', 'Using the basic exemption limit.'],
+    ['c8', 'Rate and surcharge for a foreign company?', '35%, with surcharge of 2% above ₹ 1 crore up to ₹ 10 crore and 5% above ₹ 10 crore, subject to marginal relief. Special rates apply to some incomes.', 'Income of ₹ 4 crore: 35% plus 2% of the tax, then cess.', 'Using the domestic surcharge of 7% or 12%.'],
+    ['c6', 'On what day does a person born on 1 April reach 60 or 80?', 'On 31 March, the day before the birthday, so the higher basic limit of the optional regime starts in the year then ending.', 'A 60th birthday on 1 April 2027: senior citizen for tax year 2026-27.', 'Waiting for the next tax year.'],
   ],
   questions: [
     mcq({
@@ -137,13 +139,13 @@ export const { pack, templates } = defineGuide('D01', {
     }),
     tf({
       c: 'c4', d: 'easy',
-      ask: 'An employee who asks the employer to pay part of the salary straight to a former spouse as alimony is not taxed on that part.',
+      ask: 'An employee who asks the employer to pay part of the salary straight to a bank, to clear a cousin’s loan, is not taxed on that part.',
       right: false,
       reason: 'The salary has accrued to the employee; the direct payment only applies the income.',
       slip: ['Direct payment read as diversion', 'The route of payment does not create an overriding title.'],
-      hint: 'Did the former spouse have a right to the salary itself?',
+      hint: 'Did the bank have a right to the salary itself?',
       work: [['Test', 'Is there an overriding title over the source?'], ['Answer', 'No: an application of income']],
-      why: 'A personal obligation met out of income does not reduce it.',
+      why: 'A payment a person chooses to make out of income does not reduce it.',
     }),
     mcq({
       c: 'c5', d: 'easy',
@@ -397,7 +399,7 @@ export const { pack, templates } = defineGuide('D01', {
     }),
     caseSet({
       c: 'c3', d: 'medium',
-      facts: 'Orbit Cement Ltd. ordered a kiln. The supplier delivered nine months late and paid ₹ 56 lakh as damages. In the same year Orbit lost one of its eight dealership agencies and got ₹ 15 lakh. It also earned ₹ 8 lakh from selling shares that its share-trading division held as stock.',
+      facts: 'Orbit Ceramics Ltd. ordered a kiln. The supplier delivered nine months late and paid ₹ 56 lakh as damages. In the same year Orbit lost one of its eight dealership agencies and got ₹ 15 lakh. It also earned ₹ 8 lakh from selling shares that its share-trading division held as stock.',
       parts: [
         {
           ask: 'The ₹ 56 lakh is',
@@ -442,7 +444,7 @@ export const { pack, templates } = defineGuide('D01', {
         ['Application: income reaches the person, who then uses it to meet an obligation', 1],
         ['Test: the nature of the obligation; whether it attaches to the source and the amount is never the person’s own income', 1],
         ['Effect: diverted income is left out; applied income is taxed (clubbing provisions can still apply)', 1],
-        ['Example of each, such as a charge on a business taken over, and salary sent to a former spouse', 1],
+        ['Example of each, such as a charge on a business taken over, and salary sent to a lender at the employee’s request', 1],
       ],
       hint: 'Start with when the obligation bites.',
       work: [['Order', 'Meaning, test, effect, examples']],

@@ -26,25 +26,16 @@ export const { pack, templates } = defineGuide('X12', {
         rows: [
           ['GSTR-1', 'Regular taxpayers', '11th of next month; 13th after quarter'],
           ['GSTR-3B', 'Regular taxpayers', '20th; quarterly filers 22nd or 24th'],
+          ['PMT-06', 'Quarterly filers, tax of months one and two', '25th of next month'],
           ['CMP-08', 'Composition dealers', '18th after the quarter'],
           ['GSTR-4', 'Composition dealers', '30 June after the year'],
           ['GSTR-5', 'Non-resident taxable person', 'Within 13 days after month end, or 7 days after registration ends, if earlier'],
           ['GSTR-5A', 'Overseas online service supplier', '20th of next month'],
           ['GSTR-6', 'Input service distributor', '13th of next month'],
           ['GSTR-7', 'Tax deductor', '10th of next month'],
+          ['GSTR-8', 'E-commerce operator collecting tax', '10th of next month'],
           ['GSTR-9', 'Regular taxpayers above ₹ 2 crore', '31 December after the year'],
           ['GSTR-10', 'Cancelled registrants', '3 months from the later of cancellation date or order'],
-        ],
-      },
-    },
-    {
-      type: 'table',
-      table: {
-        caption: 'Quarterly filers: GSTR-3B date by State',
-        head: ['Date', 'States and Union territories'],
-        rows: [
-          ['22nd', 'Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar, Lakshadweep'],
-          ['24th', 'All others, for example Delhi, Uttar Pradesh, West Bengal and Punjab'],
         ],
       },
     },
@@ -63,6 +54,29 @@ export const { pack, templates } = defineGuide('X12', {
         { title: 'Any delay?', md: 'Count days, apply the daily fee and the ceiling.' },
       ],
     },
+    {
+      type: 'table',
+      table: {
+        caption: 'Late fee, central and State together',
+        head: ['Return', 'Fee a day', 'Ceiling'],
+        rows: [
+          ['GSTR-1 or GSTR-3B, nil', '₹ 20', '₹ 500'],
+          ['GSTR-1 or GSTR-3B, turnover last year up to ₹ 1.5 crore', '₹ 50', '₹ 2,000'],
+          ['Same, above ₹ 1.5 crore and up to ₹ 5 crore', '₹ 50', '₹ 5,000'],
+          ['Same, above ₹ 5 crore', '₹ 50', '₹ 10,000'],
+          ['GSTR-4', '₹ 50 (nil: ₹ 20)', '₹ 2,000 (nil: ₹ 500)'],
+          ['GSTR-7', '₹ 50 (no fee if nothing was deducted)', '₹ 2,000'],
+          ['GSTR-8 and GSTR-10', '₹ 200', '₹ 10,000'],
+          ['GSTR-9, turnover of the year up to ₹ 5 crore', '₹ 50', '0.04% of turnover in the State'],
+          ['Same, above ₹ 5 crore and up to ₹ 20 crore', '₹ 100', '0.04% of turnover in the State'],
+          ['Same, above ₹ 20 crore', '₹ 200', '0.50% of turnover in the State'],
+        ],
+      },
+    },
+    {
+      type: 'text',
+      md: '**GSTR-3B date for quarterly filers.** 22nd: Chhattisgarh, Madhya Pradesh, Gujarat, Maharashtra, Karnataka, Goa, Kerala, Tamil Nadu, Telangana, Andhra Pradesh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar, and Lakshadweep. 24th: all others, for example Delhi, Rajasthan, Uttar Pradesh, West Bengal and Punjab.\n\n**First return.** Supplies made after becoming liable but before the certificate came are declared in the first return after registration.\n\n**Leaving composition during a year.** The dealer still files CMP-08 by the 18th after that quarter and GSTR-4 for the composition part of the year by 30 June after the year.\n\n**Information return.** Banks, registrars, electricity suppliers and others report transactions they see. A defect is to be corrected within 30 days of being told. A person who does not file gets a notice giving up to 90 days; after that the penalty is ₹ 100 a day, up to ₹ 5,000.',
+    },
     { type: 'why', md: 'Returns connect the seller’s sales to the buyer’s credit. A missed filing blocks the next one, holds back the buyer’s credit and costs a fee for each day.' },
   ],
   cards: [
@@ -78,13 +92,14 @@ export const { pack, templates } = defineGuide('X12', {
     ['c4', 'What are the two monthly payment methods?', 'Fixed sum (35% of the last quarter’s cash, or 100% of the last month’s) and self-assessment.', 'A ₹ 60,000 cash quarter means ₹ 21,000 a month.', 'Paying 35% after a monthly filing period.'],
     ['c4', 'Is interest payable under the fixed sum method?', 'Not if the sum is paid by the due date and the balance is paid with the quarterly return in time.', 'A real liability above the fixed sum, paid on the 22nd.', 'Charging interest on the whole quarter.'],
     ['c5', 'What do composition dealers file?', 'CMP-08 each quarter by the 18th, even if nil, and GSTR-4 once a year by 30 June.', 'A small eatery files four CMP-08s and one GSTR-4.', 'Filing GSTR-3B.'],
-    ['c5', 'When must a tax deductor file?', 'GSTR-7 by the 10th of the next month; no late fee where nothing was deducted.', 'A municipality.', 'Using the 20th.'],
+    ['c5', 'When must a tax deductor file?', 'GSTR-7 by the 10th of the next month, for every month; no late fee where nothing was deducted.', 'A municipality.', 'Using the 20th.'],
     ['c6', 'Who need not file GSTR-9?', 'Turnover up to ₹ 2 crore, casual and non-resident persons, distributors and deductors or collectors.', 'A ₹ 1.5 crore trader.', 'Exempting everyone under ₹ 5 crore.'],
     ['c6', 'When is the reconciliation in form 9C required?', 'When turnover exceeds ₹ 5 crore; it is self-certified and filed with the annual return.', 'A ₹ 8 crore firm.', 'Asking an outside auditor to certify it.'],
     ['c6', 'What is the final return and its date?', 'GSTR-10, within 3 months of the later of cancellation date or cancellation order date.', 'Cancelled in May, order in June: by September.', 'Counting from the application date.'],
-    ['c7', 'What happens if a return is not filed?', 'A notice gives 15 days; then the officer may assess to the best of judgement.', 'Three months of silence after a notice.', 'Thinking nothing happens without a turnover figure.'],
+    ['c7', 'What happens if a return is not filed?', 'A notice gives 15 days; then the officer may assess to the best of judgement.', 'A dealer stays silent for 15 days after the notice.', 'Thinking tax cannot be fixed until a return is filed.'],
     ['c7', 'What bar applies to old returns?', 'Returns cannot be filed once three years from the due date have passed.', 'A 2022-23 GSTR-3B still pending in 2026.', 'Filing years later with late fee.'],
     ['c7', 'Can a practitioner take over the duty?', 'A practitioner may file on authorisation, but the registered person stays responsible for correctness.', 'Silence on a confirmation request counts as confirmed.', 'Blaming the practitioner to avoid liability.'],
+    ['c7', 'Who may enrol as a GST practitioner?', 'A citizen of India of sound mind, not insolvent or convicted, who has a set degree or professional final, or 5 years as a sales tax practitioner, or is a retired tax officer with 2 years at Group B gazetted rank or above.', 'A commerce graduate applies on the portal.', 'Thinking the degree alone is enough; the set examination must also be passed.'],
   ],
   questions: [
     mcq({
@@ -149,6 +164,7 @@ export const { pack, templates } = defineGuide('X12', {
         [(v) => (v.cash * 65) / 100, 'Remaining share taken', 'The deposit is 35%.'],
       ],
       hint: 'A fixed percentage of last quarter’s cash.',
+      note: 'The last return was for a full quarter.',
       work: (v) => [
         ['Base', inr(v.cash)],
         ['Deposit', `35% × ${inr(v.cash)} = ${inr((v.cash * 35) / 100)}`],
@@ -157,7 +173,7 @@ export const { pack, templates } = defineGuide('X12', {
     }),
     calc({
       c: 'c3', d: 'medium',
-      vars: { cash: range(73000, 365000, 36500), days: range(3, 27, 1) },
+      vars: { cash: range(73000, 365000, 36500), days: range(4, 27, 1) },
       ask: (v) => `A monthly filer files GSTR-3B ${v.days} days late, before any proceedings, and pays ${inr(v.cash)} of tax in cash. No money was in the cash ledger earlier. Interest is at 18% a year. What is the interest?`,
       unit: 'rupees',
       answer: (v) => (v.cash * 18 * v.days) / 36500,
@@ -168,6 +184,7 @@ export const { pack, templates } = defineGuide('X12', {
         [(v) => (v.cash * 24 * v.days) / 36500, '24% used', 'The rate given is 18%.'],
       ],
       hint: 'Amount × rate × days ÷ 365.',
+      note: 'Count the days from the day after the due date to the day of payment. A year has 365 days.',
       work: (v) => [
         ['Base', inr(v.cash)],
         ['Interest', `${inr(v.cash)} × 18% × ${v.days} ÷ 365 = ${inr((v.cash * 18 * v.days) / 36500)}`],
@@ -188,6 +205,7 @@ export const { pack, templates } = defineGuide('X12', {
         [(v) => (v.days > 40 ? v.days * 50 : 2000), 'Ceiling mishandled', 'The fee is the lower of the daily total and ₹ 2,000.'],
       ],
       hint: '₹ 50 a day with a ceiling.',
+      note: 'Total late fee means central and State fee together, with their ceilings.',
       work: (v) => [
         ['Daily', `${v.days} × ₹ 50 = ${inr(v.days * 50)}`],
         ['Ceiling', `₹ 2,000; payable ${inr(Math.min(v.days * 50, 2000))}`],
@@ -208,6 +226,7 @@ export const { pack, templates } = defineGuide('X12', {
         [(v) => Math.min(v.days * 25, (v.turnover * 2) / 10000), 'Half of both taken', 'The figures given are for both Acts together.'],
       ],
       hint: 'Compare the daily total with the cap.',
+      note: 'Total late fee means central and State fee together.',
       work: (v) => [
         ['Daily total', `${v.days} × ₹ 50 = ${inr(v.days * 50)}`],
         ['Cap', `0.04% × ${inr(v.turnover)} = ${inr((v.turnover * 4) / 10000)}`],
@@ -261,7 +280,7 @@ export const { pack, templates } = defineGuide('X12', {
           wrong: [
             ['A monthly GSTR-1 by 11 May', 'Monthly form used by a quarterly filer', 'A quarterly filer does not file monthly GSTR-1.'],
             ['GSTR-1A before the end of April', 'Correction form used', 'GSTR-1A amends an already filed statement.'],
-            ['Nothing until the quarter ends in July', 'Facility not noticed', 'IFF exists for months one and two.'],
+            ['Nothing until the quarterly GSTR-1 in July', 'Facility not noticed', 'IFF exists for months one and two.'],
           ],
           why: 'IFF covers business invoices for the first two months.',
         },
@@ -300,7 +319,7 @@ export const { pack, templates } = defineGuide('X12', {
           wrong: [
             ['₹ 1,40,000 by 25 May', '100% rule used', 'The earlier period was quarterly.'],
             ['₹ 49,000 by 20 May', 'Monthly return date used', 'The deposit date is the 25th.'],
-            ['₹ 65,000 by 25 May', '35% of the actual liability', 'The base is last quarter’s cash.'],
+            ['₹ 68,250 by 25 May', '35% of the actual liability', 'The base is last quarter’s cash.'],
           ],
           why: '35% of 1,40,000.',
         },
@@ -310,7 +329,7 @@ export const { pack, templates } = defineGuide('X12', {
           wrong: [
             ['₹ 1,46,000', 'Only one deposit deducted', 'Both deposits are set off.'],
             ['₹ 1,95,000', 'Deposits ignored', 'Deposits already made are used.'],
-            ['₹ 55,000', 'Three deposits deducted', 'No deposit is made for June.'],
+            ['₹ 48,000', 'Three deposits deducted', 'No deposit is made for June.'],
           ],
           why: '1,95,000 − 49,000 − 49,000 = 97,000.',
         },
@@ -320,7 +339,7 @@ export const { pack, templates } = defineGuide('X12', {
           wrong: [
             ['On ₹ 97,000 from 25 June', 'Balance treated as late', 'The balance is due with the quarterly return.'],
             ['On the whole quarter at 18%', 'Quarter treated as late', 'The fixed sum method gives relief.'],
-            ['On ₹ 55,000 from 25 April', 'Shortfall of June assumed', 'No interest applies where conditions are met.'],
+            ['On ₹ 55,000 from 25 April', 'Rise over last quarter treated as late', 'A higher real liability carries no interest when the sums are paid in time.'],
           ],
           why: 'Timely deposits and balance carry no interest.',
         },
@@ -367,6 +386,32 @@ export const { pack, templates } = defineGuide('X12', {
       hint: 'Count three years from the due date.',
       work: [['Due', '20 September 2023'], ['Bar', 'After 20 September 2026']],
       why: 'Returns cannot be filed once three years from the due date have passed.',
+    }),
+    mcq({
+      c: 'c7', d: 'medium',
+      ask: 'Tanvi Stores had turnover of ₹ 3.2 crore last year. It files a GSTR-3B with tax payable 130 days late. What is the total late fee?',
+      right: '₹ 5,000',
+      wrong: [
+        ['₹ 6,500', 'Ceiling ignored', '130 days at ₹ 50 is cut to the ceiling.'],
+        ['₹ 2,000', 'Lower ceiling used', 'That ceiling is for turnover up to ₹ 1.5 crore.'],
+        ['₹ 2,600', 'Nil return rate used', '₹ 20 a day is for a nil return.'],
+      ],
+      hint: 'Daily fee first, then the ceiling for this turnover.',
+      work: [['Daily total', '130 × ₹ 50 = ₹ 6,500'], ['Ceiling', '₹ 5,000 above ₹ 1.5 crore and up to ₹ 5 crore']],
+      why: 'The fee is the lower of the daily total and the ceiling for the turnover.',
+    }),
+    mcq({
+      c: 'c7', d: 'medium',
+      ask: 'A bank misses an information return. A notice gives it 60 days, and it files 20 days after that time ends. What is the most it can be asked to pay as penalty for the delay?',
+      right: '₹ 2,000',
+      wrong: [
+        ['₹ 5,000', 'Ceiling taken as the amount', 'The ceiling matters only when the daily total is higher.'],
+        ['₹ 8,000', 'Days of the notice also counted', 'The penalty runs after the time in the notice ends.'],
+        ['₹ 1,000', 'Only one Act counted', 'It is ₹ 50 under each Act.'],
+      ],
+      hint: '₹ 100 a day in all, with a ceiling.',
+      work: [['Days', '20 after the notice period'], ['Penalty', '20 × ₹ 100 = ₹ 2,000, below ₹ 5,000']],
+      why: 'The penalty is ₹ 100 a day after the notice period, up to ₹ 5,000.',
     }),
   ],
   glossary: [

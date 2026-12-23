@@ -150,19 +150,19 @@ export const { pack, templates } = defineGuide('D02', {
       when: (v) => v.sales !== 2500000 && v.sales !== 3000000 && v.sales !== 3600000,
       ask: (v) => `Nair Estates earns ${inr(v.sales)} by selling ${PRODUCTS[v.p]} in India. All the expenses of growing and processing come to ${inr(v.cost)}. What is the business income chargeable to tax?`,
       unit: 'rupees',
-      answer: (v) => ((v.sales - v.cost) * BUSINESS_SHARE[v.p]) / 100,
+      answer: (v) => ((v.sales - v.cost) * BUSINESS_SHARE[v.p]!) / 100,
       check: (v) => {
         const profit = v.sales - v.cost;
-        return profit - (profit * (100 - BUSINESS_SHARE[v.p])) / 100;
+        return profit - (profit * (100 - BUSINESS_SHARE[v.p]!)) / 100;
       },
       wrong: [
-        [(v) => ((v.sales - v.cost) * (100 - BUSINESS_SHARE[v.p])) / 100, 'Agricultural share taken as business', 'The rest of the profit is agricultural.'],
-        [(v) => (v.sales * BUSINESS_SHARE[v.p]) / 100, 'Share applied to sales', 'The percentage applies to the profit.'],
+        [(v) => ((v.sales - v.cost) * (100 - BUSINESS_SHARE[v.p]!)) / 100, 'Agricultural share taken as business', 'The rest of the profit is agricultural.'],
+        [(v) => (v.sales * BUSINESS_SHARE[v.p]!) / 100, 'Share applied to sales', 'The percentage applies to the profit.'],
         [(v) => v.sales - v.cost, 'No apportionment made', 'Only part of the composite profit is business income.'],
       ],
       work: (v) => [
         ['Profit', `${inr(v.sales)} − ${inr(v.cost)} = ${inr(v.sales - v.cost)}`],
-        ['Business share', `${BUSINESS_SHARE[v.p]}% = ${inr(((v.sales - v.cost) * BUSINESS_SHARE[v.p]) / 100)}`],
+        ['Business share', `${BUSINESS_SHARE[v.p]!}% = ${inr(((v.sales - v.cost) * BUSINESS_SHARE[v.p]!) / 100)}`],
       ],
       why: 'Rule 271 fixes the share of profit treated as business income.',
       note: 'Rule 271 of the Income-tax Rules, 2026.',
@@ -171,6 +171,7 @@ export const { pack, templates } = defineGuide('D02', {
     calc({
       c: 'c4', d: 'medium',
       vars: { s: range(4100000, 5900000, 100000), m: range(1800000, 2600000, 100000), k: range(900000, 1400000, 100000), p: range(350000, 850000, 50000) },
+      when: (v) => v.s - v.m - v.p - v.k > 0,
       ask: (v) => `Jaspal grows cotton and spins all of it into yarn, which sells for ${inr(v.s)}. The market value of the cotton used is ${inr(v.m)}, growing it cost ${inr(v.k)} and spinning cost ${inr(v.p)}. What is the business income?`,
       unit: 'rupees',
       answer: (v) => v.s - v.m - v.p,
@@ -190,7 +191,7 @@ export const { pack, templates } = defineGuide('D02', {
     }),
     calc({
       c: 'c5', d: 'complex',
-      vars: { t: range(1300000, 2300000, 50000), a: range(100000, 400000, 20000) },
+      vars: { t: range(1350000, 2300000, 50000), a: range(100000, 400000, 20000) },
       when: (v) => v.t !== 1500000,
       ask: (v) => `Rohini, a resident aged 44, has salary income (computed) of ${inr(v.t)} and net agricultural income of ${inr(v.a)}, and is taxed under section 202. What is the tax payable including cess?`,
       unit: 'rupees',
@@ -208,7 +209,7 @@ export const { pack, templates } = defineGuide('D02', {
         ['Difference plus cess', inr((newSlabs(v.t + v.a) - newSlabs(400000 + v.a)) * 1.04)],
       ],
       why: 'The farm income only pushes other income into higher slabs.',
-      note: 'Total income exceeds the rebate range, and no surcharge arises.',
+      note: 'No rebate arises, as the tax is less than the income above ₹ 12,00,000. No surcharge arises either.',
       hint: 'Work out two taxes and subtract.',
     }),
     calc({
@@ -241,7 +242,7 @@ export const { pack, templates } = defineGuide('D02', {
       ask: (v) => `Kestrel Finance Ltd. spent ${inr(v.direct)} directly on investments that give exempt income. The annual average of the monthly averages of those investments is ${inr(v.avg)}. The officer is not satisfied with the company’s claim. Total expenditure claimed is ₹ 90,00,000. What amount is disallowed?`,
       unit: 'rupees',
       answer: (v) => v.direct + v.avg * 0.01,
-      check: (v) => Math.min(9000000, v.direct + v.avg / 100),
+      check: (v) => (v.direct * 100 + v.avg) / 100,
       wrong: [
         [(v) => v.avg * 0.01, 'Direct expenditure left out', 'Both parts are added.'],
         [(v) => v.direct, 'Indirect part left out', 'Add 1% of the average holding.'],

@@ -3,11 +3,6 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
-- **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
-- **D03** case-law holdings: check. Partner pay under presumptive schemes left out.
-- **X08–X12** cancellation reply period (X08), interest rate on wrongly used credit (X10), GSTR-5 due date, late fees and practitioner rules missing from the extract (X12): check.
-- **X13–X17** refund changes of 1 November 2026 and the ₹2 lakh boundary (X14), refund interest dates and audit notice days (X16), instalment refusal (X17), interest on unreturned job-work goods (X15): check.
 
 ## Settled
 
@@ -58,3 +53,7 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **D04–D08** examined 23 December 2026 with D05, 86 questions worked and 7 added, no marked answer wrong. House property loss set-off: the regime matters only for individuals and HUFs. The 25% surcharge in D08 rests on the chapter; no gazette copy seen.
 - **D09–D13** examined 23 December 2026 with D11 and D12, 79 questions worked. D13: a wrong reason and a wrong instalment rule corrected. Not settled: the optional-regime rebate on virtual digital assets; D12 says nothing on it.
 - **D19–D22** examined 23 December 2026, 71 questions worked. D19 (cash paid to fishermen is exempt) and D20 (unlisted shares under section 72(6)) corrected. Rule 26, 197(4) and 380 points rest on secondary sites.
+- **V21–V22** examined 23 December 2026, 30 questions worked. V22: the 2022 sections raising disciplinary fines have not been brought into force, so the older fines stay.
+- **D02–D03** examined 23 December 2026 with D01, 54 questions worked. D02: the marginal rebate was ignored near an income of ₹13 lakh in some draws, corrected. Most case holdings in D03 rest on the chapter alone.
+- **X08–X12** examined 23 December 2026, 83 questions worked. X11: exempt books were shown as attracting collection, corrected. GSTR-7 late fee ceiling is ₹2,000 for both Acts by the notification (the chapter prints ₹1,000). GSTR-1 ceilings and practitioner rules rest on secondary copies.
+- **X13–X17** examined 23 December 2026, 79 questions worked and 7 added, no marked answer wrong. The instalment refusal rule (X17) was not seen on an official copy.

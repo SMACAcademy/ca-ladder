@@ -73,6 +73,7 @@ export const { pack, templates } = defineGuide('V21', {
           ['Indebtedness, guarantee or security to the concern', 'Statutory limits apply; in other cases not above ₹ 5,00,000'],
           ['Company security held by a relative', 'Disqualifies when the face value exceeds ₹ 1 lakh'],
           ['Substantial interest', '20% or more of voting power or of profits, counted with relatives'],
+          ['Past director of the company', 'A member may not take up its audit for two years after the directorship ends'],
           ['Tax audits', '60 in a financial year for each member or partner'],
           ['Services barred by section 144 of the Companies Act', 'Accounting, internal audit, financial information system design, actuarial, investment advisory, investment banking, outsourced financial services, management services, and others prescribed'],
         ],
@@ -191,13 +192,13 @@ export const { pack, templates } = defineGuide('V21', {
     calc({
       c: 'c7', d: 'medium',
       vars: { fee: range(1800000, 4200000, 200000), consult: range(300000, 1500000, 100000), cert: range(100000, 600000, 100000) },
-      when: (v) => v.consult < v.fee - 200000,
+      when: (v) => v.consult + v.cert < v.fee,
       ask: (v) => `The statutory audit fee of a listed company is ${inr(v.fee)}. In the same year its auditor has already accepted management consultancy of ${inr(v.consult)} and certification work that only the statutory auditor must do, for ${inr(v.cert)}. What is the largest further consultancy fee the auditor and associate concerns may accept?`,
       unit: 'rupees',
       answer: (v) => v.fee - v.consult,
       check: (v) => {
-        const countedSoFar = v.consult + v.cert - v.cert;
-        return -(countedSoFar - v.fee);
+        const capWithCertification = v.fee + v.cert;
+        return capWithCertification - (v.consult + v.cert);
       },
       wrong: [
         [(v) => v.fee - v.consult - v.cert, 'Certification fee counted', 'Certification required of the statutory auditor is left out of “other work”.'],
@@ -217,7 +218,7 @@ export const { pack, templates } = defineGuide('V21', {
     calc({
       c: 'c7', d: 'medium',
       vars: { partners: [2, 3, 4, 5], done: range(70, 270, 10), presumptive: range(8, 24, 4) },
-      when: (v) => v.done < v.partners * 60 && v.done > v.presumptive,
+      when: (v) => v.done < v.partners * 60 && v.done - v.presumptive < v.partners * 40,
       ask: (v) => `A firm has ${v.partners} full-time partners, none with other practice. In one financial year it has signed ${v.done} tax audit reports. These include ${v.presumptive} audits that arose only from the presumptive income provisions. How many more tax audit reports that count towards the limit may the firm sign in that year?`,
       unit: 'count',
       answer: (v) => v.partners * 60 - (v.done - v.presumptive),
@@ -243,7 +244,7 @@ export const { pack, templates } = defineGuide('V21', {
     }),
     mcq({
       c: 'c7', d: 'medium',
-      ask: 'Sunrise Traders, a partnership that is not a public interest entity, has paid its auditor the undisputed fee for 2024-25 but not yet for 2025-26. May the same auditor sign the report for 2026-27?',
+      ask: 'Sunrise Traders Pvt. Ltd., which is not a public interest entity, has paid its auditor the undisputed fee for 2024-25 but not yet for 2025-26. May the same auditor sign the report for 2026-27?',
       right: 'Yes, as two preceding years are not both unpaid',
       wrong: [
         ['No, as last year’s fee has not been paid', 'Public interest entity rule applied to all', 'The one-year rule is for public interest entities.'],
@@ -269,7 +270,7 @@ export const { pack, templates } = defineGuide('V21', {
     }),
     caseSet({
       c: 'c3', d: 'medium',
-      facts: 'CA Devika heads the audit of Malabar Spices Ltd., a listed company. Devika’s firm has audited it for many years. This year the finance director, a former engagement partner of the firm, hinted that a “difficult” audit team would lose the company’s other work. The director also offered Devika’s team a holiday at the company’s resort.',
+      facts: 'CA Devika heads the audit of Malabar Spices Ltd., a listed company. Devika’s firm has audited it for many years. The finance director, who was the firm’s engagement partner for this audit until last year, hinted that a “difficult” audit team would lose the company’s other work. The director also offered Devika’s team a holiday at the company’s resort.',
       parts: [
         {
           ask: 'The finance director’s earlier role at the firm mainly creates',
@@ -287,7 +288,7 @@ export const { pack, templates } = defineGuide('V21', {
           wrong: [
             ['a familiarity threat', 'Speaker’s past taken as the whole matter', 'The hint is pressure, whoever makes it.'],
             ['a self-review threat', 'Unrelated category', 'No earlier work is being reviewed.'],
-            ['an acceptable level', 'Pressure judged harmless without test', 'A third party would see pressure on the conclusion.'],
+            ['a threat at an acceptable level', 'Pressure judged harmless without test', 'A third party would see pressure on the conclusion.'],
           ],
           why: 'Actual or perceived pressure that may deter objective action is intimidation.',
         },
@@ -375,6 +376,19 @@ export const { pack, templates } = defineGuide('V21', {
       hint: 'Follow the response steps in order.',
       work: [['Applies', 'Key managerial personnel of a listed entity'], ['Response', 'Understand, address, decide, document']],
       why: 'Senior members have more influence and are expected to do more.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'CA Zoya, a practising member, resigned as a director of Palar Textiles Pvt. Ltd. on 30 June 2026. The company offers Zoya its statutory audit in January 2027. What should Zoya do?',
+      right: 'Decline, as two years have not passed since resigning',
+      wrong: [
+        ['Accept, as the directorship ended before the offer', 'Tie thought to end with the office', 'A cooling-off period of two years runs from the resignation.'],
+        ['Accept, if a different partner signs the audit report', 'Safeguard used against a fixed bar', 'The bar is on accepting the audit, not only on signing.'],
+        ['Decline, as a past director can never be the auditor', 'Period read as permanent', 'The bar ends when the two years are over.'],
+      ],
+      hint: 'How long is the cooling-off period?',
+      work: [['Resigned', '30 June 2026'], ['Bar runs to', '30 June 2028'], ['Offer', 'January 2027, within the period']],
+      why: 'A person who recently helped to run the company would be judging decisions they shared in.',
     }),
   ],
   glossary: [

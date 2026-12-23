@@ -243,6 +243,20 @@ export function showFigure(value: number, unit: NumericUnit, dp: number, suffix?
   }
 }
 
+/** How many draws a calculation may look at to avoid poor wrong options. */
+const REDRAWS = 12;
+
+/**
+ * A wrong option that gives itself away, or that cannot be told from the answer: nil, below nought beside an answer
+ * above it (unless it is the answer with its sign turned, which tests direction), or within a fifth of a percent.
+ */
+function isPoorOption(value: number, answer: number): boolean {
+  if (answer === 0) return false;
+  if (value === 0) return true;
+  if (answer > 0 && value < 0) return value !== -answer;
+  return Math.abs(value - answer) < Math.abs(answer) * 0.002;
+}
+
 /** A calculation with fresh figures each time. */
 export function calc<const K extends string>(spec: CalcSpec<K>): GuideQuestion {
   return (topicId, id) => {
@@ -252,8 +266,8 @@ export function calc<const K extends string>(spec: CalcSpec<K>): GuideQuestion {
     const show = (n: number) => showFigure(n, spec.unit, dp, spec.suffix);
     const kind = spec.as ?? 'mcq';
 
-    /** The question for one draw, or null when its figures do not work. */
-    const build = (rng: Rng) => {
+    /** The question for one draw and how many poor options it shows, or null when its figures do not work. */
+    const once = (rng: Rng) => {
       const v = draw(rng);
       if (spec.when && !spec.when(v)) return null;
       const exact = spec.answer(v);
@@ -273,11 +287,24 @@ export function calc<const K extends string>(spec: CalcSpec<K>): GuideQuestion {
         const seen = new Set<number>();
         const distinct = errors.filter((e) => !seen.has(e.value) && seen.add(e.value));
         const tolerance = isWhole(exact * 10 ** dp) ? 0 : 10 ** -dp;
-        return { v, body: { ...body, unit: spec.unit, answer, tolerance, display: show(answer), errors: distinct } };
+        return { v, poor: 0, body: { ...body, unit: spec.unit, answer, tolerance, display: show(answer), errors: distinct } };
       }
-      const texts = new Set(errors.map((e) => show(e.value)));
-      if (texts.size < 3) return null;
-      return { v, body: { ...body, ...mcqFromErrors(rng, show(answer), errors.map((e) => ({ ...e, value: show(e.value) }))) } };
+      const distinctTexts = (list: typeof errors) => new Set(list.map((e) => show(e.value))).size;
+      if (distinctTexts(errors) < 3) return null;
+      const good = errors.filter((e) => !isPoorOption(e.value, answer));
+      const used = distinctTexts(good) >= 3 ? good : errors;
+      const poor = used === good ? 0 : errors.length - good.length;
+      return { v, poor, body: { ...body, ...mcqFromErrors(rng, show(answer), used.map((e) => ({ ...e, value: show(e.value) }))) } };
+    };
+
+    /** The first draw whose wrong options are all worth thinking about, or the best of a few when none is. */
+    const build = (rng: Rng) => {
+      let best = once(rng);
+      for (let i = 1; best !== null && best.poor > 0 && i < REDRAWS; i++) {
+        const next = once(rng);
+        if (next !== null && next.poor < best.poor) best = next;
+      }
+      return best;
     };
 
     /** Draws the figures of a built question again from its id, to work the answer the other way. */

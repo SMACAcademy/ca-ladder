@@ -174,7 +174,7 @@ export const { pack, templates } = defineGuide('V22', {
     }),
     mcq({
       c: 'c5', d: 'medium',
-      ask: 'A member in practice, who is not the auditor, offers to handle a company’s appeal for a fee of 8% of the tax saved. The company is an audit client of the member’s firm. Which is correct?',
+      ask: 'A member in practice offers to handle a company’s appeal for a fee of 8% of the tax saved. The company is an audit client of the member’s firm. Which is correct?',
       right: 'Misconduct: the fee depends on the result',
       wrong: [
         ['No misconduct, as appeals are non-assurance work', 'Exception applied to audit clients', 'The contingent fee exception is for non-assurance work of non-audit clients.'],
@@ -201,7 +201,7 @@ export const { pack, templates } = defineGuide('V22', {
     calc({
       c: 'c8', d: 'medium',
       vars: { partners: [2, 3, 4, 5], held: range(40, 160, 5), opc: range(5, 15, 5), dormant: range(2, 8, 2) },
-      when: (v) => v.held - v.opc - v.dormant < v.partners * 40 && v.held - v.opc - v.dormant > 0,
+      when: (v) => v.held < v.partners * 40 && v.held - v.opc - v.dormant > 0,
       ask: (v) => `A firm has ${v.partners} full-time partners with no other practice. It holds ${v.held} company audits, including ${v.opc} of one person companies and ${v.dormant} of dormant companies. How many further company audit assignments may it accept under the Council’s limit?`,
       unit: 'count',
       answer: (v) => v.partners * 40 - (v.held - v.opc - v.dormant),
@@ -275,7 +275,7 @@ export const { pack, templates } = defineGuide('V22', {
     }),
     caseSet({
       c: 'c5', d: 'medium',
-      facts: 'CA Neelam accepted the tax audit of Kestrel Agencies on 3 May and began work that week. On 20 May, before signing, Neelam sent the earlier auditor a letter by ordinary post. Kestrel’s earlier auditor had not been paid ₹ 45,000 of statutory audit fee shown as payable in the signed accounts. Neelam also asked a chartered accountant on the payroll of Neelam’s firm, who is not a partner, to sign a stock certificate for another client.',
+      facts: 'CA Neelam accepted the tax audit of Kestrel Agencies on 3 May and began work that week. On 20 May, before signing, Neelam sent the earlier auditor a letter by ordinary post. Kestrel’s earlier auditor had not been paid ₹ 45,000 of statutory audit fee shown as payable in the signed accounts. Neelam also asked a chartered accountant on the payroll of Neelam’s firm, who is not a partner, to sign a turnover certificate for another client.',
       parts: [
         {
           ask: 'Is Clause 8 of Part I of the First Schedule broken?',
@@ -299,7 +299,7 @@ export const { pack, templates } = defineGuide('V22', {
           c: 'c8',
         },
         {
-          ask: 'The stock certificate signature involves',
+          ask: 'The signature on the turnover certificate involves',
           right: 'Clause 12: a non-partner signing',
           wrong: [
             ['no breach, as the signer is a member', 'Membership alone thought enough', 'A member who is not a partner may not sign for the firm.'],
@@ -373,14 +373,27 @@ export const { pack, templates } = defineGuide('V22', {
         ['A complaint with fee, or information, is received by the Disciplinary Directorate', 1],
         ['The Director (Discipline) forms a prima facie view of which Schedule, if any, is involved', 1],
         ['First Schedule matters go to the Board of Discipline; Second Schedule or both go to the Disciplinary Committee', 1],
-        ['The Board may reprimand, remove the name for up to 3 months or fine up to ₹ 1,00,000', 1],
-        ['The Committee may reprimand, remove the name permanently or for any period or fine up to ₹ 5,00,000', 1],
+        ['The Board may do one or more of these: reprimand, remove the name for up to 3 months, fine up to ₹ 1,00,000', 1],
+        ['The Committee may do one or more of these: reprimand, remove the name permanently or for any period, fine up to ₹ 5,00,000', 1],
         ['The member or the Director (Discipline) may appeal within 90 days to the Appellate Authority', 1],
         ['The Authority may confirm, modify or set aside the order, change the penalty or send the case back', 1],
       ],
       hint: 'Follow the file from receipt to appeal.',
       work: [['Route', 'Directorate, then Board or Committee, then Appellate Authority']],
       why: 'Two tracks allow lighter and graver cases to be handled separately.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A firm’s website describes its statutory audit services. How may this information reach a possible client?',
+      right: 'Only when that person specifically asks for it',
+      wrong: [
+        ['By e-mail to every company in the city', 'Push allowed for every service', 'Reserved services may not be circulated by e-mail.'],
+        ['By a printed circular inviting people to visit the site', 'Invitation thought harmless', 'Members may not solicit visits to the website.'],
+        ['In no way, as firms may not have websites', 'All publicity thought barred', 'Websites are allowed under the Council’s guidelines.'],
+      ],
+      hint: 'Is audit reserved for chartered accountants?',
+      work: [['Reserved services', 'Pull only, on a specific request'], ['Other services', 'Push is also allowed on the website']],
+      why: 'A website may inform those who look for it, but may not canvass for reserved work.',
     }),
   ],
   glossary: [

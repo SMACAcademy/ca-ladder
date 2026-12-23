@@ -20,7 +20,7 @@ export const { pack, templates } = defineGuide('D03', {
   lesson: [
     {
       type: 'text',
-      md: 'At Intermediate you learnt the main allowances and disallowances. **Here you must also judge:** is an outlay capital or revenue, has a condition of a special relief been met, and which decided case settles the doubt?\n\nStart from the profit in the accounts. Add back what is not allowed, deduct what is allowed but not debited, and remove income of other heads. The Act prevails over the notified computation standards (ICDS) where they clash.\n\nRent from letting a **residential** house is always house property income, even for a company whose business is letting. Letting commercial property as a business can be business income.',
+      md: 'At Intermediate you learnt the main allowances and disallowances. **Here you must also judge:** is an outlay capital or revenue, has a condition of a special relief been met, and which decided case settles the doubt?\n\nStart from the profit in the accounts. Add back what is not allowed, deduct what is allowed but not debited, and remove income of other heads. The Act prevails over the notified computation standards (ICDS) where they clash.\n\nRent from letting a **residential** house is always house property income, even for a company whose business is letting. Letting commercial property as a business can be business income.\n\n**The standards (ICDS)** bind those who use the mercantile method, except an individual or HUF not liable to tax audit. They govern taxable income, not the books. They do not accept prudence: an expected or marked-to-market loss waits unless a standard allows it.\n\n**Foreign currency.** For an asset bought from abroad, section 42 adds the rate difference on each payment to the asset’s cost, or takes it off. Other exchange differences are income or loss under section 43: a money item, such as a debtor, is restated at the closing rate, but a non-monetary item is not.\n\n**Three special rules.** Stock that came as a gift, by will or in an amalgamation keeps the earlier owner’s cost (section 40). An oil explorer with a Government agreement gets the deductions that agreement names (section 54). A bank’s interest on doubtful loans is taxed when credited to the profit and loss account or received, whichever is earlier (section 56).',
     },
     {
       type: 'table',
@@ -58,7 +58,7 @@ export const { pack, templates } = defineGuide('D03', {
         head: ['Who', 'Limit', 'Income'],
         rows: [
           ['Resident individual, HUF or firm (not LLP) in business', 'Turnover ₹ 2 crore; ₹ 3 crore if cash is within 5%', '6% on banking receipts, 8% on the rest, or higher actual'],
-          ['Goods carriage operator with up to 10 carriages', 'No turnover limit', 'Heavy: ₹ 1,000 per tonne a month; others: ₹ 7,500 a month, or higher actual'],
+          ['Goods carriage operator with up to 10 carriages', 'No turnover limit', 'Heavy: ₹ 1,000 per tonne a month; others: ₹ 7,500 a month, or higher actual. Only here may a firm also deduct partners’ pay and interest within section 35(e)'],
           ['Resident individual or firm (not LLP) in a specified profession', 'Receipts ₹ 50 lakh; ₹ 75 lakh if cash is within 5%', '50% of receipts or higher actual'],
         ],
       },
@@ -71,13 +71,13 @@ export const { pack, templates } = defineGuide('D03', {
         { title: 'Add back', md: 'Add items debited but not allowed: tax on income, capital and personal items, disallowances under sections 35, 36 and 37.' },
         { title: 'Replace book depreciation', md: 'Add back the figure charged in the accounts and deduct depreciation under section 33.' },
         { title: 'Add deemed income', md: 'Include recoveries and remissions under section 38 and other charged receipts not credited.' },
-        { title: 'Deduct what was missed', md: 'Allow items now paid that were earlier disallowed, and special deductions.' },
+        { title: 'Deduct what was missed', md: 'Allow items now paid that were earlier disallowed, and special deductions. Section 52 spreads some costs: amalgamation or demerger costs and voluntary retirement payments over five years, telecom licence or spectrum fees over the life of the right.' },
       ],
     },
     {
       type: 'example',
       title: 'Capital or revenue',
-      md: 'A dealer pays a former partner in a joint venture to stay out of the same trade. The payment protects the running of the existing business without creating any new asset, so the Supreme Court has treated such a fee as **revenue** (Sharp Business System v. CIT, 2025).\n\nBy contrast, giving up a security deposit to end a lease dispute stays capital (Mahle Anand, 2023), and a technical fee for setting up a new joint venture is capital (Honda Siel Cars, 2017).',
+      md: 'A company that sells office machines pays its joint venture partner to stay out of the same trade. The payment protects the running of the existing business without creating any new asset, so the Supreme Court has treated such a fee as **revenue** (Sharp Business System v. CIT, 2025).\n\nBy contrast, giving up a security deposit to end a lease dispute stays capital (Mahle Anand, 2023), and a technical fee for setting up a new joint venture is capital (Honda Siel Cars, 2017).',
     },
     { type: 'why', md: 'Tax follows profit, not receipts, yet the law refuses some outlays on purpose: to discourage cash and unlawful payments, to make sure tax is deducted and dues are paid, and to spread large capital outlays.' },
   ],
@@ -130,7 +130,7 @@ export const { pack, templates } = defineGuide('D03', {
     mcq({
       c: 'c5', d: 'easy',
       ask: 'Which item is allowable under section 34?',
-      right: 'A dropped feasibility study for the business',
+      right: 'A dropped feasibility study for the existing business',
       wrong: [
         ['A compounding fee for breaking building rules', 'Compounding fee treated as business cost', 'Compounding an offence is excluded.'],
         ['An advertisement in a political party’s souvenir', 'Advertising always allowed', 'This is expressly excluded.'],
@@ -423,7 +423,7 @@ export const { pack, templates } = defineGuide('D03', {
     }),
     caseSet({
       c: 'c8', d: 'complex',
-      facts: 'All are residents, and section 58 is considered for each. Kabir, an architect, has gross receipts of ₹ 68 lakh with 3% in cash. Actual profit is ₹ 29 lakh. Nimal and Co. is an LLP of consultants with receipts of ₹ 40 lakh. Ruksana earns insurance commission of ₹ 18 lakh.',
+      facts: 'All are residents, and section 58 is considered for each. Kabir, an architect, has gross receipts of ₹ 68 lakh with 3% in cash. Actual profit is ₹ 29 lakh. Nimal and Co. is an LLP of consultants with receipts of ₹ 40 lakh. Ruksana earns insurance commission of ₹ 18 lakh. Velan Carriers, a partnership firm that is not an LLP, owns six goods carriages and pays its working partners a salary that its deed authorises.',
       parts: [
         {
           ask: 'What may Kabir declare at the least under the scheme?',
@@ -455,9 +455,19 @@ export const { pack, templates } = defineGuide('D03', {
           ],
           why: 'Commission, brokerage and agency business are outside Table Sl. No. 1.',
         },
+        {
+          ask: 'Can Velan Carriers deduct its partners’ salary from the deemed income?',
+          right: 'Yes, within the limits of section 35(e)',
+          wrong: [
+            ['No, as the scheme allows no deduction at all', 'General bar applied to goods carriages', 'A firm of goods carriage operators has a special rule.'],
+            ['Yes, the whole amount the deed gives', 'Deed taken as the only limit', 'The ceilings on partners’ pay still apply.'],
+            ['No, as a firm cannot use the scheme', 'LLP bar applied to every firm', 'An ordinary firm may use it.'],
+          ],
+          why: 'Only the goods carriage scheme lets a firm deduct partners’ pay and interest.',
+        },
       ],
       hint: 'Check the person and the activity before the limit.',
-      work: [['Kabir', '50% of ₹ 68 lakh'], ['LLP', 'Excluded'], ['Commission', 'Excluded']],
+      work: [['Kabir', '50% of ₹ 68 lakh'], ['LLP', 'Excluded'], ['Commission', 'Excluded'], ['Carriers', 'Partners’ pay within section 35(e)']],
       why: 'Eligibility comes before computation.',
     }),
     long({
@@ -487,6 +497,63 @@ export const { pack, templates } = defineGuide('D03', {
       hint: 'Who, authority, then limits.',
       work: [['Order', 'Person, deed, limits, effect']],
       why: 'Section 35(e) governs these payments.',
+    }),
+    calc({
+      c: 'c3', d: 'complex',
+      vars: { x: range(120000, 300000, 20000), a: [92, 95, 98], up: range(2, 6, 1), pct: [40, 60, 75] },
+      ask: (v) => `Vaigai Packaging Ltd. bought a machine from Germany in June 2026 for ${v.x / 1000},000 euros on credit, when one euro was ₹ ${v.a}. It paid ${v.pct}% of the price in January 2027, when one euro was ₹ ${v.a + v.up}. The rest is unpaid on 31 March 2027. What is the actual cost of the machine for depreciation?`,
+      unit: 'rupees',
+      answer: (v) => v.x * v.a + ((v.x * v.pct) / 100) * v.up,
+      check: (v) => ((v.x * v.pct) / 100) * (v.a + v.up) + ((v.x * (100 - v.pct)) / 100) * v.a,
+      wrong: [
+        [(v) => v.x * v.a, 'Rate difference left out of cost', 'Section 42 adds the difference on the sum paid.'],
+        [(v) => v.x * (v.a + v.up), 'Difference taken on the whole price', 'The adjustment is made only for what has been paid.'],
+        [(v) => v.x * v.a - ((v.x * v.pct) / 100) * v.up, 'Difference taken off the cost', 'The rupee cost rose, so it is added.'],
+      ],
+      work: (v) => [
+        ['Cost on purchase', `${v.x / 1000},000 × ₹ ${v.a} = ${inr(v.x * v.a)}`],
+        ['Extra on payment', `${v.pct}% of ${v.x / 1000},000 × ₹ ${v.up} = ${inr(((v.x * v.pct) / 100) * v.up)}`],
+        ['Actual cost', inr(v.x * v.a + ((v.x * v.pct) / 100) * v.up)],
+      ],
+      why: 'The exchange loss on an imported asset goes into its cost at the time of payment, not into the year’s expenses.',
+      note: 'Section 42. No forward contract was taken.',
+      hint: 'On how many euros has the rate difference become real?',
+    }),
+    calc({
+      c: 'c4', d: 'complex',
+      vars: { y: range(400000, 900000, 100000), n: [12, 15], g: range(250000, 1150000, 150000) },
+      when: (v) => v.g < v.y * 3,
+      ask: (v) => `A company began its telecom business on 1 April 2023 with a licence valid for ${v.n} years. It paid the whole fee of ${inr(v.y * v.n)} that day and got the yearly deduction for three years. In June 2026 it transferred the licence for ${inr(v.y * (v.n - 3) + v.g)}. What amount is taxed as business income for 2026-27 because of the transfer?`,
+      unit: 'rupees',
+      answer: (v) => v.g,
+      check: (v) => v.y * (v.n - 3) + v.g + v.y * 3 - v.y * v.n,
+      wrong: [
+        [(v) => v.y * (v.n - 3) + v.g, 'Whole sale price taxed', 'The fee not yet allowed is taken off first.'],
+        [(v) => v.y * 3, 'All past deductions taken back', 'That is only the upper limit of the charge.'],
+        [(v) => v.y * (v.n - 3), 'Fee not yet allowed taken as income', 'It is compared with the price, not taxed.'],
+        [(v) => v.y, 'Another year’s deduction worked out', 'A transfer above the balance ends the deduction.'],
+      ],
+      work: (v) => [
+        ['Allowed so far', `${inr(v.y * v.n)} ÷ ${v.n} × 3 = ${inr(v.y * 3)}`],
+        ['Not yet allowed', `${inr(v.y * v.n)} − ${inr(v.y * 3)} = ${inr(v.y * (v.n - 3))}`],
+        ['Excess of price', `${inr(v.y * (v.n - 3) + v.g)} − ${inr(v.y * (v.n - 3))} = ${inr(v.g)}, below the ${inr(v.y * 3)} already allowed`],
+      ],
+      why: 'The excess is business income up to the deductions already given; any balance beyond that is a capital gain.',
+      note: 'Section 52.',
+      hint: 'Compare the price with the fee not yet allowed.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Lotus Printers Pvt. Ltd. pays a rival ₹ 45 lakh not to sell competing machines for five years. It gets no new asset or business. Following the Supreme Court’s 2025 ruling on such fees, the payment is',
+      right: 'revenue expenditure allowed under section 34',
+      wrong: [
+        ['capital expenditure, as the benefit lasts five years', 'Enduring benefit taken as decisive', 'The length of the benefit alone does not decide.'],
+        ['an intangible asset with depreciation at 25%', 'Fee treated as buying a right', 'No asset was acquired; a rival was only kept away.'],
+        ['not allowed at all, as it limits competition', 'Fee thought to be prohibited', 'The Court allowed such a fee as a deduction.'],
+      ],
+      hint: 'Did the payment touch the fixed capital?',
+      work: [['Test', 'New asset or profit-making structure?'], ['Facts', 'None; the existing business only runs better'], ['Case', 'Sharp Business System v. CIT (2025)']],
+      why: 'A payment that helps the existing business earn more, without adding to its capital structure, is revenue.',
     }),
   ],
   glossary: [
