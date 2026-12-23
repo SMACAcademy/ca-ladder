@@ -21,13 +21,14 @@ Plan and decisions: [three-levels/README.md](three-levels/README.md). Branch `fe
 - [x] Final: 132 of 132 topics written and examined
 - [x] Open doubts settled or recorded: [three-levels/examiner-notes.md](three-levels/examiner-notes.md)
 - [x] Sums draw again when a wrong option would give itself away (`REDRAWS` in `src/content/guide.ts`; `scripts/sweep-draws.ts` lists what is left)
-- [ ] Blind test: fresh readers answer every objective question without the key (`scripts/blind-test.ts`), differences settled
+- [x] Blind test: fresh readers answered all 4,842 objective questions without the key (`scripts/blind-test.ts`); no marked answer was wrong, one rule was (PAN for motorcycles), some 25 questions reworded
 - [ ] Before the May 2027 exam: read the institute's May 2027 statutory updates for GST and auditing when they appear, and recheck the export remission scheme after 31 December 2026
 - [ ] For exams after 1 April 2027: rewrite U12 (expected credit loss for banks)
 
 Examined means that a second reader worked every question against the source. Working material (chapter text, briefs, blind test) is in `.work/three-levels/`, which git ignores.
 
-- [ ] Full test run, then the owner's go-ahead to publish
+- [x] Full test run on the finished branch, 23 December 2026
+- [ ] The owner's go-ahead to merge `feat/three-levels` and publish
 
 ---
 

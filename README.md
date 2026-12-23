@@ -139,7 +139,8 @@ Needs Node from [.nvmrc](.nvmrc) (22). Run `npm ci` once.
 ## Add or review a topic
 
 - Intermediate and Final topics: [docs/authoring-guides.md](docs/authoring-guides.md), checked with
-  `npx tsx scripts/check-guide.ts <id>`.
+  `npx tsx scripts/check-guide.ts <id>`. `scripts/sweep-draws.ts` lists poor wrong options over many
+  draws, and `scripts/blind-test.ts` writes the questions without answers for an independent reader and compares the replies.
 - Foundation author: [docs/authoring-questions.md](docs/authoring-questions.md) and the one-page
   [author brief](docs/briefs/author-brief.md).
 - Examiner: [examiner brief](docs/briefs/examiner-brief.md).
