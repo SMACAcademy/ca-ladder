@@ -28,7 +28,7 @@ export const { pack, templates } = defineGuide('X18', {
         head: ['Who and when', 'Amount'],
         rows: [
           ['Taxable person, listed offence, s.122(1)', '₹ 10,000 or the tax involved, whichever is higher'],
-          ['Person who keeps the benefit, or drives the deal, s.122(1A)', 'Equal to the tax evaded or credit taken or passed on'],
+          ['Person who keeps the benefit and drives the deal, s.122(1A)', 'Equal to the tax evaded or credit taken or passed on'],
           ['E-commerce operator, s.122(1B)', '₹ 10,000 or the tax involved, whichever is higher'],
           ['Registered person, no fraud, s.122(2)(a)', '₹ 10,000 or 10% of the tax due, whichever is higher'],
           ['Registered person, fraud or suppression, s.122(2)(b)', '₹ 10,000 or the tax due, whichever is higher'],
@@ -97,6 +97,7 @@ export const { pack, templates } = defineGuide('X18', {
     ['c4', 'Time limits for notice and order under s.129?', 'Notice within 7 days of detention or seizure; order within 7 days of service of the notice.', 'Detained 2 June: notice by 9 June.', 'Counting the order period from the detention.'],
     ['c4', 'Penalty on detention if the owner comes forward?', 'Taxable goods: 200% of the tax. Exempt goods: 2% of value or ₹ 25,000, whichever is less.', 'CGST of ₹ 30,000 on the goods: penalty ₹ 60,000.', 'Using 50% of value when the owner has come forward.'],
     ['c4', 'Penalty on detention if the owner does not come forward?', 'Taxable goods: higher of 50% of value and 200% of tax. Exempt goods: 5% of value or ₹ 25,000, whichever is less.', 'Exempt goods of ₹ 3,00,000: ₹ 15,000.', 'Taking the higher amount for exempt goods.'],
+    ['c5', 'What fine is offered for a hired vehicle that is confiscated?', 'A fine equal to the tax payable on the goods it carried.', 'Goods with tax of ₹ 40,000: the truck owner pays ₹ 40,000.', 'Using the ₹ 1,00,000 limit, which belongs to detention.'],
     ['c5', 'What limits apply to the redemption fine?', 'Not more than market value less the tax chargeable; fine plus penalty not less than 100% of the tax.', 'Value ₹ 5 lakh, tax ₹ 90,000: fine up to ₹ 4,10,000.', 'Treating the fine as replacing the tax. Tax is still payable.'],
     ['c6', 'Which offences are cognizable and non-bailable?', 'Those in clauses (a) to (d) of s.132(1) where the amount is more than ₹ 5 crore. All others are bailable.', 'Fake invoices with credit of ₹ 6.2 crore.', 'Calling every offence above ₹ 2 crore non-bailable.'],
     ['c6', 'Whose sanction is needed to prosecute?', 'The Commissioner’s previous sanction; no court below a Magistrate of the First Class tries the offence.', 'A complaint filed without sanction cannot be taken up.', 'Saying the proper officer can file on their own.'],
@@ -187,7 +188,7 @@ export const { pack, templates } = defineGuide('X18', {
     calc({
       c: 'c4', d: 'medium',
       vars: { tax: range(20000, 95000, 5000) },
-      when: (v) => v.tax !== 50000,
+      when: (v) => v.tax !== 50000 && v.tax !== 25000,
       ask: (v) => `Taxable goods carrying CGST of ${inr(v.tax)} are detained. The owner has come forward but has not yet paid. The transporter wants the vehicle released. How much must the transporter pay under the CGST Act?`,
       unit: 'rupees',
       answer: (v) => Math.min(2 * v.tax, 100000),
@@ -227,7 +228,7 @@ export const { pack, templates } = defineGuide('X18', {
     calc({
       c: 'c2', d: 'medium', as: 'numeric',
       vars: { days: range(31, 351, 20) },
-      ask: (v) => `A person directed to furnish statistical information wilfully fails to do so. The failure continues for ${v.days} days. What is the highest total fine under section 124 of the CGST Act?`,
+      ask: (v) => `A person directed to furnish statistical information does not do so, without reasonable cause. The failure continues for ${v.days} days. What is the highest total fine under section 124 of the CGST Act?`,
       unit: 'rupees',
       answer: (v) => 10000 + Math.min(100 * (v.days - 1), 25000),
       check: (v) => (v.days <= 251 ? 9900 + 100 * v.days : 35000),
@@ -269,7 +270,7 @@ export const { pack, templates } = defineGuide('X18', {
     }),
     mcq({
       c: 'c8', d: 'medium',
-      ask: 'CA Farida is nominated as special auditor under section 66. Farida’s spouse is the tax head of the auditee. What should Farida do?',
+      ask: 'CA Farida is nominated as special auditor under section 66. Farida’s brother is the finance controller of the company to be audited. What should Farida do?',
       right: 'Disclose the relationship and not take up the audit',
       wrong: [
         ['Accept and keep the relationship private', 'Personal honesty taken to be enough', 'Hiding the link amounts to a false declaration and harms independence.'],
@@ -333,7 +334,7 @@ export const { pack, templates } = defineGuide('X18', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Officers find that Narmada Polymers Pvt. Ltd. took credit of ₹ 5.8 crore on invoices without any supply. Mr. Dinesh, a director, approved each purchase. Another director, Ms. Lata, lived abroad and had no part in running the business. The company has not been convicted or compounded any offence before.',
+      facts: 'Officers find that Narmada Polymers Pvt. Ltd. took credit of ₹ 5.8 crore on invoices without any supply. Mr. Dinesh, a director, approved each purchase. Another director, Ms. Lata, lived abroad and had no part in running the business. The company has no earlier conviction and has never compounded an offence.',
       parts: [
         {
           ask: 'How is the offence of availing this credit classified?',
@@ -356,7 +357,7 @@ export const { pack, templates } = defineGuide('X18', {
           why: 'Officers whose consent, connivance or neglect led to the offence are deemed guilty.',
         },
         {
-          ask: 'The court finds that the offence needs a guilty mind. What follows?',
+          ask: 'At the trial, Dinesh says there was no intention to cheat. How does the court treat this?',
           right: 'The guilty mind is presumed unless the accused disproves it',
           wrong: [
             ['The department must first prove intent beyond doubt', 'Ordinary burden assumed', 'Section 135 shifts the burden to the accused.'],
@@ -398,6 +399,47 @@ export const { pack, templates } = defineGuide('X18', {
       hint: 'State the legal need, the duty of care, the risk and the advice.',
       work: [['Order', 'Provision, duty, consequence, conclusion']],
       why: 'A certificate is an assurance to the department. It cannot rest on an unchecked statement.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'A transport firm’s truck, let out on hire, is confiscated along with the taxable goods in it. The goods are worth ₹ 9,40,000 and CGST on them is ₹ 84,600. What fine must the firm be offered under the CGST Act to get the truck back?',
+      right: '₹ 84,600',
+      wrong: [
+        ['₹ 1,00,000', 'Detention limit for a vehicle used', 'That limit is for release after detention under section 129.'],
+        ['₹ 8,55,400', 'Ceiling of the fine for goods used', 'Value less tax is the ceiling of the fine for the goods.'],
+        ['₹ 1,69,200', '200% of the tax taken', 'That is the detention penalty when the owner comes forward.'],
+      ],
+      hint: 'The fine for a hired vehicle follows the tax on its load.',
+      work: [['Rule', 'Section 130(2): fine equal to the tax payable on the goods carried'], ['Fine', '₹ 84,600']],
+      why: 'For a vehicle used for hire, the owner may pay a fine equal to the tax on the goods in place of confiscation.',
+      note: LAW,
+    }),
+    mcq({
+      c: 'c3', d: 'medium',
+      ask: 'A notice under section 122 asks only for penalty: ₹ 8 lakh for CGST and ₹ 17 lakh for IGST. Who is the proper officer?',
+      right: 'Deputy or Assistant Commissioner',
+      wrong: [
+        ['Superintendent of Central Tax', 'Each tax tested on its own', 'The combined ₹ 25 lakh is above the ₹ 20 lakh limit.'],
+        ['Additional or Joint Commissioner', 'Higher band used', 'That officer acts when the combined penalty is above ₹ 2 crore.'],
+        ['Commissioner of Central Tax', 'Most senior officer assumed', 'The work is given to officers by the amount of penalty.'],
+      ],
+      hint: 'Add the two penalties first.',
+      work: [['Combined penalty', '₹ 8 lakh + ₹ 17 lakh = ₹ 25 lakh'], ['Band', 'Above ₹ 20 lakh, up to ₹ 2 crore']],
+      why: 'When a notice covers both CGST and IGST, the combined penalty decides the officer.',
+      note: 'Go by the money limits fixed by the Board for notices that ask only for penalty.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'Balan signed a statement when called by summons, and died before the trial of a GST offence. Can the prosecution use the statement?',
+      right: 'Yes, it is relevant to prove the facts in it',
+      wrong: [
+        ['No, as Balan cannot be cross-examined', 'Oral evidence thought essential', 'Section 136 covers a maker who has died.'],
+        ['Yes, but only in a departmental appeal', 'Use limited to tax appeals', 'The section speaks of a prosecution under the Act.'],
+        ['No, as a summons statement is never evidence', 'Statement thought worthless', 'A signed statement made on summons can be relevant.'],
+      ],
+      hint: 'What if the maker cannot come to court?',
+      work: [['Rule', 'Section 136(a): maker is dead, cannot be found or is kept away']],
+      why: 'A signed statement given on summons stays relevant when its maker can no longer give evidence.',
     }),
   ],
   glossary: [

@@ -14,7 +14,6 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **D10** taxing only the offending cash donation: check.
 - **D13** section 425 and TDS sums: check; non-resident TDS left out.
 - **D19** 15/45-day rule sum: check. **D20** sections 72(6) and 215: check. **D21** foreign tax credit sum: check. **D22** range and median sum, meaning of total interest in section 177: check.
-- **X18–X22** pre-deposit on penalty-only orders (10%), safeguard duty sum, depreciation sum, untested text blocks: check.
 - **X23–X27** One Star test date, end date of the export remission scheme, valuation and drawback sums: check.
 - **X08–X12** cancellation reply period (X08), interest rate on wrongly used credit (X10), GSTR-5 due date, late fees and practitioner rules missing from the extract (X12): check.
 - **X13–X17** refund changes of 1 November 2026 and the ₹2 lakh boundary (X14), refund interest dates and audit notice days (X16), instalment refusal (X17), interest on unreturned job-work goods (X15): check.
@@ -62,3 +61,4 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **D23–D25** examined 23 December 2026 with D24, 46 questions worked. D23: total interest in section 177 is read as interest to the non-resident associate, as the transfer pricing chapter says. India's 'taxable period' choice and the D25 formula were confirmed on secondary pages only.
 - **X01–X02** examined 23 December 2026, 31 questions worked. X01: the chapter's end questions held points the topic had missed; added.
 - **X03–X07** examined 23 December 2026, 85 questions worked. X05 (three wrong day-counts, a lesson example against its own claim) corrected; section 14 is now taught there. Voucher rules left the chapter's sections 12 and 13, so they are not taught.
+- **X18–X22** examined 23 December 2026, 69 questions worked and 19 added. X18: both conditions of section 122(1A) are needed, corrected. The May 2027 GST statutory update is still unread.
