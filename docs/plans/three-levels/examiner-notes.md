@@ -3,7 +3,6 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **X03–X07** section 14 rate change (X05), fine paid to a department (X04), credit reversal on sale of capital goods and rule 43 (X07), after-sale discounts (X06), money-changing value: check. Vouchers, telecom tower and pharma return points left out.
 - **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
 - **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
 - **D03** case-law holdings: check. Partner pay under presumptive schemes left out.
@@ -62,3 +61,4 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **D14–D18** examined 23 December 2026, 92 questions worked. D16 (a question with two defensible answers), D15 (a time-barred year) and D18 (an impossible date) corrected. Black money rules rest on the chapter alone.
 - **D23–D25** examined 23 December 2026 with D24, 46 questions worked. D23: total interest in section 177 is read as interest to the non-resident associate, as the transfer pricing chapter says. India's 'taxable period' choice and the D25 formula were confirmed on secondary pages only.
 - **X01–X02** examined 23 December 2026, 31 questions worked. X01: the chapter's end questions held points the topic had missed; added.
+- **X03–X07** examined 23 December 2026, 85 questions worked. X05 (three wrong day-counts, a lesson example against its own claim) corrected; section 14 is now taught there. Voucher rules left the chapter's sections 12 and 13, so they are not taught.

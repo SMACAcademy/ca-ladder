@@ -65,7 +65,7 @@ export const { pack, templates } = defineGuide('X06', {
       type: 'steps',
       title: 'Choosing the route',
       steps: [
-        { title: 'Is the supply notified?', md: 'Rules 31A to 31D override the rest.' },
+        { title: 'Is the supply notified?', md: 'Rules 31A to 31D override the rest. Lottery: 100/140 of the higher of face value and notified price. Bets in a race club: full face value. Online games and casinos: all money paid in. Tobacco and pan masala: retail price less tax.' },
         { title: 'Is there an optional method?', md: 'Rule 32 may be used for the listed supplies.' },
         { title: 'Related, distinct or agent?', md: 'Use rule 28 or 29 even if a price exists.' },
         { title: 'Anything besides money?', md: 'Use rule 27.' },
@@ -88,6 +88,8 @@ export const { pack, templates } = defineGuide('X06', {
     ['c5', 'Value of a corporate guarantee for a related person in India?', 'Higher of 1% a year of the guaranteed amount and the actual charge; the invoice value if the recipient has full credit.', 'Six months on ₹ 50 lakh: ₹ 25,000 at the 1% measure.', 'Computing on the loan actually drawn.'],
     ['c5', 'Head office services without an invoice and full credit at the branch?', 'The value may be taken as nil and accepted as open market value.', 'Internal accounting help with no charge.', 'Loading salaries compulsorily.'],
     ['c6', 'Value for an air travel agent under rule 32(3)?', '5% of basic fare for domestic and 10% for international bookings.', 'Basic fare ₹ 40,000 domestic: value ₹ 2,000.', 'Applying the rate to the whole ticket price.'],
+    ['c6', 'Money changing: value at the reference rate?', 'The gap between the rate used and the Reserve Bank reference rate, times the units. No reference rate: 1% of the rupees given or received.', '$ 2,000 bought at ₹ 84.20, reference ₹ 84.90: value ₹ 1,400.', 'Taxing the whole rupee amount.'],
+    ['c6', 'Value of life insurance service?', 'Premium less the investment part, if that part is intimated. Otherwise 25% of first-year and 12.5% of later premiums, or 10% of a single annuity premium. Risk-only cover: the whole premium.', 'First-year premium ₹ 60,000, nothing intimated: ₹ 15,000.', 'Using 25% every year.'],
     ['c6', 'Margin scheme for second-hand goods?', 'Sale price less purchase price, where no credit was taken; ignore a negative margin.', 'Bought ₹ 11,000, sold ₹ 12,500: value ₹ 1,500.', 'Setting a loss on one item against another’s margin.'],
     ['c7', 'Value of an online money game?', 'The whole amount paid or deposited by the player; refunds are not deducted; re-played winnings are not counted again.', 'Deposit ₹ 2,000, refund ₹ 500: value ₹ 2,000.', 'Taxing only the platform fee.'],
     ['c7', 'Value of packaged pan masala and cigarettes?', 'Retail sale price less the tax in it, under rule 31D.', 'At 40%, a ₹ 140 pack has a value of ₹ 100.', 'Using the dealer’s billed price.'],
@@ -125,7 +127,7 @@ export const { pack, templates } = defineGuide('X06', {
       wrong: [
         ['the casino’s winnings for the day', 'Net earnings taken', 'The rule taxes the amount paid in.'],
         ['the amount less tokens returned', 'Refunds deducted', 'Refunds are not deductible.'],
-        ['28% of the money paid for tokens', 'A rate confused with value', 'Value is not a percentage of the amount.'],
+        ['40% of the money paid for tokens', 'A rate confused with value', 'Value is not a percentage of the amount.'],
       ],
       hint: 'Are refunds allowed?',
       work: [['Rule 31C', 'Total paid; no deduction for returns']],
@@ -259,6 +261,27 @@ export const { pack, templates } = defineGuide('X06', {
       note: R,
     }),
     calc({
+      c: 'c6', d: 'medium',
+      vars: { first: [800000, 1200000, 2000000, 2400000], later: [1600000, 3200000, 4800000], risk: [150000, 250000, 350000] },
+      ask: (v) => `On its taxable group policies a life insurer collects: first-year premium ${inr(v.first)}, premium of later years ${inr(v.later)}, and premium on policies that cover risk only ${inr(v.risk)}. It does not tell holders how much is invested. There is no annuity policy. What is the value of supply, using rule 32(4) where it applies?`,
+      unit: 'rupees',
+      answer: (v) => (v.first * 25) / 100 + (v.later * 12.5) / 100 + v.risk,
+      check: (v) => (2 * v.first + v.later) / 8 + v.risk,
+      wrong: [
+        [(v) => ((v.first + v.later) * 25) / 100 + v.risk, '25% used for every year', 'Later years are valued at 12.5%.'],
+        [(v) => (v.first * 25) / 100 + (v.later * 12.5) / 100, 'Risk-only premium left out', 'For risk-only cover the whole premium is the value.'],
+        [(v) => v.first + v.later + v.risk, 'Whole premium taxed', 'Only risk-only cover is valued at the whole premium.'],
+      ],
+      hint: 'Three kinds of premium, three measures.',
+      work: (v) => [
+        ['First year', `25% × ${inr(v.first)} = ${inr(v.first / 4)}`],
+        ['Later years', `12.5% × ${inr(v.later)} = ${inr(v.later / 8)}`],
+        ['Risk only', `${inr(v.risk)} in full`],
+      ],
+      why: 'Rule 32(4) uses 25% and 12.5% when the invested part is not intimated.',
+      note: R,
+    }),
+    calc({
       c: 'c6', d: 'complex',
       vars: { cost: [200000, 300000, 400000, 600000], months: [4, 7, 8, 10, 11, 14], margin: [-20000, 15000, 25000, 40000] },
       ask: (v) => `A lender seizes a machine from an unregistered borrower who bought it for ${inr(v.cost)}. It sells the machine ${v.months} months after that purchase for ${inr(Math.round(v.cost * (1 - 0.05 * Math.ceil(v.months / 3))) + v.margin)}, having taken no input tax credit. What is the value of this supply? Enter 0 if there is none.`,
@@ -324,7 +347,7 @@ export const { pack, templates } = defineGuide('X06', {
     }),
     caseSet({
       c: 'c5', d: 'complex',
-      facts: 'Kaveri Appliances (factory in Tamil Nadu) sends 300 mixers to its own registered branch in Karnataka, which sells them on unchanged. The branch charges unrelated dealers ₹ 3,400 a mixer. No open market value exists at the factory gate; like mixers are sold by the factory to others at ₹ 3,150. The branch can take full input tax credit.',
+      facts: 'Kaveri Appliances (factory in Tamil Nadu) sends 300 mixers to its own registered branch in Karnataka, which sells them on unchanged. The branch charges unrelated dealers ₹ 3,400 a mixer. No open market value exists at the factory gate; closely similar mixers of another model are sold by the factory to unrelated buyers at ₹ 3,150. The branch can take full input tax credit.',
       parts: [
         {
           ask: 'The invoice from the factory shows ₹ 2,500 a mixer. The value accepted is',
@@ -363,7 +386,7 @@ export const { pack, templates } = defineGuide('X06', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'On 5 September 2026 Ganga Chemicals sells solvent to an unrelated dealer for ₹ 8,00,000 plus 18% GST. Under a written scheme agreed in April, a 4% discount on each invoice is due if the dealer lifts ₹ 50 lakh in the half year. The dealer succeeds. In December the maker also offers an unplanned 1% on the same invoice to clear stocks. The dealer reverses the credit on the 4% only.',
+      facts: 'On 5 June 2026 Ganga Chemicals sells solvent to an unrelated dealer for ₹ 8,00,000 plus 18% GST. Under a written scheme agreed in March, a 4% discount on each invoice is due if the dealer lifts ₹ 50 lakh from April to September. The dealer succeeds, and the credit note for the 4% is issued on 9 October 2026. That day the maker also offers an unplanned 1% on the same invoice to clear stocks. The dealer reverses the credit on the 4% only.',
       parts: [
         {
           ask: 'The reduction in value allowed on the invoice for the 4% is',
@@ -380,7 +403,7 @@ export const { pack, templates } = defineGuide('X06', {
           right: '₹ 5,760',
           wrong: [
             ['₹ 7,200', '1% discount added in', 'It does not qualify.'],
-            ['₹ 4,000', 'Wrong rate applied', 'The rate is 18%.'],
+            ['₹ 1,600', '5% rate applied', 'The rate is 18%.'],
             ['₹ 1,44,000', 'Tax on the whole invoice', 'Only the discount’s tax is reduced.'],
           ],
           why: '18% × ₹ 32,000.',
@@ -390,13 +413,13 @@ export const { pack, templates } = defineGuide('X06', {
           right: 'a financial credit note without GST',
           wrong: [
             ['a GST credit note that lowers tax', 'Unagreed discount reduced tax', 'The prior-agreement condition failed.'],
-            ['amending the September invoice', 'Invoice rewritten later', 'The supply’s price was fixed then.'],
+            ['amending the June invoice', 'Invoice rewritten later', 'The supply’s price was fixed then.'],
             ['claiming a refund of the tax paid', 'Refund route assumed', 'The value of the supply does not change.'],
           ],
           why: 'A commercial note may be given; GST liability stays.',
         },
       ],
-      hint: 'The supply is before 1 November 2026. Test each discount against both conditions.',
+      hint: 'The supply and the credit note are before 1 November 2026. Test each discount against both conditions.',
       work: [['Agreed 4%', 'Agreement, invoice link and reversal: deductible'], ['Unplanned 1%', 'Not agreed earlier: not deductible']],
       why: 'Section 15(3)(b) as it stood for that date needs both conditions.',
     }),
@@ -417,7 +440,7 @@ export const { pack, templates } = defineGuide('X06', {
     }),
     long({
       c: 'c4', d: 'complex',
-      ask: 'State the value in each case: (a) a water cooler priced at ₹ 26,000 without exchange is given for ₹ 22,500 plus an old cooler; (b) a printer is given for ₹ 18,000 plus a scanner worth ₹ 3,000, with no market value for the printer known; (c) a consultant’s services to a related company have no market or like price, cost being ₹ 2,00,000, and full credit is not available.',
+      ask: 'State the value in each case: (a) a water cooler priced at ₹ 26,000 without exchange is given for ₹ 22,500 plus an old cooler; (b) a sofa set is given for ₹ 18,000 plus curtains worth ₹ 3,000, with no market value for the sofa set known; (c) a consultant’s services to a related company have no market or like price, cost being ₹ 2,00,000, and full credit is not available.',
       steps: [
         ['(a) Rule 27: open market value ₹ 26,000 is known, so it is the value', 2],
         ['(b) No market value: money plus known value of the goods, ₹ 18,000 + ₹ 3,000 = ₹ 21,000', 2],

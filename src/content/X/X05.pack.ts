@@ -40,7 +40,7 @@ export const { pack, templates } = defineGuide('X05', {
     {
       type: 'example',
       title: 'One job, two answers',
-      md: 'Suresh Interiors completes a fit-out on **3 May** and receives nothing in advance.\n\nInvoice on **28 May** (within 30 days), payment on 2 June: time of supply is **28 May**.\n\nInvoice on **20 June** (late), payment on 2 June: compare the date of service and payment: **3 May**.\n\nSame job, and a late bill moved the tax into an earlier month.',
+      md: 'Suresh Interiors completes a fit-out on **24 May**. The client pays on 5 July.\n\nInvoice on **18 June** (within 30 days): the earlier of invoice and payment is **18 June**.\n\nInvoice on **2 July** instead (late): the earlier of service and payment is **24 May**.\n\nSame job, and a late bill moved the tax back into an earlier month.',
     },
     {
       type: 'table',
@@ -65,15 +65,15 @@ export const { pack, templates } = defineGuide('X05', {
         { title: 'Date of payment', md: 'The earlier of the date in the books and the date of credit or debit in the bank.' },
         { title: 'Was the invoice in time?', md: 'For services this decides which pair of dates you compare.' },
         { title: 'Take the earliest', md: 'Apply it only to the part covered by the invoice or payment.' },
-        { title: 'Check for a rate change', md: 'If the rate changed, count which side two of the three events fall.' },
+        { title: 'Check for a rate change', md: 'If the rate changed, count which side two of the three events fall. For goods of an ordinary registered supplier, go by the invoice date: an advance does not fix the tax.' },
       ],
     },
     { type: 'why', md: 'The time of supply fixes the month in which tax is due. Getting it wrong means interest from that date, or the wrong rate on the whole bill.' },
   ],
   cards: [
-    ['c1', 'What does time of supply decide?', 'When the liability to pay GST arises; payment is then due with the return for that period.', 'A time of supply of 25 May in a monthly return: pay by 20 June.', 'Treating the time of supply as the due date itself.'],
+    ['c1', 'What does time of supply decide?', 'When the liability to pay GST arises; payment is then due with the return for that period.', 'A time of supply of 9 July in a monthly return: pay by 20 August.', 'Treating the time of supply as the due date itself.'],
     ['c2', 'Time of supply of goods under forward charge?', 'The date of the invoice, or the last date on which it should have been issued.', 'Goods removed on 4 May and billed on 9 May: 4 May.', 'Taking the date of an advance.'],
-    ['c2', 'Is tax due on an advance for goods?', 'No, except for composition dealers and suppliers of specified actionable claims.', 'A ₹ 2,00,000 booking amount for a machine is not taxed until invoice.', 'Extending this relief to services.'],
+    ['c2', 'Is tax due on an advance for goods?', 'No, except for composition dealers and suppliers of specified actionable claims.', 'A ₹ 2,00,000 booking amount for a machine is not taxed until invoice.', 'Extending this relief to services, or to goods taxed under reverse charge.'],
     ['c6', 'By when must a goods invoice be issued?', 'At or before removal if goods move; otherwise at delivery. For continuous supply, at or before each statement or payment.', 'Sale or return goods: at supply or six months after removal, whichever is earlier.', 'Counting from the date of the order.'],
     ['c6', 'By when must a service invoice be issued?', 'Before or within 30 days of the service; 45 days for insurers, banks and financial institutions.', 'A bank serving on 1 June may bill by 16 July.', 'Giving every supplier 45 days.'],
     ['c6', 'Invoice date for continuous supply of services?', 'On or before the due date if known; else at or before receipt; for a milestone, on or before completion.', 'A yearly maintenance contract paid each quarter on fixed dates.', 'Waiting for the end of the contract.'],
@@ -82,11 +82,12 @@ export const { pack, templates } = defineGuide('X05', {
     ['c3', 'Small excess of up to ₹ 1,000 received?', 'The supplier may choose the date of the later invoice for that excess.', 'Paid ₹ 6,300 against ₹ 5,900: the ₹ 400 may wait for the next bill.', 'Applying it to large advances.'],
     ['c4', 'Reverse charge on goods: the three dates?', 'Receipt of goods, payment, and the day after 30 days from the supplier’s invoice; the earliest wins.', 'Invoice 1 May, goods 10 June: 1 June.', 'Using 60 days for goods.'],
     ['c4', 'Reverse charge on services: the dates?', 'Payment, the day after 60 days from the supplier’s invoice, or the recipient’s own invoice where one is needed; the earliest.', 'No payment yet, invoice on 1 July: 31 August.', 'Looking at the date the service was done.'],
-    ['c4', 'Service from an associated enterprise abroad?', 'The earlier of entry in the recipient’s books and payment.', 'Booked 30 June, paid 12 August: 30 June.', 'Waiting for the payment.'],
+    ['c4', 'Service from an associated enterprise abroad?', 'The earlier of entry in the recipient’s books and payment.', 'Booked 30 June, paid 19 August: 30 June.', 'Waiting for the payment.'],
     ['c4', 'By when must a recipient make its own invoice?', 'Within 30 days of receiving the goods or services, where the supplier is unregistered and reverse charge applies.', 'Services received on 5 June: self-invoice by 5 July.', 'Allowing 60 days.'],
     ['c5', 'Time of supply of late-payment interest?', 'The date on which the supplier receives it.', 'Interest on a May sale received in September is taxed in September.', 'Using the date of the original invoice.'],
     ['c5', 'No rule can fix the date: what then?', 'If a periodical return is due, the date it must be filed; otherwise the date tax is paid.', 'Used only as a last resort.', 'Picking the date of the order.'],
     ['c7', 'Rule of thumb for a rate change?', 'If two of supply, invoice and payment are before the change, the old rate applies; if two are after, the new.', 'Supply before, bill and money after: new rate.', 'Looking only at the date of supply.'],
+    ['c7', 'An advance for goods, and then a rate change?', 'An ordinary registered supplier still pays on the invoice date, or the last date for it. The advance does not hold the old rate.', 'Paid on 20 March, rate changed on 1 April, dispatched and billed on 8 April: new rate.', 'Letting the date of an advance count for such goods.'],
     ['c7', 'Payment date when the bank credit is late?', 'If the money is credited after four working days from the change, the date of credit counts.', 'Booked before the change but credited ten days later: after the change.', 'Using the date of the accounting entry anyway.'],
   ],
   questions: [
@@ -146,7 +147,7 @@ export const { pack, templates } = defineGuide('X05', {
       wrong: [
         ['16 September, when goods arrive', 'Only receipt and payment compared', 'The 31st day after the invoice comes earlier.'],
         ['7 August, the invoice date', 'Invoice date used', 'The invoice date itself is not one of the dates.'],
-        ['6 October, after 60 days', 'Services limit used for goods', 'Goods have a 30-day limit.'],
+        ['7 October, after 60 days', 'Services limit used for goods', 'Goods have a 30-day limit.'],
       ],
       hint: 'Count 30 days from the invoice and take the next day.',
       work: [['31st day', '7 September'], ['Receipt', '16 September'], ['Earliest', '7 September']],
@@ -154,12 +155,12 @@ export const { pack, templates } = defineGuide('X05', {
     }),
     mcq({
       c: 'c4', d: 'medium',
-      ask: 'A service taxed under reverse charge is billed on 3 September. The recipient books the payment on 12 November and the bank is debited on 14 November. The time of supply is',
+      ask: 'A service taxed under reverse charge is billed by its registered supplier on 3 September. The recipient books the payment on 12 November and the bank is debited on 14 November. The time of supply is',
       right: '3 November, after 60 days',
       wrong: [
         ['12 November, when payment is booked', 'Payment date used alone', 'The 61st day is earlier.'],
         ['14 November, when the bank is debited', 'Later of the two payment dates used', 'Payment date is the earlier one, and it is still after the 61st day.'],
-        ['3 October, after 30 days', 'Goods limit used', 'Services have 60 days.'],
+        ['4 October, after 30 days', 'Goods limit used', 'Services have 60 days.'],
       ],
       hint: 'For services the cut-off is 60 days from the invoice.',
       work: [['61st day', '3 November'], ['Payment', '12 November'], ['Earliest', '3 November']],
@@ -264,20 +265,20 @@ export const { pack, templates } = defineGuide('X05', {
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'Vikram Ltd. receives: (a) design services from its associated enterprise in Japan, booked in the books on 10 May and paid on 25 July; (b) legal services under reverse charge from an advocate, invoiced on 1 June and paid on 5 July (bank debit 7 July); (c) goods under reverse charge, invoiced 2 May and received on 29 May, not yet paid.',
+      facts: 'Vikram Ltd. receives: (a) design services from its associated enterprise in Japan, booked in the books on 10 May and paid on 25 July; (b) guard services under reverse charge from a registered partnership firm, invoiced on 1 June and paid on 5 July (bank debit 7 July); (c) goods under reverse charge, invoiced 2 May and received on 29 May, not yet paid.',
       parts: [
         {
           ask: 'Time of supply of the design services is',
           right: '10 May',
           wrong: [
             ['25 July', 'Payment date used alone', 'The entry in the books is earlier.'],
-            ['9 July', 'A 60-day count applied', 'That is not used for an associated enterprise abroad.'],
+            ['10 July', 'A 60-day count applied', 'That is not used for an associated enterprise abroad.'],
             ['31 May', 'Month end used', 'No rule uses it.'],
           ],
           why: 'Earlier of entry in books and payment.',
         },
         {
-          ask: 'Time of supply of the legal service is',
+          ask: 'Time of supply of the guard service is',
           right: '5 July',
           wrong: [
             ['1 August', 'The 61st day taken though later', 'Payment is earlier than 1 August.'],
@@ -343,16 +344,16 @@ export const { pack, templates } = defineGuide('X05', {
     }),
     long({
       c: 'c7', d: 'complex',
-      ask: 'The rate on a custom-built tool rises from 5% to 18% on 15 October. Patil Engineering took a full advance on 2 September, delivered the tool and billed it on 28 October. State the time of supply and the rate, with reasons. How would the answer differ if the tool were a service of tool design, completed on 28 October, billed the same day and paid on 2 September?',
+      ask: 'The rate on solar pumps, and on designing pump systems, rises from 5% to 18% on 15 October. Patil Engineering is an ordinary registered supplier. (a) It receives the full price of a pump on 29 September, then dispatches and bills the pump on 21 October. (b) It completes a separate design service on 6 October; the fee is booked and credited in the bank on 12 October, and the invoice is dated 27 October. State the time of supply and the rate in each case, with reasons.',
       steps: [
-        ['Section 14 applies because the rate changes; for goods by a registered person tax is payable on the invoice date under the notification for advances', 1],
-        ['Goods are delivered and billed after the change, so two of supply, invoice and payment are not both before it; the time of supply is 28 October and the rate is 18%', 2],
-        ['For the service, payment before and supply and invoice after: the invoice date, 28 October, is the time of supply', 2],
-        ['Rate is 18% for the service too, as supply and invoice are both after the change', 1],
+        ['(a) For goods of an ordinary registered supplier, tax is payable by the invoice date even when the rate changes, so the September payment does not fix the time of supply', 1],
+        ['(a) Time of supply is 21 October, the date of dispatch and invoice, and the rate is 18%', 2],
+        ['(b) Service and payment fall before the change and the invoice after it: under section 14 the time of supply is the date of payment, 12 October', 2],
+        ['(b) The rate is 5%, as two of the three events are before the change', 1],
       ],
-      hint: 'Count the events on each side of 15 October.',
-      work: [['Goods', 'Invoice 28 October: new rate'], ['Service', 'Supply and invoice after: invoice date, new rate']],
-      why: 'Two events after the change bring the new rate.',
+      hint: 'Does an early payment count for both goods and services?',
+      work: [['Goods', 'Invoice 21 October: new rate'], ['Service', 'Supply and payment before: payment date, old rate']],
+      why: 'An early payment can hold the old rate for a service, but not for ordinary goods.',
     }),
     long({
       c: 'c3', d: 'complex',
@@ -370,15 +371,15 @@ export const { pack, templates } = defineGuide('X05', {
     }),
     mcq({
       c: 'c1', d: 'medium',
-      ask: 'A monthly filer’s time of supply for a sale is 25 May. By when must the tax ordinarily be paid?',
-      right: 'By 20 June, the return due date',
+      ask: 'A monthly filer’s time of supply for a sale is 11 August. By when must the tax ordinarily be paid?',
+      right: 'By 20 September, the return due date',
       wrong: [
-        ['On 25 May itself, on that day', 'Liability and payment confused', 'Tax is paid with the return.'],
-        ['By 30 June, the month end', 'Month end used', 'The due date of the monthly return is earlier.'],
-        ['By 24 June, after 30 days', 'A 30-day credit period assumed', 'No such period applies.'],
+        ['On 11 August itself, on that day', 'Liability and payment confused', 'Tax is paid with the return.'],
+        ['By 30 September, the month end', 'Month end used', 'The due date of the monthly return is earlier.'],
+        ['By 10 September, after 30 days', 'A 30-day credit period assumed', 'No such period applies.'],
       ],
       hint: 'Time of supply fixes the month; the return date fixes payment.',
-      work: [['May liability', 'Return for May, due 20 June']],
+      work: [['August liability', 'Return for August, due 20 September']],
       why: 'Tax is paid by the due date linked to the time of supply.',
     }),
     mcq({
@@ -393,6 +394,19 @@ export const { pack, templates } = defineGuide('X05', {
       hint: 'Supply or six months, whichever is earlier.',
       work: [['Six months from 9 February', '9 August'], ['Earlier of', 'approval and 9 August']],
       why: 'Sale or return goods are billed by the earlier of supply and six months from removal.',
+    }),
+    mcq({
+      c: 'c7', d: 'complex',
+      ask: 'The rate on a service rises on 1 December. The service is completed on 20 November and billed on 4 December. The payment is entered in the books on 27 November but reaches the bank on 11 December. The time of supply and the rate are',
+      right: '4 December, at the new rate',
+      wrong: [
+        ['27 November, at the old rate', 'Book entry taken as payment', 'Credit came more than four working days after the change, so the bank date counts.'],
+        ['11 December, at the new rate', 'Later of the two dates taken', 'The earlier of invoice and payment applies.'],
+        ['20 November, at the old rate', 'Date of service used', 'Two of the three events fall after the change.'],
+      ],
+      hint: 'Which date counts as payment when the bank credit is late?',
+      work: [['Payment date', '11 December, beyond four working days'], ['Events after the change', 'Invoice and payment'], ['Earlier of', '4 December and 11 December']],
+      why: 'With invoice and payment after the change, the earlier of the two is the time of supply and the new rate applies.',
     }),
   ],
   glossary: [

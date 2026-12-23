@@ -86,10 +86,11 @@ export const { pack, templates } = defineGuide('X04', {
     ['c2', 'Which input services of a school are exempt?', 'Transport of students and staff, catering, security and cleaning, admission and examination services. The first three only up to higher secondary level.', 'Catering bought by a degree college is taxable.', 'Giving the school-only reliefs to a college.'],
     ['c3', 'What is health care?', 'Diagnosis, treatment or care for illness, injury, deformity or pregnancy in a recognised system of medicine, with patient transport.', 'IVF is health care; hair transplant for looks is not.', 'Counting every service a hospital bills.'],
     ['c3', 'Which farm work is exempt?', 'Work tied to production or making produce marketable in the primary market, farm labour, renting farm machinery or land, and storage of produce.', 'Sorting mangoes on the farm is exempt; turning them into jam is not.', 'Extending it to retail processing.'],
-    ['c4', 'Which government services are never covered by the general exemption?', 'Postal and railway services, services about aircraft or vessels, transport of goods or passengers, and other services to business entities.', 'Police guarding a private cricket match is taxable under reverse charge.', 'Thinking all government services are exempt.'],
+    ['c4', 'Which government services are never covered by the general exemption?', 'Postal and railway services, services about aircraft or vessels, transport of goods or passengers, and other services to business entities above the registration limit.', 'Police guarding a music company’s concert is taxable under reverse charge.', 'Thinking all government services are exempt.'],
     ['c4', 'When is a supply of goods with services to government exempt?', 'When the goods are not more than 25% of its value and it relates to a function of a Panchayat or Municipality.', 'Street-light upkeep with spares worth 20% of the contract.', 'Exempting office upkeep of a municipal body, which is not such a function.'],
     ['c5', 'Which goods transport by road is exempt?', 'All, except by a goods transport agency or courier agency, and e-commerce local delivery.', 'A truck owner who issues no consignment note is exempt.', 'Calling every truck owner a transport agency.'],
     ['c5', 'Which GTA services are exempt by recipient?', 'Those to an unregistered person who is not a factory, society, co-operative, body corporate or firm, and those to government bodies registered only for tax deduction.', 'Moving a family’s furniture is exempt.', 'Exempting services to an unregistered company.'],
+    ['c5', 'Which passenger travel is exempt?', 'Non-AC route buses, trains other than AC and first class, metro, inland waterways, metered cabs and autos, and economy air travel to or from the north-eastern States and Bagdogra.', 'An auto hailed on the road is exempt; one booked through an app operator is taxed.', 'Exempting a non-AC bus hired for a tour.'],
     ['c6', 'Is penal interest on a late instalment exempt?', 'Yes, on a loan by a lender. A seller’s penal interest on goods sold on instalments joins the value of the goods and is taxed.', 'A shop’s ₹ 300 late charge on a phone instalment is taxable.', 'Treating both alike.'],
     ['c6', 'Which insurance is exempt for individuals?', 'Life and health cover where the insured is not a group, including a family floater, and its reinsurance.', 'A policy for an employer’s staff is a group policy and is taxable.', 'Exempting group policies.'],
     ['c7', 'When is renting of a home taxable?', 'When let to a registered person, who pays under reverse charge, unless a proprietor rents it as their own home on their own account. Letting for commercial use is taxable.', 'A company renting a flat for its manager pays the tax.', 'Exempting every flat because it is a home.'],
@@ -214,7 +215,7 @@ export const { pack, templates } = defineGuide('X04', {
       c: 'c2', d: 'complex',
       vars: { rooms: [20, 25, 30, 40], rent: [900, 950, 1100, 1250], hall: [8500, 9500, 10000, 15000], shop: [9000, 9800, 10500, 12000] },
       when: (v) => (v.rent >= 1000 || v.hall >= 10000 || v.shop >= 10000) && (v.rent < 1000 || v.hall < 10000 || v.shop < 10000),
-      ask: (v) => `A registered religious trust under section 12AB lets, in the precincts of its temple in one month: ${v.rooms} room-days at ${inr(v.rent)} a day, the hall for 4 days at ${inr(v.hall)} a day, and 3 shops at ${inr(v.shop)} a month each. What is the value of taxable supply?`,
+      ask: (v) => `A registered religious trust under section 12AB lets, in the precincts of its temple, which is open to the general public, in one month: ${v.rooms} room-days at ${inr(v.rent)} a day, the hall for 4 days at ${inr(v.hall)} a day, and 3 shops at ${inr(v.shop)} a month each. What is the value of taxable supply?`,
       unit: 'rupees',
       answer: (v) => (v.rent >= 1000 ? v.rooms * v.rent : 0) + (v.hall >= 10000 ? 4 * v.hall : 0) + (v.shop >= 10000 ? 3 * v.shop : 0),
       check: (v) => v.rooms * v.rent + 4 * v.hall + 3 * v.shop - (v.rent < 1000 ? v.rooms * v.rent : 0) - (v.hall < 10000 ? 4 * v.hall : 0) - (v.shop < 10000 ? 3 * v.shop : 0),
@@ -236,7 +237,7 @@ export const { pack, templates } = defineGuide('X04', {
     }),
     mcq({
       c: 'c7', d: 'medium',
-      ask: 'Sharma Exports, a partnership with turnover far above the registration limit, takes advice from a senior advocate. The tax is',
+      ask: 'Sharma Exports, a partnership whose turnover last year was far above the registration limit, takes advice from a senior advocate. The tax is',
       right: 'payable by the firm under reverse charge',
       wrong: [
         ['not payable, as advocates are exempt', 'All advocates treated as exempt', 'The relief ends for business above the limit.'],
@@ -288,11 +289,11 @@ export const { pack, templates } = defineGuide('X04', {
     }),
     caseSet({
       c: 'c2', d: 'medium',
-      facts: 'Saraswati Vidya Mandir is a school up to class XII. In a month it pays: a transporter for carrying students from home to school; a caterer for mid-day meals; a security firm to guard the campus; and the same firm to guard its annual day held in a rented public ground.',
+      facts: 'Saraswati Vidya Mandir is a school up to class XII. In a month it pays: a transporter for carrying students from home to school; a caterer for mid-day meals; a security firm to guard the campus; and the same firm to guard its science fair held in a rented marriage hall.',
       parts: [
         {
           ask: 'Which payment is taxable?',
-          right: 'Security at the public ground',
+          right: 'Security at the marriage hall',
           wrong: [
             ['Carrying students to school', 'Transport thought outside education', 'Transport of students is relieved for schools.'],
             ['Catering of mid-day meals', 'Catering thought commercial', 'Catering to a school is relieved.'],
@@ -322,7 +323,7 @@ export const { pack, templates } = defineGuide('X04', {
         },
       ],
       hint: 'Ask whether each service is performed inside the school, or for a school-level institution.',
-      work: [['School', 'Educational institution up to higher secondary'], ['Outside ground', 'Not performed in the institution']],
+      work: [['School', 'Educational institution up to higher secondary'], ['Marriage hall', 'Not performed in the institution']],
       why: 'School-only input reliefs carry a place and level condition.',
     }),
     caseSet({
@@ -366,15 +367,15 @@ export const { pack, templates } = defineGuide('X04', {
     }),
     long({
       c: 'c4', d: 'complex',
-      ask: 'State with reasons whether GST is payable, and by whom: (a) Police security hired by a private company (turnover ₹ 8 crore) for its annual event; (b) a fine paid to a State Works Department by a contractor for late completion; (c) a birth certificate issued by a municipality for a fee of ₹ 150.',
+      ask: 'State with reasons whether GST is payable and, if it is, by whom: (a) Police security hired by a private company (turnover ₹ 8 crore last year) for its product launch; (b) a fine paid to a State Works Department by a contractor for late completion; (c) a birth certificate issued by a municipality for a fee of ₹ 150.',
       steps: [
         ['Services by government are generally exempt, but services to business entities above the registration limit are excluded from the relief', 1],
         ['(a) The police service to the company is taxable, payable by the company under reverse charge', 2],
-        ['(b) Tolerating non-performance for which fine or liquidated damages is paid to government is exempt', 2],
+        ['(b) No GST is payable: a fine for delay makes good a breach and is not the price of a service; and tolerating non-performance of a contract for a fine paid to government is in any case exempt', 2],
         ['(c) Issue of a birth certificate by a local authority is exempt', 1],
       ],
       hint: 'Test each against the general government relief and its specific entries.',
-      work: [['(a)', 'Business entity above limit: reverse charge'], ['(b)', 'Exempt'], ['(c)', 'Exempt']],
+      work: [['(a)', 'Business entity above limit: reverse charge'], ['(b)', 'No GST'], ['(c)', 'Exempt']],
       why: 'Government status is only a starting point; the recipient and the kind of service decide.',
     }),
     long({
@@ -392,16 +393,29 @@ export const { pack, templates } = defineGuide('X04', {
     }),
     mcq({
       c: 'c6', d: 'complex',
-      ask: 'A group life insurance policy for the staff of a company is reinsured. GST on the reinsurance is',
+      ask: 'A private insurer’s group health policy for the members of a taxi drivers’ union is reinsured. GST on the reinsurance is',
       right: 'payable, as the underlying cover is group',
       wrong: [
         ['not payable, as all reinsurance is exempt', 'All reinsurance treated as relieved', 'Relief follows the underlying policy.'],
-        ['not payable, as it is life insurance', 'Life cover always exempt', 'Only non-group cover is exempt.'],
-        ['payable only if the company has over 100 staff', 'A size test invented', 'No head-count test exists.'],
+        ['not payable, as it is health insurance', 'Health cover always exempt', 'Only non-group cover is exempt.'],
+        ['payable only if the union has over 100 members', 'A size test invented', 'No head-count test exists.'],
       ],
       hint: 'Which underlying policies qualify for the relief on reinsurance?',
       work: [['Individual cover', 'Exempt and so is its reinsurance'], ['Group cover', 'Taxable']],
       why: 'Reinsurance relief extends to individual and listed scheme covers only.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Which of these fares bears GST?',
+      right: 'A seat in an air-conditioned intercity bus',
+      wrong: [
+        ['A ride on a city metro line', 'Metro thought commercial', 'Metro, monorail and tramway travel is exempt.'],
+        ['A sleeper berth in a non-AC coach', 'All rail travel taxed', 'Only first class and air-conditioned coaches are left out.'],
+        ['An economy air ticket from Imphal to Delhi', 'All air travel taxed', 'Economy travel from a north-eastern airport is exempt.'],
+      ],
+      hint: 'For buses, what do the exempt entries say about air conditioning?',
+      work: [['Buses', 'Only non-air-conditioned stage and contract carriages are relieved'], ['Rail, metro, north-east air', 'Exempt']],
+      why: 'Air-conditioned bus travel is outside the exempt entries.',
     }),
   ],
   glossary: [
