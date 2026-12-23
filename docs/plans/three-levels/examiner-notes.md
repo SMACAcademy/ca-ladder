@@ -3,16 +3,39 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **R07** loan waiver after the year end taught by the ruling (stays current). Check covenants.
-- **R09** a market fall after the year end taught as non-adjusting. Check the spare-parts long answer.
-- **R10** ceiling on a fall in a decommissioning liability under revaluation: check, and the last long answer. Mine stripping costs left out.
-- **V16** NBFC registration exemption from 1 July 2026, prudential rates, and which RBI direction governs the Board report: check.
-- **V17** appointment timelines and s.143(6) limits left out.
-- **V18** internal audit standards: the ruling names the 100 and 200 series, the topic also teaches 310 and 320.
-- **V20** 2026 Code Volume III card, SSAE 3000 dates and assurance step order: check.
-- **V12** SAE 3402 and 3420 taught as reasonable assurance, though the chapter calls all SAE work moderate: check.
-- **V14** foreign auditor's competence and report wording: check.
-- **V15** asset-classification date sum, drawing power and investment categories: check. Bulk-deposit limit, foreign-currency deposit exemptions and provision rates left out.
+- **M07** tax treatment of securitisation taught as uncertain: check against the Act in force.
+- **M08** entry and exit load convention: the chapter's rule and its worked answers differ. Check.
+- **M09** binomial and Black-Scholes sums, exercise style: check.
+- **M10** netting by an Indian subsidiary, cancellation period of forward contracts, money-market sums: check.
+- **D14** who approves and who authorises a search: check.
+- **D15** block assessment rate and time limit, updated-return dates: check. Approving Panel detail and the 40% coffee rule left out.
+- **D16** revision time limits (sections 377 and 378) and vacation of a stay: check.
+- **D17** fee and penalty rates: check. Repeal, representatives' disqualification and sections 533 to 535 are light.
+- **D18** sections 470, 472 and 494, penalty sums and dates: check. Black money rules rest on the chapter alone.
+- **M13** terminal value taught by the standard method, not the chapter's: check.
+- **M15** the start-up definition (10 years, ₹ 100 crore turnover) may have been widened in 2026: check.
+- **M11** GDR cooling period and listing details left out.
+- **D23** the start date of the multilateral instrument for withholding tax, and the simplified top-up tax: check.
+- **D25** subject-to-tax-rule formula: check.
+- **X01, X02** reverse charge table and sum, section 9(5) coverage: check.
+- **X03–X07** section 14 rate change (X05), fine paid to a department (X04), credit reversal on sale of capital goods and rule 43 (X07), after-sale discounts (X06), money-changing value: check. Vouchers, telecom tower and pharma return points left out.
+- **I05–I08** written without chapter files: independence, related-party ratification, 180-day credit reversal, interest to small enterprises, own-branch supply: check every rule against the source topics.
+- **I01–I04** written without chapter files: later events and evidence (I02), the figures and the eight-year loss limit after a merger (I03, I04): check.
+- **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
+- **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
+- **D03** case-law holdings: check. Partner pay under presumptive schemes left out.
+- **D04** buy-back additional tax rates: check.
+- **D06** house property set-off by regime: check.
+- **D07** section 127 'up to' and the limits table: check.
+- **D08** minimum alternate tax and tonnage sums: check; marginal relief not taught.
+- **D09** firm case, alternate minimum tax, tonnage daily rates: check.
+- **D10** taxing only the offending cash donation: check.
+- **D13** section 425 and TDS sums: check; non-resident TDS left out.
+- **D19** 15/45-day rule sum: check. **D20** sections 72(6) and 215: check. **D21** foreign tax credit sum: check. **D22** range and median sum, meaning of total interest in section 177: check.
+- **X18–X22** pre-deposit on penalty-only orders (10%), safeguard duty sum, depreciation sum, untested text blocks: check.
+- **X23–X27** One Star test date, end date of the export remission scheme, valuation and drawback sums: check.
+- **X08–X12** cancellation reply period (X08), interest rate on wrongly used credit (X10), GSTR-5 due date, late fees and practitioner rules missing from the extract (X12): check.
+- **X13–X17** refund changes of 1 November 2026 and the ₹2 lakh boundary (X14), refund interest dates and audit notice days (X16), instalment refusal (X17), interest on unreturned job-work goods (X15): check.
 
 ## Settled
 
@@ -39,3 +62,12 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **F01–F06** examined 23 December 2026, 110 questions worked. F02 limits (deposits, external borrowing, commercial paper, packing credit) brought up to date; deposit limits read on a private copy of the Rules, certificate-of-deposit and export-credit terms on search results only. F03–F05: not every end-of-chapter solution was compared for copied figures.
 - **R01–R05** examined 23 December 2026, 88 questions worked. R01 (one case answer) and R03 (meaning of a current liability) corrected.
 - **G01–G04** examined 23 December 2026, 70 questions worked. G02: whether a gift over ₹50,000 is taxed on the whole or the excess is not settled, so no value is computed. G03: two notes dated 1 November 2026 (delivery services under section 9(5); credit for 5% hotels and restaurants) rest on search summaries of Notifications 09/2026 and 06/2026, so check them against the May 2027 statutory update.
+- **R06–R10** examined 23 December 2026, 83 questions worked, sums sampled over 6,000 draws. R08 (net debt ignored, Level 3 card), R09 (some draws marked a wrong answer right) and R10 (AS 10 comparison) corrected. The chapter's illustrations on a later price fall are inconsistent; the standard is followed.
+- **V06–V10** examined 23 December 2026, 78 questions worked, no marked answer wrong. 16 questions added by the examiner have had no second reader. The May 2027 Academic Update for Final Audit is still unread.
+- **R11–R15** examined 23 December 2026, 77 questions worked; 17 added by the examiner have had no second reader. Not settled: whether goodwill written off counts towards the cap on a later gain (R15); the topic says only that goodwill is never written back.
+- **R16–R20** examined 23 December 2026, 90 questions worked, no marked answer wrong; 17 added by the examiner have had no second reader.
+- **V01–V05** examined 23 December 2026, 86 questions worked. V01: a case let a firm act although a partner's daughter was a director; corrected. V02: the presumed fraud risk in revenue was missing.
+- **V16–V20** examined 23 December 2026, 78 questions worked, no marked answer wrong. To read: the RBI Second Amendment Directions 2026 (V16). V17 limits of sections 139 and 143(6) rest on the examiner's knowledge of the Act: compare with C10 and U10.
+- **M01–M05** examined 23 December 2026, 84 questions worked. M05: free cash flow to equity now deducts the preference dividend. The valuer's code was not seen in a 2026 text.
+- **R26–R30** examined 23 December 2026, 89 questions worked and more added. R29: a reverse acquisition had two defensible prices; corrected. R27: the chapter's figure for a continuing-involvement asset differs from the standard, so only the liability is asked.
+- **V11–V15** examined 23 December 2026, 76 questions worked. V14 (depreciation rates treated as a policy difference) and V15 (branch audit of other banks, sections tied to nationalised banks only) corrected.

@@ -8,6 +8,8 @@ const annuity = (r: number, n: number) => {
 };
 /** Present value of ₹ 1 due after n years, to three decimal places. */
 const single = (r: number, n: number) => Math.round(1000 / (1 + r / 100) ** n) / 1000;
+/** The annuity factor again, from the closed formula instead of a sum. */
+const annuityByFormula = (r: number, n: number) => Math.round((100000 * (1 - (1 + r / 100) ** -n)) / r) / 1000;
 
 const RUPEES = 'Answer in whole rupees. Use the discount factors given in the question.';
 
@@ -83,6 +85,10 @@ export const { pack, templates } = defineGuide('R16', {
       },
     },
     {
+      type: 'text',
+      md: '**Three points that are easy to miss.**\n\n**A lease in foreign currency.** The liability is a monetary item, so it is restated at the closing rate and the difference goes to profit or loss. The right-of-use asset stays at the rate on commencement.\n\n**A sub-lease that is a finance lease.** The middle party removes its right-of-use asset, records its net investment in the sub-lease and takes the difference to profit or loss. It still owes the head lessor, so the head lease liability stays.\n\n**A lessor whose lease is modified.** A changed operating lease is a new lease from that date. A changed finance lease is a separate lease if it adds an asset at a fair extra price. If not, ask whether it would have been an operating lease on the new terms: if so, treat it as a new operating lease; otherwise apply Ind AS 109.',
+    },
+    {
       type: 'why',
       md: 'Before this model an airline could use a fleet worth thousands of crores and show no debt for it. Putting the liability on the balance sheet lets a lender see what the company has really promised to pay.',
     },
@@ -108,6 +114,16 @@ export const { pack, templates } = defineGuide('R16', {
     ['c7', 'How does a seller-lessee measure the asset in a sale and leaseback that is a sale?', 'Previous carrying amount × right of use retained (present value of payments) ÷ fair value. Gain is booked only on the rights transferred.', 'Retaining 40% keeps 40% of the carrying amount.', 'Booking the whole gain on sale.'],
     ['c7', 'What if the transfer in a sale and leaseback is not a sale under Ind AS 115?', 'The seller keeps the asset and records a financial liability; the buyer records a financial asset. Both follow Ind AS 109.', 'A seller with a right to buy the building back has only borrowed.', 'Derecognising the asset because the legal papers say “sale”.'],
     ['c4', 'How may a lessee move to Ind AS 116 on first application?', 'Full retrospective with comparatives restated, or a modified approach: the cumulative effect goes to opening equity and comparatives are not restated.', 'Old operating leases: liability at the present value of remaining payments, at the incremental borrowing rate.', 'Restating comparatives under the modified approach.'],
+    ['c1', 'When is part of an asset an identified asset?', 'When it is physically distinct, such as one floor of a building. A share of capacity is not, unless it is substantially all of the capacity.', 'The whole of a storage tank is identified; 40% of its volume is not.', 'Treating any reserved capacity as a leased asset.'],
+    ['c1', 'Who directs the use when how and for what purpose the asset is used is fixed in advance?', 'The customer, if it operates the asset throughout the period, or if it designed the asset in a way that fixed how it is used.', 'A solar plant designed by the customer, with all its output going to the customer.', 'Saying that nobody directs the use, so there is no lease.'],
+    ['c2', 'What limits apply to the low-value exemption?', 'Judge the asset as if new. The lessee must be able to use it on its own or with items easily obtained, and it must not depend heavily on other assets. A head lease of an asset that is sub-let does not qualify.', 'A desk phone qualifies; one part of a large machine does not.', 'Using the exemption for a laptop that will be sub-let.'],
+    ['c2', 'When are several contracts treated as one lease contract?', 'When made at or near the same time with the same or related parties, and they form one deal, or the price of one depends on the other, or the rights given form one lease component.', 'Two contracts for one machine, priced as a package.', 'Accounting for each paper separately whatever the substance.'],
+    ['c4', 'How is a lease payable in foreign currency treated later?', 'The liability is monetary: restate it at the closing rate, with the difference in profit or loss. The right-of-use asset is not restated.', 'The rupee weakens: the liability rises and a loss is booked; the asset is unchanged.', 'Adding the exchange loss to the right-of-use asset.'],
+    ['c4', 'May a right-of-use asset be carried at a revalued amount?', 'Yes, if it belongs to a class of property, plant and equipment that the lessee revalues. If it is investment property, Ind AS 40 allows only the cost model.', 'Leased office floors, where owned offices are revalued.', 'Revaluing one leased asset alone.'],
+    ['c4', 'Under the modified approach, how is the right-of-use asset of an old operating lease measured?', 'Lease by lease, either as if Ind AS 116 had always applied (at today’s incremental rate), or equal to the liability, adjusted for prepaid or accrued rent.', 'Liability ₹ 8,00,000, rent accrued ₹ 30,000: asset ₹ 7,70,000.', 'Adding accrued rent instead of deducting it.'],
+    ['c6', 'How does a lessor account for a modified lease?', 'Operating lease: a new lease from the date of change. Finance lease: a separate lease if it adds an asset at a stand-alone price; if not, and it would have been operating, a new lease with the asset at the net investment; otherwise Ind AS 109.', 'A tenant under an operating lease agrees a lower rent: a new lease from that day.', 'Restating the rent of past years.'],
+    ['c6', 'How does a lessor treat a lease of land and buildings?', 'It classifies each part separately, sharing the payments by the relative fair values of the two leasehold interests. If the land part is immaterial, both are taken as one.', 'The building may be a finance lease while the land is an operating lease.', 'Giving both parts the label that fits the building.'],
+    ['c7', 'What does an intermediate lessor book when its sub-lease is a finance lease?', 'It removes the right-of-use asset, records the net investment in the sub-lease, and takes the difference to profit or loss. The head lease liability stays.', 'Asset ₹ 9 lakh, net investment ₹ 10 lakh: gain ₹ 1 lakh.', 'Removing the head lease liability as well.'],
   ],
   questions: [
     mcq({
@@ -152,7 +168,7 @@ export const { pack, templates } = defineGuide('R16', {
       ask: (v) => `A lessee pays ${inr(v.pay)} at the end of each year for ${v.n} years. The discount rate is ${v.r}% and the annuity factor is ${annuity(v.r, v.n).toFixed(3)}. Find the lease liability at commencement.`,
       unit: 'rupees',
       answer: (v) => v.pay * annuity(v.r, v.n),
-      check: (v) => (v.pay * Math.round(annuity(v.r, v.n) * 1000)) / 1000,
+      check: (v) => v.pay * annuityByFormula(v.r, v.n),
       wrong: [
         [(v) => v.pay * v.n, 'Payments added without discounting', 'The liability is the present value of the payments.'],
         [(v) => v.pay * annuity(v.r, v.n) - v.pay, 'First payment deducted', 'Payments are in arrears, so none has been made on day one.'],
@@ -166,6 +182,7 @@ export const { pack, templates } = defineGuide('R16', {
     calc({
       c: 'c4', d: 'easy',
       vars: { cost: range(1200000, 3600000, 120000), term: [4, 5, 6, 8], extra: [2, 4, 7] },
+      when: (v) => v.extra !== v.term && v.extra * 2 !== v.term,
       ask: (v) => `A right-of-use asset costs ${inr(v.cost)}. The lease term is ${v.term} years and the asset leased has a useful life of ${v.term + v.extra} years. Ownership does not pass and there is no purchase option. Find the yearly straight-line depreciation.`,
       unit: 'rupees',
       answer: (v) => v.cost / v.term,
@@ -186,7 +203,7 @@ export const { pack, templates } = defineGuide('R16', {
       ask: (v) => `A ${v.n}-year lease needs ${inr(v.pay)} at the end of each year (annuity factor at ${v.r}%: ${annuity(v.r, v.n).toFixed(3)}). On signing, the lessee paid initial direct costs of ${inr(v.idc)} and received a lease incentive of ${inr(v.inc)}. The present value of the cost of restoring the site at the end is ${inr(v.dis)}. Find the cost of the right-of-use asset.`,
       unit: 'rupees',
       answer: (v) => v.pay * annuity(v.r, v.n) + v.idc - v.inc + v.dis,
-      check: (v) => (v.pay * Math.round(annuity(v.r, v.n) * 1000)) / 1000 + (v.idc + v.dis - v.inc),
+      check: (v) => v.pay * annuityByFormula(v.r, v.n) + (v.idc + v.dis - v.inc),
       wrong: [
         [(v) => v.pay * annuity(v.r, v.n) + v.idc - v.inc, 'Restoration cost left out', 'The estimate of dismantling and restoration cost is part of the cost of the asset.'],
         [(v) => v.pay * annuity(v.r, v.n) + v.idc + v.inc + v.dis, 'Incentive added', 'An incentive received from the lessor reduces the cost of the asset.'],
@@ -261,15 +278,15 @@ export const { pack, templates } = defineGuide('R16', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'A lease runs for 10 years. After year 6 either the lessor or the lessee may end it without the other’s consent, with only an insignificant penalty. What is the lease term?',
-      right: '6 years',
+      ask: 'A lease runs for 9 years. After year 5 either the lessor or the lessee may end it without the other’s consent, with only an insignificant penalty. What is the lease term?',
+      right: '5 years',
       wrong: [
-        ['10 years', 'Stated contract period taken', 'After year 6 neither side can enforce the contract against the other.'],
-        ['6 years only if the lessee wishes to leave', 'Lessee’s intention treated as decisive', 'The test is enforceability; here the lessor may also walk away.'],
-        ['8 years, the mid-point of the two', 'Average of two periods taken', 'The standard never averages periods.'],
+        ['9 years', 'Stated contract period taken', 'After year 5 neither side can enforce the contract against the other.'],
+        ['5 years only if the lessee wishes to leave', 'Lessee’s intention treated as decisive', 'The test is enforceability; here the lessor may also walk away.'],
+        ['7 years, the mid-point of the two', 'Average of two periods taken', 'The standard never averages periods.'],
       ],
       hint: 'For how long is the contract enforceable?',
-      work: [['Up to year 6', 'Enforceable'], ['After year 6', 'Both may terminate with insignificant penalty: not enforceable']],
+      work: [['Up to year 5', 'Enforceable'], ['After year 5', 'Both may terminate with insignificant penalty: not enforceable']],
       why: 'A lease is no longer enforceable once both parties can end it without more than an insignificant penalty.',
     }),
     mcq({
@@ -291,7 +308,7 @@ export const { pack, templates } = defineGuide('R16', {
       ask: (v) => `A lessor (not a dealer) gives a finance lease: ${inr(v.pay)} a year in arrears for ${v.n} years. The unguaranteed residual value is ${inr(v.res)}. At the implicit rate of ${v.r}%, the annuity factor is ${annuity(v.r, v.n).toFixed(3)} and the discount factor for year ${v.n} is ${single(v.r, v.n).toFixed(3)}. Find the net investment in the lease.`,
       unit: 'rupees',
       answer: (v) => v.pay * annuity(v.r, v.n) + v.res * single(v.r, v.n),
-      check: (v) => (v.pay * Math.round(annuity(v.r, v.n) * 1000) + v.res * Math.round(single(v.r, v.n) * 1000)) / 1000,
+      check: (v) => v.pay * annuityByFormula(v.r, v.n) + (v.res * Math.round(1000 * Math.exp(-v.n * Math.log(1 + v.r / 100)))) / 1000,
       wrong: [
         [(v) => v.pay * annuity(v.r, v.n), 'Residual value left out', 'The unguaranteed residual is part of what the lessor expects to recover.'],
         [(v) => v.pay * v.n + v.res, 'Gross investment given', 'The net investment is the gross investment discounted.'],
@@ -330,7 +347,7 @@ export const { pack, templates } = defineGuide('R16', {
     }),
     calc({
       c: 'c7', d: 'complex',
-      vars: { ca: range(2000000, 6000000, 400000), fv: [8000000, 10000000, 12000000], share: [30, 40, 50, 60] },
+      vars: { ca: range(2000000, 6000000, 400000), fv: [8000000, 10000000, 12000000], share: [30, 40, 45, 60] },
       when: (v) => v.fv > v.ca + 1000000,
       ask: (v) => `Vimal Ltd. sells a building (carrying amount ${inr(v.ca)}) at its fair value of ${inr(v.fv)} and leases it back at market rent. The sale meets Ind AS 115. The present value of the lease payments is ${inr((v.fv * v.share) / 100)}. What gain does Vimal Ltd. recognise?`,
       unit: 'rupees',
@@ -339,7 +356,7 @@ export const { pack, templates } = defineGuide('R16', {
       wrong: [
         [(v) => v.fv - v.ca, 'Whole gain recognised', 'The part relating to the right of use kept is not yet a gain.'],
         [(v) => ((v.fv - v.ca) * v.share) / 100, 'Retained share recognised', 'Only the share of rights transferred to the buyer gives a gain.'],
-        [(v) => v.fv - v.ca - (v.ca * v.share) / 100, 'Right-of-use asset deducted from the gain', 'The retained share applies to the gain, not as a deduction of the asset.'],
+        [(v) => (v.fv * (100 - v.share)) / 100, 'Carrying amount not deducted', 'This is the price of the rights transferred. Their share of the carrying amount must come off.'],
       ],
       hint: 'What share of the building did the company give up?',
       work: (v) => [
@@ -352,7 +369,7 @@ export const { pack, templates } = defineGuide('R16', {
     }),
     calc({
       c: 'c5', d: 'complex',
-      vars: { liab: range(600000, 1200000, 50000), rou: range(500000, 1100000, 50000), cut: [20, 25, 40, 50] },
+      vars: { liab: range(600000, 1200000, 50000), rou: range(500000, 1100000, 50000), cut: [20, 25, 30, 40] },
       when: (v) => v.liab >= v.rou + 50000,
       ask: (v) => `Just before a modification, a lessee’s lease liability is ${inr(v.liab)} and the right-of-use asset is ${inr(v.rou)}. The lessee gives up ${v.cut}% of the leased floor space. What gain arises on the part given up?`,
       unit: 'rupees',
@@ -508,6 +525,71 @@ export const { pack, templates } = defineGuide('R16', {
       hint: 'Take the three tests in order, then look for a service part.',
       work: [['Asset', 'Specified van'], ['Control', 'Benefits and direction are both with Chetan Ltd.'], ['Components', 'Van (lease) and driver (service)']],
       why: 'Operating an asset is not the same as directing how and for what purpose it is used.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A lessee whose functional currency is the rupee pays its rent in dollars. The rupee has weakened by the year end. What is restated?',
+      right: 'The liability only, with the loss in profit or loss',
+      wrong: [
+        ['The liability only, with the loss added to the asset', 'Exchange loss put into the asset', 'No rule adds an exchange difference to the right-of-use asset.'],
+        ['The liability and the asset, both at the closing rate', 'Asset treated as monetary', 'A right-of-use asset is non-monetary and keeps its old rate.'],
+        ['Neither, until the last payment has been made', 'Difference held until settlement', 'A monetary item is restated at every year end.'],
+      ],
+      hint: 'Which of the two balances is monetary?',
+      work: [['Lease liability', 'Monetary: closing rate, loss in profit or loss'], ['Right-of-use asset', 'Non-monetary at cost: not restated']],
+      why: 'Ind AS 21 restates monetary items only.',
+    }),
+    calc({
+      c: 'c4', d: 'medium',
+      vars: { pay: range(200000, 600000, 20000), r: [8, 9, 10], n: [3, 4, 5], acc: range(20000, 90000, 10000) },
+      ask: (v) => `A lessee applies Ind AS 116 for the first time by the modified approach. An old operating lease has ${v.n} yearly payments of ${inr(v.pay)} left, each at the year end. At its incremental borrowing rate of ${v.r}% the annuity factor is ${annuity(v.r, v.n).toFixed(3)}. The balance sheet shows accrued rent of ${inr(v.acc)} on this lease. The lessee measures the right-of-use asset from the lease liability. At what amount is the asset recorded?`,
+      unit: 'rupees',
+      answer: (v) => v.pay * annuity(v.r, v.n) - v.acc,
+      check: (v) => v.pay * annuityByFormula(v.r, v.n) - v.acc,
+      wrong: [
+        [(v) => v.pay * annuity(v.r, v.n), 'Accrued rent left out', 'The asset equals the liability only after adjusting for prepaid or accrued rent.'],
+        [(v) => v.pay * annuity(v.r, v.n) + v.acc, 'Accrued rent added', 'Prepaid rent is added; accrued rent is deducted.'],
+        [(v) => v.pay * v.n - v.acc, 'Payments not discounted', 'The liability is the present value of the remaining payments.'],
+      ],
+      hint: 'Liability first, then the accrued rent.',
+      work: (v) => [
+        ['Lease liability', `${inr(v.pay)} × ${annuity(v.r, v.n).toFixed(3)} = ${inr(v.pay * annuity(v.r, v.n))}`],
+        ['Less accrued rent', inr(v.acc)],
+        ['Right-of-use asset', inr(v.pay * annuity(v.r, v.n) - v.acc)],
+      ],
+      why: 'The old accrued rent is removed against the new asset.',
+      note: RUPEES,
+    }),
+    calc({
+      c: 'c7', d: 'medium',
+      vars: { rou: range(800000, 1600000, 50000), gain: range(50000, 200000, 25000), more: range(25000, 150000, 25000) },
+      when: (v) => v.gain !== v.more,
+      ask: (v) => `A company sub-lets an office for the whole of the remaining head lease, and the sub-lease is a finance lease. On that day its right-of-use asset is ${inr(v.rou)}, its head lease liability ${inr(v.rou + v.more)} and its net investment in the sub-lease ${inr(v.rou + v.gain)}. What gain goes to profit or loss?`,
+      unit: 'rupees',
+      answer: (v) => v.gain,
+      check: (v) => v.rou + v.gain - v.rou,
+      wrong: [
+        [(v) => v.rou + v.gain + v.more, 'Head lease liability removed as well', 'The company still owes the head lessor, so the liability stays.'],
+        [(v) => Math.abs(v.gain - v.more), 'Net investment compared with the liability', 'The asset given up is the right-of-use asset.'],
+        [(v) => v.rou + v.gain, 'Whole net investment taken as gain', 'The right-of-use asset given up must be deducted.'],
+      ],
+      hint: 'What is removed, and what takes its place?',
+      work: (v) => [['Net investment recorded', inr(v.rou + v.gain)], ['Right-of-use asset removed', inr(v.rou)], ['Gain', inr(v.gain)]],
+      why: 'A finance sub-lease replaces the right-of-use asset with a receivable; the head lease liability is untouched.',
+      note: 'Answer in whole rupees.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'Midway through an operating lease, a lessor and its tenant agree a lower rent for the years left. How does the lessor treat the change?',
+      right: 'As a new lease from the date of the change',
+      wrong: [
+        ['As a loss for all the rent given up, booked at once', 'Future rent treated as an asset lost', 'Rent of future years was never recorded, so there is no loss to book.'],
+        ['As an error, so the rent of past years is restated', 'Change read as a correction', 'The past rent was right under the old terms.'],
+        ['As a finance lease, since the terms have changed', 'Change taken to alter the class', 'A lower rent does not pass risks and rewards to the tenant.'],
+      ],
+      hint: 'Does it look back or forward?',
+      work: [['Past rent', 'Not touched'], ['From the change', 'New lease; prepaid or accrued rent becomes part of its payments']],
+      why: 'A lessor treats a modified operating lease as a new lease from the effective date.',
     }),
   ],
   glossary: [

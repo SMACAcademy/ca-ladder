@@ -70,6 +70,7 @@ export const { pack, templates } = defineGuide('V19', {
     ['c3', 'Give four hidden liabilities.', 'Unmatured show cause notices, letters of comfort, indemnities for divested businesses, and unfunded gratuity or leave pay.', 'A comfort letter to a subsidiary’s banker.', 'Reading only the contingent liability note.'],
     ['c3', 'What should the financial due diligence report say about accounting policies?', 'The main policies, recent changes, differences from the buyer’s policies and their effect.', 'A change of stock valuation just before the sale.', 'Accepting a fresh change without question.'],
     ['c3', 'What is done with financial projections?', 'Get five years on optimistic, pessimistic and most likely bases, test assumptions and arithmetic, and report unrealistic ones and their effect on value.', 'Sales doubling with no new capacity.', 'Accepting the projections as given.'],
+    ['c3', 'Name the usual headings of a due diligence report.', 'Executive summary, target’s background, objective, terms and scope, history, shareholding, management, liabilities, asset values, property and charges, operating results, tax and statutory dues, and litigation.', 'A lease ending next year is told under property terms.', 'Using one fixed form; the contents vary with each deal.'],
     ['c4', 'Define investigation.', 'A systematic and in-depth inquiry to establish a fact or assess a situation.', 'Whether cash was misappropriated.', 'Thinking of it as a longer audit.'],
     ['c4', 'May an investigator rely on audited accounts?', 'Ordinarily yes, for valuation or a partner’s entry, unless doubt is the reason or the audit looks careless; take the client’s written instruction first.', 'A doubt in the audited accounts removes reliance.', 'Always relying, or never relying.'],
     ['c4', 'What must an investigator avoid in giving opinion?', 'Speculation and projecting future values; where facts cannot be established, no opinion or a qualified one with reasons.', 'Incomplete books lead to a limited opinion.', 'Predicting next three years’ worth.'],
@@ -78,6 +79,9 @@ export const { pack, templates } = defineGuide('V19', {
     ['c6', 'Define fraud under SA 240.', 'An intentional act by management, those charged with governance, employees or third parties, using deception to obtain an unjust or illegal advantage.', 'A manager booking a false sale.', 'Including honest mistakes.'],
     ['c6', 'State the four elements of the fraud diamond.', 'Incentive, opportunity, rationalisation and capability.', 'A trusted cashier with debts and no checks.', 'Listing only three and leaving out capability.'],
     ['c6', 'What is teeming and lading?', 'Money from one customer is taken and covered by money later collected from another.', 'Confirmations and ledger reconciliation reveal it.', 'Confusing it with writing off a debt.'],
+    ['c6', 'How are frauds done through the suppliers’ ledger?', 'Fictitious or duplicate invoices, credit notes hidden and the money taken, unclaimed balances shown as paid, and high prices with the excess returned in cash.', 'The same invoice entered twice, and the second payment taken.', 'Checking that each payment has an invoice, but not that goods came in.'],
+    ['c6', 'How may stolen cash receipts be covered up?', 'Part of the amount shown on the counterfoil, false discounts or returns credited to a customer, a good debt written off, or cash book totals wrongly cast.', 'The customer’s receipt says ₹ 9,000 and the counterfoil ₹ 6,000.', 'Matching the cash book with the counterfoils alone.'],
+    ['c6', 'How does section 447 of the Companies Act explain fraud?', 'Any act, omission, concealment of a fact or abuse of position, done with intent to deceive, to gain undue advantage or to injure the company, its shareholders, creditors or others, whether or not there is any wrongful gain or loss.', 'A plan to deceive lenders is fraud even if it is caught before any loss.', 'Thinking a money loss must be proved.'],
     ['c6', 'Name warning signs of fraud.', 'Discrepancies in records, missing or altered evidence, evasive or obstructive management, and odd or frequently changed policies.', 'Refusal to allow data analysis tools.', 'Treating a red flag as proof.'],
     ['c7', 'What does “forensic” mean?', 'Suitable for use in a court of law or public discussion; forensic accounting applies accounting and investigative skills to legal matters.', 'Tracing diverted loan funds for a recovery suit.', 'Equating it with a statutory audit.'],
     ['c7', 'State the steps of a forensic assignment.', 'Initialisation, planning, obtaining evidence, analysis, reporting and court proceedings.', 'A conflict check happens at the start.', 'Testifying before planning.'],
@@ -159,7 +163,7 @@ export const { pack, templates } = defineGuide('V19', {
       when: (v) => v.a < v.b && v.c < v.b,
       ask: (v) => `In a teeming and lading fraud a cashier keeps ${inr(v.a)} received from Customer A. Later ${inr(v.b)} from Customer B comes in: ${inr(v.a)} of it is credited to A, and B is credited only when ${inr(v.c)} from Customer C arrives, using all of C’s money, while the cashier keeps the rest of B’s. No other money is made good. How much is still missing at the end?`,
       unit: 'rupees',
-      answer: (v) => v.a + (v.b - v.a) - v.c + v.c,
+      answer: (v) => v.a + (v.b - v.a),
       check: (v) => {
         const received = v.a + v.b + v.c;
         const credited = v.a + v.c;
@@ -388,6 +392,21 @@ export const { pack, templates } = defineGuide('V19', {
       hint: 'Elements, then fairness and limits.',
       work: [['Reference', 'FAIS 510 on reporting results']],
       why: 'The report must be clear, accurate and fair.',
+    }),
+    long({
+      c: 'c6', d: 'complex',
+      ask: 'A chain of bakeries finds that its flour and packing costs have risen much faster than its sales. One purchase officer picks the suppliers, and a clerk passes invoices from scanned copies. The owner asks you to investigate the suppliers’ ledger. State the frauds you would look for and the work you would do.',
+      steps: [
+        ['Fictitious or duplicate invoices passed as purchases, with the payment taken', 1],
+        ['Suppliers’ credit notes hidden, or unclaimed balances shown as paid, and the money withdrawn', 1],
+        ['Invoices accepted above market price, with the excess returned in cash by the supplier', 1],
+        ['Vouch the purchase journal with the goods inward records and original invoices, to see that the goods came in and the right account was credited', 1],
+        ['Get statements of account from all suppliers and compare them, to find missing credit notes, rebates and balances', 1],
+        ['Study the control over purchase orders, compare prices with the market, and look for collusion between the officer and suppliers', 1],
+      ],
+      hint: 'Three frauds first, then three checks.',
+      work: [['Frauds', 'False invoices, hidden credits, high prices'], ['Checks', 'Goods inward records, supplier statements, order controls']],
+      why: 'Outside evidence from suppliers and the goods records shows what the ledger hides.',
     }),
   ],
   glossary: [

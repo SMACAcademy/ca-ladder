@@ -7,6 +7,14 @@ const pvf = (rate: number, t: number) => Math.round(1000 / (1 + rate / 100) ** t
 const annuity = (rate: number, n: number) => Array.from({ length: n }, (_, i) => pvf(rate, i + 1)).reduce((a, b) => a + b, 0);
 const f3 = (n: number) => n.toFixed(3);
 const lk = (n: number) => String(Math.round(n * 1000) / 1000);
+/** NPV of a 2-year project whose revenue and cost inflate at different rates; tax saved on depreciation does not. */
+const twoYear = (v: { rev: number; cost: number; dep: number; ir: number; ic: number; tax: number; k: number }) => {
+  const keep = 1 - v.tax / 100;
+  const shield = (v.dep * v.tax) / 100;
+  const a = 1 + v.ir / 100;
+  const b = 1 + v.ic / 100;
+  return ((v.rev * a - v.cost * b) * keep + shield) * pvf(v.k, 1) + ((v.rev * a * a - v.cost * b * b) * keep + shield) * pvf(v.k, 2) - 2 * v.dep;
+};
 
 export const { pack, templates } = defineGuide('M03', {
   summary: 'Appraise projects when prices rise and cash flows are risky, decide when to replace an asset, and value the gain from debt.',
@@ -29,7 +37,7 @@ export const { pack, templates } = defineGuide('M03', {
     {
       type: 'example',
       title: 'Return and risk in one view',
-      md: 'A project may bring ₹ 40 lakh (probability 0.3), ₹ 60 lakh (0.4) or ₹ 80 lakh (0.3) a year.\n\nExpected cash flow = 40 × 0.3 + 60 × 0.4 + 80 × 0.3 = **₹ 60 lakh**. Variance = 400 × 0.3 + 0 + 400 × 0.3 = 240. Standard deviation = **₹ 15.49 lakh**. Coefficient of variation = 15.49 ÷ 60 = **0.258**.\n\nWith **independent** yearly cash flows, the deviation of the present value is √[Σ σt² ÷ (1 + r)^2t] (Hillier’s model). If cash flows depend perfectly on each other, a bad first year means bad years all through.',
+      md: 'A project may bring ₹ 40 lakh (probability 0.3), ₹ 60 lakh (0.4) or ₹ 80 lakh (0.3) a year.\n\nExpected cash flow = 40 × 0.3 + 60 × 0.4 + 80 × 0.3 = **₹ 60 lakh**. Variance = 400 × 0.3 + 0 + 400 × 0.3 = 240. Standard deviation = **₹ 15.49 lakh**. Coefficient of variation = 15.49 ÷ 60 = **0.258**.\n\nWith **independent** yearly cash flows, the deviation of the present value is √[Σ σt² ÷ (1 + r)^2t] (Hillier’s model). If cash flows depend perfectly on each other, a bad first year means bad years all through. With a worst-case chance of 0.3 a year for 3 years, the worst case all through then has a chance of 0.3. If the years are independent it is 0.3³ = 0.027.',
     },
     {
       type: 'table',
@@ -71,7 +79,7 @@ export const { pack, templates } = defineGuide('M03', {
     },
     {
       type: 'text',
-      md: '**Adjusted present value (APV)** separates the investment from its financing. First find the **base case NPV** at the cost of equity of an all-equity firm. Then add the present value of the tax saved on interest.\n\n**Technology and policy:** test for them before investing (sensitivity, scenario, simulation, discount rate), review the project after launch, revise estimates and consider **abandoning** it if it no longer pays.',
+      md: '**Adjusted present value (APV)** separates the investment from its financing. First find the **base case NPV** at the cost of equity of an all-equity firm. Then add the present value of the tax saved on interest.\n\n**Technology and policy:** test for them before investing (sensitivity, scenario, simulation, discount rate), review the project after launch, revise estimates and consider **abandoning** it if it no longer pays.\n\n**Utility:** a loss may hurt more than an equal gain pleases. Give each cash flow a utility score, find the expected utility (Σ probability × utility) and choose the project with the higher score. It may differ from the one with the higher expected cash flow.',
     },
     { type: 'why', md: 'A single NPV hides how wrong it can be. Two projects with the same NPV can differ greatly: one may still pay if sales fall 20%, the other may fail at 3%. A board must see that before it commits money it cannot take back.' },
   ],
@@ -85,7 +93,7 @@ export const { pack, templates } = defineGuide('M03', {
     ['c2', 'Five external factors of project risk?', 'Industry, market, competition, economic conditions and international risk.', 'A new cess is economic; a rival’s entry is competition.', 'Mixing up industry risk with company risk.'],
     ['c3', 'Formula for the coefficient of variation, and its use?', 'Standard deviation ÷ expected value; compares risk of projects of different sizes. Lower is better.', 'σ 30 on a mean of 200 is 0.15.', 'Ranking projects of unequal size on standard deviation alone.'],
     ['c3', 'Standard deviation of present value with independent cash flows?', '√[Σ σt² ÷ (1 + r)^2t], discounting at the risk-free rate.', 'Each year’s variance is discounted with the squared factor.', 'Adding the yearly standard deviations.'],
-    ['c4', 'What is a certainty equivalent coefficient?', 'Sure amount the decision maker would accept ÷ expected risky amount; between 0 and 1.', 'Taking ₹ 3 lakh for sure instead of an expected ₹ 5 lakh gives 0.6.', 'Discounting the adjusted flows at the cost of capital, which counts risk twice.'],
+    ['c4', 'What is a certainty equivalent coefficient?', 'Sure amount the decision maker would accept ÷ expected risky amount; between 0 and 1.', 'Taking ₹ 4.2 lakh for sure instead of an expected ₹ 6 lakh gives 0.7.', 'Discounting the adjusted flows at the cost of capital, which counts risk twice.'],
     ['c4', 'Why can certainty equivalent be better than a risk-adjusted rate?', 'It does not assume that risk rises with time at a constant rate; each year has its own factor.', 'Year 1 may be riskier than year 4 for a new product.', 'Saying it is used more often; it is harder to apply.'],
     ['c4', 'Risk-adjusted rate from a risk index?', 'Risk-free rate + risk index × (normal required rate − risk-free rate).', 'Rf 7%, normal rate 13%, index 1.5: 16%.', 'Multiplying the whole required rate by the index.'],
     ['c5', 'Sensitivity analysis: what changes, and what is learnt?', 'One variable at a time; the one that moves NPV most is the most critical.', 'A 5% price cut moves NPV more than a 5% rise in fixed cost.', 'Reading it as the probability of the change.'],
@@ -152,7 +160,7 @@ export const { pack, templates } = defineGuide('M03', {
     }),
     mcq({
       c: 'c2', d: 'easy',
-      ask: 'A distillery’s new project is hit by a fresh regulatory restriction on all breweries and distilleries. Which risk is this?',
+      ask: 'A firecracker maker’s new project is hit by a fresh limit on the smoke of all firecrackers made in the country. Which risk is this?',
       right: 'Industry-specific risk',
       wrong: [
         ['Company-specific risk', 'A hit on one firm assumed', 'The rule applies to the whole industry.'],
@@ -176,6 +184,7 @@ export const { pack, templates } = defineGuide('M03', {
     calc({
       c: 'c1', d: 'medium', as: 'numeric',
       vars: { outlay: range(190, 310, 20), cf: [85, 95, 105, 125, 135], inf: [4, 5, 6, 7], r: [11, 13, 14, 15] },
+      when: (v) => [1, 2, 3].reduce((s, t) => s + v.cf * (1 + v.inf / 100) ** t * pvf(v.r, t), -v.outlay) > 5,
       ask: (v) => `A machine costs ₹ ${v.outlay} lakh and will bring ₹ ${v.cf} lakh a year for 3 years at today’s prices. Cash flows will rise with inflation of ${v.inf}% a year. The money discount rate is ${v.r}%, with factors ${f3(pvf(v.r, 1))}, ${f3(pvf(v.r, 2))} and ${f3(pvf(v.r, 3))}. Find the NPV.`,
       ...LAKH,
       answer: (v) => v.cf * (1 + v.inf / 100) * pvf(v.r, 1) + v.cf * (1 + v.inf / 100) ** 2 * pvf(v.r, 2) + v.cf * (1 + v.inf / 100) ** 3 * pvf(v.r, 3) - v.outlay,
@@ -234,7 +243,8 @@ export const { pack, templates } = defineGuide('M03', {
     }),
     calc({
       c: 'c8', d: 'medium',
-      vars: { outlay: [600, 700, 800], a: [150, 180, 210], ku: [13, 14, 15], kd: [8, 9, 10], debt: [200, 300, 400], tax: [25, 30] },
+      vars: { outlay: [600, 700, 800], a: [180, 210, 240], ku: [13, 14, 15], kd: [8, 9, 10], debt: [200, 300, 400], tax: [25, 30] },
+      when: (v) => v.a * annuity(v.ku, 5) - v.outlay > -30,
       ask: (v) => `A project costs ₹ ${v.outlay} lakh and gives ₹ ${v.a} lakh after tax a year for 5 years. The all-equity cost of capital is ${v.ku}% (5-year annuity factor ${f3(annuity(v.ku, 5))}). The project carries ₹ ${v.debt} lakh of ${v.kd}% debt for all 5 years, repaid at the end. Tax rate is ${v.tax}%. The annuity factor at ${v.kd}% is ${f3(annuity(v.kd, 5))}. Find the adjusted present value.`,
       ...LAKH,
       answer: (v) => v.a * annuity(v.ku, 5) - v.outlay + ((v.debt * v.kd * v.tax) / 10000) * annuity(v.kd, 5),
@@ -434,6 +444,63 @@ export const { pack, templates } = defineGuide('M03', {
       why: 'The two methods treat risk in different places, so they need not agree.',
       note: FACTORS,
     }),
+    calc({
+      c: 'c1', d: 'complex',
+      vars: { rev: [240, 260, 280, 300], cost: [90, 100, 110], dep: [80, 90, 100], ir: [4, 5, 6], ic: [7, 8, 10], tax: [25, 30], k: [12, 13, 14] },
+      when: (v) => twoYear(v) > 5,
+      ask: (v) => `A project costs ₹ ${2 * v.dep} lakh, lasts 2 years and has no salvage value. Depreciation is ₹ ${v.dep} lakh a year, for tax too. At today’s prices revenue is ₹ ${v.rev} lakh and cash cost ₹ ${v.cost} lakh a year. Revenue will inflate at ${v.ir}% and cost at ${v.ic}% a year, from year 1. Tax is ${v.tax}%. The money discount rate is ${v.k}% (factors ${f3(pvf(v.k, 1))} and ${f3(pvf(v.k, 2))}). Find the NPV.`,
+      ...LAKH,
+      answer: (v) => twoYear(v),
+      check: (v) => [1, 2].reduce((s, t) => {
+        const profit = v.rev * (1 + v.ir / 100) ** t - v.cost * (1 + v.ic / 100) ** t - v.dep;
+        return s + (profit - (profit * v.tax) / 100 + v.dep) * pvf(v.k, t);
+      }, -2 * v.dep),
+      wrong: [
+        [(v) => (v.rev - v.cost) * (1 - v.tax / 100) * annuity(v.k, 2) + ((v.dep * v.tax) / 100) * annuity(v.k, 2) - 2 * v.dep, 'Today’s-price flows at the money rate', 'Inflate revenue and cost first; the money rate already includes inflation.'],
+        [(v) => twoYear(v) - ((v.dep * v.tax) / 100) * annuity(v.k, 2), 'Tax saved on depreciation left out', 'Depreciation lowers tax, so the saving is a cash benefit.'],
+        [(v) => twoYear(v) + ((v.dep * v.tax) / 100) * ((v.ir / 100) * pvf(v.k, 1) + ((1 + v.ir / 100) ** 2 - 1) * pvf(v.k, 2)), 'Tax saved on depreciation inflated', 'Depreciation rests on historical cost and does not rise with prices.'],
+      ],
+      hint: ['Inflate revenue and cost separately: once for year 1, twice for year 2.', 'Add the tax saved on depreciation, which stays the same.'],
+      work: (v) => [
+        ['Inflated revenue', `${v.rev} × ${1 + v.ir / 100} = ${lk(v.rev * (1 + v.ir / 100))}; × ${1 + v.ir / 100} again = ${lk(v.rev * (1 + v.ir / 100) ** 2)}`],
+        ['Inflated cost', `${v.cost} × ${1 + v.ic / 100} = ${lk(v.cost * (1 + v.ic / 100))}; × ${1 + v.ic / 100} again = ${lk(v.cost * (1 + v.ic / 100) ** 2)}`],
+        ['Tax saved on depreciation', `${v.dep} × ${v.tax}% = ${lk((v.dep * v.tax) / 100)} each year`],
+        ['Cash inflow', `(Revenue − cost) × ${100 - v.tax}% + tax saved`],
+        ['NPV', `Inflows × ${f3(pvf(v.k, 1))} and ${f3(pvf(v.k, 2))}, less ${2 * v.dep}`],
+      ],
+      why: 'Revenue and cost move at their own rates of inflation, while the tax saved on depreciation stays fixed.',
+      note: 'Use the discount factors given and do not round in between. Answer in ₹ lakh, to two decimal places.',
+    }),
+    mcq({
+      c: 'c3', d: 'medium',
+      ask: 'In each of 3 years, the lowest cash flow of a project has a probability of 0.2. What is the probability that the lowest cash flow arises in all 3 years?',
+      right: '0.2 if perfectly dependent; 0.008 if independent',
+      wrong: [
+        ['0.008 if perfectly dependent; 0.2 if independent', 'The two cases exchanged', 'With perfect dependence, year 1 settles all the later years.'],
+        ['0.6 if perfectly dependent; 0.008 if independent', 'Probabilities added', 'With perfect dependence there is only one chance event, of 0.2.'],
+        ['0.2 if perfectly dependent; 0.6 if independent', 'Added where they should be multiplied', 'Independent chances are multiplied: 0.2 × 0.2 × 0.2.'],
+      ],
+      hint: 'Does the result of year 1 tell you anything about year 2?',
+      work: [['Perfectly dependent', 'Year 1 decides all: 0.2'], ['Independent', '0.2 × 0.2 × 0.2 = 0.008']],
+      why: 'Perfect dependence makes a run of bad years far more likely than independence does.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A client gives the utility scores shown below. By the utility approach, which project should be chosen?',
+      table: {
+        head: ['Project', 'Cash flow (₹ lakh)', 'Probability', 'Utility'],
+        rows: [['P', '20', '0.5', '45'], ['P', '−8', '0.5', '−40'], ['Q', '5', '0.7', '15'], ['Q', '−2', '0.3', '−5']],
+      },
+      right: 'Q, as its expected utility is 9 against 2.5',
+      wrong: [
+        ['P, as its expected cash flow is 6 against 2.9', 'Cash flow used in place of utility', 'The approach weighs utilities, which show how much a loss hurts.'],
+        ['P, as its highest utility is 45 against 15', 'Best outcome alone compared', 'Every outcome counts, weighted by its probability.'],
+        ['Neither, as each of them can make a loss', 'Any possible loss taken as a bar', 'The chance of loss is already in the expected utility.'],
+      ],
+      hint: 'Multiply each utility by its probability and add.',
+      work: [['P', '0.5 × 45 + 0.5 × (−40) = 2.5'], ['Q', '0.7 × 15 + 0.3 × (−5) = 9'], ['Choice', 'Higher expected utility: Q']],
+      why: 'A risk-averse client may prefer the project with the lower expected cash flow, because a large loss costs them more in utility.',
+    }),
   ],
   glossary: [
     ['Nominal (money) rate', 'A rate that includes a premium for expected inflation.'],
@@ -441,6 +508,7 @@ export const { pack, templates } = defineGuide('M03', {
     ['Certainty equivalent', 'The sure amount that is as good as a risky expected amount.'],
     ['Coefficient of variation', 'Standard deviation divided by the expected value.'],
     ['Simulation', 'Repeating a model with random inputs to see the spread of outcomes.'],
+    ['Utility', 'A score for how much a cash flow is worth to the decision maker.'],
     ['Decision node', 'A point in a tree where the manager chooses.'],
     ['Equivalent annual cost', 'A level yearly amount with the same present value as the costs of a cycle.'],
     ['Base case NPV', 'NPV of a project as if it were financed wholly by equity.'],

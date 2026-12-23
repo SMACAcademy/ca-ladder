@@ -29,9 +29,9 @@ export const { pack, templates } = defineGuide('R24', {
       type: 'steps',
       title: 'Accounting for a government grant',
       steps: [
-        { title: 'Is it a grant?', md: 'A transfer of resources for meeting conditions. Tax holidays, government as owner, and help with no measurable value are not.' },
+        { title: 'Is it a grant?', md: 'A transfer of resources for meeting conditions. Tax holidays, government as owner, free advice, guarantees and normal trading with the government are not.' },
         { title: 'Reasonable assurance?', md: 'Of both meeting the conditions and receiving it. Receiving cash does not prove the first.' },
-        { title: 'Match the costs', md: 'Specific costs: with those costs. Depreciable asset: with depreciation. Past losses or immediate support: at once.' },
+        { title: 'Match the costs', md: 'Specific costs: with those costs. Land with a duty attached: over the period that bears the cost of the duty. Depreciable asset: with depreciation. Past losses or immediate support: at once.' },
         { title: 'Present it', md: 'Asset grants: deferred income or deducted from the asset. Income grants: separately, as other income, or netted against the expense.' },
         { title: 'If repayable', md: 'Treat as a change in estimate under Ind AS 8.' },
       ],
@@ -44,16 +44,25 @@ export const { pack, templates } = defineGuide('R24', {
         rows: [
           ['Biological asset', 'Fair value less costs to sell; gain or loss to profit or loss, including on birth'],
           ['Produce at harvest', 'Same basis; that figure is the cost for Ind AS 2'],
-          ['Fair value unreliable', 'Cost less depreciation and impairment; only at first recognition'],
+          ['Fair value unreliable', 'Cost less depreciation and impairment; only at first recognition. Move to fair value once it can be measured reliably'],
           ['Sale contract price', 'Not used to adjust fair value'],
-          ['Farm grant, unconditional', 'Income when receivable'],
-          ['Farm grant, conditional', 'Income when conditions are met'],
+          ['Farm grant, unconditional', 'Income when receivable, if the asset is at fair value less costs to sell'],
+          ['Farm grant, conditional', 'Income when conditions are met, on the same footing'],
+          ['Grant for a bearer plant, or a biological asset held at cost', 'Ind AS 20'],
+          ['Grant of land with a duty to build', 'Over the life of the building'],
+          ['Free or cheap asset', 'Asset and grant at fair value, or both at nominal value'],
+          ['Forgivable loan', 'A grant once there is reasonable assurance of meeting the terms for waiver'],
           ['Ind AS 20 grant', 'Systematically over the periods of the related costs'],
           ['Cheap government loan', 'Loan at fair value (Ind AS 109); difference is a grant'],
           ['Repaid income grant', 'Against deferred balance, excess to profit or loss'],
           ['Repaid asset grant', 'Raise carrying amount or cut deferred income; missed depreciation to profit or loss'],
         ],
       },
+    },
+    {
+      type: 'example',
+      title: 'One machine grant, two ways to show it',
+      md: 'Indravati Ltd. buys a machine for ₹ 8,00,000 with a life of 4 years and gets a grant of ₹ 2,00,000.\n\n**Deferred income:** depreciation 2,00,000 and grant income 50,000. At the end of year 1 the asset is 6,00,000 and deferred income 1,50,000, of which 50,000 is current.\n\n**Deducted from the asset:** depreciation (8,00,000 − 2,00,000) ÷ 4 = 1,50,000. The asset is 4,50,000.\n\nThe net charge is **₹ 1,50,000** a year both ways.',
     },
     {
       type: 'text',
@@ -66,14 +75,16 @@ export const { pack, templates } = defineGuide('R24', {
     ['c1', 'Three tests of a bearer plant?', 'Used to produce or supply produce; expected to bear for more than one period; remote chance of sale as produce except scrap.', 'A grape vine.', 'Treating a timber tree as a bearer plant.'],
     ['c1', 'Where do bearer plants and the produce on them go?', 'Plant: Ind AS 16. Growing produce: Ind AS 41, as a biological asset.', 'Rubber tree and its latex.', 'Putting both under one standard.'],
     ['c1', 'Is making wine from own grapes agricultural activity?', 'No. Processing after harvest is inventory accounting under Ind AS 2.', 'Milk into cheese is the same case.', 'Calling every natural process biological transformation.'],
-    ['c2', 'Recognition conditions?', 'Control from past events; probable future benefits; fair value or cost measurable reliably.', 'Branding cattle helps show control.', 'Recognising unharvested fruit apart from the tree crop it is part of.'],
+    ['c2', 'Recognition conditions?', 'Control from past events; probable future benefits; fair value or cost measurable reliably.', 'Branding cattle helps show control.', 'Recording milk while it is still inside the cow.'],
     ['c2', 'What are costs to sell?', 'Incremental costs of disposal, excluding finance costs and income tax: commissions, levies, transfer taxes and duties.', 'A 2% auction fee.', 'Deducting interest or tax.'],
-    ['c2', 'Why can there be a loss on the day of purchase?', 'Costs to sell are deducted from fair value, so the asset is recorded below what was paid.', 'Pay ₹ 1,00,000, record ₹ 98,000.', 'Capitalising the buying costs.'],
+    ['c2', 'Why can there be a loss on the day of purchase?', 'Costs to sell are deducted from fair value, so the asset is recorded below what was paid.', 'Pay ₹ 3,00,000 when selling would cost ₹ 9,000: record ₹ 2,91,000.', 'Capitalising the buying costs.'],
     ['c2', 'Does a forward sale contract change fair value?', 'No. Fair value reflects current market conditions.', 'Wheat sold forward at ₹ 30 while the market is ₹ 27: use 27.', 'Using the contract price.'],
     ['c3', 'When may cost be used?', 'Only at first recognition, when quoted prices are unavailable and other measures are clearly unreliable.', 'A unique breeding stock with no market.', 'Switching back to cost after fair value was used.'],
-    ['c3', 'Five-year condition on a farm grant: when is it income?', 'When the condition is met; if part can be kept for each year served, recognise it year by year.', '₹ 10 crore kept pro rata: ₹ 2 crore a year.', 'Taking it all on receipt.'],
+    ['c3', 'Four-year condition on a farm grant: when is it income?', 'When the condition is met; if part can be kept for each year served, recognise it year by year.', '₹ 12 lakh kept in proportion to time: ₹ 3 lakh a year.', 'Taking it all on receipt.'],
+    ['c3', 'When does a farm grant follow Ind AS 20 and not Ind AS 41?', 'When it relates to a bearer plant or equipment, or to a biological asset measured at cost.', 'A grant for planting rubber trees.', 'Using Ind AS 41 for every grant a farm receives.'],
     ['c4', 'Two conditions for recognising a grant?', 'Reasonable assurance that the conditions will be met and that the grant will be received.', 'Approval letter and ability to comply.', 'Recognising merely because cash arrived.'],
     ['c4', 'What is outside Ind AS 20?', 'Tax benefits, government as owner, farm grants under Ind AS 41, and changing-price reporting.', 'Tax holiday.', 'Treating an investment tax credit as a grant.'],
+    ['c4', 'Import duty waived if the buyer meets an export target: is it a grant?', 'Yes, if there is reasonable assurance of meeting the target. Take it to income as exports are made, or over the asset’s life if exporting is only a side condition.', 'Duty of ₹ 6 lakh saved on a machine.', 'Leaving it out because no cash came in.'],
     ['c5', 'Why is the capital approach rejected?', 'Grants come from non-owners and are usually earned by meeting conditions, so they belong in profit or loss.', 'A subsidy for training is income as training is spent.', 'Crediting a grant to reserves.'],
     ['c5', 'Grant for past losses or immediate relief?', 'Profit or loss of the period in which it becomes receivable, with disclosure.', 'Flood relief with no further duties.', 'Spreading it over future years.'],
     ['c6', 'How is a cheap government loan split?', 'Loan at fair value under Ind AS 109; proceeds less that value is the grant.', 'Receive 50 lakh, loan worth 40 lakh: grant 10 lakh.', 'Recording the loan at the cash received.'],
@@ -84,7 +95,7 @@ export const { pack, templates } = defineGuide('R24', {
   questions: [
     tf({
       c: 'c1', d: 'easy',
-      ask: 'A tea bush used to pluck leaves for many years is measured at fair value less costs to sell under Ind AS 41.',
+      ask: 'A tea bush grown for its leaves over many years is measured at fair value less costs to sell under Ind AS 41.',
       right: false,
       reason: 'It is a bearer plant under Ind AS 16. Only the leaves growing on it are under Ind AS 41.',
       slip: ['Plant and produce treated as one', 'The bush is like a machine; the leaves are the biological asset.'],
@@ -120,8 +131,8 @@ export const { pack, templates } = defineGuide('R24', {
     }),
     calc({
       c: 'c2', d: 'easy',
-      vars: { price: range(100000, 900000, 50000), fee: [2, 3, 4], trans: [1000, 2000, 3000] },
-      ask: (v) => `A farmer buys goats for ${inr(v.price)}. To sell them the farmer would pay ${inr(v.trans)} to move them to market and a fee of ${v.fee}% of the price. At what amount are the goats first recorded?`,
+      vars: { price: range(150000, 900000, 50000), fee: [3, 4, 5], trans: [3500, 6000, 9000] },
+      ask: (v) => `A farmer buys ducks at their market price of ${inr(v.price)}. To sell them the farmer would pay ${inr(v.trans)} to move them to market and a fee of ${v.fee}% of the price. At what amount are the ducks first recorded?`,
       unit: 'rupees',
       answer: (v) => v.price - v.trans - (v.price * v.fee) / 100,
       check: (v) => (v.price * (100 - v.fee)) / 100 - v.trans,
@@ -226,8 +237,8 @@ export const { pack, templates } = defineGuide('R24', {
     }),
     calc({
       c: 'c3', d: 'medium',
-      vars: { grant: [5000000, 8000000, 10000000, 20000000], years: [4, 5, 8], done: [1, 2, 3] },
-      ask: (v) => `A farm receives ${inr(v.grant)} on condition that it cultivates for ${v.years} years. If it stops early it repays only for the years not served. Its land is measured with its crops under Ind AS 41. After ${v.done} years of cultivation, how much in total has been recognised as income?`,
+      vars: { grant: [6000000, 8000000, 12000000, 16000000], years: [4, 5, 8], done: [1, 2, 3] },
+      ask: (v) => `A farm receives a grant of ${inr(v.grant)} for its wheat crop on condition that it grows wheat for ${v.years} years. If it stops early it repays only for the years not served. The crop is measured at fair value less costs to sell. After ${v.done} years of cultivation, how much in total has been recognised as income?`,
       unit: 'rupees',
       answer: (v) => (v.grant * v.done) / v.years,
       check: (v) => v.grant - (v.grant * (v.years - v.done)) / v.years,
@@ -277,7 +288,7 @@ export const { pack, templates } = defineGuide('R24', {
           wrong: [
             ['₹ 18,00,000', 'Selling costs not deducted', 'Fair value less costs to sell is required.'],
             ['₹ 18,60,000', 'Selling costs added', 'They reduce the figure.'],
-            ['₹ 17,65,000', 'Calf netted with the cows', 'The calf is recorded as an addition of ₹ 25,000.'],
+            ['₹ 17,65,000', 'Calf added to the cows', 'The calf is a separate item, recorded at ₹ 25,000.'],
           ],
           why: '18,00,000 − 60,000 = 17,40,000.',
         },
@@ -389,6 +400,88 @@ export const { pack, templates } = defineGuide('R24', {
       hint: 'Movements, risks, the cost exception and grants.',
       work: [['Order', 'Description, gains, movements, restrictions, cost basis, grants']],
       why: 'Fair values move, so the movement must be explained.',
+    }),
+    calc({
+      c: 'c6', d: 'complex',
+      vars: { loan: range(1500000, 9500000, 1000000), rate: [2, 3, 4], term: [3, 4] },
+      ask: (v) => `On 1 April 2026 a government agency lends ${inr(v.loan)} at ${v.rate}%, with interest paid at each year end and the whole principal repaid after ${v.term} years. The market rate is 10%. Factors at 10%: annuity ${v.term === 3 ? '2.487' : '3.170'}, final year ${v.term === 3 ? '0.751' : '0.683'}. What is the government grant?`,
+      unit: 'rupees',
+      answer: (v) => {
+        const [ann, last] = v.term === 3 ? [2487, 751] : [3170, 683];
+        return v.loan - (v.loan * last) / 1000 - (v.loan * v.rate * ann) / 100000;
+      },
+      check: (v) => {
+        const [ann, last] = v.term === 3 ? [2487, 751] : [3170, 683];
+        return (v.loan * (100000 - 100 * last - v.rate * ann)) / 100000;
+      },
+      wrong: [
+        [(v) => (v.loan * (v.term === 3 ? 249 : 317)) / 1000, 'Interest payments left out', 'The loan’s fair value includes the present value of the interest to be paid.'],
+        [(v) => (v.loan * (v.term === 3 ? 751 : 683)) / 1000 + (v.loan * v.rate * (v.term === 3 ? 2487 : 3170)) / 100000, 'Fair value of the loan given', 'That is the liability. The grant is the rest of the cash.'],
+        [(v) => (v.loan * (10 - v.rate) * v.term) / 100, 'Interest saved not discounted', 'The saving arises over the years, so its present value is needed.'],
+      ],
+      hint: ['Find the present value of the interest and the principal at the market rate.', 'Take it from the cash received.'],
+      work: (v) => {
+        const [ann, last] = v.term === 3 ? [2487, 751] : [3170, 683];
+        return [
+          ['Present value of interest', `${inr((v.loan * v.rate) / 100)} × ${(ann / 1000).toFixed(3)} = ${inr((v.loan * v.rate * ann) / 100000)}`],
+          ['Present value of principal', `${inr(v.loan)} × 0.${last} = ${inr((v.loan * last) / 1000)}`],
+          ['Grant', 'Cash received less the total of the two'],
+        ];
+      },
+      why: 'The loan is recorded at fair value using the market rate. The benefit of the low rate is the grant.',
+      note: ['Use the factors given.', RUPEES],
+    }),
+    calc({
+      c: 'c2', d: 'medium',
+      vars: { price: range(250000, 850000, 50000), fee: [3, 4, 5], move: [2000, 3000, 6000] },
+      ask: (v) => `A farmer buys sheep at an auction at their market price of ${inr(v.price)}. The auctioneer charges ${v.fee}% to the buyer and ${v.fee}% to the seller. Moving the sheep between the market and the farm costs ${inr(v.move)} each way. What loss is recorded on the day of purchase?`,
+      unit: 'rupees',
+      answer: (v) => 2 * (v.move + (v.price * v.fee) / 100),
+      check: (v) => (v.price * (100 + v.fee)) / 100 + v.move - ((v.price * (100 - v.fee)) / 100 - v.move),
+      wrong: [
+        [(v) => v.move + (v.price * v.fee) / 100, 'Only the selling costs counted', 'The costs of buying are not part of the asset, so they are lost too.'],
+        [(v) => (2 * v.price * v.fee) / 100, 'Transport left out', 'Moving the sheep in, and out again to sell them, both count.'],
+        [() => 0, 'Buying costs capitalised', 'The sheep are recorded at fair value less costs to sell, not at cost.'],
+      ],
+      hint: ['Work out the cash paid.', 'Compare it with fair value less costs to sell.'],
+      work: (v) => [
+        ['Cash paid', `${inr(v.price)} + ${inr((v.price * v.fee) / 100)} + ${inr(v.move)}`],
+        ['Recorded at', `${inr(v.price)} − ${inr((v.price * v.fee) / 100)} − ${inr(v.move)}`],
+        ['Loss', 'The difference'],
+      ],
+      why: 'Buying costs are not added to a biological asset, and expected selling costs are deducted from it. Both fall on profit or loss at once.',
+      note: RUPEES,
+    }),
+    long({
+      c: 'c2', d: 'complex',
+      ask: 'On 1 April 2026 Vaigai Dairy has 300 cows aged three, worth ₹ 31,000 each. On 30 September 2026, 12 of them die; a cow of that age is still worth ₹ 31,000. On 1 October 2026 it buys 12 cows aged two at the market price of ₹ 24,000 each. Costs to sell are ₹ 1,000 a cow until October. On 31 March 2027 a four-year-old is worth ₹ 33,500, a cow aged two and a half ₹ 26,500, and costs to sell are ₹ 1,500 a cow. On that day 500 litres of milk are in store; milk sells at ₹ 44 a litre with selling costs of ₹ 2. Show the effect on profit or loss for the herd, and the closing amounts.',
+      steps: [
+        ['Opening herd: 300 × (31,000 − 1,000) = ₹ 90,00,000', 1],
+        ['Loss on death: 12 × 30,000 = ₹ 3,60,000', 1],
+        ['New cows: paid 2,88,000, recorded at 12 × 23,000 = 2,76,000, so a loss of ₹ 12,000', 1],
+        ['Old cows at year end: 288 × 32,000 = 92,16,000 against 86,40,000, a gain of ₹ 5,76,000', 1],
+        ['New cows at year end: 12 × 25,000 = 3,00,000 against 2,76,000, a gain of ₹ 24,000', 1],
+        ['Net gain on the herd ₹ 2,28,000; closing herd ₹ 95,16,000; milk in inventory 500 × 42 = ₹ 21,000', 1],
+      ],
+      hint: 'Use net value per cow at each date, and keep the old and new cows apart.',
+      work: [
+        ['Net gain', '5,76,000 + 24,000 − 3,60,000 − 12,000 = 2,28,000'],
+        ['Check', '90,00,000 + 2,88,000 + 2,28,000 = 95,16,000'],
+      ],
+      why: 'Deaths, purchases and changes in value all pass through profit or loss at net value. The milk is produce at harvest and moves to inventory at that figure.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'In April 2026 a State gives a company free land worth ₹ 60 lakh on condition that it puts up a training centre there. The centre will cost ₹ 2 crore and last 40 years. The company records the land and the grant at fair value. When does the grant reach profit or loss?',
+      right: 'Over the 40-year life of the centre',
+      wrong: [
+        ['Never, because land is not depreciated', 'Land treated as having no related cost', 'The condition has a cost: the building. The grant follows that cost.'],
+        ['At once, on the day the land is handed over', 'Receipt taken as earning', 'The company must still meet the building condition.'],
+        ['In full, on the day the centre opens', 'Completion taken as the trigger', 'The cost of the condition is charged over the life of the building.'],
+      ],
+      hint: 'Which cost must the company bear to keep the land?',
+      work: [['Condition', 'Build the centre'], ['Cost of the condition', 'Depreciation over 40 years'], ['Grant', 'Same pattern: ₹ 1.5 lakh a year']],
+      why: 'A grant for an asset that is not depreciated is taken to income over the periods that bear the cost of meeting its condition.',
     }),
   ],
   glossary: [

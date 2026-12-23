@@ -5,7 +5,7 @@ export const { pack, templates } = defineGuide('D15', {
   theory: true,
   under: 'Income-tax Act, 2025, tax year 2026-27.',
   concepts: [
-    { id: 'c1', title: 'PAN and Aadhaar', oneLiner: 'PAN is needed above the exemption limit, for large business and for listed transactions; failure costs ₹ 10,000.', links: ['c2'] },
+    { id: 'c1', title: 'PAN and Aadhaar', oneLiner: 'PAN is needed above the exemption limit, for business turnover above ₹ 5 lakh and for listed transactions; failure costs ₹ 10,000.', links: ['c2'] },
     { id: 'c2', title: 'Returns of income', oneLiner: 'File by 31 July, 31 August, 31 October or 30 November; belated by 31 December, revised by 31 March.', links: ['c3', 'c4'] },
     { id: 'c3', title: 'Updated return and self-assessment', oneLiner: 'An updated return is open for 48 months with 25% to 70% extra; money paid goes to fee, then interest, then tax.', links: ['c2', 'c6'] },
     { id: 'c4', title: 'Inquiry, processing and assessment', oneLiner: 'Returns are processed by computer; some are scrutinised or decided to best judgment, often without any face-to-face contact.', links: ['c5', 'c7'] },
@@ -78,7 +78,7 @@ export const { pack, templates } = defineGuide('D15', {
           ['Valuation Officer', 'Report within six months from the end of the month of reference; two days’ written notice before entering with consent'],
           ['Joint Commissioner’s directions', 'Binding on the officer; a hearing first if prejudicial, but not for directions on the line of investigation'],
           ['Notice defects', 'Taking part in proceedings bars the objection unless it was raised before the assessment was completed'],
-          ['Other person in a search', 'Material is passed to that person’s officer; block order within 12 months from the quarter of the notice'],
+          ['Other person in a search', 'Material is passed to that person’s officer; block order within 12 months from the end of the quarter of the notice'],
           ['Block penalty and immunity', 'Penalty 50% of tax on undisclosed income; none on the returned part if the return is filed, tax paid with proof and no appeal is made on it'],
           ['Old years', 'Proceedings for tax years beginning before 1 April 2026 continue under the 1961 Act'],
         ],
@@ -90,7 +90,7 @@ export const { pack, templates } = defineGuide('D15', {
     ['c1', 'When must a person whose income exceeds the exemption limit apply for PAN?', 'By 31 May of the next tax year. A business with turnover above ₹ 5,00,000, or a person required to file or having tax deducted, applies before the end of that tax year.', 'Income above the limit in 2026-27: apply by 31 May 2027.', 'Applying only when the return is filed.'],
     ['c1', 'What is the penalty for breaking the PAN rules (section 467)?', '₹ 10,000 for failure to comply; ₹ 10,000 for each false or missing quoting or authentication, and for the receiver who fails to check.', 'Two false PAN quotes mean ₹ 20,000.', 'Treating it as one penalty per year.'],
     ['c2', 'Which persons file a return whether or not there is income?', 'Companies, firms, research-type institutions, business trusts, investment funds, and residents (other than not ordinarily resident) with foreign assets, signing authority or beneficial interest.', 'A firm with a loss of ₹ 2,000 still files.', 'Testing a firm’s income against the exemption limit.'],
-    ['c2', 'Which expenses or deposits force a person (not a company or firm) to file?', 'Current account deposits above ₹ 1 crore, foreign travel above ₹ 2 lakh, electricity above ₹ 1 lakh, savings deposits of ₹ 50 lakh or more.', 'Electricity of ₹ 1,20,000 alone requires a return.', 'Looking only at total income.'],
+    ['c2', 'What forces a person (not a company or firm) to file even when income is below the limit?', 'Current account deposits above ₹ 1 crore, savings deposits of ₹ 50 lakh or more, foreign travel above ₹ 2 lakh, electricity above ₹ 1 lakh, business turnover above ₹ 60 lakh, professional receipts above ₹ 10 lakh, or tax deducted and collected of ₹ 25,000 or more (₹ 50,000 for a resident aged 60 or more).', 'Electricity of ₹ 1,20,000 alone requires a return.', 'Looking only at total income.'],
     ['c2', 'When is a return defective, and what follows?', 'The officer intimates the defect; 15 days (extendable) to cure it, else the return is invalid. Late cure before assessment can be condoned.', 'An audit report not filed before the return is a defect.', 'Treating a defective return as valid for good.'],
     ['c2', 'What is lost by filing a belated return?', 'Carry forward of certain losses, deductions on certain incomes under Chapter VIII, and the choice to opt out of the default regime; fee and interest apply.', 'A business loss in a late return cannot be carried forward.', 'Saying that unabsorbed depreciation is also lost.'],
     ['c3', 'What extra tax applies to an updated return?', '25%, 50%, 60% or 70% of tax plus interest, as the filing falls within 12, 24, 36 or 48 months from the end of the financial year after the tax year. After a section 280 notice, 10% more.', 'Filed in the third year: 60%.', 'Counting the months from the end of the tax year.'],
@@ -101,20 +101,20 @@ export const { pack, templates } = defineGuide('D15', {
     ['c4', 'Within what time must the audit or inventory report be filed?', 'As fixed by the officer, extendable, but not beyond six months in all, counted from the end of the month in which the direction is received.', 'Direction received 8 May: the outer limit is 30 November.', 'Counting six months from the date of the direction.'],
     ['c5', 'Who is an eligible assessee before the Dispute Resolution Panel?', 'A person with a variation from a transfer pricing order, and any non-resident not being a company, or a foreign company. Search cases are excluded.', 'A foreign company with an addition gets a draft order first.', 'Treating a domestic company with no transfer pricing order as eligible.'],
     ['c5', 'What can the Panel do with a proposed variation?', 'Confirm, reduce or enhance it. It cannot set it aside or order a fresh enquiry and order. It may enhance on other matters in the draft, but not reduce on them.', 'Directions come within nine months from the end of the month of the draft.', 'Asking the Panel to send the case back.'],
-    ['c5', 'Who sits on the Approving Panel under the anti-avoidance rules?', 'A serving or former High Court judge as chair, a Revenue Service member of the rank of Principal Chief Commissioner or Chief Commissioner, and an academic or scholar.', 'Its directions are binding and cannot be appealed.', 'Confusing it with the Dispute Resolution Panel of three Commissioners.'],
+    ['c5', 'Who sits on the Approving Panel under the anti-avoidance rules?', 'A serving or former High Court judge as chair, a Revenue Service member of the rank of Principal Chief Commissioner or Chief Commissioner, and an academic or scholar.', 'Its directions come within six months from the end of the month of the reference, bind both sides and cannot be appealed.', 'Confusing it with the Dispute Resolution Panel of three Commissioners.'],
     ['c6', 'What must come before a section 280 notice?', 'A show cause with the information, a hearing, and an order with prior approval of the specified authority (Additional or Joint Commissioner or Director). Some sources of information skip the show cause.', 'A court finding allows a direct notice.', 'Issuing the notice on mere suspicion.'],
     ['c6', 'What are the time limits for the notice and the show cause?', 'Notice: 4 years 3 months from the end of the tax year, or 6 years 3 months where escaped income is ₹ 50 lakh or more. Show cause: 4 years, or 6 years. None within one year of the tax year’s end.', 'Escaped income of ₹ 40 lakh: the longer period is not available.', 'Using the 6-year window for small amounts.'],
     ['c7', 'What is the basic time limit for regular or best judgment assessment?', 'One year from the end of the financial year after the tax year. A transfer pricing reference adds 12 months.', 'Tax year 2026-27: 31 March 2029, or 31 March 2030 with a reference.', 'Counting from the date of the return.'],
-    ['c7', 'What can be rectified under section 287?', 'A mistake apparent from the record, of fact or law, not a change of opinion or a debatable point. Limit: four years from the end of the financial year of the order.', 'A later Supreme Court ruling can make an order plainly wrong.', 'Using rectification to redo an assessment.'],
+    ['c7', 'What can be rectified under section 287?', 'A mistake apparent from the record, of fact or law, not a change of opinion or a debatable point. Limit: four years from the end of the financial year of the order. An application is decided within six months from the end of the month of receipt.', 'A later Supreme Court ruling can make an order plainly wrong.', 'Using rectification to redo an assessment.'],
     ['c8', 'What is the block period and the tax rate?', 'Six tax years before the year of search, plus 1 April of that year to the date of the last authorisation. Undisclosed income is taxed at 60% plus surcharge and cess.', 'A search on 10 October 2026 covers tax years 2020-21 to 2025-26 and April to the last authorisation.', 'Taking ten years or the ordinary slab rates.'],
   ],
   questions: [
     mcq({
       c: 'c1', d: 'easy',
-      ask: 'Sunil pays ₹ 1,40,000 in cash for a wedding banquet hall and does not quote a PAN. Which consequence applies?',
+      ask: 'Sunil has a PAN but pays ₹ 1,40,000 in cash for a wedding banquet hall without quoting it. Which consequence applies?',
       right: 'A penalty of ₹ 10,000 may be imposed',
       wrong: [
-        ['No consequence, as hotel bills are not listed', 'Listed transactions missed', 'Cash above ₹ 1,00,000 to a banquet hall is listed.'],
+        ['No consequence, as banquet bills are not listed', 'Listed transactions missed', 'Cash above ₹ 1,00,000 to a banquet hall is listed.'],
         ['A penalty equal to the amount of the payment', 'Cash limit penalties mixed up', 'The PAN penalty is a fixed ₹ 10,000.'],
         ['The bill becomes void until a PAN is quoted', 'Civil effect assumed', 'The Act sets a penalty, not voidness.'],
       ],
@@ -171,11 +171,14 @@ export const { pack, templates } = defineGuide('D15', {
     calc({
       c: 'c3', d: 'medium',
       vars: { tax: range(60000, 400000, 10000), int: range(5000, 60000, 5000), slab: [0, 1, 2, 3], notice: [0, 1] },
-      when: (v) => v.notice === 0 || v.slab >= 1,
+      when: (v) => v.notice === 0 || v.slab === 1 || v.slab === 2,
       ask: (v) => `For tax year 2026-27 an updated return is filed on ${['15 July 2028', '15 July 2029', '15 July 2030', '15 July 2031'][v.slab]}. Extra tax is ${inr(v.tax)} and interest is ${inr(v.int)}. ${v.notice ? 'It is filed in response to a section 280 notice, within the time in the notice.' : 'No reassessment notice has been issued.'} Find the additional income-tax.`,
       unit: 'rupees',
       answer: (v) => ((v.tax + v.int) * ([25, 50, 60, 70][v.slab] as number + 10 * v.notice)) / 100,
-      check: (v) => (v.tax + v.int) * (([0.25, 0.5, 0.6, 0.7][v.slab] as number) + 0.1 * v.notice),
+      check: (v) => {
+        const share = [1 / 4, 1 / 2, 3 / 5, 7 / 10][v.slab] as number;
+        return v.tax * share + v.int * share + (v.notice ? v.tax / 10 + v.int / 10 : 0);
+      },
       wrong: [
         [(v) => (v.tax * ([25, 50, 60, 70][v.slab] as number + 10 * v.notice)) / 100, 'Interest left out', 'The percentage applies to tax and interest together.'],
         [(v) => ((v.tax + v.int) * ([25, 50, 60, 70][v.slab] as number + 10 * (1 - v.notice))) / 100, 'The notice condition misread', 'The extra 10% applies only where the return answers a section 280 notice.'],
@@ -200,7 +203,7 @@ export const { pack, templates } = defineGuide('D15', {
       answer: (v) => v.tax - (v.fee + v.int + v.tax - v.short - v.fee - v.int),
       check: (v) => v.short,
       wrong: [
-        [(v) => Math.abs(v.short - v.int), 'Shortfall set against interest instead', 'Interest is met before tax, so the shortfall falls wholly on tax.'],
+        [(v) => Math.max(0, v.short - v.fee - v.int), 'Payment set against tax first', 'Fee and interest are met before tax, so the shortfall falls wholly on tax.'],
         [(v) => v.short + v.int, 'Interest counted again as unpaid tax', 'The interest is fully paid out of the amount.'],
         [(v) => v.short + v.fee, 'Fee counted again as unpaid tax', 'The fee is paid first and in full.'],
       ],
@@ -253,12 +256,25 @@ export const { pack, templates } = defineGuide('D15', {
       right: '30 June 2028',
       wrong: [
         ['31 March 2028', 'End of the filing year used', 'Three months run after that year ends.'],
-        ['30 September 2027', 'Counted from the month of filing', 'The count starts at the end of the financial year.'],
+        ['31 October 2027', 'Counted from the month of filing', 'The count starts at the end of the financial year.'],
         ['31 December 2028', 'Nine months used', 'Nine months is the limit for the intimation.'],
       ],
       hint: 'Three months from the end of the financial year of filing.',
       work: [['Year of filing', '2027-28, ending 31 March 2028'], ['Add three months', '30 June 2028']],
       why: 'The notice for scrutiny is time-barred after three months from the end of that year.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A firm did not reply to a section 268(1) notice that asked for its accounts. The Assessing Officer now wants to assess to best judgment. Is a separate show-cause notice needed first?',
+      right: 'No, because a section 268(1) notice was already issued',
+      wrong: [
+        ['Yes, as a show cause is needed in every such case', 'Exception overlooked', 'The show cause is not needed where a section 268(1) notice came before.'],
+        ['No, because best judgment orders never need a hearing', 'Exception made the rule', 'Without an earlier section 268(1) notice, a show cause is required.'],
+        ['Yes, and the officer may still choose a normal order', 'Best judgment thought optional', 'Once the default occurs the officer must assess to best judgment.'],
+      ],
+      hint: 'What has the firm already been given a chance to answer?',
+      work: [['General rule', 'Show cause before a best judgment order'], ['Exception', 'A section 268(1) notice was issued earlier']],
+      why: 'Section 271 asks for an opportunity to be heard, except where a section 268(1) notice was issued before the assessment.',
     }),
     mcq({
       c: 'c7', d: 'medium',
@@ -340,7 +356,7 @@ export const { pack, templates } = defineGuide('D15', {
     }),
     caseSet({
       c: 'c8', d: 'complex',
-      facts: 'A search on Dev Enterprises starts on 14 November 2026, and the last authorisation is executed on 3 December 2026. A scrutiny of its tax year 2023-24 return is pending on 14 November 2026. The search finds cash sales outside the books. Dev Enterprises is also a firm with partners who are not working partners.',
+      facts: 'A search on Dev Enterprises starts on 14 November 2026, and the last authorisation is executed on 3 December 2026. A scrutiny of its return for the year 2024-25 is pending on 14 November 2026. The search finds cash sales outside the books. Dev Enterprises is a firm that also pays interest to a partner who is not a working partner.',
       parts: [
         {
           ask: 'Which is the block period?',
@@ -353,7 +369,7 @@ export const { pack, templates } = defineGuide('D15', {
           why: 'The block is six preceding tax years plus the period up to the last authorisation.',
         },
         {
-          ask: 'What happens to the pending scrutiny of tax year 2023-24?',
+          ask: 'What happens to the pending scrutiny of the year 2024-25?',
           right: 'It abates from the date the search began',
           wrong: [
             ['It continues alongside the block assessment', 'Two parallel assessments assumed', 'Pending proceedings within the block abate.'],
@@ -371,6 +387,16 @@ export const { pack, templates } = defineGuide('D15', {
             ['31 March 2028', 'Financial year end used', 'The clock is 18 months from the quarter of initiation.'],
           ],
           why: 'The quarter of initiation ends on 31 December 2026; 18 months later is 30 June 2028.',
+        },
+        {
+          ask: 'How is the interest paid to that partner treated when the undisclosed income is worked out?',
+          right: 'It is not deducted from the income',
+          wrong: [
+            ['It is deducted in full, as it was really paid', 'Ordinary business deduction assumed', 'Block income of a firm is taken before payments to a partner who is not a working partner.'],
+            ['It is deducted up to 12% a year', 'Ordinary limit on partners’ interest used', 'No part is deducted for such a partner here.'],
+            ['Half of it is deducted', 'A share assumed', 'The Act gives no such split.'],
+          ],
+          why: 'A firm’s undisclosed income is found before any salary, interest or similar payment to a partner who is not a working partner.',
         },
       ],
       hint: 'Work from the date the search started.',

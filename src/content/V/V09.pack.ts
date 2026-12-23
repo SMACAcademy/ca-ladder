@@ -57,6 +57,10 @@ export const { pack, templates } = defineGuide('V09', {
         { title: 'Not misleading', md: 'Is enough included, at a sensible level of detail?' },
       ],
     },
+    {
+      type: 'text',
+      md: '**Difficult points on summaries (SA 810)**\n\nIf the applied criteria are unacceptable, or management will not accept its duties, do not take the work. If law compels it, the report must not claim to follow SA 810.\n\nWhere the full report is restricted in use, or carries a special purpose alert, the summary report repeats it. If the full accounts show comparatives and the summary drops them, judge whether that is reasonable.\n\n**Protect your name.** If a document says that you reported on the summary, your report must be in it. If you did not report on the summary, any mention of you must be about the full audit only. If management will not correct this, act to stop the misuse.\n\n**A limit of SA 805.** It does not cover a component auditor’s report made for the principal auditor of consolidated accounts.',
+    },
     { type: 'why', md: 'A short or narrow report is easy to quote as if it were a full audit. Alerts, separate opinions and references stop users from reading more into it than was done.' },
   ],
   cards: [
@@ -79,6 +83,7 @@ export const { pack, templates } = defineGuide('V09', {
     ['c6', 'Summary differs materially and management will not change it. Opinion?', 'Adverse.', 'A large loss left out of the summary.', 'Giving a qualified opinion on the summary.'],
     ['c6', 'Earliest date of the report on a summary?', 'Not before sufficient evidence is obtained and responsibility taken, and not before the report on the audited accounts.', 'Full report 2 June: summary report 2 June or later.', 'Dating it before the full audit report.'],
     ['c6', 'Summary report dated later than the full report: what is added?', 'That neither set reflects events after the date of the report on the audited accounts.', 'Full report in May, summary report in July.', 'Performing a fresh subsequent events review.'],
+    ['c5', 'Criteria for a summary are unacceptable, but law compels the work. What then?', 'Do the work, but the report must not say that it follows SA 810, and the terms of engagement mention this.', 'A law fixes a misleading format.', 'Claiming compliance with SA 810 all the same.'],
   ],
   questions: [
     mcq({
@@ -209,7 +214,7 @@ export const { pack, templates } = defineGuide('V09', {
           ask: 'May Devika give a clean opinion on the bonus schedule?',
           right: 'Yes, if law allows and all the conditions are met',
           wrong: [
-            ['No, an adverse opinion bars every other clean opinion', 'Bar on same report read as a total bar', 'An element in a separate, unpublished-together report may qualify.'],
+            ['No, an adverse opinion bars every other clean opinion', 'Bar on same report read as a total bar', 'An element reported on separately, and not published with the adverse report, may qualify.'],
             ['Yes, always, as the two engagements are separate', 'Conditions forgotten', 'Three conditions must be met.'],
             ['No, unless the full accounts are first reissued', 'Reissue invented', 'No reissue is required.'],
           ],
@@ -312,7 +317,7 @@ export const { pack, templates } = defineGuide('V09', {
     }),
     long({
       c: 'c4', d: 'complex',
-      ask: 'The auditor of Betwa Foods Ltd. will qualify trade receivables in the full accounts and has also been asked to audit a schedule of those receivables. Explain what to consider.',
+      ask: 'The auditor of Betwa Foods Ltd. will qualify the opinion on the full accounts for overvalued stock and has also been asked to audit a schedule of that stock. Explain what to consider.',
       steps: [
         ['A separate opinion is needed for the schedule, under SA 805', 1],
         ['Consider the implications of the qualification: it relates directly to the item audited', 1],
@@ -323,6 +328,42 @@ export const { pack, templates } = defineGuide('V09', {
       hint: 'Is the qualified matter inside the item?',
       work: [['Order', 'Rule, factors, application, conclusion']],
       why: 'A matter in the full report that touches the item usually affects its opinion.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Before accepting work on a summary, the auditor finds that management’s rules for summarising would hide a large loss. Management will not change them, and no law requires the work. The auditor should',
+      right: 'decline the engagement to report on the summary',
+      wrong: [
+        ['accept, and give an adverse opinion at the end', 'Known problem carried into the work', 'Acceptable criteria are needed before acceptance.'],
+        ['accept, and add an Emphasis of Matter paragraph', 'Paragraph used to cure bad criteria', 'The summary would still mislead.'],
+        ['accept, if the audited accounts are on a website', 'Public access taken as enough', 'Access does not make the criteria acceptable.'],
+      ],
+      hint: 'What is checked before saying yes?',
+      work: [['Criteria', 'Would mislead, so unacceptable'], ['Law', 'Does not compel the work'], ['Result', 'Decline']],
+      why: 'Unless law requires the work, the auditor accepts only if the applied criteria are acceptable.',
+    }),
+    tf({
+      c: 'c6', d: 'medium',
+      ask: 'The report on the full accounts is restricted to the company and its lender. The report on the summary may drop that restriction because a summary holds less detail.',
+      right: false,
+      reason: 'A restriction or alert in the report on the audited accounts is carried into the report on the summary.',
+      slip: ['Less detail taken as less risk', 'The summary rests on the same accounts, made for the same users.'],
+      hint: 'Can a summary be used more widely than its source?',
+      work: [['Full report', 'Restricted'], ['Summary report', 'Similar restriction']],
+      why: 'SA 810 asks for a similar restriction or alert in the summary report.',
+    }),
+    mcq({
+      c: 'c6', d: 'complex',
+      ask: 'Tungabhadra Mills Ltd. plans to print a summary of its accounts with the line “reported on by CA Rohini Nair”. Rohini audited the full accounts but was not engaged to report on the summary. What should Rohini ask for?',
+      right: 'Words that refer to the full audit only, or no mention at all',
+      wrong: [
+        ['Nothing, as the figures come from accounts that Rohini audited', 'Source of the figures taken as enough', 'The line suggests a report on the summary.'],
+        ['A copy of the full accounts to be sent to every reader', 'Access confused with a wrong statement', 'The misleading line would remain.'],
+        ['An extra fee from the company for the use of the name', 'Fee treated as a cure', 'Payment does not correct the impression.'],
+      ],
+      hint: 'What will a reader think Rohini has checked?',
+      work: [['Fact', 'No report on the summary'], ['Remedy', 'Correct the words, remove the name, or engage the auditor for the summary']],
+      why: 'A mention of the auditor must not give the impression that the auditor has reported on the summary.',
     }),
   ],
   glossary: [

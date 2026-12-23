@@ -1,4 +1,4 @@
-import { calc, caseSet, defineGuide, inr, long, mcq, pct, range, tf } from '../guide';
+import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide';
 
 const n = (x: number) => inr(x);
 const WHOLE = 'Answer in whole rupees. Ignore deferred tax.';
@@ -51,7 +51,7 @@ export const { pack, templates } = defineGuide('R31', {
     {
       type: 'example',
       title: 'One year of the equity method',
-      md: 'Asha Ltd. pays ₹ 5,00,000 for 25% of Bela Ltd. Bela’s net assets have a fair value of ₹ 16,00,000, so Asha’s share is ₹ 4,00,000 and **goodwill of ₹ 1,00,000** stays inside the investment.\n\nBela earns ₹ 2,00,000, has OCI (other comprehensive income) of ₹ 40,000 and pays a dividend of ₹ 80,000.\n\nInvestment = 5,00,000 + 50,000 (share of profit) + 10,000 (share of OCI) − 20,000 (share of dividend) = **₹ 5,40,000**. The dividend is not income again in the consolidated statements.',
+      md: 'Asha Ltd. pays ₹ 6,30,000 for 30% of Bela Ltd. Bela’s net assets have a fair value of ₹ 18,00,000, so Asha’s share is ₹ 5,40,000 and **goodwill of ₹ 90,000** stays inside the investment.\n\nBela earns ₹ 2,00,000, has OCI (other comprehensive income) of ₹ 50,000 and pays a dividend of ₹ 80,000.\n\nInvestment = 6,30,000 + 60,000 (share of profit) + 15,000 (share of OCI) − 24,000 (share of dividend) = **₹ 6,81,000**. The dividend is not income again in the consolidated statements.',
     },
     {
       type: 'steps',
@@ -60,35 +60,35 @@ export const { pack, templates } = defineGuide('R31', {
         { title: 'Fix the relationship', md: 'Control, joint control or significant influence? Count indirect holdings through subsidiaries only.' },
         { title: 'Find goodwill or capital reserve', md: 'Cost − share of fair value of net assets. A positive figure is goodwill; a negative one goes to capital reserve in equity.' },
         { title: 'Adjust the investee’s profit', md: 'Extra depreciation on fair value uplifts, policy differences, and cumulative preference dividend held by others.' },
-        { title: 'Remove unrealised profit', md: 'Only the investor’s percentage, on goods or assets still held at the year end.' },
-        { title: 'Roll forward', md: 'Cost + share of profit + share of OCI + share of other equity changes − dividends − impairment.' },
+        { title: 'Remove unrealised profit', md: 'Only the investor’s percentage, on goods or assets still held at the year end. A loss that shows a fall in net realisable value or an impairment is not deferred: take all of it on a downstream sale, and the investor’s share on an upstream one.' },
+        { title: 'Roll forward', md: 'Cost + share of profit + share of OCI + share of other equity changes − dividends − impairment. If the investee has its own subsidiaries, use its consolidated figures.' },
       ],
     },
     {
       type: 'text',
-      md: '**Separate statements** show the investor as a legal entity. Subsidiaries, associates and joint ventures are carried **at cost or under Ind AS 109**, with one policy for each category. A dividend goes to profit or loss when the right to receive it is established. A new parent placed above an old one by a share-for-share swap, with the same owners and net assets, may measure cost at its share of the equity in the old parent’s separate statements.\n\n**Buying into a joint operation that is a business** follows Ind AS 103 to the extent of the share: fair values, acquisition costs expensed, deferred tax and goodwill. An interest already held is not remeasured while joint control is kept or obtained.',
+      md: '**Separate statements** show the investor as a legal entity. Subsidiaries, associates and joint ventures are carried **at cost or under Ind AS 109**, with one policy for each category. A dividend goes to profit or loss when the right to receive it is established. A new parent placed above an old one by a share-for-share swap, with the same owners and net assets, may measure cost at its share of the equity in the old parent’s separate statements.\n\n**Buying into a joint operation that is a business** follows Ind AS 103 to the extent of the share: fair values, acquisition costs expensed, deferred tax and goodwill. An interest already held is not remeasured while joint control is kept or obtained.\n\n**When the equity method is not used.** A parent that is exempt from consolidation is exempt here too. A venture capital organisation, mutual fund, unit trust or similar entity may choose FVTPL. A part that is held for sale follows Ind AS 105, while the part kept stays on the equity method until the disposal.\n\n**When the holding changes.** From associate to joint venture, or back: carry on, with no remeasurement. To a subsidiary: the old holding is remeasured to fair value. If the associate issues shares to others and the holding is diluted, the change in the investor’s share of net assets is a gain or loss in profit or loss.',
     },
     { type: 'why', md: 'A user needs to know how much of the group’s result comes from businesses it can direct, share or only influence. The method follows the strength of that link.' },
   ],
   cards: [
     ['c1', 'What two features make a joint arrangement?', 'The parties are bound by a contract, and it gives two or more of them joint control.', 'Two companies sign an agreement that both must approve the budget of their plant.', 'Treating any part-ownership as joint control.'],
-    ['c1', 'When does joint control exist?', 'Only when decisions on the relevant activities need the unanimous consent of the parties sharing control.', 'A 50:50 venture needing 51% of votes: both must agree.', 'Thinking that equal shares alone prove joint control.'],
-    ['c1', 'A required majority can be reached by two different groups. Is there joint control?', 'No, unless the contract says which parties must agree unanimously.', 'Holdings 50:25:25 with a 75% rule and no named combination.', 'Calling it joint control because the largest holder can block.'],
-    ['c1', 'Do protective rights give joint control?', 'No. A veto only over fundamental changes does not give control over relevant activities.', 'A third party must consent only to changing the company’s name.', 'Counting every veto as joint control.'],
-    ['c2', 'Define a joint operation.', 'Parties with joint control have rights to the assets and obligations for the liabilities of the arrangement.', 'Two builders each lay half a metro line with their own assets.', 'Deciding from the label “joint venture” in the contract title.'],
+    ['c1', 'When does joint control exist?', 'Only when decisions on the relevant activities need the unanimous consent of the parties sharing control.', 'Three equal owners whose contract says that all three must approve the yearly budget.', 'Thinking that equal shares alone prove joint control.'],
+    ['c1', 'A required majority can be reached by two different groups. Is there joint control?', 'No, unless the contract says which parties must agree unanimously.', 'Holdings 40:30:30 with a 70% rule and no named combination.', 'Calling it joint control because the largest holder can block.'],
+    ['c1', 'Do protective rights give joint control?', 'No. A veto only over fundamental changes does not give control over relevant activities.', 'A lender’s consent is needed only to wind up the business.', 'Counting every veto as joint control.'],
+    ['c2', 'Define a joint operation.', 'Parties with joint control have rights to the assets and obligations for the liabilities of the arrangement.', 'Two studios make one film, each using its own crew and paying its own costs.', 'Deciding from the label “joint venture” in the contract title.'],
     ['c2', 'Define a joint venture.', 'Parties with joint control have rights to the net assets of the arrangement.', 'A company owned 50:50, with no special rights over its assets or debts.', 'Assuming every company form is a joint venture without checking the contract.'],
-    ['c2', 'Which other facts turn a company into a joint operation?', 'The parties take substantially all the output and are substantially the only source of cash that settles its liabilities.', 'A plant sells only to its two owners, at cost.', 'Treating a parent’s guarantee of the venture’s loan as enough by itself.'],
+    ['c2', 'Which other facts turn a company into a joint operation?', 'The parties take substantially all the output and are substantially the only source of cash that settles its liabilities.', 'A salt works sells only to its three owners, at a price that covers its costs.', 'Treating a parent’s guarantee of the venture’s loan as enough by itself.'],
     ['c3', 'What does a joint operator record?', 'Its assets, liabilities, revenue and expenses, including its share of those held or incurred jointly.', 'A 40% operator records 40% of a jointly held pipeline.', 'Recording one line called “investment”.'],
-    ['c3', 'An operator sells an asset to the joint operation at a gain. How much is recognised?', 'Only the part that belongs to the other parties.', 'Gain ₹ 100, own share 60%: recognise ₹ 40.', 'Recognising the whole gain.'],
+    ['c3', 'An operator sells an asset to the joint operation at a gain. How much is recognised?', 'Only the part that belongs to the other parties.', 'Gain ₹ 200, own share 70%: recognise ₹ 60.', 'Recognising the whole gain.'],
     ['c3', 'An operator buys from the joint operation. When is its share of the gain recognised?', 'Only when it resells the asset to a third party.', 'Goods still in the store at year end carry no share of the operation’s margin.', 'Booking the share at the date of purchase.'],
     ['c4', 'What is significant influence?', 'The power to take part in financial and operating policy decisions, without control or joint control.', 'A seat on the board that votes on dividends.', 'Saying that it means the power to decide.'],
-    ['c4', 'What is the 20% presumption?', '20% or more of voting power presumes influence, unless clearly shown otherwise; below 20% presumes none, unless clearly shown.', 'A 10% holder that supplies essential technology can still have influence.', 'Treating 20% as a fixed line.'],
-    ['c4', 'Name the usual signs of significant influence.', 'Board seat, part in policy-making, material transactions, interchange of managers, essential technical information.', 'An investee sells 90% of its output to the investor.', 'Looking only at the shareholding.'],
+    ['c4', 'What is the 20% presumption?', '20% or more of voting power presumes influence, unless clearly shown otherwise; below 20% presumes none, unless clearly shown.', 'A 15% holder that helps to set the yearly budget can still have influence.', 'Treating 20% as a fixed line.'],
+    ['c4', 'Name the usual signs of significant influence.', 'Board seat, part in policy-making, material transactions, interchange of managers, essential technical information.', 'The investor lends its finance head to run the investee’s treasury.', 'Looking only at the shareholding.'],
     ['c4', 'Which potential voting rights count for significant influence?', 'Those currently exercisable, whatever management intends and whether or not it can pay.', 'A call option that can be exercised today.', 'Ignoring an option because the holder lacks the cash.'],
     ['c5', 'How is goodwill or capital reserve on an associate treated?', 'Goodwill stays inside the investment and is not amortised; capital reserve is recorded directly in equity.', 'Cost ₹ 90, share of net assets ₹ 100: capital reserve ₹ 10.', 'Showing goodwill of an associate as a separate asset.'],
     ['c5', 'How are dividends and accounting policies handled?', 'Dividends reduce the investment. Policies must be uniform, unless impracticable for an associate only.', 'A foreign associate’s figures are restated to Ind AS; year ends may differ by three months at most.', 'Using the same exception for a joint venture.'],
-    ['c6', 'How much unrealised profit is removed in upstream and downstream sales?', 'The investor’s share only; the other investors’ share is treated as realised.', 'Unsold margin ₹ 40,000, holding 30%: remove ₹ 12,000.', 'Removing 100% as for a subsidiary.'],
-    ['c6', 'What happens when losses exceed the investment?', 'Set them against long-term interests in reverse order of seniority, then stop; add a liability only for legal or constructive duties.', 'Shares first, then preference shares, then a long-term loan.', 'Writing off trade receivables as part of the net investment.'],
+    ['c6', 'How much unrealised profit is removed in upstream and downstream sales?', 'The investor’s share only; the other investors’ share is treated as realised.', 'Unsold margin ₹ 50,000, holding 30%: remove ₹ 15,000.', 'Removing 100% as for a subsidiary.'],
+    ['c6', 'What happens when losses exceed the investment?', 'Set them against long-term interests in reverse order of seniority, then stop; add a liability only for legal or constructive duties. Later profits are recorded only after they cover the losses not recognised.', 'Shares first, then preference shares, then a long-term loan.', 'Writing off trade receivables as part of the net investment.'],
     ['c7', 'How is an associate tested for impairment?', 'The whole carrying amount is one asset, when there is objective evidence; goodwill is not tested alone.', 'A major default by the associate triggers the test.', 'Allocating the loss to the goodwill inside it.'],
     ['c8', 'How may Ind AS 27 carry investments?', 'At cost or under Ind AS 109, the same way for each category. No equity method.', 'Subsidiaries at cost and joint ventures at FVTPL is allowed.', 'Using the equity method in separate statements.'],
   ],
@@ -113,15 +113,15 @@ export const { pack, templates } = defineGuide('R31', {
     }),
     mcq({
       c: 'c1', d: 'easy',
-      ask: 'Three companies hold 50%, 30% and 20% of an arrangement. The contract needs at least 75% of the votes for relevant decisions. Who has joint control?',
-      right: 'The holders of 50% and 30%',
+      ask: 'Three companies hold 45%, 35% and 20% of an arrangement. The contract needs at least 70% of the votes for relevant decisions. Who has joint control?',
+      right: 'The holders of 45% and 35%',
       wrong: [
-        ['The holder of 50% alone', 'Blocking power read as control', 'It can block, but it cannot decide without another party.'],
+        ['The holder of 45% alone', 'Blocking power read as control', 'It can block, but it cannot decide without another party.'],
         ['All three parties together', 'Every party assumed to share control', 'The 20% holder is not needed: 80% passes without it.'],
-        ['Nobody, as two pairs can reach 75%', 'Pairs not counted correctly', '50% with 20% is only 70%, so only one combination works.'],
+        ['Nobody, as two pairs can reach 70%', 'Pairs not counted correctly', '45% with 20% is only 65%, so only one combination works.'],
       ],
-      hint: 'List the combinations that reach 75%.',
-      work: [['50 + 30', '80%, passes'], ['50 + 20', '70%, fails'], ['30 + 20', '50%, fails']],
+      hint: 'List the combinations that reach 70%.',
+      work: [['45 + 35', '80%, passes'], ['45 + 20', '65%, fails'], ['35 + 20', '55%, fails']],
       why: 'Only one combination reaches the required level, so the two parties in it share control implicitly.',
     }),
     tf({
@@ -136,8 +136,8 @@ export const { pack, templates } = defineGuide('R31', {
     }),
     mcq({
       c: 'c4', d: 'easy',
-      ask: 'Which fact most clearly shows that a 12% shareholder has significant influence?',
-      right: 'It appoints two of the eight directors',
+      ask: 'Which fact most clearly shows that a 14% shareholder has significant influence?',
+      right: 'Its nominee votes on the board',
       wrong: [
         ['It receives the annual report each year', 'Information rights read as influence', 'Every shareholder gets the annual report.'],
         ['Its dividend income is large this year', 'Size of return read as influence', 'Dividends give no say in policy.'],
@@ -230,7 +230,7 @@ export const { pack, templates } = defineGuide('R31', {
       ask: (v) => `An investor’s ${v.share}% investment in an associate has a carrying amount of ${n(v.eq)}. It also has a long-term unsecured loan of ${n(v.loan)} to the associate that is part of the net investment, and no other duty to the associate. The associate now loses ${n(v.loss)}. How much of its share of loss is left unrecognised?`,
       unit: 'rupees',
       answer: (v) => (v.loss * v.share) / 100 - v.eq - v.loan,
-      check: (v) => -(v.eq + v.loan - (v.loss * v.share) / 100),
+      check: (v) => Math.max(0, Math.max(0, v.loss * (v.share / 100) - v.eq) - v.loan),
       wrong: [
         [(v) => (v.loss * v.share) / 100 - v.eq, 'Loan not used to absorb losses', 'A long-term interest that forms part of the net investment also absorbs losses.'],
         [(v) => (v.loss * v.share) / 100, 'No loss recognised', 'Losses are recognised until the interest falls to nil.'],
@@ -248,7 +248,7 @@ export const { pack, templates } = defineGuide('R31', {
       ask: (v) => `An investor sells part of its holding in an associate for ${n(v.proceeds)} and loses significant influence. The carrying amount of the whole investment is ${n(v.carry)} and the fair value of the shares kept is ${n(v.fv)}. A share of ${n(v.oci)}, a gain on the associate’s foreign currency translation, is in the investor’s OCI. What total gain goes to profit or loss?`,
       unit: 'rupees',
       answer: (v) => v.proceeds + v.fv - v.carry + v.oci,
-      check: (v) => v.oci - (v.carry - v.fv - v.proceeds),
+      check: (v) => v.proceeds + v.oci + (v.fv - v.carry),
       wrong: [
         [(v) => v.proceeds + v.fv - v.carry, 'OCI not reclassified', 'A translation difference is reclassified to profit or loss on disposal.'],
         [(v) => v.proceeds - v.carry + v.oci, 'Kept shares not at fair value', 'The retained interest is remeasured to fair value.'],
@@ -261,15 +261,15 @@ export const { pack, templates } = defineGuide('R31', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'A 60% joint operator sells a machine with a carrying amount of ₹ 4,00,000 to the joint operation for ₹ 5,00,000. The machine is not impaired. What gain does the operator recognise?',
-      right: '₹ 40,000',
+      ask: 'A 70% joint operator sells a machine with a carrying amount of ₹ 4,00,000 to the joint operation for ₹ 5,00,000. The machine is not impaired. What gain does the operator recognise?',
+      right: '₹ 30,000',
       wrong: [
         ['₹ 1,00,000', 'Whole gain taken', 'The operator has in part sold to itself.'],
-        ['₹ 60,000', 'Own share recognised', 'Only the other parties’ 40% is realised.'],
+        ['₹ 70,000', 'Own share recognised', 'Only the other parties’ 30% is realised.'],
         ['Nil', 'Whole gain deferred', 'The part relating to the other parties is realised.'],
       ],
       hint: 'With whom has the operator really traded?',
-      work: [['Gain', '₹ 1,00,000'], ['Others’ share', '40% = ₹ 40,000']],
+      work: [['Gain', '₹ 1,00,000'], ['Others’ share', '30% = ₹ 30,000']],
       why: 'A joint operator recognises gains only to the extent of the other parties’ interest.',
     }),
     tf({
@@ -284,11 +284,11 @@ export const { pack, templates } = defineGuide('R31', {
     }),
     mcq({
       c: 'c8', d: 'medium',
-      ask: 'A parent carries a joint venture at FVTPL and a subsidiary at cost in its separate statements. Both are now held for sale. What changes in measurement?',
-      right: 'Only the subsidiary moves to Ind AS 105',
+      ask: 'In its separate statements an investor carries an associate at cost and a subsidiary at FVOCI. Both are now held for sale. What changes in measurement?',
+      right: 'Only the associate moves to Ind AS 105',
       wrong: [
         ['Both investments move to Ind AS 105 rules', 'One rule applied to both', 'An investment under Ind AS 109 keeps that measurement.'],
-        ['Only the joint venture moves to Ind AS 105', 'The two rules swapped', 'The switch applies to investments carried at cost.'],
+        ['Only the subsidiary moves to Ind AS 105', 'The two rules swapped', 'The switch applies to investments carried at cost.'],
         ['Neither investment changes its measurement', 'Held for sale ignored', 'A cost-based investment is then measured under Ind AS 105.'],
       ],
       hint: 'Which basis was each on before?',
@@ -310,38 +310,38 @@ export const { pack, templates } = defineGuide('R31', {
     }),
     caseSet({
       c: 'c2', d: 'medium',
-      facts: 'Tara Ltd. and Uday Ltd. each own 50% of PolyCo Pvt. Ltd. and must both agree on all major decisions. PolyCo makes a chemical that the two owners need. The contract says that the owners will buy all of its output in equal parts, at a price that only covers its costs. It may not sell to others. The company form itself keeps its assets and debts separate from the owners.',
+      facts: 'Three hospital groups, Tara Ltd., Uday Ltd. and Vira Ltd., each own one third of Pran Gases Pvt. Ltd., which makes medical oxygen. The budget, prices and managers need the consent of all three. Each group must take one third of the oxygen made. The price is reset every quarter so that Pran Gases ends with neither a surplus nor a shortfall, and it has no other customer or lender. The company form itself keeps its assets and debts separate from the owners.',
       parts: [
         {
-          ask: 'PolyCo is, for Tara Ltd.,',
+          ask: 'Pran Gases is, for Tara Ltd.,',
           right: 'a joint operation',
           wrong: [
             ['a joint venture', 'Stopped at the legal form', 'The other facts override what the company form suggests.'],
-            ['an associate', 'Influence confused with joint control', 'Both owners must agree, so there is joint control.'],
-            ['a subsidiary', 'Half ownership read as control', 'Neither owner can decide alone.'],
+            ['an associate', 'Influence confused with joint control', 'All three owners must agree, so there is joint control.'],
+            ['a subsidiary', 'Shared control read as control', 'No owner can decide alone.'],
           ],
-          why: 'The owners take all the output and are the only source of cash to pay PolyCo’s debts.',
+          why: 'The owners take all the output and are the only source of cash to pay the debts of Pran Gases.',
         },
         {
           ask: 'In its consolidated statements, Tara Ltd. records',
-          right: 'its share of PolyCo’s assets and debts',
+          right: 'its share of the assets and debts',
           wrong: [
             ['one investment under the equity method', 'Joint venture treatment', 'The equity method is for joint ventures.'],
-            ['all of PolyCo’s assets and debts, with NCI', 'Full consolidation', 'Full consolidation needs control.'],
+            ['all of the assets and debts, with NCI', 'Full consolidation', 'Full consolidation needs control.'],
             ['only the cost of the shares it has bought', 'Separate statement thinking', 'A joint operator records assets and liabilities directly.'],
           ],
           why: 'A joint operator records its assets, liabilities, revenue and expenses, including shares of joint ones.',
           c: 'c3',
         },
         {
-          ask: 'If the contract is changed so that PolyCo may sell freely to outsiders and bears stock and credit risk, Tara Ltd. would',
+          ask: 'If the contract is changed so that Pran Gases sells mostly to outsiders and bears stock and credit risk, Tara Ltd. would',
           right: 'reassess and treat it as a joint venture',
           wrong: [
             ['keep the old class, as it is fixed once chosen', 'No reassessment', 'The type is reassessed when facts change.'],
             ['treat it as an associate under Ind AS 28', 'Joint control assumed lost', 'Unanimous consent is still required.'],
             ['treat it as a plain financial asset', 'Influence and control ignored', 'Joint control remains.'],
           ],
-          why: 'PolyCo would no longer depend only on its owners, and the company form then decides.',
+          why: 'Pran Gases would no longer depend only on its owners, and the company form then decides.',
         },
       ],
       hint: 'Who gets the output, and who pays the debts?',
@@ -433,6 +433,19 @@ export const { pack, templates } = defineGuide('R31', {
       hint: 'Whole entity or share?',
       work: [['Basis', 'Full amounts, adjusted for fair value at acquisition and policy differences'], ['Then', 'Reconcile to the carrying amount']],
       why: 'Full amounts with a reconciliation let users see the venture itself and the link to the investment.',
+    }),
+    mcq({
+      c: 'c7', d: 'medium',
+      ask: 'An investor with 35% of an associate signs a deal to sell a 10% stake within the year. That stake meets the held for sale tests, and the investor will keep influence through the other 25%. How is the investment accounted for until the sale?',
+      right: 'The 10% under Ind AS 105, the 25% by the equity method',
+      wrong: [
+        ['The whole 35% under Ind AS 105, with no share of profit', 'Part treated as the whole', 'Only the part that meets the tests moves to Ind AS 105.'],
+        ['The whole 35% by the equity method, with no change', 'Held for sale part ignored', 'The equity method stops for the part that is held for sale.'],
+        ['The 10% under Ind AS 105, the 25% at FVTPL at once', 'Retained part remeasured too early', 'Influence continues, so the kept part stays on the equity method.'],
+      ],
+      hint: 'Treat the two parts separately.',
+      work: [['10% part', 'Ind AS 105'], ['25% part', 'Equity method, as influence continues']],
+      why: 'Ind AS 28 splits the holding: the part held for sale leaves the equity method, and the rest stays on it until the disposal.',
     }),
   ],
   glossary: [

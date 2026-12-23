@@ -1,7 +1,7 @@
 import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide';
 
 const UNDER = 'GST law as it stands for the May 2027 exam; rates are given in the question.';
-const R = 'Amounts exclude GST unless stated. Assume section 15 applies as described. Answer in whole rupees.';
+const R = 'Amounts exclude GST unless stated. Answer in whole rupees.';
 
 export const { pack, templates } = defineGuide('X06', {
   summary: 'Value a supply under section 15 and rules 27 to 35: additions, discounts, related persons, special supplies and pure agents.',
@@ -268,7 +268,7 @@ export const { pack, templates } = defineGuide('X06', {
       wrong: [
         [(v) => Math.round(v.cost * (1 - 0.05 * Math.ceil(v.months / 3))) + v.margin, 'Whole sale price taxed', 'Only the margin over the reduced purchase value is taxed.'],
         [(v) => Math.round(v.cost * 0.05 * Math.ceil(v.months / 3)), 'The reduction treated as value', 'The reduction lowers the purchase value.'],
-        [(v) => Math.abs(v.margin - (v.cost * 0.05)), 'One quarter too few deducted', 'A part of a quarter counts as a full quarter.'],
+        [(v) => Math.round(v.cost * (1 - 0.05 * Math.ceil(v.months / 3))), 'Deemed purchase value given as the value', 'It is only the figure deducted from the sale price.'],
         [(v) => Math.abs(v.margin), 'Loss shown as a value', 'A negative margin is ignored.'],
       ],
       hint: 'Reduce the purchase price 5 points for every quarter or part.',

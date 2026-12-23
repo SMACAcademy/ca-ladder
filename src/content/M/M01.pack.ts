@@ -279,12 +279,12 @@ export const { pack, templates } = defineGuide('M01', {
     }),
     mcq({
       c: 'c8', d: 'medium',
-      ask: 'An oil company runs a campaign asking people to use less fuel, to protect supply for later users. Which strategy does this show?',
+      ask: 'A fishing federation asks buyers to eat less of one kind of fish for some years, so that the stock lasts. Which strategy does this show?',
       right: 'A stable growth strategy under a resource limit',
       wrong: [
         ['A rapid growth strategy to win more customers', 'Every campaign taken as selling more', 'The message asks customers to buy less.'],
         ['A strategy of entering an unrelated new business', 'Restraint read as diversification', 'No new business is mentioned.'],
-        ['A strategy of closing down the fuel business', 'Restraint read as exit', 'The aim is long-run survival of the business.'],
+        ['A strategy of closing down the fishing trade', 'Restraint read as exit', 'The aim is long-run survival of the business.'],
       ],
       hint: 'The aim is survival over many years.',
       work: [['Signal', 'Demarketing and conservation'], ['Strategy', 'Stable growth']],

@@ -4,6 +4,17 @@ const RUPEES = { unit: 'rupees', dp: 0 } as const;
 const RUPEES2 = { unit: 'rupees', dp: 2 } as const;
 /** e^x as printed in a question, so that the printed factor and the answer agree. */
 const ex = (x: number) => Number(Math.exp(x).toFixed(5));
+/** The d whose cumulative normal value is n; good for n between about 0.4 and 0.7. */
+const dOf = (n: number) => {
+  const x = Math.sqrt(2 * Math.PI) * (n - 0.5);
+  return x + x ** 3 / 6 + (7 * x ** 5) / 120;
+};
+/** The strike, to the nearest ₹ 5, that fits the printed N(d1) and N(d2) for a six month option. */
+const strikeOf = (v: { s: number; r: number; n1: number; gap: number }) => {
+  const d1 = dOf(v.n1);
+  const vol = d1 - dOf(v.n1 - v.gap);
+  return Math.round((v.s * Math.exp(v.r / 2 + vol ** 2 / 2 - d1 * vol)) / 5) * 5;
+};
 
 export const { pack, templates } = defineGuide('M09', {
   summary: 'Forwards, futures and options: how they are priced, used to hedge and valued, with real, credit and other derivatives.',
@@ -96,8 +107,9 @@ export const { pack, templates } = defineGuide('M09', {
     ['c2', 'When is cash and carry arbitrage possible?', 'When futures are above fair value: borrow, buy spot, sell futures.', 'Fair 657, quoted 668.', 'Selling spot when futures are dear.'],
     ['c3', 'Which way to trade futures to hedge shares held?', 'Sell index futures; buy them to lower the cost risk of a purchase planned for later.', 'A fund fearing a fall sells.', 'Buying futures to protect shares already held.'],
     ['c3', 'How is portfolio beta changed?', 'Sell (β − target) × value ÷ contract value; buy if the target is higher.', 'β 1.2 to 0.8 needs futures for 0.4 of the value.', 'Using the whole beta when only a part is to go.'],
-    ['c4', 'American and European options', 'American may be exercised any day up to expiry; European only on expiry.', 'Indian index options are European.', 'Thinking the names refer to places.'],
+    ['c4', 'American and European options', 'American may be exercised any day up to expiry; European only on expiry.', 'Index and share options on Indian exchanges are European.', 'Thinking the names refer to places.'],
     ['c4', 'Break-even of a call and a put', 'Call: strike + premium. Put: strike − premium.', 'Call 500, premium 20: 520.', 'Ignoring the premium.'],
+    ['c4', 'Name some exotic options.', 'Bermuda: exercise on set dates. Asian: payoff on the average price. Barrier: starts or ends when a price level is touched. Binary: fixed payoff or nothing. Look-back: best price of the period. Compound: option on an option. Chooser: holder later picks call or put.', 'A fuel user buys an Asian call because it buys all through the year.', 'Thinking a Bermuda option can be exercised on any day.'],
     ['c4', 'Straddle and strangle', 'Buying a call and a put: same strike is a straddle, different strikes a strangle. Gains need a big move either way.', 'Call 720, put 680.', 'Expecting a gain when the price stays still.'],
     ['c5', 'What does risk-neutral p mean?', 'The weight that makes the expected share return equal the risk-free rate; it is not the real chance of a rise.', 'R 1.03, u 1.16, d 0.90: p = 0.5.', 'Using the analyst’s own probabilities.'],
     ['c5', 'What is the delta hedge?', 'Hold delta shares against one call written so that the value is the same whether the price rises or falls.', 'Delta 0.6: buy 60 shares per 100 calls.', 'Holding one share per call.'],
@@ -166,7 +178,7 @@ export const { pack, templates } = defineGuide('M09', {
       wrong: [
         [(v) => v.spot * ex((v.r * v.m) / 12), 'Dividend ignored', 'The forward buyer does not receive it.'],
         [(v) => (v.spot - v.div) * ex((v.r * v.m) / 12), 'Dividend not discounted', 'Take its present value before deducting.'],
-        [(v) => v.spot * ex((v.r * v.m) / 12) - v.div / ex((v.r * v.d) / 12), 'Present value deducted after compounding', 'Deduct first, then carry the net amount forward.'],
+        [(v) => (v.spot + v.div / ex((v.r * v.d) / 12)) * ex((v.r * v.m) / 12), 'Dividend added', 'The dividend lowers the cost of holding the share.'],
       ],
       hint: 'Remove the present value of the dividend from the spot.',
       work: (v) => [
@@ -219,8 +231,8 @@ export const { pack, templates } = defineGuide('M09', {
     }),
     calc({
       c: 'c5', d: 'medium',
-      vars: { s: range(400, 700, 50), up: [1.1, 1.15, 1.2, 1.25], dn: [0.8, 0.85, 0.9], r: [0.02, 0.03, 0.05], kr: [1.02, 1.05] },
-      when: (v) => v.up > 1 + v.r && v.s * v.up > v.s * v.kr,
+      vars: { s: range(300, 800, 100), up: [1.1, 1.15, 1.2, 1.25], dn: [0.8, 0.85, 0.9], r: [0.02, 0.03, 0.05], kr: [1.02, 1.05] },
+      when: (v) => v.up > 1 + v.r && v.up > v.kr && !(v.up === 1.2 && v.dn === 0.8),
       ask: (v) => `A share at ₹ ${v.s} will be either ₹ ${(v.s * v.up).toFixed(0)} or ₹ ${(v.s * v.dn).toFixed(0)} after one period. The risk-free rate for the period is ${Math.round(v.r * 100)}%. Find the value of a call with strike ₹ ${(v.s * v.kr).toFixed(0)} by the risk-neutral method.`,
       ...RUPEES2,
       answer: (v) => (((1 + v.r - v.dn) / (v.up - v.dn)) * (v.s * v.up - v.s * v.kr)) / (1 + v.r),
@@ -256,20 +268,20 @@ export const { pack, templates } = defineGuide('M09', {
     }),
     calc({
       c: 'c6', d: 'complex',
-      vars: { s: range(300, 700, 20), off: [-40, -20, 0, 20, 40], r: [0.08, 0.1], n1: [0.5832, 0.6141, 0.6368, 0.6736], gap: [0.06, 0.08, 0.1] },
-      ask: (v) => `For a 6 month European call the share is ₹ ${v.s}, the strike ₹ ${v.s + v.off}, the rate ${Math.round(v.r * 100)}% continuously compounded, N(d1) = ${v.n1} and N(d2) = ${(v.n1 - v.gap).toFixed(4)}. Take e^−${(v.r / 2).toFixed(2)} = ${ex(-v.r / 2)}. Find the Black-Scholes value.`,
+      vars: { s: range(300, 700, 20), r: [0.08, 0.1], n1: [0.5832, 0.6141, 0.6368, 0.6736], gap: [0.06, 0.08, 0.1] },
+      ask: (v) => `For a 6 month European call the share is ₹ ${v.s}, the strike ₹ ${strikeOf(v)}, the rate ${Math.round(v.r * 100)}% continuously compounded, N(d1) = ${v.n1} and N(d2) = ${(v.n1 - v.gap).toFixed(4)}. Take e^−${(v.r / 2).toFixed(2)} = ${ex(-v.r / 2)}. Find the Black-Scholes value.`,
       ...RUPEES2,
-      answer: (v) => v.s * v.n1 - (v.s + v.off) * ex(-v.r / 2) * Number((v.n1 - v.gap).toFixed(4)),
-      check: (v) => (v.s - (v.s + v.off) * ex(-v.r / 2)) * v.n1 + (v.s + v.off) * ex(-v.r / 2) * (v.n1 - Number((v.n1 - v.gap).toFixed(4))),
+      answer: (v) => v.s * v.n1 - strikeOf(v) * ex(-v.r / 2) * Number((v.n1 - v.gap).toFixed(4)),
+      check: (v) => (v.s - strikeOf(v) * ex(-v.r / 2)) * v.n1 + strikeOf(v) * ex(-v.r / 2) * (v.n1 - Number((v.n1 - v.gap).toFixed(4))),
       wrong: [
-        [(v) => v.s * v.n1 - (v.s + v.off) * Number((v.n1 - v.gap).toFixed(4)), 'Strike not discounted', 'Use the present value of the strike.'],
-        [(v) => v.s * Number((v.n1 - v.gap).toFixed(4)) - (v.s + v.off) * ex(-v.r / 2) * v.n1, 'N(d1) and N(d2) swapped', 'N(d1) goes with the share price.'],
-        [(v) => v.s - (v.s + v.off) * ex(-v.r / 2), 'Probabilities left out', 'Weight each term by its N value.'],
+        [(v) => v.s * v.n1 - strikeOf(v) * Number((v.n1 - v.gap).toFixed(4)), 'Strike not discounted', 'Use the present value of the strike.'],
+        [(v) => (v.s - strikeOf(v) * ex(-v.r / 2)) * v.n1, 'N(d1) used for both terms', 'The strike term takes N(d2).'],
+        [(v) => v.s - strikeOf(v) * ex(-v.r / 2), 'Probabilities left out', 'Weight each term by its N value.'],
       ],
       hint: 'S N(d1) less the discounted strike times N(d2).',
       work: (v) => [
         ['Share term', `${v.s} × ${v.n1}`],
-        ['Strike term', `${v.s + v.off} × ${ex(-v.r / 2)} × ${(v.n1 - v.gap).toFixed(4)}`],
+        ['Strike term', `${strikeOf(v)} × ${ex(-v.r / 2)} × ${(v.n1 - v.gap).toFixed(4)}`],
         ['Value', 'Share term − strike term'],
       ],
       why: 'C = S N(d1) − K e^(−rt) N(d2).',
@@ -383,7 +395,7 @@ export const { pack, templates } = defineGuide('M09', {
           right: '₹ 7,370',
           wrong: [
             ['₹ 17,500', 'Interest ignored', 'The loan has to be repaid with interest.'],
-            ['₹ 15', 'Per-share figure left unrounded', 'Multiply by the lot and allow for interest.'],
+            ['₹ 15', 'Gain per share given', 'One lot has 500 shares.'],
             ['₹ 27,500', 'Sign of carry reversed', 'Interest reduces the gain.'],
           ],
           why: '(835 − 820.26) × 500 = ₹ 7,370.',

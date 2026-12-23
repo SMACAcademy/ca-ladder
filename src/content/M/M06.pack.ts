@@ -84,11 +84,12 @@ export const { pack, templates } = defineGuide('M06', {
     ['c5', 'CAPM: when is a share under-priced?', 'When its expected return is above the required return: buy. Below it: over-priced, sell. Equal: hold.', 'Required 14%, expected 16%: buy.', 'Reading a higher required return as a bargain.'],
     ['c5', 'What are the main assumptions of CAPM?', 'Efficient market, rational risk-averse investors, divisible assets, borrowing and lending at the risk-free rate, no taxes or costs, no insolvency, equilibrium.', 'A tax or a brokerage fee breaks the model’s assumptions.', 'Assuming investors differ in their view of risk.'],
     ['c5', 'How does APT find the expected return?', 'Rf + Σ (factor beta × factor risk premium). It names no fixed factor; inflation, output, risk premium and the term structure are common.', 'Rf 7%, one factor with β 0.5 and premium 4%: 9%.', 'Treating it as a one-factor model like CAPM.'],
-    ['c5', 'Asset beta of a geared company, debt beta nil?', 'Equity beta × E ÷ (D + E), using market values.', 'Equity beta 1.5 with E 60 and D 40 gives 0.9.', 'Using equity beta to discount the whole firm’s cash flow.'],
+    ['c5', 'Asset beta of a geared company, debt beta nil?', 'Equity beta × E ÷ (D + E), using market values.', 'Equity beta 1.6 with E 75 and D 25 gives 1.2.', 'Using equity beta to discount the whole firm’s cash flow.'],
     ['c6', 'Sharpe or Treynor for a sector fund?', 'Sharpe, because an undiversified fund still carries unsystematic risk. For a well-diversified fund, Treynor.', 'A pharma-only fund is judged by total σ.', 'Using Treynor for a concentrated fund.'],
     ['c7', 'When is a share kept in Sharpe’s optimal portfolio?', 'When its excess return to beta is above the cut-off C*.', 'Ratio 9 with C* 5.33 is in; ratio 5 is out.', 'Keeping every share with a positive excess return.'],
     ['c8', 'Active versus passive strategy?', 'Active: market timing, sector rotation, security selection, special concepts. Passive: hold a well-spread portfolio, such as an index fund, with few changes.', 'An index fund copies the index weights.', 'Thinking an index fund removes market risk.'],
-    ['c8', 'Bullet, barbell and ladder bond strategies?', 'Bullet: one maturity. Barbell: short and long together. Ladder: equal amounts in each maturity.', '20% in each of 1 to 5 years is a ladder.', 'Calling a barbell an equal spread over all maturities.'],
+    ['c8', 'Bullet, barbell and ladder bond strategies?', 'Bullet: one maturity. Barbell: short and long together. Ladder: equal amounts in each maturity.', 'A quarter of the money in each of 3, 6, 9 and 12 year bonds is a ladder.', 'Calling a barbell an equal spread over all maturities.'],
+    ['c8', 'Four ways to set the asset mix?', 'Integrated: market outlook and the investor’s risk tolerance together. Strategic: a fixed long-run mix. Tactical: short shifts to gain from mispricing. Insured: more in shares as the cushion grows.', 'Moving from 60% to 70% shares for a few months is tactical.', 'Calling a fixed long-run mix tactical.'],
   ],
   questions: [
     calc({
@@ -102,7 +103,7 @@ export const { pack, templates } = defineGuide('M06', {
         [(v) => (v.a + v.b + v.c) / 3, 'Simple average of the three returns', 'The outcomes are not equally likely, so each must be weighted by its probability.'],
         [(v) => v.p1 * v.a + v.p2 * v.b - (1 - v.p1 - v.p2) * v.c, 'Negative return added as positive', 'A loss lowers the expected return.'],
         [(v) => v.p1 * v.a + v.p2 * v.b, 'Third outcome left out', 'The probabilities must add to 1, so the third outcome counts.'],
-        [(v) => v.b, 'Most likely return given', 'The most likely return is not the expected return.'],
+        [(v) => v.b, 'One outcome given', 'No single outcome is the expected return.'],
       ],
       hint: 'Find the third probability first.',
       work: (v) => [
@@ -123,7 +124,7 @@ export const { pack, templates } = defineGuide('M06', {
         [(v) => (v.r * v.sm) / v.si, 'Standard deviations turned upside down', 'The share’s σ goes on top and the market’s σ below.'],
         [(v) => v.si / v.sm, 'Correlation left out', 'Without correlation this is the ratio of total risks, not beta.'],
         [(v) => (v.r * v.r * v.si) / v.sm, 'Correlation squared', 'r² measures the share of variance explained, not beta.'],
-        [(v) => v.r * v.si * v.sm / 100, 'Covariance given as beta', 'Covariance must be divided by the market variance.'],
+        [(v) => v.r * v.si, 'Covariance divided by the market σ only', 'Divide covariance by the market variance, that is, by the market σ twice.'],
       ],
       hint: 'Beta = covariance ÷ market variance.',
       work: (v) => [
@@ -269,7 +270,7 @@ export const { pack, templates } = defineGuide('M06', {
       hint: 'Total variance less β² × market variance.',
       work: (v) => [
         ['Total variance', `${v.si}² = ${v.si ** 2}`],
-        ['Systematic', `${v.beta}² × ${v.sm}² = ${(v.beta * v.sm) ** 2}`],
+        ['Systematic', `${v.beta}² × ${v.sm}² = ${((v.beta * v.sm) ** 2).toFixed(2)}`],
         ['Unsystematic', 'Total − systematic'],
       ],
       why: 'Total variance splits into β²σ²m (systematic) and a residual (unsystematic).',
@@ -443,7 +444,7 @@ export const { pack, templates } = defineGuide('M06', {
           right: '1.01',
           wrong: [
             ['1.00', 'Simple average of betas', 'Weight each beta by the money in that share.'],
-            ['0.99', 'Weights misapplied', 'Lotus holds 40%, the largest part.'],
+            ['0.97', 'Weights of Lotus and Iris swapped', 'Lotus holds 40% and Iris 35%.'],
             ['3.00', 'Betas added', 'Beta of a portfolio is a weighted average.'],
           ],
           why: '0.40 × 1.4 + 0.35 × 0.5 + 0.25 × 1.1 = 1.01.',
@@ -520,6 +521,35 @@ export const { pack, templates } = defineGuide('M06', {
       ],
       why: 'Shares are added while their excess return per unit of beta stays above the cut-off.',
       note: 'σ²e is the unsystematic variance, in (% squared).',
+    }),
+    long({
+      c: 'c4', d: 'complex',
+      ask: 'The returns of a share and of the market for four past years are given. Dividing by the number of years, find (a) the share’s beta, (b) its total, systematic and unsystematic variance, and (c) the alpha of its characteristic line.',
+      table: {
+        head: ['Year', 'Share %', 'Market %'],
+        rows: [
+          ['1', '12', '10'],
+          ['2', '18', '14'],
+          ['3', '6', '8'],
+          ['4', '20', '16'],
+        ],
+      },
+      steps: [
+        ['Average returns: share 14% and market 12%', 1],
+        ['Covariance = (4 + 8 + 32 + 24) ÷ 4 = 17', 1],
+        ['Market variance = 40 ÷ 4 = 10, so beta = 1.7', 1],
+        ['Total variance of the share = 120 ÷ 4 = 30, σ about 5.48%', 1],
+        ['Systematic 1.7² × 10 = 28.9; unsystematic 30 − 28.9 = 1.1', 1],
+        ['Alpha = 14 − 1.7 × 12 = −6.4%', 1],
+      ],
+      hint: 'Write the two columns of deviations from the average first.',
+      work: [
+        ['Share deviations', '−2, 4, −8, 6; squares add to 120'],
+        ['Market deviations', '−2, 2, −4, 4; squares add to 40'],
+        ['Products', '4 + 8 + 32 + 24 = 68'],
+      ],
+      why: 'Past returns give covariance and variance, and from them beta, the two parts of risk and the line that links share and market.',
+      note: 'Variances are in (% squared) and divide by n, the number of years.',
     }),
   ],
   glossary: [

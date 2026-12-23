@@ -47,7 +47,7 @@ export const { pack, templates } = defineGuide('M11', {
     {
       type: 'example',
       title: 'Two routes to one answer',
-      md: 'A project costs US$ 4,00,000 and returns US$ 1,80,000 and US$ 3,20,000 at the end of years 1 and 2. Spot is ₹ 84. Risk-free rates are 7% in India and 4% in the US. The required rupee return is 14%.\n\n**Home currency route:** forecast rates are ₹ 86.4231 and ₹ 88.9160. Discounting the rupee flows at 14% gives an NPV of about **₹ 19,39,500**.\n\n**Foreign currency route:** risk premium = 1.14 ÷ 1.07 − 1 = 6.54%. Dollar rate = 1.04 × 1.0654 − 1 = 10.80%. Dollar NPV is about US$ 23,089, and × 84 gives the **same** rupee figure.',
+      md: 'A project costs US$ 4,00,000 and returns US$ 1,80,000 and US$ 3,20,000 at the end of years 1 and 2. Spot is ₹ 84. Risk-free rates are 7% in India and 4% in the US. The required rupee return is 14%.\n\n**Home currency route:** forecast rates are ₹ 86.4231 and ₹ 88.9161. Discounting the rupee flows at 14% gives an NPV of about **₹ 19,39,500**.\n\n**Foreign currency route:** risk premium = 1.14 ÷ 1.07 − 1 = 6.54%. Dollar rate = 1.04 × 1.0654 − 1 = 10.80%. Dollar NPV is about US$ 23,089, and × 84 gives the **same** rupee figure.',
     },
     {
       type: 'table',
@@ -86,6 +86,7 @@ export const { pack, templates } = defineGuide('M11', {
     ['c5', 'What is a foreign currency convertible bond?', 'A bond issued in foreign currency that pays coupons and can be changed into shares at the holder’s option.', 'Coupon 3% to 4% because of the conversion right.', 'Ignoring that it stays a debt if the holder does not convert.'],
     ['c5', 'What do call and put options do on a convertible bond?', 'A call lets the issuer redeem early (pushing holders to convert); a put lets holders sell the bond back at a set price and date.', 'The issuer calls when the share price is well above the conversion price.', 'Swapping the two holders of the right.'],
     ['c5', 'Euro bond or foreign bond?', 'A euro bond is issued outside the country of its currency; a foreign bond is issued in the country of its currency by an outsider.', 'A yen bond sold in France is a euro bond.', 'Thinking “euro” means the euro currency.'],
+    ['c5', 'What can the letters ECB stand for?', 'Two different things. In a question on convertible bonds: Euro convertible bond, a bond that may become shares. In RBI rules: external commercial borrowing, meaning commercial loans that Indian borrowers raise from lenders abroad.', '“ECBs with a call option forcing conversion” means Euro convertible bonds.', 'Applying RBI borrowing rules to a question that is about conversion into shares.'],
     ['c6', 'What is a sovereign wealth fund?', 'A state-owned investment fund built from surplus reserves, resource revenue, trade surpluses, privatisations and the like.', 'A fund that saves oil income for future generations.', 'Treating it as a private pension fund.'],
     ['c6', 'Name the usual types of sovereign wealth fund.', 'Stabilisation, savings (future generations), public pension reserve, reserve investment and strategic development funds.', 'A stabilisation fund cushions the budget when export prices fall.', 'Listing only the savings type.'],
     ['c7', 'What does multilateral netting do?', 'Each affiliate pays or receives only its net position, so far fewer and smaller transfers and conversions are needed.', 'Three firms each owing the next 10 units need no transfer at all.', 'Netting only one pair and calling it multilateral.'],
@@ -468,6 +469,46 @@ export const { pack, templates } = defineGuide('M11', {
       work: [['Order', 'Collect faster, unblock, time, price, net, invest']],
       why: 'Cash management abroad seeks to hold less cash in total while having it where it is needed.',
     }),
+    caseSet({
+      c: 'c1', d: 'complex',
+      facts: 'Kaveri Pumps Ltd. can build a plant in Vietnam for US$ 60 lakh, with a life of 3 years and no scrap value. The plant will earn US$ 40 lakh a year before depreciation and tax. Depreciation is straight line and Vietnamese tax is 20%. All cash can be sent home, with no further tax in India. Kaveri now earns US$ 6 lakh a year after tax from exports to Vietnam; these will stop. It also has US$ 5 lakh of blocked funds in Vietnam that can be used only for this plant. The required dollar return is 12% (annuity factor for 3 years: 2.402).',
+      parts: [
+        {
+          ask: 'The plant’s own cash flow after tax each year is',
+          right: 'US$ 36 lakh',
+          wrong: [
+            ['US$ 32 lakh', 'Depreciation left out of the tax working', 'Tax is 20% of 40 − 20, not of the whole 40.'],
+            ['US$ 16 lakh', 'Depreciation not added back', 'Depreciation is not a cash payment, so add 20 to the profit after tax.'],
+            ['US$ 40 lakh', 'Tax ignored', 'Tax of 4 is paid in Vietnam.'],
+          ],
+          why: 'Depreciation 60 ÷ 3 = 20; tax 20% × (40 − 20) = 4; 40 − 4 = 36.',
+        },
+        {
+          ask: 'The extra cash flow each year for the parent is',
+          right: 'US$ 30 lakh',
+          wrong: [
+            ['US$ 36 lakh', 'Lost exports ignored', 'The parent gives up 6 a year that it earns today.'],
+            ['US$ 42 lakh', 'Lost exports added', 'Income that stops is a cost of the project.'],
+            ['US$ 25 lakh', 'Blocked funds deducted every year', 'Blocked funds reduce the outlay once; they are not a yearly cost.'],
+          ],
+          why: '36 − 6 = 30: only the change in cash flow counts.',
+        },
+        {
+          ask: 'The net present value to the parent is',
+          right: 'US$ 17.06 lakh',
+          wrong: [
+            ['US$ 12.06 lakh', 'Blocked funds not set off', 'Money that could not come home anyway lowers the outlay to 55.'],
+            ['US$ 31.47 lakh', 'Lost exports ignored', 'Use the extra cash flow of 30, not 36.'],
+            ['US$ 72.06 lakh', 'Outlay not deducted', 'That is the present value of the inflows alone.'],
+          ],
+          why: '30 × 2.402 − (60 − 5) = 72.06 − 55 = 17.06.',
+        },
+      ],
+      hint: ['Find the plant’s cash flow first.', 'Then ask what the parent loses, and what the outlay really costs it.'],
+      work: [['Plant', '40 − 20% × (40 − 20) = 36'], ['Parent', '36 − 6 = 30 a year'], ['Outlay', '60 − 5 = 55'], ['NPV', '30 × 2.402 − 55 = 17.06 lakh dollars']],
+      why: 'The parent counts only what changes for it: exports lost are a cost, and blocked funds put to use reduce the outlay.',
+      note: 'The blocked funds have no other use. Figures in US$ lakh.',
+    }),
   ],
   glossary: [
     ['Host country', 'The foreign country where the project is located.'],
@@ -475,6 +516,7 @@ export const { pack, templates } = defineGuide('M11', {
     ['Adjusted present value', 'All-equity value of a project plus the value of its financing effects.'],
     ['Depository receipt', 'A certificate in a foreign currency standing for shares held by a custodian.'],
     ['Custodian bank', 'The bank in the company’s home country that holds the shares behind the receipts.'],
+    ['Euro convertible bond', 'A bond sold outside its currency’s home country that the holder may change into shares.'],
     ['Netting', 'Setting off amounts owed between group firms so that only the difference moves.'],
     ['Leading and lagging', 'Paying early or late to benefit from expected exchange movements.'],
     ['Sovereign wealth fund', 'An investment fund owned by a government.'],

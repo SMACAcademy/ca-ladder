@@ -174,7 +174,7 @@ export const { pack, templates } = defineGuide('V20', {
       dp: 2,
       suffix: 'GJ per ₹ crore',
       answer: (v) => v.energy / v.turnover,
-      check: (v) => (v.energy / 100) / (v.turnover / 100),
+      check: (v) => (v.energy / (v.turnover * 100)) * 100,
       wrong: [
         [(v) => (v.turnover / v.energy) * 100, 'Ratio inverted', 'Energy is on top.'],
         [(v) => v.energy / (v.turnover * 100), 'Turnover read in lakh', 'The unit asked is per crore.'],
@@ -200,16 +200,16 @@ export const { pack, templates } = defineGuide('V20', {
     }),
     mcq({
       c: 'c6', d: 'medium',
-      ask: 'A company’s advertisement says a cleaner is “completely natural” while the label lists synthetic chemicals, and there is no complaint helpline. Which principle is most directly breached?',
+      ask: 'A payments app sells its customers’ contact details to advertisers without telling them, and a customer who objects finds no way to complain. Which principle is most directly breached?',
       right: 'Principle 9, value to consumers in a responsible way',
       wrong: [
-        ['Principle 6, protection of the environment', 'Chemicals taken as pollution', 'The issue is misleading customers and no grievance route.'],
+        ['Principle 2, safe and sustainable goods', 'Product principle chosen', 'The fault is in the use of customer data and the missing complaint route, not in design or use of resources.'],
         ['Principle 1, ethics and transparency only', 'General principle chosen', 'The more specific principle concerns consumers.'],
         ['Principle 3, well-being of employees', 'Workers not involved', 'The facts concern customers.'],
       ],
-      hint: 'Who is misled?',
-      work: [['Facts', 'Misleading claim, no grievance system']],
-      why: 'Honest information and grievance redressal fall under principle 9.',
+      hint: 'Whose trust is broken?',
+      work: [['Facts', 'Customer privacy ignored, no grievance system']],
+      why: 'Customer privacy and grievance redressal fall under principle 9.',
     }),
     mcq({
       c: 'c6', d: 'medium',
@@ -239,7 +239,7 @@ export const { pack, templates } = defineGuide('V20', {
     }),
     caseSet({
       c: 'c5', d: 'complex',
-      facts: 'Neel Cables Ltd. ranks 640th among listed companies by market capitalisation. Its draft BRSR for 2026-27 gives its products and employee numbers, its policies and board oversight, data on energy, water and waste, and staff trained on ethics. It omits a life cycle assessment and details of biodiversity work.',
+      facts: 'Neel Cables Ltd. ranks 640th among listed companies by market capitalisation. Its draft BRSR for 2026-27 gives its products and employee numbers, its policies and board oversight, data on energy and water, a life cycle assessment of its cables and details of supply chain management. It gives no data on waste. The finance head says the extra details make up for this.',
       parts: [
         {
           ask: 'Is Neel Cables required to file the BRSR?',
@@ -262,18 +262,18 @@ export const { pack, templates } = defineGuide('V20', {
           why: 'Section B covers policy, governance and oversight.',
         },
         {
-          ask: 'What is the effect of omitting the life cycle assessment and biodiversity details?',
-          right: 'No breach, as these are leadership indicators',
+          ask: 'Do the extra details make up for the missing waste data?',
+          right: 'No, as waste data is an essential indicator',
           wrong: [
-            ['Breach, as they are essential indicators', 'Indicator types confused', 'They are optional.'],
-            ['Breach, as section C is wholly missing', 'Section misread', 'Energy, water and waste data are given.'],
-            ['Breach, as assurance cannot be given at all', 'Assurance confused with filing', 'Optional items do not bar assurance.'],
+            ['Yes, as waste data is a leadership indicator', 'Indicator types swapped', 'Waste data is essential; life cycle and supply chain details are leadership items.'],
+            ['Yes, as one kind of indicator may replace the other', 'Substitution assumed', 'Leadership items come on top of the essential ones, not in their place.'],
+            ['No, as section C allows no leadership indicators', 'Optional items thought barred', 'Entities are encouraged to give them.'],
           ],
-          why: 'Leadership indicators are voluntary.',
+          why: 'Essential indicators are mandatory, so the draft is incomplete without waste data.',
         },
       ],
       hint: 'Ranking first, then section, then indicator type.',
-      work: [['Rank', '640, within 1,000'], ['Policy', 'Section B']],
+      work: [['Rank', '640, within 1,000'], ['Policy', 'Section B'], ['Waste data', 'Essential, so mandatory']],
       why: 'Essential indicators are the minimum.',
     }),
     caseSet({
@@ -332,7 +332,7 @@ export const { pack, templates } = defineGuide('V20', {
     }),
     long({
       c: 'c6', d: 'medium',
-      ask: 'A steel maker sends slag and dust untreated to landfills and relies on coal power. Name the most relevant BRSR principle and state its core elements.',
+      ask: 'A resort chain cleared a belt of mangroves to build villas, pumps waste water into a lagoon and burns its plastic waste. Name the most relevant BRSR principle and state its core elements.',
       steps: [
         ['Principle 6: protect and restore the environment', 1],
         ['Policies and practices to assess and remedy impacts over the whole product life cycle', 1],
@@ -343,7 +343,7 @@ export const { pack, templates } = defineGuide('V20', {
       ],
       hint: 'Name it, then list the duties.',
       work: [['Plan', 'Principle, then elements']],
-      why: 'Waste and energy are central to principle 6.',
+      why: 'Land, water, waste and pollution are central to principle 6.',
     }),
     long({
       c: 'c8', d: 'complex',

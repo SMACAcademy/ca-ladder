@@ -391,12 +391,12 @@ export const { pack, templates } = defineGuide('R10', {
     }),
     long({
       c: 'c7', d: 'complex',
-      ask: 'On 31 March 2027 a company under the cost model has a plant with a carrying amount of ₹ 3,00,000 and a dismantling liability of ₹ 8,00,000. The estimate of the liability falls to ₹ 4,50,000. Advise the accounting, and say how the answer changes if the plant were instead carried on the revaluation model at ₹ 9,00,000, with a revaluation surplus of ₹ 6,00,000 and no earlier deficit.',
+      ask: 'On 31 March 2027 a company under the cost model has a plant with a carrying amount of ₹ 3,00,000 and a dismantling liability of ₹ 8,00,000. The estimate of the liability falls to ₹ 4,50,000. Advise the accounting, and say how the answer changes if the plant were instead carried on the revaluation model at ₹ 9,00,000, with a revaluation surplus of ₹ 6,00,000 and no earlier deficit. Its carrying amount under the cost model would still be ₹ 3,00,000.',
       steps: [
         ['The liability falls by ₹ 3,50,000 and is reduced to ₹ 4,50,000', 1],
         ['Cost model: deduct the change from the asset, but not below nil', 1],
         ['₹ 3,00,000 reduces the asset to nil and ₹ 50,000 goes to profit or loss as income', 2],
-        ['Revaluation model: the asset is not adjusted. The decrease goes to surplus through other comprehensive income, but any excess over the carrying amount under the cost model (₹ 9,00,000 − ₹ 6,00,000 = ₹ 3,00,000) goes to profit or loss', 2],
+        ['Revaluation model: the asset is not adjusted. The decrease goes to surplus through other comprehensive income, but any excess over the carrying amount under the cost model (₹ 3,00,000) goes to profit or loss', 2],
         ['So ₹ 3,00,000 is added to surplus and ₹ 50,000 goes to profit or loss; the change also signals that a fresh valuation may be needed', 1],
       ],
       hint: 'Ceiling first.',

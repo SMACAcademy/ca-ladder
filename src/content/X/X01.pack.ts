@@ -68,7 +68,7 @@ export const { pack, templates } = defineGuide('X01', {
     {
       type: 'example',
       title: 'Bundle or not?',
-      md: 'A dealer sells a printer for ₹ 24,000 with its cable and installation in one price. These are naturally bundled, so it is a **composite supply**: the whole ₹ 24,000 takes the printer’s rate.\n\nThe same dealer sells a gift box for one price of ₹ 3,000 with a perfume taxed at 18%, sweets at 5% and an aerated drink at 40%. Each sells on its own, so it is a **mixed supply**: the whole ₹ 3,000 takes **40%**, ₹ 1,200 of tax.',
+      md: 'A dealer sells a printer for ₹ 24,000 with its cable and installation in one price. These are naturally bundled, so it is a **composite supply**: the whole ₹ 24,000 takes the printer’s rate.\n\nThe same dealer sells a gift box for one price of ₹ 2,500 with a perfume taxed at 18%, sweets at 5% and an aerated drink at 40%. Each sells on its own, so it is a **mixed supply**: the whole ₹ 2,500 takes **40%**, ₹ 1,000 of tax.',
     },
     { type: 'why', md: 'Most marks are lost by jumping to the rate. Settle first whether there is a supply, then what kind it is. A payment can be large and still be no consideration at all.' },
   ],

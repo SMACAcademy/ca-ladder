@@ -59,7 +59,11 @@ export const { pack, templates } = defineGuide('R19', {
     {
       type: 'example',
       title: 'One machine, two depreciation rates',
-      md: 'A machine costs ₹ 10,00,000. Books charge 10% straight line; tax allows 30% written down value. The rate is 30%.\n\nYear 1: carrying amount ₹ 9,00,000, tax base ₹ 7,00,000. Taxable difference ₹ 2,00,000, so a **deferred tax liability of ₹ 60,000**.\n\nYear 2: carrying amount ₹ 8,00,000, tax base ₹ 4,90,000. Liability ₹ 93,000, so **₹ 33,000** more is charged.',
+      md: 'A machine costs ₹ 8,00,000. Books charge 15% straight line; tax allows 40% written down value. The rate is 25%.\n\nYear 1: carrying amount ₹ 6,80,000, tax base ₹ 4,80,000. Taxable difference ₹ 2,00,000, so a **deferred tax liability of ₹ 50,000**.\n\nYear 2: carrying amount ₹ 5,60,000, tax base ₹ 2,88,000. Difference ₹ 2,72,000 and liability ₹ 68,000, so **₹ 18,000** more is charged.',
+    },
+    {
+      type: 'text',
+      md: '**Which rate, and what if it changes?** Follow how the company expects to recover the asset. If the tax rate on sale differs from the rate on use, an asset kept for use takes the use rate and an asset to be sold takes the sale rate. When a new rate is enacted, restate the opening balance too. The change goes to profit or loss, except the part on items first booked in OCI or equity.\n\n**A company with losses.** With no other profit in sight, a deferred tax asset is limited to the taxable differences that reverse in the same years, or in years to which a loss may be carried. Match them year by year, not in total.',
     },
     {
       type: 'why',
@@ -69,9 +73,9 @@ export const { pack, templates } = defineGuide('R19', {
   cards: [
     ['c1', 'What is current tax?', 'Income tax payable (or recoverable) on the taxable profit (or tax loss) of a period, including prior periods still unpaid. Paid in excess is an asset.', 'Tax ₹ 30 lakh, advance tax and TDS ₹ 25 lakh: liability ₹ 5 lakh.', 'Showing the whole charge as a liability after advance payments.'],
     ['c1', 'At which rates are current and deferred tax measured?', 'Rates and laws enacted or substantively enacted by the end of the reporting period; deferred tax uses those expected to apply on reversal.', 'A rate passed before year end for next year is used for deferred tax.', 'Using a rate announced after the year end.'],
-    ['c2', 'What is a temporary difference?', 'The difference between the carrying amount of an asset or liability and its tax base. It is taxable or deductible in future.', 'Books ₹ 80,000, tax ₹ 70,000 for a machine.', 'Calling a never-deductible fine a temporary difference.'],
+    ['c2', 'What is a temporary difference?', 'The difference between the carrying amount of an asset or liability and its tax base. It is taxable or deductible in future.', 'Books ₹ 5,40,000, tax ₹ 4,20,000 for a machine: ₹ 1,20,000.', 'Calling a never-deductible fine a temporary difference.'],
     ['c2', 'What is the tax base of accrued interest income taxed on receipt?', 'Nil: nothing can be deducted when it is received. A deferred tax liability arises.', 'Interest receivable ₹ 1,00,000 with a nil base.', 'Taking the base as the carrying amount.'],
-    ['c3', 'When is no deferred tax liability booked on goodwill?', 'On the initial recognition of goodwill. If goodwill is tax deductible, later differences from tax deductions do give deferred tax.', 'Goodwill of ₹ 35,000 with a nil tax base: no liability.', 'Grossing up goodwill for tax.'],
+    ['c3', 'When is no deferred tax liability booked on goodwill?', 'On the initial recognition of goodwill. If goodwill is tax deductible, later differences from tax deductions do give deferred tax.', 'Goodwill of ₹ 6,20,000 with a nil tax base: no liability.', 'Grossing up goodwill for tax.'],
     ['c3', 'State the initial recognition exception.', 'No deferred tax if an asset or liability arises in a deal that is not a business combination, affects neither accounting nor taxable profit, and does not give equal taxable and deductible differences.', 'A licence whose cost is never deductible.', 'Applying it to a lease, where equal and opposite differences arise: deferred tax is booked.'],
     ['c3', 'When is no liability booked for a subsidiary’s undistributed profits?', 'When the parent can control the timing of reversal AND it is probable that the difference will not reverse in the foreseeable future.', 'A parent that will not call for dividends.', 'Applying the exception to an associate where the investor cannot control dividends.'],
     ['c4', 'Which sources support a deferred tax asset?', 'Taxable temporary differences reversing in time, then probable future taxable profits, then tax planning opportunities. “Probable” means more likely than not.', 'A deferred tax liability of the same authority reversing in the same years.', 'Counting profits that come only from new deductible differences.'],
@@ -87,6 +91,12 @@ export const { pack, templates } = defineGuide('R19', {
     ['c8', 'How is an uncertain tax treatment reflected?', 'Assume the authority will examine it with full knowledge. If acceptance is probable, follow the return; if not, use the most likely amount or the expected value, whichever predicts better.', 'A two-way outcome: most likely amount.', 'Allowing for the chance of not being examined.'],
     ['c8', 'When may deferred tax assets and liabilities be offset?', 'With a legal right to set off current taxes, and same authority on the same entity, or entities that will settle net.', 'Two divisions of one company under one tax authority.', 'Offsetting across countries.'],
     ['c8', 'What applies to Pillar Two income taxes?', 'No deferred tax is recognised or disclosed for them. The exception is disclosed, current tax is shown separately, and exposure is disclosed where the law is enacted but not yet in effect.', 'A global minimum top-up tax.', 'Booking deferred tax on top-up taxes.'],
+    ['c4', 'A company expects no taxable profit. How much deferred tax asset may it book?', 'Only what is covered by taxable temporary differences that reverse in the same year as the deductible ones, or in years to which a loss can be carried.', 'Deductible ₹ 4 lakh and taxable ₹ 1 lakh reverse in the same year, no carry-forward: use ₹ 1 lakh.', 'Comparing the totals and ignoring the years.'],
+    ['c5', 'Which rate and tax base apply when sale and use are taxed differently?', 'Those that match how the company expects to recover the asset at the year end: through use, through sale, or part by each.', 'Use taxed at 30%, sale at 20%, asset to be sold: 20%.', 'Always using the rate on business income.'],
+    ['c5', 'Which rate is used when the tax rate rises with income?', 'The average rate expected to apply to the taxable profit of the years in which the differences reverse.', 'Income taxed partly at 20% and partly at 30%: the average of the reversal years.', 'Using the top rate for every difference.'],
+    ['c6', 'A new tax rate is enacted. Where does the change in the opening balance go?', 'To profit or loss, except the part on items earlier booked in OCI or equity, which follows them.', 'Rate cut on a revaluation surplus: credit to OCI.', 'Sending the whole change to profit or loss.'],
+    ['c6', 'Where is deferred tax on the equity part of a convertible bond booked?', 'The liability part is recorded below its tax base, so a taxable difference arises. Its deferred tax is charged directly to equity; later changes go to profit or loss.', 'Bond with tax base ₹ 10 lakh, liability part ₹ 9 lakh: tax on ₹ 1 lakh reduces equity.', 'Charging the first amount to profit or loss.'],
+    ['c6', 'A purchase makes the buyer’s own old tax loss usable. Does it change goodwill?', 'No. The buyer books its own deferred tax asset in the period of the purchase, outside the accounting for the business combination.', 'Profits of the new business will absorb the buyer’s old loss.', 'Reducing goodwill by the buyer’s own tax asset.'],
   ],
   questions: [
     mcq({
@@ -115,6 +125,7 @@ export const { pack, templates } = defineGuide('R19', {
     calc({
       c: 'c1', d: 'easy',
       vars: { tp: range(2000000, 9000000, 500000), rate: [25, 30], adv: range(200000, 450000, 50000), tds: range(20000, 90000, 10000) },
+      when: (v) => (v.tp * v.rate) / 100 > v.adv + v.tds + 20000,
       ask: (v) => `Taxable profit is ${inr(v.tp)} and the rate ${v.rate}%. Advance tax of ${inr(v.adv)} is paid and tax of ${inr(v.tds)} was deducted at source. What current tax liability stands at the year end?`,
       unit: 'rupees',
       answer: (v) => (v.tp * v.rate) / 100 - v.adv - v.tds,
@@ -223,7 +234,7 @@ export const { pack, templates } = defineGuide('R19', {
     calc({
       c: 'c6', d: 'complex',
       vars: { pay: range(12000000, 20000000, 500000), net: range(6000000, 9000000, 500000), up: range(1000000, 4000000, 500000), rate: [25, 30] },
-      when: (v) => v.pay > v.net + v.up + 500000,
+      when: (v) => v.pay > v.net + (v.up * (100 + v.rate)) / 100 + 200000 && v.pay > v.net + v.up + 500000,
       ask: (v) => `An acquirer pays ${inr(v.pay)} for 100% of a business. Net assets at tax base are ${inr(v.net)}; their fair value is higher by ${inr(v.up)}, which tax does not recognise. The rate is ${v.rate}%. What is goodwill?`,
       unit: 'rupees',
       answer: (v) => v.pay - (v.net + v.up - (v.up * v.rate) / 100),
@@ -425,6 +436,61 @@ export const { pack, templates } = defineGuide('R19', {
       hint: 'Only items that never reverse appear in the reconciliation.',
       work: [['Current', '25% × 1,00,00,000'], ['Deferred', '25% × 6,00,000 income'], ['Reconciliation', '25,00,000 + 1,00,000 − 2,50,000 = 23,50,000']],
       why: 'Temporary differences cancel out between current and deferred tax; permanent items explain the gap.',
+    }),
+    calc({
+      c: 'c6', d: 'medium',
+      vars: { d: range(1000000, 4000000, 200000), e: range(500000, 1900000, 200000), r0: [30, 35], r1: [20, 25] },
+      ask: (v) => `Taxable temporary differences are ${inr(v.d)} on plant, from faster tax depreciation, and ${inr(v.e)} on land, from a revaluation booked in OCI. A new law cuts the rate for both from ${v.r0}% to ${v.r1}%. Nothing else changes. What amount is credited to profit or loss?`,
+      unit: 'rupees',
+      answer: (v) => (v.d * (v.r0 - v.r1)) / 100,
+      check: (v) => (v.d * v.r0) / 100 - (v.d * v.r1) / 100,
+      wrong: [
+        [(v) => ((v.d + v.e) * (v.r0 - v.r1)) / 100, 'Whole change taken to profit or loss', 'The part on the revaluation follows it to OCI.'],
+        [(v) => (v.e * (v.r0 - v.r1)) / 100, 'The OCI part given', 'That is the change on the land.'],
+        [(v) => (v.d * v.r1) / 100, 'New balance given', 'Only the fall in the balance is income.'],
+      ],
+      hint: 'Restate each opening balance, then ask where it was first booked.',
+      work: (v) => [
+        ['Plant', `${inr(v.d)} × (${v.r0} − ${v.r1})% = ${inr((v.d * (v.r0 - v.r1)) / 100)} to profit or loss`],
+        ['Land', `${inr(v.e)} × (${v.r0} − ${v.r1})% = ${inr((v.e * (v.r0 - v.r1)) / 100)} to OCI`],
+      ],
+      why: 'The effect of a rate change follows the item that gave rise to the deferred tax.',
+      note: WHOLE,
+    }),
+    calc({
+      c: 'c4', d: 'complex',
+      vars: { a: range(300000, 600000, 50000), lo: range(100000, 250000, 50000), hi: range(650000, 900000, 50000), rate: [25, 30] },
+      ask: (v) => `A company expects no taxable profit other than from reversing differences. Deductible differences of ${inr(v.a)} will reverse in each of the next two years. Taxable differences of ${inr(v.lo)} will reverse in year 1 and ${inr(v.hi)} in year 2. A deduction not used in its own year is lost. The rate is ${v.rate}%. What deferred tax asset may be recognised?`,
+      unit: 'rupees',
+      answer: (v) => ((v.lo + v.a) * v.rate) / 100,
+      check: (v) => ((Math.min(v.a, v.lo) + Math.min(v.a, v.hi)) * v.rate) / 100,
+      wrong: [
+        [(v) => (2 * v.a * v.rate) / 100, 'All deductible differences used', 'In year 1 there is too little taxable income to absorb the deduction.'],
+        [(v) => ((v.lo + v.hi) * v.rate) / 100, 'All taxable differences used', 'In year 2 only the deduction of that year can be set off.'],
+        [(v) => v.lo + v.a, 'Usable difference given without the rate', 'Multiply the usable amount by the tax rate.'],
+        [(v) => (v.a * v.rate) / 100, 'Year 1 ignored', 'Part of the year 1 deduction can be used as well.'],
+      ],
+      hint: 'Take the lower figure in each year.',
+      work: (v) => [
+        ['Year 1', `Lower of ${inr(v.a)} and ${inr(v.lo)} = ${inr(v.lo)}`],
+        ['Year 2', `Lower of ${inr(v.a)} and ${inr(v.hi)} = ${inr(v.a)}`],
+        ['Asset', `${inr(v.lo + v.a)} × ${v.rate}% = ${inr(((v.lo + v.a) * v.rate) / 100)}`],
+      ],
+      why: 'Without other profit, the asset is limited to taxable differences reversing at the right time.',
+      note: WHOLE,
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Profit from using a machine is taxed at 30% and profit on its sale at 20%. The company will keep using the machine until it is worn out. At which rate is the deferred tax on it measured?',
+      right: '30%, the rate on use',
+      wrong: [
+        ['20%, the rate on sale', 'Sale rate used for an asset kept in use', 'The rate follows the expected manner of recovery, which here is use.'],
+        ['25%, the average of both', 'Two rates averaged', 'An average is not used when only one way of recovery is expected.'],
+        ['20%, as the lower rate', 'Lower rate chosen for prudence', 'The choice depends on facts, not on which rate is lower.'],
+      ],
+      hint: 'How will the company get its money back?',
+      work: [['Manner of recovery', 'Use over its life'], ['Rate', '30%']],
+      why: 'Deferred tax reflects the way the company expects to recover the asset.',
     }),
   ],
   glossary: [

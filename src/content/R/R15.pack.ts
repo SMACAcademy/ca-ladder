@@ -50,7 +50,7 @@ export const { pack, templates } = defineGuide('R15', {
     {
       type: 'example',
       title: 'Write-down, recovery and the cap',
-      md: 'A property cost ₹ 40,00,000. Depreciation is ₹ 11,00,000 and an earlier impairment ₹ 3,50,000, so it stands at ₹ 25,50,000. On classification, fair value less costs to sell is ₹ 24,00,000: a loss of ₹ 1,50,000.\n\nTotal impairment so far is ₹ 5,00,000. Later the value less costs rises to ₹ 31,00,000. The rise is ₹ 7,00,000, but the gain stops at **₹ 5,00,000**. The property is carried at ₹ 29,00,000.',
+      md: 'A warehouse cost ₹ 64,00,000. Depreciation is ₹ 16,00,000 and an earlier impairment ₹ 2,00,000, so it stands at ₹ 46,00,000. On classification, fair value less costs to sell is ₹ 42,50,000: a loss of ₹ 3,50,000.\n\nTotal impairment so far is ₹ 5,50,000. Later the value less costs rises to ₹ 50,00,000. The rise is ₹ 7,50,000, but the gain stops at **₹ 5,50,000**. The warehouse is carried at ₹ 48,00,000.',
     },
     {
       type: 'table',
@@ -66,6 +66,25 @@ export const { pack, templates } = defineGuide('R15', {
         ],
       },
     },
+    {
+      type: 'table',
+      table: {
+        caption: 'Harder points',
+        head: ['Situation', 'Rule'],
+        rows: [
+          ['Control of a subsidiary will be lost by the sale', 'All its assets and liabilities are held for sale in the group accounts, even if a small stake is kept'],
+          ['Shareholders must approve the sale', 'Weigh how likely approval is when judging “highly probable”'],
+          ['Sale allowed to take over a year', 'Costs to sell at present value; their rise with time is a finance cost'],
+          ['Bought in a business combination to resell', 'First measured at fair value less costs to sell'],
+          ['Given to owners instead of sold', 'Same tests; lower of carrying amount and fair value less costs to distribute'],
+          ['Swapped for another non-current asset', 'Counts as a sale if the exchange has commercial substance'],
+          ['Remeasurement of an asset that is not part of a discontinued operation', 'Goes to continuing operations'],
+          ['Business finishing its last contracts', 'Continuing until that work ends'],
+          ['Component kept after all', 'Its results go back to continuing operations for every period shown'],
+          ['AS 24 compared', 'It reports a “discontinuing” operation, sold or abandoned, and has no one-year test'],
+        ],
+      },
+    },
     { type: 'why', md: 'Someone reading the accounts wants to predict next year. An asset about to be sold, or a line of business about to go, will not earn again. Showing them apart stops old profit from a departing business looking like future profit.' },
   ],
   cards: [
@@ -74,17 +93,17 @@ export const { pack, templates } = defineGuide('R15', {
     ['c1', 'What does highly probable mean?', 'Significantly more likely than probable; probable means more likely than not.', 'A committed board and an active search for a buyer.', 'Treating a bare intention to sell as enough.'],
     ['c1', 'Can a current asset sold on its own be held for sale?', 'No. It can be included only as part of a disposal group.', 'Stock sold alone stays under Ind AS 2.', 'Classifying a single lot of stock as held for sale.'],
     ['c2', 'When may the sale take more than one year?', 'When the delay is beyond the company’s control and it remains committed to the plan.', 'The market falls, the price is cut and marketing goes on.', 'Keeping the class when the price is simply held too high.'],
-    ['c2', 'When is an asset bought for resale classified at once?', 'If completion within one year is expected and the other tests are highly probable to be met shortly, usually within three months.', 'A building bought to refurbish for two months and sell.', 'Demanding that every test is met on the purchase date.'],
+    ['c2', 'When is an asset bought for resale classified at once?', 'If completion within one year is expected and the other tests are highly probable to be met shortly, usually within three months.', 'A showroom bought for resale that first needs six weeks of repairs.', 'Demanding that every test is met on the purchase date.'],
     ['c2', 'Tests met after year end but before approval of accounts?', 'Do not classify at year end. Disclose in the notes.', 'Sale plan approved on 10 April for 31 March accounts.', 'Reclassifying the year-end balance sheet.'],
-    ['c2', 'Is an asset to be abandoned held for sale?', 'No. It is recovered through use. It may still be a discontinued operation if that test is met.', 'Mines that will be closed, not sold.', 'Stopping depreciation on an asset that will be scrapped later.'],
+    ['c2', 'Is an asset to be abandoned held for sale?', 'No. It is recovered through use. It may still be a discontinued operation if that test is met.', 'An old ropeway that will be shut down, not sold.', 'Stopping depreciation on an asset that will be scrapped later.'],
     ['c3', 'How is a held-for-sale asset measured?', 'Lower of carrying amount and fair value less costs to sell; for distribution to owners, less costs to distribute.', 'Carrying ₹ 12 lakh, net fair value ₹ 10 lakh: ₹ 10 lakh.', 'Raising it to fair value when that is higher.'],
     ['c3', 'What are costs to sell?', 'Extra costs directly due to the disposal, excluding finance costs and income tax expense.', 'Brokerage and legal fees.', 'Deducting loan interest.'],
     ['c3', 'What happens to depreciation?', 'It stops from the moment of classification. Interest and other expenses of group liabilities continue.', 'Classified on 1 October: six months of depreciation only.', 'Charging a full year.'],
-    ['c4', 'What limits a later gain?', 'The total impairment losses already recognised, under this standard and earlier under Ind AS 36.', 'Past losses ₹ 5 lakh: a rise of ₹ 7 lakh gives ₹ 5 lakh.', 'Counting only the loss made at classification.'],
+    ['c4', 'What limits a later gain?', 'The total impairment losses already recognised, under this standard and earlier under Ind AS 36.', 'Past losses ₹ 4 lakh: a rise of ₹ 6 lakh gives ₹ 4 lakh. Goodwill written off never comes back.', 'Counting only the loss made at classification.'],
     ['c4', 'In what order does a group loss fall?', 'Goodwill first, then the other in-scope non-current assets pro rata to carrying amounts.', 'Inventory and financial assets take none.', 'Spreading it over every asset and liability.'],
     ['c4', 'What is remeasured first in a group at a later date?', 'Items outside the measurement scope, under their own standards; then the group as a whole.', 'Debtors and provisions before the group test.', 'Comparing the group value with old figures.'],
     ['c5', 'How is an asset measured when it leaves the class?', 'Lower of its carrying amount as if never classified and its recoverable amount on the decision date; the change goes to continuing profit or loss.', 'Depreciation that was missed is taken into account.', 'Simply carrying on with the old figure.'],
-    ['c6', 'Define a discontinued operation.', 'A component disposed of or held for sale that is a separate major line or geographical area, part of one plan to dispose of it, or a subsidiary bought only to resell.', 'Selling the whole consumer goods segment.', 'Calling the sale of one of 200 outlets a discontinued operation.'],
+    ['c6', 'Define a discontinued operation.', 'A component disposed of or held for sale that is a separate major line or geographical area, part of one plan to dispose of it, or a subsidiary bought only to resell.', 'Selling the whole bus-body division.', 'Calling the sale of two shops out of 85 a discontinued operation.'],
     ['c6', 'What is a component of an entity?', 'Operations and cash flows that can be clearly told apart, for operations and for reporting, from the rest.', 'A separate region with its own results.', 'Treating any single machine as a component.'],
     ['c7', 'What one figure appears for discontinued operations?', 'Post-tax profit or loss of the operations plus post-tax gain or loss on remeasurement or disposal.', 'Analysed on the face or in the notes.', 'Showing it before tax within revenue and expenses.'],
     ['c7', 'What is restated for earlier years?', 'Discontinued results in profit and loss are re-presented; balance sheet comparatives are not reclassified.', 'Last year’s profit and loss shows the division apart.', 'Moving last year’s assets to held for sale.'],
@@ -240,20 +259,20 @@ export const { pack, templates } = defineGuide('R15', {
     }),
     mcq({
       c: 'c6', d: 'medium',
-      ask: 'A food chain with 200 outlets in one city decides to sell one outlet, which meets the held-for-sale tests. The outlet is',
+      ask: 'A pharmacy chain with 85 shops in one State decides to sell two of them together, and the held-for-sale tests are met. The two shops are',
       right: 'held for sale but not a discontinued operation',
       wrong: [
-        ['a discontinued operation and also held for sale', 'Every disposal treated as discontinued', 'One outlet is not a major line or area.'],
-        ['a discontinued operation but not held for sale', 'The two tests confused', 'It meets the sale tests and fails the other.'],
+        ['a discontinued operation and also held for sale', 'Every disposal treated as discontinued', 'Two shops are not a major line or area.'],
+        ['a discontinued operation but not held for sale', 'The two tests confused', 'They meet the sale tests and fail the other.'],
         ['neither held for sale nor a discontinued operation', 'Size wrongly applied to the sale test', 'Held for sale has no size test.'],
       ],
-      hint: 'Is one outlet a separate major line of business?',
+      hint: 'Are two shops a separate major line of business?',
       work: [['Sale tests', 'Met'], ['Major line or area', 'No']],
       why: 'A discontinued operation must be a major line, an area, or a subsidiary bought to resell.',
     }),
     mcq({
       c: 'c2', d: 'medium',
-      ask: 'A factory held for sale is unsold after a year. The market fell, the company cut its price and still markets it actively. It is',
+      ask: 'An office held for sale is unsold after a year, because a court case between other parties froze all property registrations in the district. The company acted promptly and still markets the office at a fair price. It is',
       right: 'kept as held for sale',
       wrong: [
         ['moved back and depreciated', 'One year read as a fixed limit', 'An exception applies to delay beyond the company’s control.'],
@@ -261,7 +280,7 @@ export const { pack, templates } = defineGuide('R15', {
         ['shown as a current asset at cost', 'Class replaced by ordinary current asset', 'It stays in the held-for-sale class at the lower measure.'],
       ],
       hint: 'Was the delay within the company’s control?',
-      work: [['Cause', 'Market conditions'], ['Commitment', 'Price cut and marketing continues']],
+      work: [['Cause', 'A freeze outside the company’s control'], ['Commitment', 'Prompt action, fair price, marketing goes on']],
       why: 'The one-year rule has an exception for delay beyond control with continuing commitment.',
     }),
     tf({
@@ -316,7 +335,7 @@ export const { pack, templates } = defineGuide('R15', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Ganga Ltd. has four major lines of business. In 2026-27: (1) it committed to sell the whole textile line, which met the held-for-sale tests; (2) it decided to close its mining line and stopped all work there before year end, with no sale; (3) it stopped using one plant because demand fell, keeping it ready for later use; (4) it bought a subsidiary only to resell it within a year.',
+      facts: 'Ganga Ltd. has four major lines of business. In 2026-27: (1) it committed to sell the whole textile line, which met the held-for-sale tests; (2) it decided to close its printing line and stopped all work there before year end, with no sale; (3) it shut one kiln during a long gas shortage, keeping it in order to restart; (4) it bought a subsidiary only to resell it, and all the tests for this were met on the day of purchase.',
       parts: [
         {
           ask: 'The textile line is',
@@ -330,7 +349,7 @@ export const { pack, templates } = defineGuide('R15', {
           c: 'c6',
         },
         {
-          ask: 'The mining line, at year end, is',
+          ask: 'The printing line, at year end, is',
           right: 'a discontinued operation, not held for sale',
           wrong: [
             ['held for sale and a discontinued operation', 'Abandonment treated as a sale', 'Assets to be abandoned are not held for sale.'],
@@ -341,7 +360,7 @@ export const { pack, templates } = defineGuide('R15', {
           c: 'c2',
         },
         {
-          ask: 'The idle plant should be',
+          ask: 'The idle kiln should be',
           right: 'depreciated and kept in its usual class',
           wrong: [
             ['classified as held for sale', 'Idleness read as sale', 'No sale is planned.'],
@@ -351,9 +370,19 @@ export const { pack, templates } = defineGuide('R15', {
           why: 'An asset taken out of use for a time is not abandoned.',
           c: 'c2',
         },
+        {
+          ask: 'The new subsidiary is',
+          right: 'held for sale and discontinued from its purchase',
+          wrong: [
+            ['held for sale, but continuing, as it is not a major line', 'Size test applied to a subsidiary bought to resell', 'Such a subsidiary is discontinued whatever its size.'],
+            ['consolidated line by line until the day it is sold', 'Resale purpose ignored', 'Its assets and liabilities are shown as held for sale.'],
+            ['discontinued only from the day on which it is sold', 'Sale treated as the starting point', 'Classification as held for sale is enough.'],
+          ],
+          why: 'A subsidiary acquired only to be resold is a discontinued operation once it is classified as held for sale.',
+        },
       ],
       hint: 'For each, ask: sale or not? Major line or not?',
-      work: [['Textiles', 'Sale and major line'], ['Mines', 'Ceased, no sale'], ['Plant', 'Temporary'], ['Subsidiary', 'Bought to resell: discontinued if classified']],
+      work: [['Textiles', 'Sale and major line'], ['Printing', 'Ceased, no sale'], ['Kiln', 'Temporary'], ['Subsidiary', 'Bought to resell: held for sale and discontinued']],
       why: 'Sale tests and the discontinued operation test are separate.',
     }),
     long({
@@ -386,6 +415,51 @@ export const { pack, templates } = defineGuide('R15', {
       hint: 'Take each statement in turn.',
       work: [['Statements', 'Profit and loss, balance sheet, cash flows, EPS, comparatives']],
       why: 'Separate presentation lets users see what will and will not continue.',
+    }),
+    tf({
+      c: 'c2', d: 'easy',
+      ask: 'A parent will sell 70% of a wholly owned subsidiary, lose control and keep 30%. When the tests are met, only 70% of the subsidiary’s assets and liabilities are classified as held for sale in the group accounts.',
+      right: false,
+      reason: 'Loss of control is what matters, so all the assets and liabilities of the subsidiary are classified, whatever stake is kept.',
+      slip: ['Classification matched to the share sold', 'The group will stop controlling the whole subsidiary, not 70% of it.'],
+      hint: 'After the sale, does the group still control any of these assets?',
+      work: [['Control', 'Lost'], ['Classify', 'All assets and liabilities']],
+      why: 'A plan that involves loss of control puts the whole subsidiary in the held-for-sale class.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'A company will close its coaching division, a separate major line. It takes no new students, but at year end it is still teaching the batches already enrolled. In this year’s accounts the division is',
+      right: 'part of continuing operations',
+      wrong: [
+        ['a discontinued operation', 'Announcement read as the end of the activity', 'It is still earning revenue; it is discontinued once the last batch ends.'],
+        ['held for sale at fair value', 'Closing treated as selling', 'The division is being run down, not sold.'],
+        ['left out of profit and loss', 'Closing results hidden', 'Its revenue and costs still belong to the year.'],
+      ],
+      hint: 'Has the activity stopped?',
+      work: [['Sale', 'None'], ['Activity', 'Still going on at year end']],
+      why: 'An operation that is being closed becomes discontinued only when its activity has actually ended.',
+    }),
+    calc({
+      c: 'c3', d: 'complex',
+      vars: { fv: range(40 * LAKH, 80 * LAKH, 5 * LAKH), gap: range(5 * LAKH, 9 * LAKH, LAKH), k: range(1, 4, 1) },
+      ask: (v) => `A building is classified as held for sale with a carrying amount of ${inr(v.fv + v.gap)} and a fair value of ${inr(v.fv)}. For reasons beyond the company’s control the sale is expected after two years, and the held-for-sale tests are still met. Costs to sell of ${inr(v.k * 121000)} will be paid then. The discount rate is 10%. At what amount is the building carried now?`,
+      unit: 'rupees',
+      answer: (v) => v.fv - (v.k * 121000) / 1.21,
+      check: (v) => v.fv - v.k * 100000,
+      wrong: [
+        [(v) => v.fv - v.k * 121000, 'Costs to sell not discounted', 'When the sale is more than a year away, costs to sell are taken at present value.'],
+        [(v) => v.fv - v.k * 110000, 'Costs discounted for one year only', 'They will be paid after two years.'],
+        [(v) => v.fv, 'Costs to sell left out', 'The measure is fair value less costs to sell.'],
+        [(v) => v.fv + v.gap, 'Carrying amount kept', 'The lower figure is used.'],
+      ],
+      hint: 'Discount the costs for two years, then compare.',
+      work: (v) => [
+        ['Costs today', `${inr(v.k * 121000)} ÷ 1.21 = ${inr(v.k * 100000)}`],
+        ['Fair value less costs', `${inr(v.fv)} − ${inr(v.k * 100000)} = ${inr(v.fv - v.k * 100000)}`],
+        ['Compare', `Below ${inr(v.fv + v.gap)}, so this is the carrying amount`],
+      ],
+      why: 'Costs to sell are measured at present value when the sale is expected after more than one year. Their later rise with time is a finance cost.',
+      note: 'The fair value given is the value today.',
     }),
   ],
   glossary: [

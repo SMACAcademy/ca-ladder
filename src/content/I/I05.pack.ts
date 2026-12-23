@@ -74,7 +74,7 @@ export const { pack, templates } = defineGuide('I05', {
     ['c2', 'Name the main related parties of a company linked to a director.', 'The director or a relative; a firm where the director or a relative is a partner; a private company where either is a member or director.', 'A private supplier with the director’s son on its board.', 'Treating only the director personally as related.'],
     ['c2', 'When is Board consent under section 188 not needed?', 'For dealings in the ordinary course of business that are also at arm’s length.', 'Routine sales to a group company at the price charged to all customers.', 'Treating either one of the two tests as enough.'],
     ['c2', 'What happens to an interested director in a related party resolution?', 'The director discloses the interest and does not take part in that item.', 'Devika leaves the meeting while the purchase is decided.', 'Allowing the director to vote after disclosing.'],
-    ['c2', 'A related party contract was made without consent. What can be done?', 'The Board or members may ratify it within 3 months; otherwise it is voidable at the option of the Board, and the director concerned may have to make good the loss.', 'Contract of 1 May: ratify by 1 August.', 'Calling it void from the start.'],
+    ['c2', 'A related party contract was made without consent. What can be done?', 'The Board or the members, whichever had to approve it, may ratify it within 3 months of the contract. If not, it is voidable at the option of that body, and the directors concerned must make good the company’s loss.', 'Contract of 1 May: ratify by 1 August.', 'Calling it void from the start.'],
     ['c3', 'What relative’s holding disqualifies an auditor?', 'Securities of the company or its group with face value above ₹ 1 lakh.', 'Face value ₹ 1,40,000 held by a sister: disqualified.', 'Using market value.'],
     ['c3', 'What debt disqualifies an auditor?', 'Indebtedness to the company, its subsidiary, holding or associate above ₹ 5 lakh.', 'A loan of ₹ 6 lakh from the subsidiary.', 'Ignoring debts owed to group companies.'],
     ['c3', 'What happens if an auditor becomes disqualified during the term?', 'The auditor vacates office, and the vacancy is treated as a casual vacancy.', 'A partner takes a large group loan in July: the firm steps down.', 'Finishing the audit first.'],
@@ -150,20 +150,20 @@ export const { pack, templates } = defineGuide('I05', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'The audit firm of Sharavati Motors Ltd. is told on 2 June that a partner’s sister has bought its shares of face value ₹ 1,60,000. What follows?',
-      right: 'Corrective action within 60 days, or the firm is disqualified',
+      ask: 'During its term, the audit firm of Sharavati Motors Ltd. learns that a partner’s sister bought the company’s shares of face value ₹ 1,60,000 on 20 May. What follows?',
+      right: 'Bring it within the limit by 19 July, or the firm is disqualified',
       wrong: [
         ['Nothing, as a sister’s holding is outside the Act’s limits', 'A sister not treated as a relative', 'A sister is a relative, and the limit is ₹ 1 lakh of face value.'],
         ['The firm may continue if the Board records its consent', 'Board consent thought to cure it', 'A statutory disqualification cannot be waived by the company.'],
         ['The firm continues until the next annual general meeting', 'Action postponed to the meeting', 'The Act gives a short corrective period, not the rest of the year.'],
       ],
       hint: 'The limit for a relative is by face value, and time is given to put it right.',
-      work: [['Holding', '₹ 1,60,000 against a limit of ₹ 1,00,000'], ['Remedy', 'Corrective action within 60 days of acquisition']],
+      work: [['Holding', '₹ 1,60,000 against a limit of ₹ 1,00,000'], ['Remedy', 'Corrective action within 60 days of the purchase: 11 days of May + 30 of June + 19 of July']],
       why: 'When a relative acquires securities above the limit during the term, the auditor must take corrective action within 60 days.',
     }),
     mcq({
       c: 'c4', d: 'medium',
-      ask: 'CA Farhan knew that a company had not provided for a large disputed claim. Farhan’s audit report said nothing about it. Which misconduct fits most closely?',
+      ask: 'CA Farhan knew that a company had made no provision for a large claim that its own lawyers expected it to lose. Farhan’s audit report said nothing about it. Which misconduct fits most closely?',
       right: 'Failing to report a material misstatement known to the member',
       wrong: [
         ['Disclosing information of a client without the client’s consent', 'The opposite wrong chosen', 'Nothing was disclosed to an outsider.'],
@@ -239,7 +239,7 @@ export const { pack, templates } = defineGuide('I05', {
     }),
     caseSet({
       c: 'c2', d: 'complex',
-      facts: 'Kosi Agro Foods Ltd., a listed company with an audit committee, bought a warehouse for ₹ 14.5 crore from a private company in which a director’s wife is a director. Two registered valuers had put the value at ₹ 11.8 crore and ₹ 12.2 crore. Warehouses are not the company’s line of business. The director attended and voted at the Board meeting that approved the purchase. The note to the accounts shows only “purchase of property, ₹ 14.5 crore”.',
+      facts: 'Kosi Agro Foods Ltd., a listed company with an audit committee, bought a warehouse for ₹ 14.5 crore from a private company in which a director’s wife is a director. The price is below the limit at which members must also approve. Two registered valuers had put the value at ₹ 11.8 crore and ₹ 12.2 crore. Warehouses are not the company’s line of business. The director attended and voted at the Board meeting that approved the purchase. The note to the accounts shows only “purchase of property, ₹ 14.5 crore”.',
       parts: [
         {
           ask: 'By how much does the price exceed the average of the two valuations?',
@@ -285,7 +285,7 @@ export const { pack, templates } = defineGuide('I05', {
         },
       ],
       hint: 'Work out the excess, then take the approvals, the audit and the disclosure in turn.',
-      work: [['Average value', '(11.8 + 12.2) ÷ 2 = 12.0'], ['Excess', '14.5 − 12.0 = 2.5'], ['Approvals', 'Audit committee and Board, interested director absent'], ['Audit', 'Significant risk; disclosure']],
+      work: [['Average value', '(11.8 + 12.2) ÷ 2 = 12.0'], ['Excess', '14.5 − 12.0 = 2.5'], ['Approvals', 'Audit committee and Board, interested director absent; members too only above the prescribed limit'], ['Audit', 'Significant risk; disclosure']],
       why: 'One purchase carries a company law breach, an audit risk and a reporting gap.',
     }),
     caseSet({
@@ -317,7 +317,7 @@ export const { pack, templates } = defineGuide('I05', {
           right: 'The auditor states that complaints were considered',
           wrong: [
             ['Complaints are outside the audit and are not mentioned', 'Whistle-blower matters left out', 'The order asks whether complaints were considered.'],
-            ['The auditor must name the staff member in the report', 'Disclosure of identity thought needed', 'The report never needs the complainant’s name.'],
+            ['The auditor must name the staff member in the report', 'Disclosure of identity thought needed', 'The clause does not ask for the complainant’s name.'],
             ['The auditor disclaims the opinion on the whole accounts', 'Severe response chosen', 'A complaint does not by itself prevent an opinion.'],
           ],
           why: 'The clause on fraud also asks whether the auditor considered whistle-blower complaints received during the year.',
@@ -370,13 +370,13 @@ export const { pack, templates } = defineGuide('I05', {
     }),
     long({
       c: 'c3', d: 'complex',
-      ask: 'Advise CA Lalitha, engagement partner for Periyar Engineering Ltd. (listed), audit fee ₹ 24,00,000. In June a partner of the firm takes a loan of ₹ 6,50,000 from the company’s subsidiary. The company also asks the firm for (a) internal audit, ₹ 9,00,000, (b) appearance before a tax authority, ₹ 3,00,000, and (c) a working capital study, ₹ 27,00,000. Give reasons and a conclusion for each.',
+      ask: 'Advise CA Lalitha, engagement partner for Periyar Engineering Ltd. (listed), audit fee ₹ 24,00,000. In June a partner of the firm takes a loan of ₹ 6,50,000 from the company’s subsidiary. The company also asks the firm for (a) internal audit, ₹ 9,00,000, (b) appearance before a tax authority, ₹ 3,00,000, and (c) a due diligence review of a business it may buy, ₹ 27,00,000. Give reasons and a conclusion for each.',
       steps: [
         ['Indebtedness to a subsidiary counts; ₹ 6,50,000 exceeds the ₹ 5,00,000 limit, so the firm is disqualified', 2],
         ['The auditor vacates office and it is a casual vacancy, filled by the Board within 30 days; where the vacancy is by resignation, members also approve within 3 months', 2],
         ['Internal audit is barred by section 144, whatever the fee', 1],
-        ['Appearance before an authority is not barred and is left out of the other fees', 1],
-        ['The study, ₹ 27,00,000, exceeds the audit fee of ₹ 24,00,000, so other fees would breach the cap', 1],
+        ['Appearance before an authority is not barred and is left out of the other fees; the audit committee must approve it', 1],
+        ['The due diligence review, ₹ 27,00,000, exceeds the audit fee of ₹ 24,00,000, so other fees would breach the cap', 1],
         ['Overall conclusion: the firm cannot continue as auditor while disqualified; it declines (a) and (c), and records the breach and its communication to those charged with governance', 1],
       ],
       hint: 'Test the loan first: if the firm is disqualified, the rest is about what may be offered to a former or continuing auditor.',
@@ -392,7 +392,7 @@ export const { pack, templates } = defineGuide('I05', {
         ['Threats: intimidation from the managing director and self-interest in keeping the job; integrity and objectivity are at risk', 1],
         ['Refuse to be associated with misleading information; raise it with the managing director, then the audit committee or those charged with governance', 2],
         ['A listed company: apply the non-compliance with laws requirements, keep a record, and tell the auditor truthfully', 1],
-        ['Companies Act exposure: the chief financial officer is among those answerable for true and fair financial statements; a false prospectus or statement can bring penalty for fraud', 1],
+        ['Companies Act exposure: under section 129(7) the chief financial officer is among those punishable for accounts that break the standards, with up to one year in prison, a fine of ₹ 50,000 to ₹ 5 lakh, or both', 1],
       ],
       hint: 'Accounting answer first, then ethics, then the route of escalation.',
       work: [['Provision', 'All three conditions met'], ['Result', '6 − 8 = loss of 2 crore'], ['Route', 'Management, audit committee, record']],

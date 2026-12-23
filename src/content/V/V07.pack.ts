@@ -45,7 +45,7 @@ export const { pack, templates } = defineGuide('V07', {
     {
       type: 'example',
       title: 'Two problems, one report',
-      md: 'Coromandel Pipes Ltd., a listed company, carries stock ₹ 2.40 crore above net realisable value and leaves a material court claim out of the notes. The auditor has full evidence, management refuses both changes, and neither is pervasive.\n\n**Opinion:** qualified. **Basis for Qualified Opinion:** explain both matters; state the ₹ 2.40 crore effect on stock and profit; describe the missing disclosure and, if practicable and supported by evidence, give it. **Key audit matters:** other matters only. **No Emphasis of Matter** for the claim: it is not disclosed, and a paragraph cannot repair that.',
+      md: 'Coromandel Pipes Ltd., a listed company, has not charged ₹ 2.40 crore of depreciation on a new plant and does not disclose a material loan to a related party. The auditor has full evidence, management refuses both changes, and neither is pervasive.\n\n**Opinion:** qualified. **Basis for Qualified Opinion:** explain both matters; state the ₹ 2.40 crore effect on the plant and on profit; describe the missing disclosure and, if practicable and supported by evidence, give it. **Key audit matters:** other matters only. **No Emphasis of Matter** for the loan: it is not disclosed, and a paragraph cannot repair that.',
     },
     {
       type: 'steps',
@@ -57,6 +57,10 @@ export const { pack, templates } = defineGuide('V07', {
         { title: 'Place the rest', md: 'Basis section, going concern section, key audit matter, Emphasis of Matter, Other Matter or Other Information.' },
         { title: 'Draft', md: 'Heading, “except for” or other fixed words, the facts and the amount.' },
       ],
+    },
+    {
+      type: 'text',
+      md: '**Smaller rules that cost marks**\n\n**One report, one message.** With an adverse opinion or a disclaimer on the accounts as a whole, never add a clean opinion on one statement or item in the same report. Still describe every other matter that would have led to a modification.\n\n**Prior period.** With comparative statements, if your opinion on last year now differs from the one given then, state the main reasons in an Other Matter paragraph. If last year’s figures were not audited, an Other Matter paragraph says so, but opening balances still need evidence.\n\n**Leaving out a key audit matter** is allowed only if law bars the disclosure or, in extremely rare cases, the harm would outweigh the public benefit. The second reason fails once the company has made the matter public.\n\n**Extra information shown with the accounts.** If it is an integral part of them, the opinion covers it. If not, it must be clearly set apart. If management refuses, the report says that it is unaudited.\n\n**Two sets of standards.** The report may name both the SAs and the international standards only if the two do not conflict on the opinion or on a required paragraph.\n\n**Report or certificate?** A report gives an opinion. A certificate confirms facts that can be checked exactly.',
     },
     { type: 'why', md: 'Most readers look at the report before anything else. A wrong heading can tell a lender that sound accounts are bad, or that bad accounts are sound.' },
   ],
@@ -79,7 +83,7 @@ export const { pack, templates } = defineGuide('V07', {
     ['c6', 'What goes in Other Matter for predecessor figures?', 'That another auditor audited them, the type of opinion and the date of that report, where law permits and the auditor chooses to refer.', 'Prior year audited by another firm, unmodified, dated 30 May.', 'Relying on the predecessor without checking opening balances.'],
     ['c7', 'What is other information?', 'Financial or non-financial information in the annual report, other than the accounts and the auditor’s report.', 'Directors’ report and management discussion.', 'Treating notes to the accounts as other information.'],
     ['c7', 'When is an “Other Information” section needed?', 'Listed: obtained or expected at the report date. Unlisted company: some or all obtained by that date.', 'A listed company whose chairman’s letter comes later.', 'Adding an audit opinion on it.'],
-    ['c8', 'What must the auditor tell those charged with governance under SA 260?', 'Auditor’s responsibilities, planned scope and timing, significant findings and difficulties, and matters affecting the report.', 'The wording of an expected qualification.', 'Telling only the finance manager.'],
+    ['c8', 'What must the auditor tell those charged with governance under SA 260?', 'Auditor’s responsibilities, planned scope and timing with significant risks, significant findings and difficulties, matters affecting the report and, for listed entities, independence.', 'The wording of an expected qualification.', 'Telling only the finance manager.'],
     ['c8', 'Does a note in the accounts replace a qualification?', 'No. The auditor states the matter in the report in their own words; a mere reference to a note is not a qualification.', 'Note 8 admits no depreciation: the report still qualifies.', 'Writing “subject to” or “read with” the note.'],
   ],
   questions: [
@@ -270,17 +274,17 @@ export const { pack, templates } = defineGuide('V07', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'The auditor of Godavari Feeds Ltd., an unlisted company, could not attend or otherwise verify stock at one warehouse, holding stock of ₹ 3.2 crore out of total assets of ₹ 90 crore. A fire had destroyed its records. All other items were verified without exception. Separately, a material trade payable of ₹ 1.1 crore has been written back without support, as the auditor has established from supplier statements.',
+      facts: 'The auditor of Godavari Feeds Ltd., an unlisted company, could not count or otherwise verify stock held in one transporter’s godown. The stock is ₹ 3.2 crore, a material amount, out of total assets of ₹ 90 crore. The transporter has a fee dispute with the company, refused entry and sent no confirmation. The auditor also has carriers’ bills proving that ₹ 1.1 crore of March freight, a material amount, was never recorded. All other items were verified without exception.',
       parts: [
         {
-          ask: 'How should the warehouse stock be classed?',
+          ask: 'How should the godown stock be classed?',
           right: 'Inability to get evidence, material but not pervasive',
           wrong: [
-            ['A proven misstatement, material but not pervasive', 'Lost records treated as a proven error', 'The auditor does not know whether the figure is wrong.'],
-            ['Inability to get evidence, material and pervasive', 'Loss of records treated as pervasive', 'It is confined to one small part of the assets.'],
+            ['A proven misstatement, material but not pervasive', 'Refused entry treated as a proven error', 'The auditor does not know whether the figure is wrong.'],
+            ['Inability to get evidence, material and pervasive', 'Any gap in evidence treated as pervasive', 'It is confined to one small part of the assets.'],
             ['A matter needing only an Other Matter paragraph', 'Gap in evidence treated as information', 'A material gap in evidence requires modification.'],
           ],
-          why: 'The effect is limited to one warehouse.',
+          why: 'The possible effect is limited to the stock in one godown.',
           c: 'c2',
         },
         {
@@ -289,24 +293,24 @@ export const { pack, templates } = defineGuide('V07', {
           wrong: [
             ['Two opinions, one for each matter', 'Each matter given its own opinion', 'A report has one opinion on the accounts.'],
             ['An adverse opinion, as there are two matters', 'Number of matters taken as pervasiveness', 'Pervasiveness is judged by effect, not by count.'],
-            ['A disclaimer, as records were destroyed', 'Cause taken as the test', 'The reason for the gap does not decide its spread.'],
+            ['A disclaimer, as entry was refused', 'Cause taken as the test', 'The reason for the gap does not decide its spread.'],
           ],
           why: 'Both are material and together not pervasive.',
           c: 'c2',
         },
         {
           ask: 'What must the Basis for Qualified Opinion contain?',
-          right: 'The write-back with its amount, and the stock gap with its reason',
+          right: 'The unrecorded freight with its amount, and the stock gap with its reason',
           wrong: [
-            ['Only the write-back, as it alone can be measured', 'Unmeasured matter left out', 'The reasons for the lack of evidence must be given.'],
-            ['Only a reference to the notes on both matters', 'Note used in place of explanation', 'The auditor describes the matters in the report.'],
+            ['Only the unrecorded freight, as it alone can be measured by the auditor', 'Unmeasured matter left out', 'The reasons for the lack of evidence must be given.'],
+            ['Only a reference to the notes that management has written on both matters', 'Note used in place of explanation', 'The auditor describes the matters in the report.'],
             ['A list of every voucher the team examined', 'Audit work confused with basis', 'The section explains the modification.'],
           ],
           why: 'A misstatement is described and quantified; for a lack of evidence the reasons are stated.',
         },
       ],
       hint: 'Separate the proven error from the missing evidence.',
-      work: [['Stock', 'Possible effects'], ['Payable', 'Misstatement'], ['Opinion', 'Single qualified opinion']],
+      work: [['Stock', 'Possible effects'], ['Freight', 'Misstatement'], ['Opinion', 'Single qualified opinion']],
       why: 'One report can hold both kinds of modification.',
     }),
     long({
@@ -351,6 +355,56 @@ export const { pack, templates } = defineGuide('V07', {
       hint: 'Before the report date, then after it.',
       work: [['Order', 'Arrange, report, read, respond']],
       why: 'SA 720 applies to information obtained after the report date too.',
+    }),
+    tf({
+      c: 'c2', d: 'medium',
+      ask: 'An auditor who disclaims an opinion on the accounts as a whole may, in the same report, give a clean opinion on the cash balance because it was fully verified.',
+      right: false,
+      reason: 'A clean opinion on one item would contradict the disclaimer on the accounts as a whole.',
+      slip: ['A verified item reported on its own', 'The same report cannot give comfort on a part and refuse it on the whole.'],
+      hint: 'What would a banker quote from such a report?',
+      work: [['Whole', 'Disclaimer'], ['Part, in the same report', 'No unmodified opinion']],
+      why: 'With an adverse opinion or a disclaimer, the report does not also carry an unmodified opinion on a single statement or item.',
+    }),
+    mcq({
+      c: 'c1', d: 'easy',
+      ask: 'Which request calls for a certificate and not a report?',
+      right: 'Confirming how many tonnes of steel were exported in a year',
+      wrong: [
+        ['Saying whether the annual accounts give a true and fair view', 'Statutory audit called a certificate', 'That is an opinion.'],
+        ['Saying whether internal financial controls work effectively', 'Judgement treated as a fact', 'It needs judgement, so it is a report.'],
+        ['Saying whether the method of valuing brands is suitable', 'Judgement treated as a fact', 'Two professionals may differ on it.'],
+      ],
+      hint: 'Which one can be exactly right or wrong?',
+      work: [['Certificate', 'Accuracy of facts'], ['Report', 'Opinion based on facts and judgement']],
+      why: 'A certificate confirms the accuracy of facts; a report expresses an opinion.',
+      note: 'Decide by the nature of the work asked for.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'The company presents comparative financial statements. New evidence makes the auditor’s opinion on last year differ from the one given then. Where are the main reasons stated?',
+      right: 'In an Other Matter paragraph',
+      wrong: [
+        ['In an Emphasis of Matter paragraph', 'The two paragraphs confused', 'The earlier opinion is not a matter disclosed in the accounts.'],
+        ['In the Key Audit Matters section', 'Change treated as audit effort', 'That section is about the audit of the current period.'],
+        ['In a separate letter to the members', 'Report bypassed', 'The reasons belong in the report itself.'],
+      ],
+      hint: 'Is the old opinion something the accounts disclose?',
+      work: [['Opinion', 'Covers each period presented'], ['Change of opinion', 'Reasons in Other Matter']],
+      why: 'SA 710 asks for the substantive reasons for the different opinion in an Other Matter paragraph.',
+    }),
+    mcq({
+      c: 'c4', d: 'complex',
+      ask: 'A listed company wants a product recall dropped from the key audit matters, for fear of bad publicity. It had itself announced the recall to the stock exchange in June. No law bars disclosure. The auditor should',
+      right: 'report it, as the company has already made it public',
+      wrong: [
+        ['drop it, as bad publicity outweighs any public benefit', 'Any embarrassment taken as enough', 'Only extremely rare harm counts, and not once the matter is public.'],
+        ['drop it, if the audit committee gives its consent in writing', 'Consent taken as a release', 'The auditor decides what is reported.'],
+        ['move it to an Other Matter paragraph with fewer details', 'Paragraph used to soften the matter', 'A key audit matter is not reported as an Other Matter.'],
+      ],
+      hint: 'What new harm would the report cause?',
+      work: [['Law', 'No bar'], ['Harm test', 'Not open once the matter is public'], ['Result', 'Describe it']],
+      why: 'A key audit matter is left out only where law bars it or, in extremely rare cases, harm outweighs public benefit; the second does not apply to public matters.',
     }),
   ],
   glossary: [

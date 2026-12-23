@@ -44,7 +44,7 @@ export const { pack, templates } = defineGuide('V02', {
     {
       type: 'example',
       title: 'Management override at the year end',
-      md: 'Kaveri Foods Ltd. posts a journal entry on 31 March that adds ₹ 3.6 crore to sales. No goods left the warehouse. The finance head passed the entry directly, past the usual invoice controls.\n\nControls that work on ordinary sales do not help here. SA 240 therefore asks for procedures against override **in every audit**: test journal entries and other adjustments, review estimates for bias, and look for the business reason behind unusual major transactions.',
+      md: 'Kaveri Foods Ltd. posts a journal entry on 31 March that adds ₹ 3.6 crore to sales. No goods left the warehouse. The finance head passed the entry directly, past the usual invoice controls.\n\nControls that work on ordinary sales do not help here. SA 240 therefore asks for procedures against override **in every audit**: test journal entries and other adjustments, review estimates for bias, and look for the business reason behind unusual major transactions.\n\nSales need one more step. SA 240 **presumes** a fraud risk in revenue recognition. An auditor who sets the presumption aside must record why.',
     },
     {
       type: 'table',
@@ -79,6 +79,8 @@ export const { pack, templates } = defineGuide('V02', {
     ['c1', 'Why is fraud harder to detect than error, and management fraud harder still?', 'Fraud is concealed, often by forgery or collusion; management can override controls and alter records.', 'A forged bank letter backed by two officials looks genuine.', 'Saying that a proper audit always finds fraud.'],
     ['c2', 'What are fraud risk factors?', 'Events or conditions that show an incentive or pressure to commit fraud, or give an opportunity to do so.', 'Large bonuses for hitting an unlikely sales target.', 'Treating a risk factor as proof of fraud.'],
     ['c2', 'What three conditions usually accompany fraud?', 'Incentive or pressure, perceived opportunity, and some rationalisation of the act.', 'Debt, sole control of cash, and the thought “the firm owes me”.', 'Listing only pressure.'],
+    ['c3', 'How does professional scepticism apply to records and answers?', 'Records may be accepted as genuine unless there is reason to doubt them. Doubtful papers and inconsistent answers are investigated, whatever the past honesty of management.', 'Two officers give different reasons for one payment, so the auditor digs further.', 'Relaxing because management was honest in earlier years.'],
+    ['c3', 'What does SA 240 presume about revenue?', 'That there is a risk of fraud in revenue recognition. If the auditor finds that the presumption does not apply, the reasons are documented.', 'A company whose only income is one fixed monthly rent may justify it.', 'Dropping the risk only because no fraud was found last year.'],
     ['c3', 'What procedures against management override are needed in every audit?', 'Test journal entries and other adjustments, review estimates for bias, and examine the business reason for unusual significant transactions.', 'The team picks entries passed on the last day by senior staff.', 'Skipping them because controls tested well.'],
     ['c3', 'Name the overall responses to fraud risk at the financial statement level.', 'Assign and supervise suitable staff, look at the choice of accounting policies for bias, and add unpredictability to procedures.', 'A surprise cash count at a branch.', 'Only increasing the sample on one account.'],
     ['c3', 'Whom does the auditor tell about a suspected fraud?', 'The right level of management in time; those charged with governance if it involves management, key control staff or causes material misstatement.', 'Suspicion about the managing director goes to the audit committee.', 'Telling only the person who is suspected.'],
@@ -90,6 +92,7 @@ export const { pack, templates } = defineGuide('V02', {
     ['c5', 'What does the auditor communicate under SA 260?', 'Own responsibilities, planned scope and timing with significant risks, significant findings and, for listed entities, independence.', 'A letter before fieldwork names revenue as a significant risk.', 'Giving the timing and detail of each test.'],
     ['c5', 'What significant findings go to those charged with governance?', 'Views on accounting practices, significant difficulties, matters discussed with management, representations sought, and matters affecting the report.', 'Records withheld for three weeks is a significant difficulty.', 'Reporting only the errors that were corrected.'],
     ['c6', 'For what is one joint auditor alone responsible?', 'The work allocated to that auditor, including proper performance of the procedures.', 'One firm audits the north zone and answers for it.', 'Saying both firms answer for every error.'],
+    ['c6', 'What must joint auditors settle before the audit begins?', 'A joint audit plan and a work allocation document signed by all, which is communicated to those charged with governance. They obtain one common engagement letter and one common representation letter.', 'Three firms sign a sheet that lists zones and common areas.', 'Dividing the work by word of mouth.'],
     ['c6', 'When are joint auditors jointly and severally responsible?', 'For undivided work, common planning decisions, agreed matters raised, statute compliance, presentation and disclosure, and the report’s compliance.', 'Both firms answer for the disclosures in the final statements.', 'Thinking that division of work removes all shared duty.'],
     ['c6', 'What happens when joint auditors disagree on the opinion?', 'A dissenting auditor gives a separate report; majority does not bind. Each report refers to the other in an Other Matter paragraph.', 'Two firms sign one report and the third issues its own.', 'Settling it by a vote.'],
     ['c7', 'How do Type 1 and Type 2 reports differ?', 'Type 1 covers the description and design of controls at a date. Type 2 also covers their operating effectiveness over a period.', 'A Type 2 report for April to March on a payroll processor.', 'Using a Type 1 report as proof that controls worked all year.'],
@@ -259,17 +262,17 @@ export const { pack, templates } = defineGuide('V02', {
     }),
     caseSet({
       c: 'c2', d: 'medium',
-      facts: 'Nimbus Devices Ltd., a listed company, shows profit growth far above its rivals while cash from operations is negative in the same years. Half of the managing director’s pay depends on the share price. A large sale to an unaudited related company was booked on 29 March. The company has had three finance heads in two years. Last year’s audit found weak controls over journal entries, still unfixed.',
+      facts: 'Nimbus Devices Ltd. reports a higher profit each year, but cash from operations is negative in the same years. Its bank may recall a loan if profit falls below a fixed level, and the managing director has personally guaranteed that loan. A large sale to a related company, whose accounts nobody audits, was booked on 29 March. The managing director alone decides every estimate, and the board does not question them. Last year’s audit found weak controls over journal entries, still unfixed.',
       parts: [
         {
           ask: 'Which fact shows an incentive to misstate the results?',
-          right: 'Half of the pay depends on the share price',
+          right: 'The loan can be recalled if profit falls',
           wrong: [
             ['A sale was booked to a related company', 'A chance to act taken as a motive', 'It shows an opportunity.'],
-            ['Three finance heads left within two years', 'Staff turnover taken as motive', 'It points to weak monitoring, which is an opportunity.'],
+            ['One person decides every estimate alone', 'Dominance taken as a motive', 'Power without a check is an opportunity.'],
             ['Weak controls over journal entries remain', 'A control gap taken as motive', 'It gives an opportunity and reflects attitude.'],
           ],
-          why: 'Pay tied to the share price gives a personal reason to inflate results.',
+          why: 'A profit test on a loan that the director has guaranteed gives a strong personal reason to inflate results.',
         },
         {
           ask: 'What does the large sale of 29 March require?',
@@ -295,7 +298,7 @@ export const { pack, templates } = defineGuide('V02', {
         },
       ],
       hint: 'Sort each fact into pressure, opportunity or attitude.',
-      work: [['Pressure', 'Share-based pay, growth expectations'], ['Opportunity', 'Related party sale, turnover, weak controls'], ['Response', 'Sceptical, targeted procedures']],
+      work: [['Pressure', 'Loan condition, personal guarantee, negative cash flow'], ['Opportunity', 'Related party sale, one dominant person, weak controls'], ['Response', 'Sceptical, targeted procedures']],
       why: 'Several factors together raise the assessed risk of fraudulent reporting.',
     }),
     caseSet({
@@ -323,7 +326,7 @@ export const { pack, templates } = defineGuide('V02', {
           why: 'Undivided work and disclosures are joint responsibilities.',
         },
         {
-          ask: 'If Orchid still disagrees, what may Lotus do?',
+          ask: 'If Orchid still disagrees, what must Lotus do?',
           right: 'Issue its own separate report with its own opinion',
           wrong: [
             ['Accept Orchid’s view, as joint auditors must sign as one', 'A common report thought compulsory', 'Disagreement permits separate reports.'],
@@ -355,7 +358,7 @@ export const { pack, templates } = defineGuide('V02', {
     }),
     long({
       c: 'c7', d: 'medium',
-      ask: 'Peacock Retail Ltd. has given its payroll, which is a large part of its costs, to an outside processor. Explain how its auditor obtains an understanding and evidence.',
+      ask: 'Peacock Retail Ltd. sells mostly online. An outside firm records its orders, bills and refunds and sends a monthly summary for posting. Explain how the auditor of Peacock obtains an understanding and evidence.',
       steps: [
         ['The service is part of the company’s information system relevant to financial reporting, so SA 402 applies', 1],
         ['Understand the nature and significance of the service, the materiality of the transactions, the degree of interaction and the contract', 1],
@@ -397,6 +400,19 @@ export const { pack, templates } = defineGuide('V02', {
       hint: 'Three steps: duties, withdrawal, discussion.',
       work: [['1', 'Professional and legal responsibilities, including reporting'], ['2', 'Whether withdrawal is legally permitted and appropriate'], ['3', 'If withdrawing, discuss and consider whether to report']],
       why: 'Exceptional circumstances are handled in an ordered way, not by walking away.',
+    }),
+    mcq({
+      c: 'c3', d: 'medium',
+      ask: 'The team auditing Vindhya Tours Ltd. treats revenue as free of fraud risk because no fraud was found in the last three audits. The company has five kinds of income and weak controls over refunds. Is this right?',
+      right: 'No, as the presumed risk is not rebutted by these facts',
+      wrong: [
+        ['Yes, as three clean years are enough to rebut the risk', 'Past honesty taken as evidence for this year', 'Scepticism is kept despite past experience, and these facts raise the risk.'],
+        ['Yes, if more substantive tests are done on revenue', 'More testing used in place of the right assessment', 'The risk must first be identified and treated as significant.'],
+        ['No, as the presumption can never be rebutted at all', 'Presumption treated as absolute', 'It may be rebutted, for example for one simple kind of income, with reasons recorded.'],
+      ],
+      hint: 'Where does SA 240 start on revenue?',
+      work: [['Start', 'Presume a fraud risk in revenue recognition'], ['Facts', 'Many income streams, weak controls'], ['Result', 'Keep it as a significant risk and respond']],
+      why: 'Revenue is the figure most often used to mislead, so the auditor needs a sound reason to set the risk aside.',
     }),
   ],
   glossary: [

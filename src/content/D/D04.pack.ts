@@ -67,6 +67,21 @@ export const { pack, templates } = defineGuide('D04', {
         ],
       },
     },
+    {
+      type: 'table',
+      table: {
+        caption: 'Events with their own computation',
+        head: ['Event', 'Full value of consideration', 'Less'],
+        rows: [
+          ['Asset of a depreciable block sold (section 74)', 'Sale price', 'Opening written down value, additions, transfer expenses'],
+          ['Slump sale (section 77)', 'Higher of the fair value of the assets and the fair value of the consideration', 'Net worth, ignoring revaluation'],
+          ['Company in liquidation: the shareholder (section 68)', 'Money plus fair market value of assets, less the part that is dividend', 'Cost of the shares'],
+          ['Buy-back: the shareholder (section 69)', 'Amount paid by the company', 'Cost of the shares'],
+          ['Partner receives money or a capital asset on reconstitution: the firm (section 67(10))', 'Money plus fair market value', 'Capital account balance, ignoring revaluation'],
+          ['Unit linked policy that is not exempt, first receipt (section 67(5))', 'Amount received with bonus', 'Premiums paid up to that date'],
+        ],
+      },
+    },
     { type: 'why', md: 'Most marks are lost before the arithmetic: a transaction taxed although section 70 excludes it, the wrong year, or the wrong cost for a gifted asset. Decide those first and the sums are short.' },
   ],
   cards: [
@@ -79,16 +94,18 @@ export const { pack, templates } = defineGuide('D04', {
     ['c2', 'Development agreement of an individual or HUF: when and on what value?', 'In the year the completion certificate is issued; stamp duty value of the owner’s share plus any money received.', 'Land handed over in 2023, certificate in 2026-27: tax in 2026-27.', 'Deferring even when the share is sold before the certificate.'],
     ['c3', 'Holding company to subsidiary: conditions for no transfer?', 'The holding company or its nominees own all the shares, and the receiving company is Indian; the asset is not stock-in-trade.', 'A 100% parent moves a warehouse to its Indian subsidiary.', 'Accepting a 99% holding.'],
     ['c3', 'When is that relief withdrawn?', 'If within 8 years the receiver turns the asset into stock or the parent stops holding all the shares; the transferor is taxed for the year of transfer.', 'Transfer in 2026, outside investor admitted in 2030.', 'Taxing the gain in the year of the breach.'],
+    ['c3', 'A firm or a sole business becomes a company, or a company becomes an LLP, and a condition is broken later. Who is taxed, and when?', 'The successor company or LLP, for the tax year in which the condition is broken. A member of the old company may be taxed in the same way on the shares given up.', 'A firm became a company in 2026; the partners’ voting power falls to 40% in 2029-30: the company is taxed for 2029-30.', 'Going back to the year of transfer, as for a holding company and its subsidiary.'],
     ['c4', 'What is the cost of an asset acquired by gift, will or inheritance?', 'The cost to the previous owner who last bought it, plus improvements by that owner and the assessee.', 'A will passes on shares that the aunt bought for ₹ 2 lakh: cost is ₹ 2 lakh.', 'Taking the value on the date of death.'],
     ['c4', 'Asset owned before 1.4.2001: what may be used as cost?', 'Actual cost or fair market value on 1.4.2001; for land or building, that value cannot exceed stamp duty value on that date.', 'Value ₹ 9 lakh, stamp value ₹ 8 lakh: at most ₹ 8 lakh.', 'Ignoring the stamp duty ceiling.'],
     ['c4', 'Cost of listed equity bought before 1.2.2018 (STT paid)?', 'Higher of actual cost and the lower of (fair market value on 31.1.2018, sale consideration).', 'Cost 100, value 300, sale 250: cost taken is 250.', 'Taking the 2018 value even when the sale price is lower.'],
     ['c4', 'What happens to advance money forfeited on a failed sale?', 'Forfeited on or after 1.4.2014: taxed as other sources, not deducted from cost. Earlier: deducted from cost.', 'An advance kept in 2012 reduces cost on a sale today.', 'Deducting an earlier owner’s forfeiture.'],
     ['c5', 'When does a block of assets give a capital gain or loss?', 'Gain when consideration exceeds opening value plus additions and transfer expenses; loss only when the block is empty. Always short-term.', 'All machines sold for less than the value: short-term loss.', 'Computing a loss while assets remain.'],
+    ['c5', 'A company in liquidation gives its assets to shareholders. Who is taxed?', 'Not the company, as this is no transfer by it. The shareholder: dividend up to the share in accumulated profits, and capital gain on the rest less the cost of the shares.', 'Received ₹ 9 lakh, ₹ 2 lakh of it from accumulated profits, cost ₹ 3 lakh: dividend ₹ 2 lakh, gain ₹ 4 lakh.', 'Exempting the company when the liquidator sells the assets and hands out cash.'],
     ['c5', 'Slump sale: consideration and cost?', 'Consideration is the higher of two fair values (assets basis and consideration basis); cost is the net worth of the undertaking, ignoring revaluation.', 'A chartered accountant certifies net worth.', 'Using book value of revalued land.'],
     ['c5', 'Buy-back of shares: what is taxed and at what extra rate for a promoter?', 'Capital gain in the holder’s hands. A promoter pays extra: domestic company 2% (short, 196) or 9.5% (long); others 10% or 17.5%; plus 12% surcharge on the extra tax.', 'An individual promoter with long-term gain pays 12.5% + 17.5%.', 'Treating the receipt as dividend.'],
     ['c6', 'When does stamp duty value replace the price of land or building?', 'When it exceeds 110% of the consideration. The value on the agreement date may be used if part was received by banking or online mode by then.', 'Price 100, value 110: price stands.', 'Using the agreement-date value when the advance was in cash.'],
     ['c7', 'Conditions on ownership under section 86?', 'Not more than one other residential house on the date of transfer; no other house bought in 2 years or built in 3.', 'Owning two let flats on the date of sale bars the relief.', 'Applying this bar to section 82 as well.'],
-    ['c8', 'Which long-term gains get the ₹ 1,25,000 threshold?', 'Gains under section 198: listed equity shares, equity fund units and business trust units with STT paid; 12.5% on the excess.', 'Gain ₹ 2,00,000: tax on ₹ 75,000.', 'Applying the threshold to land.'],
+    ['c8', 'Which long-term gains get the ₹ 1,25,000 threshold?', 'Gains under section 198: equity shares with STT paid on purchase and sale, and equity fund or business trust units with STT paid on sale; 12.5% on the excess.', 'Gain ₹ 2,00,000: tax on ₹ 75,000.', 'Applying the threshold to land.'],
     ['c8', 'May the unused basic exemption reduce special-rate gains?', 'Yes for a resident individual or HUF; no for a non-resident. No deduction under Chapter VIII is allowed against these gains.', 'A resident with no other income shelters part of the gain.', 'Giving a non-resident the same benefit.'],
   ],
   questions: [
@@ -200,7 +217,7 @@ export const { pack, templates } = defineGuide('D04', {
       wrong: [
         [(v) => (v.n * (v.price - v.cost) - 125000) * 0.125, '31.1.2018 value ignored', 'Shares bought before 1.2.2018 get the higher cost rule.'],
         [(v) => v.n * (v.price - Math.max(v.cost, Math.min(v.fmv, v.price))) * 0.125, 'Threshold of ₹ 1,25,000 not deducted', 'Only the excess over ₹ 1,25,000 is taxed.'],
-        [(v) => Math.abs(v.n * (v.price - v.fmv) - 125000) * 0.125, '2018 value used even above the sale price', 'The 2018 value is capped at the sale consideration.'],
+        [(v) => v.n * (v.price - v.cost) * 0.125, 'Neither the 2018 value nor the threshold used', 'Cost is stepped up to the 2018 value and ₹ 1,25,000 is left out of the tax.'],
         [(v) => (v.n * (v.price - Math.max(v.cost, Math.min(v.fmv, v.price))) - 125000) * 0.2, 'Short-term rate used', 'The shares are long-term, so the rate is 12.5%.'],
       ],
       hint: ['Cost is the higher of actual cost and the lower of the 2018 value and the sale price.', 'Deduct ₹ 1,25,000 before the rate.'],
@@ -234,7 +251,7 @@ export const { pack, templates } = defineGuide('D04', {
       c: 'c5', d: 'medium', as: 'numeric',
       vars: { money: range(1000000, 4000000, 250000), land: range(2000000, 6000000, 500000), cap: range(1500000, 5000000, 250000) },
       when: (v) => v.money + v.land > v.cap,
-      ask: (v) => `On retiring from a firm in 2026-27, Gopal receives ${inr(v.money)} in money and a plot with a fair market value of ${inr(v.land)}. The capital account, ignoring any revaluation, shows ${inr(v.cap)}. What is taxed in the firm’s hands under section 67(10)?`,
+      ask: (v) => `On retiring from a firm in 2026-27, Gopal receives ${inr(v.money)} in money and a plot with a fair market value of ${inr(v.land)}. After the partner’s share of the gain on the plot under section 8 is credited, and ignoring any revaluation, the capital account shows ${inr(v.cap)}. What is taxed in the firm’s hands under section 67(10)?`,
       unit: 'rupees',
       answer: (v) => v.money + v.land - v.cap,
       check: (v) => v.land - (v.cap - v.money),
@@ -322,7 +339,7 @@ export const { pack, templates } = defineGuide('D04', {
     }),
     caseSet({
       c: 'c6', d: 'medium',
-      facts: 'Sunil, a resident, agreed on 12 May 2026 to sell a shop for ₹ 80,00,000 and received ₹ 5,00,000 by cheque that day. Registration was in November 2026. Stamp duty value was ₹ 86,00,000 on 12 May and ₹ 94,00,000 on registration. Sunil had bought the shop in 2019-20 (index 289) for ₹ 30,00,000. In 2021 an earlier buyer’s advance of ₹ 2,00,000 was forfeited. Selling expenses now are ₹ 80,000.',
+      facts: 'Sunil, a resident, agreed on 12 May 2026 to sell a shop for ₹ 80,00,000 and received ₹ 5,00,000 by account payee cheque that day. Registration was in November 2026. Stamp duty value was ₹ 86,00,000 on 12 May and ₹ 94,00,000 on registration. Sunil had bought the shop in 2019-20 (index 289) for ₹ 30,00,000. In 2021 an earlier buyer’s advance of ₹ 2,00,000 was forfeited. Selling expenses now are ₹ 80,000.',
       note: NOCESS,
       parts: [
         {
@@ -404,7 +421,7 @@ export const { pack, templates } = defineGuide('D04', {
     }),
     long({
       c: 'c4', d: 'complex',
-      ask: 'Farida, a resident, inherited a house in 2015. An aunt had bought it in 1996 for ₹ 6,40,000 and built an extra room in 2012-13 for ₹ 4,20,000. On 1.4.2001 its fair market value was ₹ 17,00,000 and stamp duty value ₹ 15,50,000. Farida sells it on 5 September 2026 for ₹ 1,86,00,000 (stamp duty value ₹ 1,98,00,000), paying 1% brokerage. In December 2026 Farida invests ₹ 60,00,000 in specified bonds, and in January 2027 buys a house for ₹ 95,00,000.\n\n(a) Compute the taxable capital gain for 2026-27.\n(b) Ignoring the two investments, find the tax on the gain (index: 2012-13 is 200, 2026-27 is 384).',
+      ask: 'Farida, a resident, inherited a house in 2015. An aunt had bought it in 1996 for ₹ 6,40,000 and built an extra room in 2012-13 for ₹ 4,20,000. On 1.4.2001 its fair market value was ₹ 17,00,000 and stamp duty value ₹ 15,50,000. Farida sells it on 5 September 2026 for ₹ 1,86,00,000 (stamp duty value ₹ 1,98,00,000), paying 1% brokerage. In December 2026 Farida invests ₹ 60,00,000 in specified bonds, and in January 2027 buys a house for ₹ 95,00,000.\n\n(a) Compute the taxable capital gain for 2026-27.\n(b) Ignoring the two investments, find the tax on the gain (index: 2001-02 is 100, 2012-13 is 200, 2026-27 is 384).',
       note: NOCESS,
       steps: [
         ['Consideration is the price of ₹ 1,86,00,000, since stamp duty value is within 110% of it; brokerage ₹ 1,86,000', 1],
@@ -435,6 +452,50 @@ export const { pack, templates } = defineGuide('D04', {
       hint: 'Ask first whether Devan is a promoter.',
       work: [['Gain', '4,000 × (900 − 150) = 30,00,000'], ['Tax', '3,75,000 + 5,25,000 + 63,000 = 9,63,000']],
       why: 'Promoters pay an extra charge on buy-back gains taxed under sections 196 to 198.',
+    }),
+    calc({
+      c: 'c5', d: 'complex',
+      vars: { byAssets: range(6000000, 14000000, 500000), paid: range(6000000, 14000000, 500000), assets: range(5000000, 9000000, 500000), reval: range(400000, 1200000, 200000), liab: range(1000000, 2500000, 250000) },
+      when: (v) => v.byAssets !== v.paid && Math.min(v.byAssets, v.paid) - v.assets + v.liab > 500000,
+      ask: (v) => `Sona Ltd. sells its paint unit, run since 2014, as a going concern in 2026-27 for ${inr(v.paid)} in cash. No value is put on any single asset. The prescribed fair value of the assets transferred, net of liabilities, is ${inr(v.byAssets)}. In the unit’s accounts, assets stand at ${inr(v.assets)}, which includes ${inr(v.reval)} added when land was revalued, and liabilities at ${inr(v.liab)}. Depreciable assets are shown at their tax written down value. What is the capital gain?`,
+      unit: 'rupees',
+      answer: (v) => Math.max(v.byAssets, v.paid) - (v.assets - v.reval - v.liab),
+      check: (v) => (v.byAssets > v.paid ? v.byAssets : v.paid) + v.liab + v.reval - v.assets,
+      wrong: [
+        [(v) => Math.min(v.byAssets, v.paid) - (v.assets - v.reval - v.liab), 'Lower fair value taken', 'The higher of the two fair values is the consideration.'],
+        [(v) => Math.max(v.byAssets, v.paid) - (v.assets - v.liab), 'Revaluation left in net worth', 'A change in value due to revaluation is ignored.'],
+        [(v) => Math.max(v.byAssets, v.paid) - (v.assets - v.reval), 'Liabilities not deducted', 'Net worth is assets less liabilities.'],
+      ],
+      hint: ['Consideration is the higher of two fair values.', 'Net worth takes the place of cost.'],
+      work: (v) => [
+        ['Consideration', `Higher of ${inr(v.byAssets)} and ${inr(v.paid)} = ${inr(Math.max(v.byAssets, v.paid))}`],
+        ['Net worth', `${inr(v.assets)} − ${inr(v.reval)} − ${inr(v.liab)} = ${inr(v.assets - v.reval - v.liab)}`],
+        ['Gain', 'Consideration − net worth; long-term, as the unit was held for more than 36 months'],
+      ],
+      why: 'Section 77 replaces the price by a fair value and the cost by the net worth of the undertaking.',
+      note: UNDER,
+    }),
+    calc({
+      c: 'c5', d: 'medium', as: 'numeric',
+      vars: { cash: range(200000, 900000, 50000), plot: range(800000, 2000000, 100000), profits: range(150000, 600000, 50000), cost: range(200000, 500000, 50000) },
+      when: (v) => v.cash + v.plot - v.profits - v.cost > 100000,
+      ask: (v) => `On the liquidation of Kovai Mills Ltd., Harini receives ${inr(v.cash)} in cash and a plot with a fair market value of ${inr(v.plot)} on the date of distribution. Harini’s share of the company’s accumulated profits is ${inr(v.profits)}. The shares had cost ${inr(v.cost)}. Find Harini’s capital gain.`,
+      unit: 'rupees',
+      answer: (v) => v.cash + v.plot - v.profits - v.cost,
+      check: (v) => v.cash + v.plot - (v.profits + v.cost),
+      wrong: [
+        [(v) => v.cash + v.plot - v.cost, 'Dividend part not removed', 'The part that comes from accumulated profits is taxed as dividend, not again as a gain.'],
+        [(v) => v.cash + v.plot - v.profits, 'Cost of the shares not deducted', 'The shares given up have a cost.'],
+        [(v) => v.cash - v.profits - v.cost, 'Plot left out', 'Assets received count at fair market value.'],
+      ],
+      hint: 'First take out what is dividend.',
+      work: (v) => [
+        ['Received', `${inr(v.cash)} + ${inr(v.plot)} = ${inr(v.cash + v.plot)}`],
+        ['Less dividend', inr(v.profits)],
+        ['Less cost of the shares', inr(v.cost)],
+      ],
+      why: 'Section 68 taxes the shareholder, while the distribution itself is not a transfer by the company.',
+      note: UNDER,
     }),
   ],
   glossary: [

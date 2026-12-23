@@ -49,7 +49,7 @@ export const { pack, templates } = defineGuide('V12', {
     },
     {
       type: 'text',
-      md: '**SAE 3400 report contents:** title; addressee; identification of the information; reference to the Standards on Auditing that apply; management’s responsibility, including assumptions; purpose or restricted distribution where applicable; examination on a test basis; negative assurance on assumptions; opinion on preparation and presentation; caveats on achievability; date (when procedures were completed); place; signature. The report carries a UDIN.\n\n**Professional conduct:** an accountant may help prepare or review forecasts if the report states the sources, the basis and the major assumptions, and does not vouch for accuracy. Using one’s name so that people believe the forecast is vouched for is misconduct under clause (3) of Part I of the Second Schedule to the Chartered Accountants Act, 1949.',
+      md: '**SAE 3400 report contents:** title; addressee; identification of the information; reference to the Standards on Auditing that apply; management’s responsibility, including assumptions; purpose or restricted distribution where applicable; examination on a test basis; negative assurance on assumptions; opinion on preparation and presentation; caveats on achievability; date (when procedures were completed); place; signature. The report carries a UDIN.\n\n**Professional conduct:** an accountant may help prepare or review forecasts if the report states the sources, the basis and the major assumptions, and does not vouch for accuracy. Using one’s name so that people believe the forecast is vouched for is misconduct under clause (3) of Part I of the Second Schedule to the Chartered Accountants Act, 1949.\n\n**When a SAE 3402 opinion is modified:** the description is not fair, the controls are not suitably designed, the tested controls did not work through the period (Type 2), or evidence cannot be obtained. The report explains every reason.\n\n**SAE 3420 opinion:** the information “has been compiled, in all material respects, on the basis of the applicable criteria”. Where the law bars a prospectus carrying a modified opinion, the practitioner first asks the responsible party to correct the information. If it refuses, the practitioner withdraws or considers legal advice.',
     },
     { type: 'why', md: 'Lenders and investors act on figures about the future, about outsourced work and about deals not yet reflected in the accounts. A careful report tells them exactly which part was checked and which part is still only a hope.' },
   ],
@@ -160,12 +160,12 @@ export const { pack, templates } = defineGuide('V12', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'A projection shows depreciation at income-tax rates, although the company’s accounts use useful lives under company law. Nothing is disclosed. What follows?',
+      ask: 'A software firm’s accounts spread each three-year support fee over the three years. Its projection takes the whole fee as income in the month of signing. Nothing is disclosed. What follows?',
       right: 'It breaks consistency with the past accounts and needs action',
       wrong: [
-        ['It is acceptable, as tax rates are fixed by law', 'Legal rate thought to suit any purpose', 'The accounting principles must match the historical ones.'],
+        ['It is acceptable, as the cash is received at signing', 'Cash receipt taken as the accounting test', 'The accounting principles must match the historical ones.'],
         ['It is acceptable, since projections need no policy', 'Projections thought to be free of policy', 'The standard requires consistency and disclosure.'],
-        ['It is a hypothetical assumption, so no action is needed', 'A policy change called an assumption', 'A depreciation policy is not a hypothetical event.'],
+        ['It is a hypothetical assumption, so no action is needed', 'A policy change called an assumption', 'A policy for booking income is not a hypothetical event.'],
       ],
       hint: 'Which check is about the past accounts?',
       work: [['Test', 'Consistent basis with historical statements'], ['Result', 'Not met, and not disclosed']],
@@ -273,10 +273,10 @@ export const { pack, templates } = defineGuide('V12', {
     }),
     caseSet({
       c: 'c5', d: 'complex',
-      facts: 'Lotus Retail Ltd. gives its payroll to PayRight Services. PayRight’s auditor, CA Sunil, is asked for a report covering 1 April 2026 to 31 March 2027. PayRight asks for a report on description and design only as at 31 March 2027, because testing “takes too long”. Lotus’s auditor plans to reduce substantive work on salaries by relying on PayRight’s controls. PayRight uses a second firm to print payslips.',
+      facts: 'Lotus Retail Ltd. keeps its goods with StoreRight Logistics, whose stock records feed Lotus’s accounts. StoreRight’s auditor, CA Sunil, is asked for a report covering 1 April 2026 to 31 March 2027. StoreRight asks for a report on description and design only as at 31 March 2027, because testing “takes too long”. Lotus’s auditor plans to reduce substantive work on stock by relying on StoreRight’s controls. A second firm hosts StoreRight’s stock software.',
       parts: [
         {
-          ask: 'Will the report PayRight wants serve Lotus’s auditor?',
+          ask: 'Will the report StoreRight wants serve Lotus’s auditor?',
           right: 'No, reliance on operation needs Type 2',
           wrong: [
             ['Yes, a Type 1 report proves that controls operated', 'Design report read as operating report', 'Type 1 covers description and design at a date.'],
@@ -286,23 +286,23 @@ export const { pack, templates } = defineGuide('V12', {
           why: 'The reliance plan needs operating effectiveness throughout the period.',
         },
         {
-          ask: 'How should the payslip printer be handled in the report?',
+          ask: 'How should the software host be handled in the report?',
           right: 'Describe the nature of its activities as a subservice organisation',
           wrong: [
-            ['Ignore it, as PayRight is solely responsible', 'Subservice work hidden', 'The report identifies subservice activities.'],
-            ['Give a separate audit opinion on the printer’s accounts', 'Statement audit introduced', 'The engagement is about controls, not the printer’s accounts.'],
-            ['Ask Lotus to engage the printer directly instead', 'Outsourcing decision given to the auditor', 'That is not part of the report.'],
+            ['Ignore it, as StoreRight is solely responsible', 'Subservice work hidden', 'The report identifies subservice activities.'],
+            ['Give a separate audit opinion on the host’s accounts', 'Statement audit introduced', 'The engagement is about controls, not the host’s accounts.'],
+            ['Ask Lotus to engage the host directly instead', 'Outsourcing decision given to the auditor', 'That is not part of the report.'],
           ],
           why: 'The report identifies activities of any subservice organisation as described.',
           c: 'c6',
         },
         {
-          ask: 'PayRight’s description says that Lotus must approve every new employee. The report should',
+          ask: 'StoreRight’s description says that Lotus must count and sign for each delivery. The report should',
           right: 'state that such user controls were not evaluated',
           wrong: [
-            ['test Lotus’s approvals and report on them too', 'Service auditor testing user controls', 'The service auditor does not evaluate complementary user controls.'],
+            ['test Lotus’s counts and report on them too', 'Service auditor testing user controls', 'The service auditor does not evaluate complementary user controls.'],
             ['delete the sentence from the description', 'Auditor rewriting the description', 'The description is the service organisation’s.'],
-            ['treat the control as PayRight’s own control', 'Responsibility shifted', 'It is a user entity control.'],
+            ['treat the control as StoreRight’s own control', 'Responsibility shifted', 'It is a user entity control.'],
           ],
           why: 'The report states that complementary user entity controls were not evaluated and that the objectives depend on them.',
           c: 'c6',
@@ -314,17 +314,17 @@ export const { pack, templates } = defineGuide('V12', {
     }),
     long({
       c: 'c2', d: 'medium',
-      ask: 'Konark Motors Ltd. asks you to examine a projection for a lender. What will you consider before accepting, and when will you decline or withdraw?',
+      ask: 'Konark Motors Ltd., which repairs buses, asks you to examine a seven-year projection. Its banker will use it, but the directors also want to put it on the company’s website. The projection assumes that a State transport contract, not yet put to tender, is won in year 2, and that workshop income then triples with the same eight service bays. What will you consider before accepting, and will you accept?',
       steps: [
-        ['Consider the intended use of the information', 1],
-        ['Consider whether distribution will be general or limited', 1],
-        ['Consider whether assumptions are best estimates or hypothetical', 1],
-        ['Consider the elements included and the period covered', 1],
-        ['Decline or withdraw when assumptions are clearly unrealistic or the information is inappropriate for its use', 1],
-        ['Consider how far reliance on historical financial information is justified, and agree the terms in an engagement letter', 1],
+        ['Intended use: a loan decision by a known lender', 1],
+        ['Distribution: the website makes it general, for readers who cannot question the assumptions, so it should be limited to the lender', 1],
+        ['Type of assumption: the contract is hypothetical, as no tender exists, so this is a projection and not a forecast', 1],
+        ['Elements included and period: seven years is long, and assumptions become more speculative with time', 1],
+        ['Do not accept, or withdraw, when assumptions are clearly unrealistic or the information is inappropriate for its use. Income cannot triple with the same bays', 1],
+        ['Conclusion: accept only if the capacity and the website use are put right; then agree the terms in an engagement letter', 1],
       ],
-      hint: 'Five matters, two grounds for refusal, and the letter.',
-      work: [['Order', 'Matters, grounds, terms']],
+      hint: 'Use, spread, type, content and period; then the grounds for refusal.',
+      work: [['Order', 'Matters to consider, grounds for refusal, terms'], ['Facts', 'Website use; no tender; same eight bays']],
       why: 'Acceptance checks keep the accountant from being linked with figures that cannot be supported.',
     }),
     long({

@@ -18,7 +18,7 @@ export const { pack, templates } = defineGuide('R18', {
   lesson: [
     {
       type: 'text',
-      md: 'You borrow a friend’s scooter and scratch it. You must pay for the repair, though you do not yet know the bill. That is a **provision**: the duty exists today; only the amount or the date is open. Saving for next year’s tyre change is not, because you can still sell the scooter and never buy the tyres.\n\nAt Intermediate, AS 29 did not allow discounting, except for decommissioning and similar costs, and kept contingent assets out of the financial statements. **Here both change:** a material time value is discounted, and a probable inflow is disclosed in the notes.',
+      md: 'You borrow a friend’s scooter and scratch it. You must pay for the repair, though you do not yet know the bill. That is a **provision**: the duty exists today; only the amount or the date is open. Saving for the next tyre change on your own scooter is not, because you can still sell it and never buy the tyres.\n\nAt Intermediate, AS 29 did not allow discounting, except for decommissioning and similar costs, and kept contingent assets out of the financial statements. **Here both change:** a material time value is discounted, and a probable inflow is disclosed in the notes.',
     },
     {
       type: 'table',
@@ -47,7 +47,7 @@ export const { pack, templates } = defineGuide('R18', {
     {
       type: 'example',
       title: 'Warranty on many units',
-      md: 'A firm sells 1,000 fans with a one-year warranty. From experience, 75% have no defect, 20% need a small repair of ₹ 200 and 5% need a major repair of ₹ 1,000.\n\nOne fan will probably need nothing, but across the whole class an outflow is probable.\n\n**Provision** = 1,000 × (20% × ₹ 200 + 5% × ₹ 1,000) = 1,000 × ₹ 90 = **₹ 90,000**.',
+      md: 'A firm sells 1,000 fans with a one-year warranty. From experience, 82% have no defect, 12% need a small repair of ₹ 300 and 6% need a major repair of ₹ 1,500.\n\nOne fan will probably need nothing, but across the whole class an outflow is probable.\n\n**Provision** = 1,000 × (12% × ₹ 300 + 6% × ₹ 1,500) = 1,000 × ₹ 126 = **₹ 1,26,000**.',
     },
     {
       type: 'table',
@@ -65,6 +65,10 @@ export const { pack, templates } = defineGuide('R18', {
       },
     },
     {
+      type: 'text',
+      md: '**What goes into the cost of fulfilling a contract?** Count the extra costs of that contract, such as materials and direct labour, **and** a fair share of other costs that relate directly to contracts, such as depreciation of the machine used. Leave out general office costs, which would be there anyway.\n\n**Can a law create the duty before it is passed?** Only when it is virtually certain to be passed as drafted. Until then nothing is owed.\n\n**Can hoped-for technology lower a clean-up provision?** Only with enough objective evidence that it will exist. Known savings from experience with present methods may be counted.',
+    },
+    {
       type: 'why',
       md: 'Without these rules a company could create a large “provision” in a good year and release it in a bad one, smoothing its profit. Only real obligations may go on the balance sheet.',
     },
@@ -74,12 +78,12 @@ export const { pack, templates } = defineGuide('R18', {
     ['c1', 'What is an executory contract, and when does Ind AS 37 apply to it?', 'Neither party has performed, or both have performed equally. The standard applies only if it is onerous.', 'A supply order not yet delivered or paid for.', 'Providing for every signed order.'],
     ['c2', 'State the three conditions for a provision.', 'A present obligation (legal or constructive) from a past event, a probable outflow of resources, and a reliable estimate.', 'Restoring a site already dug up under a licence.', 'Providing because the board has decided to spend.'],
     ['c2', 'What is a constructive obligation?', 'A duty from past practice, a published policy or a clear statement that creates a valid expectation in others.', 'A shop that always refunds unhappy buyers.', 'Saying that without a law there is no obligation.'],
-    ['c2', 'Why is there no provision for a future overhaul required by law?', 'The company can avoid the cost by its future actions, for example by selling the asset. The overhaul is reflected through depreciation.', 'An aircraft due for overhaul every three years.', 'Building up a provision over the three years.'],
+    ['c2', 'Why is there no provision for a future overhaul required by law?', 'The company can avoid the cost by its future actions, for example by selling the asset. The overhaul is reflected through depreciation.', 'A ferry that must go into dry dock every four years.', 'Building up a provision over the four years.'],
     ['c3', 'Define a contingent liability.', 'A possible obligation whose existence depends on uncertain future events, or a present obligation not recognised because outflow is not probable or cannot be measured.', 'A disputed suit that the company will probably win.', 'Recognising it in the balance sheet.'],
     ['c3', 'How is a jointly and severally liable obligation treated?', 'Provide for the company’s probable share; show the part expected from others as a contingent liability.', 'Two firms share a court award.', 'Providing the whole sum or nothing.'],
     ['c3', 'When is a contingent asset disclosed, and when recognised?', 'Disclosed when inflow is probable. Recognised, as an ordinary asset, only when inflow is virtually certain.', 'A damages claim the lawyers expect to win.', 'Booking income because winning is probable.'],
     ['c4', 'How is a large population of obligations measured?', 'By expected value: each outcome weighted by its probability. For a continuous range with equal chances, take the mid-point.', 'Warranties and customer refunds.', 'Taking the single most likely outcome of one unit.'],
-    ['c4', 'How is a single obligation measured?', 'At the most likely outcome, adjusted up or down if other outcomes are mostly higher or lower.', 'One lawsuit with a 60% chance of paying ₹ 10 lakh: provide ₹ 10 lakh.', 'Providing ₹ 6 lakh.'],
+    ['c4', 'How is a single obligation measured?', 'At the most likely outcome, adjusted up or down if other outcomes are mostly higher or lower.', 'One lawsuit with a 65% chance of paying ₹ 20 lakh: provide ₹ 20 lakh.', 'Providing ₹ 13 lakh.'],
     ['c4', 'What discount rate applies to a provision?', 'A pre-tax rate reflecting current market views of time value and risks specific to the liability, excluding risks already in the cash flows.', 'Clean-up due in 8 years.', 'Using an after-tax rate, or counting the same risk twice.'],
     ['c4', 'Where does the unwinding of the discount go?', 'It increases the provision each year and is recognised as a borrowing cost.', '₹ 5,00,000 at 10%: ₹ 50,000 in year 1.', 'Adding it to the cost of the asset.'],
     ['c5', 'When is a reimbursement recognised?', 'Only when virtually certain to be received if the obligation is settled; as a separate asset, not above the provision. The expense may be shown net.', 'An insurer’s confirmed cover.', 'Deducting it from the provision in the balance sheet.'],
@@ -89,6 +93,12 @@ export const { pack, templates } = defineGuide('R18', {
     ['c6', 'When is there an obligation on the sale of an operation?', 'Only when there is a binding sale agreement.', 'A public statement that a unit is for sale is not enough.', 'Providing when the board decides to sell.'],
     ['c7', 'What is the obligating event for a levy?', 'The activity that triggers payment under the law. Booked progressively if the activity runs over time; at the threshold if there is one. Going concern alone creates no obligation.', 'A levy triggered by operating on 1 April is booked on that date.', 'Spreading it over the year because last year’s revenue sets the amount.'],
     ['c7', 'What movements are disclosed for each class of provision?', 'Opening and closing amounts, additions, amounts used, unused amounts reversed, and the unwinding and rate-change effect. No comparatives are required.', 'A warranty movement schedule.', 'Giving only the closing balance.'],
+    ['c1', 'Which leases does Ind AS 37 still cover?', 'A lease that becomes onerous before it starts, and short-term or low-value leases, expensed under Ind AS 116, that have become onerous. Other leases follow Ind AS 116.', 'A six-month shed lease that the company can no longer use.', 'Providing under Ind AS 37 for a lease that already has a right-of-use asset.'],
+    ['c2', 'When does a proposed law create an obligation?', 'Only when it is virtually certain to be passed as drafted, and there is a past event it applies to.', 'A clean-up bill, sure to pass, that covers land already polluted.', 'Providing as soon as a bill is announced.'],
+    ['c4', 'May future technology reduce a provision?', 'Only if there is enough objective evidence that it will be available. A new law is counted only when it is virtually certain to be passed.', 'Cheaper cleaning expected from experience with present methods.', 'Cutting the figure on the hope of a new invention.'],
+    ['c6', 'Which costs make up the cost of fulfilling a contract?', 'The incremental costs, such as materials and direct labour, plus a share of other costs that relate directly to fulfilling contracts. General administration is left out.', 'A share of depreciation on the machine used for the contract.', 'Counting only the incremental costs.'],
+    ['c7', 'What if a levy is paid before the obligating event?', 'The payment is shown as an asset (a prepayment) until the event happens, and only then as an expense.', 'Paid on 20 March for an activity that begins on 1 April.', 'Expensing it on the day of payment.'],
+    ['c7', 'May the notes hold back details of a dispute?', 'Yes, in very rare cases, if disclosure would seriously harm the company’s position. It still tells the general nature of the dispute and says why details are held back.', 'A claim still being argued with the other side.', 'Leaving the dispute out of the notes altogether.'],
   ],
   questions: [
     mcq({
@@ -182,7 +192,7 @@ export const { pack, templates } = defineGuide('R18', {
       ask: (v) => `A licence requires a plant to be removed after ${v.n} years, at an expected cost then of ${inr(v.cost)}. The pre-tax discount rate is ${v.r}% and the discount factor is ${df(v.r, v.n).toFixed(3)}. What provision is recognised when the plant is installed?`,
       unit: 'rupees',
       answer: (v) => v.cost * df(v.r, v.n),
-      check: (v) => (v.cost * Math.round(df(v.r, v.n) * 1000)) / 1000,
+      check: (v) => (v.cost * Math.round(1000 * Math.exp(-v.n * Math.log(1 + v.r / 100)))) / 1000,
       wrong: [
         [(v) => v.cost, 'Not discounted', 'The time value over several years is material.'],
         [(v) => v.cost / v.n, 'Spread evenly over the years', 'The whole damage duty arises on installation; its present value is provided at once.'],
@@ -282,7 +292,7 @@ export const { pack, templates } = defineGuide('R18', {
     }),
     caseSet({
       c: 'c2', d: 'complex',
-      facts: 'At 31 March 2027, Ganga Chemicals Ltd. has three open matters. (1) A customer claims ₹ 40 lakh; lawyers put the chance of paying it at 70%. (2) A second suit for ₹ 25 lakh has a 20% chance of success against the company. (3) A new law, passed in March 2027, requires smoke filters by 30 September 2027 costing ₹ 60 lakh; none is fitted yet.',
+      facts: 'At 31 March 2027, Ganga Chemicals Ltd. has three open matters. (1) A customer claims ₹ 40 lakh; lawyers put the chance of paying it at 70%. (2) A second suit for ₹ 25 lakh has a 20% chance of success against the company. (3) A rule made in March 2027 requires flow meters on all waste pipes by 31 October 2027, at a cost of ₹ 36 lakh; none is fitted yet.',
       parts: [
         {
           ask: 'For matter (1) the company should provide',
@@ -307,11 +317,11 @@ export const { pack, templates } = defineGuide('R18', {
           c: 'c3',
         },
         {
-          ask: 'For the smoke filters the company should, at 31 March 2027,',
+          ask: 'For the flow meters the company should, at 31 March 2027,',
           right: 'make no provision',
           wrong: [
-            ['provide ₹ 60,00,000', 'Legal requirement read as a present duty', 'The company can avoid the spend by changing or stopping operations.'],
-            ['provide one half of ₹ 60,00,000', 'Cost spread up to the deadline', 'No obligation builds up with time.'],
+            ['provide ₹ 36,00,000', 'Legal requirement read as a present duty', 'The company can avoid the spend by changing or stopping operations.'],
+            ['provide one half of ₹ 36,00,000', 'Cost spread up to the deadline', 'No obligation builds up with time.'],
             ['provide for fines on late fitting', 'Future breach anticipated', 'The deadline has not passed, so no fine is owed.'],
           ],
           why: 'No obligating event has happened.',
@@ -389,6 +399,48 @@ export const { pack, templates } = defineGuide('R18', {
       hint: 'Recognition first, then take the items one by one.',
       work: [['Included', '80 + 9 = 89 lakh'], ['Excluded', 'Relocation, losses, gain']],
       why: 'A restructuring provision holds only direct, unavoidable costs of the change.',
+    }),
+    calc({
+      c: 'c6', d: 'complex',
+      vars: { rev: range(2000000, 5000000, 250000), d: range(100000, 400000, 25000), dep: range(50000, 200000, 25000), adm: range(60000, 210000, 30000), pen: range(900000, 1400000, 100000) },
+      ask: (v) => `A contract will bring in ${inr(v.rev)}. To fulfil it, materials and direct labour will cost ${inr(v.rev + v.d)}. The share of depreciation of the machine used is ${inr(v.dep)}, and ${inr(v.adm)} of head office costs would be allocated to it. The penalty for not fulfilling is ${inr(v.pen)}. No asset is impaired. What provision is made?`,
+      unit: 'rupees',
+      answer: (v) => Math.min(v.d + v.dep, v.pen),
+      check: (v) => Math.min(v.rev + v.d + v.dep, v.rev + v.pen) - v.rev,
+      wrong: [
+        [(v) => v.d, 'Only incremental costs counted', 'A share of other costs that relate directly to contracts is included too.'],
+        [(v) => v.d + v.dep + v.adm, 'Head office costs included', 'General administration does not relate directly to the contract.'],
+        [(v) => v.pen, 'Penalty taken though it is higher', 'The provision is the lower of the two ways out.'],
+      ],
+      hint: 'Which costs relate directly to the contract?',
+      work: (v) => [
+        ['Cost of fulfilling', `${inr(v.rev + v.d)} + ${inr(v.dep)} = ${inr(v.rev + v.d + v.dep)}`],
+        ['Net cost', `less ${inr(v.rev)} = ${inr(v.d + v.dep)}`],
+        ['Provision', `Lower than the penalty of ${inr(v.pen)}, so ${inr(v.d + v.dep)}`],
+      ],
+      why: 'Cost of fulfilling takes incremental costs and a share of other directly related costs.',
+      note: WHOLE,
+    }),
+    calc({
+      c: 'c7', d: 'medium',
+      vars: { open: range(1500000, 3000000, 100000), add: range(500000, 900000, 50000), unw: range(20000, 90000, 10000), used: range(300000, 800000, 50000), rev: range(100000, 250000, 25000) },
+      ask: (v) => `A clean-up provision opens at ${inr(v.open)}. In the year ${inr(v.add)} is added, unwinding of the discount is ${inr(v.unw)}, ${inr(v.used)} is spent on clean-up work and ${inr(v.rev)} is reversed as no longer needed. What closing balance is disclosed?`,
+      unit: 'rupees',
+      answer: (v) => v.open + v.add + v.unw - v.used - v.rev,
+      check: (v) => v.open - (v.used + v.rev - v.add - v.unw),
+      wrong: [
+        [(v) => v.open + v.add + v.unw - v.used, 'Reversal left out', 'An amount no longer needed is written back, which lowers the balance.'],
+        [(v) => v.open + v.add - v.used - v.rev, 'Unwinding left out', 'The passage of time raises the provision.'],
+        [(v) => v.open + v.add + v.unw - v.rev, 'Amount spent left out', 'Spending on the purpose of the provision uses it up.'],
+      ],
+      hint: 'Additions and unwinding raise it; use and reversal lower it.',
+      work: (v) => [
+        ['Opening + added + unwinding', inr(v.open + v.add + v.unw)],
+        ['Less used and reversed', inr(v.used + v.rev)],
+        ['Closing', inr(v.open + v.add + v.unw - v.used - v.rev)],
+      ],
+      why: 'The movement of each class of provision is disclosed.',
+      note: WHOLE,
     }),
   ],
   glossary: [

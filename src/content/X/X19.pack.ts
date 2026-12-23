@@ -68,6 +68,10 @@ export const { pack, templates } = defineGuide('X19', {
         { title: 'Check the bars', md: 'Non-appealable orders, the department’s money limits and the place of supply rule.' },
       ],
     },
+    {
+      type: 'text',
+      md: '**Evidence:** new evidence is normally not allowed in appeal. It is allowed only if evidence was wrongly refused, or a sufficient cause or a lack of opportunity kept it out. Reasons are recorded and the officer may rebut it.\n\n**Who may appear:** a relative, regular employee, advocate, chartered, cost or company secretary professional, or GST practitioner. A person dismissed from Government service, convicted under tax law, found guilty of misconduct or insolvent is disqualified.\n\n**Also:** the Tribunal may correct an apparent error within 3 months of its order, but cannot review it. A refunded pre-deposit earns interest from the date it was paid. Dues under a Tribunal or High Court order are payable even if a further appeal is filed.',
+    },
     { type: 'why', md: 'A person who disagrees with an officer needs a fair second look. Time limits keep disputes from staying open for ever, and the deposit keeps appeals serious while the rest of the demand waits.' },
   ],
   cards: [

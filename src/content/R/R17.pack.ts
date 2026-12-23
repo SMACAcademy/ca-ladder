@@ -73,6 +73,10 @@ export const { pack, templates } = defineGuide('R17', {
       },
     },
     {
+      type: 'text',
+      md: '**Three finer points.**\n\n**What counts as a plan asset.** Contributions the employer still owes the fund do not count, nor do the employer’s own shares or bonds if the fund cannot transfer them.\n\n**A change part-way through the year.** When a plan is amended, curtailed or settled, the plan is measured again on that date. Service cost and net interest for the **rest of the year** use the new assumptions; the months already passed are not redone.\n\n**The ceiling moves too.** Take interest on the opening ceiling effect to net interest. Any other change in the effect goes to OCI.',
+    },
+    {
       type: 'why',
       md: 'A company can raise profit today by promising a bigger pension instead of a bigger salary. Accrual accounting stops this: the promise becomes a liability as the work is done, and a lender or buyer can see it.',
     },
@@ -80,12 +84,12 @@ export const { pack, templates } = defineGuide('R17', {
   cards: [
     ['c1', 'What are short-term employee benefits?', 'Benefits, other than termination benefits, expected to be settled wholly before 12 months after the end of the year in which the service is given.', 'March salary paid in April.', 'Testing “within 12 months of the service” instead of after the year end.'],
     ['c1', 'When is a profit-sharing or bonus cost booked?', 'When there is a legal or constructive obligation from past events and it can be measured reliably. It is an expense, not an appropriation of profit.', 'A firm that has paid a festival bonus every year has a constructive obligation.', 'Booking it only when paid.'],
-    ['c1', 'How is unused accumulating, non-vesting leave measured?', 'At the additional amount expected to be paid because of the unused balance.', '8 staff will each use 1.5 carried days: 12 days of pay.', 'Providing for every unused day although much will lapse.'],
+    ['c1', 'How is unused accumulating, non-vesting leave measured?', 'At the additional amount expected to be paid because of the unused balance.', '6 staff will each use 2.5 carried days: 15 days of pay.', 'Providing for every unused day although much will lapse.'],
     ['c2', 'What makes a plan defined contribution?', 'The employer’s legal or constructive obligation is limited to the agreed contribution; actuarial and investment risk fall on the employee.', 'Employer’s share of provident fund with no return guaranteed by the employer.', 'Calling a plan defined contribution when the employer guarantees a return.'],
     ['c2', 'How is a multi-employer defined benefit plan accounted for?', 'Take the proportionate share of obligation, assets and cost. If information is not enough, account as defined contribution and disclose why.', 'An industry-wide pension pool.', 'Always treating it as defined contribution.'],
     ['c2', 'How are state plans and insured benefits classified?', 'A state plan follows the multi-employer rules and is normally defined contribution. Insured benefits are defined contribution unless the employer keeps a legal or constructive obligation.', 'Premiums to an insurer who alone pays the employee.', 'Assuming that any insured plan removes the employer’s risk.'],
-    ['c3', 'Which valuation method does a defined benefit plan use?', 'The projected unit credit method: each year of service earns one more unit of benefit, and each unit is measured and discounted.', '₹ 200 per year of service: this year’s cost is the present value of ₹ 200.', 'Discounting the whole final benefit in the last year only.'],
-    ['c3', 'When is benefit attributed on a straight-line basis?', 'When later service gives a materially higher level of benefit than earlier service, despite the plan formula.', '₹ 4,000 after 20 years of service: ₹ 200 a year.', 'Following the formula and booking nothing until the last year.'],
+    ['c3', 'Which valuation method does a defined benefit plan use?', 'The projected unit credit method: each year of service earns one more unit of benefit, and each unit is measured and discounted.', '₹ 900 per year of service: this year’s cost is the present value of ₹ 900.', 'Discounting the whole final benefit in the last year only.'],
+    ['c3', 'When is benefit attributed on a straight-line basis?', 'When later service gives a materially higher level of benefit than earlier service, despite the plan formula.', '₹ 60,000 payable only after 15 years of service: ₹ 4,000 a year.', 'Following the formula and booking nothing until the last year.'],
     ['c3', 'Which discount rate applies to post-employment obligations?', 'Market yields on government bonds at the year end, of matching currency and term. Foreign subsidiaries, branches, associates and joint ventures use high quality corporate bonds, or government bonds where that market is not deep.', 'A rupee gratuity: Government of India bond yield.', 'Adding the company’s own credit risk to the rate.'],
     ['c3', 'What are the two groups of actuarial assumptions?', 'Demographic (mortality, turnover, early retirement) and financial (discount rate, salary rise, medical costs). They must be unbiased and mutually compatible.', 'A salary rise assumption that uses the same inflation as the interest rates.', 'Using today’s salary with no expected increase.'],
     ['c4', 'What is the asset ceiling?', 'The present value of economic benefits available as refunds or reductions in future contributions. A net asset is the lower of the surplus and the ceiling.', 'Surplus ₹ 9 lakh, ceiling ₹ 6 lakh: show ₹ 6 lakh.', 'Showing the full surplus.'],
@@ -97,6 +101,10 @@ export const { pack, templates } = defineGuide('R17', {
     ['c6', 'What is the gain or loss on a settlement?', 'Present value of the obligation settled (at the settlement date) less the settlement price, including plan assets transferred.', 'Buying a policy that takes over all further obligation.', 'Calling an ordinary lump sum paid under the plan terms a settlement.'],
     ['c7', 'How do other long-term benefits differ from defined benefit plans?', 'Service cost, net interest AND remeasurements all go to profit or loss.', 'A sabbatical after 10 years of service.', 'Sending their actuarial gains to OCI.'],
     ['c7', 'When is a termination liability recognised?', 'At the earlier of when the offer can no longer be withdrawn and when related restructuring costs are recognised under Ind AS 37.', 'A communicated plan naming numbers, jobs, places, date and amounts.', 'Waiting until the employees actually leave.'],
+    ['c2', 'How do companies in one group account for a shared defined benefit plan?', 'If an agreement or stated policy charges the net cost to each company, each books its charge. If not, the company that legally sponsors the plan books the whole net cost, and the others book only their contribution for the period.', 'A parent sponsors the plan and no charging policy exists: the subsidiary expenses its contribution.', 'Treating it as a multi-employer plan. Those pool unrelated employers.'],
+    ['c4', 'What is left out of plan assets?', 'Contributions the employer has not yet paid to the fund, and the employer’s own financial instruments that the fund cannot transfer.', 'Fair value of investments ₹ 50 lakh and unpaid contribution ₹ 2 lakh: plan assets ₹ 50 lakh.', 'Adding a contribution that is still due.'],
+    ['c5', 'Where does a change in the effect of the asset ceiling go?', 'Interest on the opening effect goes to net interest in profit or loss. The rest of the change goes to OCI.', 'Effect ₹ 1,00,000 to ₹ 1,50,000 at 8%: ₹ 8,000 to profit or loss, ₹ 42,000 to OCI.', 'Taking the whole change to OCI.'],
+    ['c6', 'After an amendment, curtailment or settlement in mid-year, how is the rest of the year measured?', 'The plan is measured again on that date. Current service cost and net interest for the remaining months use the updated assumptions, balance and discount rate.', 'Settlement on 1 October: April to September stands; October to March is reworked.', 'Using the opening assumptions for the full year.'],
   ],
   questions: [
     mcq({
@@ -211,6 +219,7 @@ export const { pack, templates } = defineGuide('R17', {
     calc({
       c: 'c5', d: 'medium',
       vars: { open: range(5000000, 9000000, 500000), r: [7, 8, 9], csc: range(400000, 800000, 50000), ben: range(200000, 600000, 50000), loss: range(50000, 450000, 25000) },
+      when: (v) => v.loss !== v.ben,
       ask: (v) => `Obligation: opening ${inr(v.open)}, discount rate ${v.r}%, current service cost ${inr(v.csc)}, benefits paid ${inr(v.ben)}. The actuary’s closing figure is ${inr(v.open + (v.open * v.r) / 100 + v.csc - v.ben + v.loss)}. What is the actuarial loss?`,
       unit: 'rupees',
       answer: (v) => v.loss,
@@ -231,6 +240,7 @@ export const { pack, templates } = defineGuide('R17', {
     calc({
       c: 'c5', d: 'complex',
       vars: { open: range(3000000, 6000000, 500000), r: [7, 8, 9], con: range(400000, 900000, 50000), ben: range(200000, 500000, 50000), gain: range(40000, 260000, 20000) },
+      when: (v) => v.gain !== v.ben,
       ask: (v) => `Plan assets: opening fair value ${inr(v.open)}, discount rate ${v.r}%, contributions ${inr(v.con)}, benefits paid ${inr(v.ben)}, closing fair value ${inr(v.open + (v.open * v.r) / 100 + v.con - v.ben + v.gain)}. What amount on the assets goes to OCI as a gain?`,
       unit: 'rupees',
       answer: (v) => v.gain,
@@ -254,7 +264,7 @@ export const { pack, templates } = defineGuide('R17', {
       ask: (v) => `A plan pays at retirement a lump sum of ${v.pct}% of final salary for each year of service. An employee will retire at the end of year ${v.n}; the expected final salary is ${inr(v.sal)}. The discount rate is ${v.r}% and the factor for ${v.n - 1} years is ${(Math.round(1000 / (1 + v.r / 100) ** (v.n - 1)) / 1000).toFixed(3)}. Find the current service cost for year 1.`,
       unit: 'rupees',
       answer: (v) => (v.sal * v.pct * (Math.round(1000 / (1 + v.r / 100) ** (v.n - 1)) / 1000)) / 100,
-      check: (v) => (((v.sal * v.pct) / 100) * Math.round(1000 / (1 + v.r / 100) ** (v.n - 1))) / 1000,
+      check: (v) => ((v.sal * v.pct) / 100) * (Math.round(1000 * Math.exp((1 - v.n) * Math.log(1 + v.r / 100))) / 1000),
       wrong: [
         [(v) => (v.sal * v.pct) / 100, 'Unit of benefit not discounted', 'The unit is paid only at retirement.'],
         [(v) => (v.sal * v.pct * v.n * (Math.round(1000 / (1 + v.r / 100) ** (v.n - 1)) / 1000)) / 100, 'All years of benefit charged in year 1', 'Year 1 earns one unit only.'],
@@ -324,7 +334,7 @@ export const { pack, templates } = defineGuide('R17', {
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'Kaveri Mills Ltd. will close a unit in 10 months. It announces a detailed plan on the date of the decision, and cannot withdraw it. Each of its 80 workers gets ₹ 50,000 if they stay until closure, and ₹ 20,000 if they leave earlier. It expects 15 to leave early. All amounts are paid on leaving, within the year.',
+      facts: 'Kaveri Mills Ltd. will close a unit in 8 months. It announces a detailed plan on the date of the decision, and cannot withdraw it. Each of its 80 workers gets ₹ 50,000 if they stay until closure, and ₹ 20,000 if they leave earlier. It expects 15 to leave early. All amounts are paid on leaving, within the year.',
       parts: [
         {
           ask: 'The termination benefit to be recognised at once is',
@@ -338,13 +348,13 @@ export const { pack, templates } = defineGuide('R17', {
         },
         {
           ask: 'The monthly expense for the service-linked part is',
-          right: '₹ 1,95,000',
+          right: '₹ 2,43,750',
           wrong: [
-            ['₹ 2,40,000', 'Early leavers ignored', 'Only the 65 expected to stay earn the extra amount.'],
-            ['₹ 3,25,000', 'Full ₹ 50,000 for those staying', 'The first ₹ 20,000 is already booked as termination benefit.'],
-            ['₹ 19,50,000', 'Charged in one month', 'It is earned over ten months of service.'],
+            ['₹ 3,00,000', 'Early leavers ignored', 'Only the 65 expected to stay earn the extra amount.'],
+            ['₹ 4,06,250', 'Full ₹ 50,000 for those staying', 'The first ₹ 20,000 is already booked as termination benefit.'],
+            ['₹ 19,50,000', 'Charged in one month', 'It is earned over eight months of service.'],
           ],
-          why: '65 × ₹ 30,000 = ₹ 19,50,000, over 10 months.',
+          why: '65 × ₹ 30,000 = ₹ 19,50,000, over 8 months.',
           c: 'c1',
         },
         {
@@ -360,7 +370,7 @@ export const { pack, templates } = defineGuide('R17', {
         },
       ],
       hint: 'Split each worker’s money into “for leaving” and “for staying”.',
-      work: [['Termination', '80 × 20,000 = 16,00,000'], ['Service', '65 × 30,000 = 19,50,000 ÷ 10 = 1,95,000 a month']],
+      work: [['Termination', '80 × 20,000 = 16,00,000'], ['Service', '65 × 30,000 = 19,50,000 ÷ 8 = 2,43,750 a month']],
       why: 'The benefit payable even to early leavers is for termination; the rest is for service.',
     }),
     caseSet({
@@ -435,6 +445,54 @@ export const { pack, templates } = defineGuide('R17', {
       hint: 'Which days will really cost extra money?',
       work: [['Non-vesting', '30 × (14 − 12) × 2,000 = 1,20,000'], ['Vesting', '200 × 3 × 2,000 = 12,00,000']],
       why: 'Vesting changes what the employer cannot avoid paying.',
+    }),
+    calc({
+      c: 'c4', d: 'complex',
+      vars: { x: range(100000, 400000, 25000), r: [6, 7, 8, 9], up: range(60000, 300000, 20000) },
+      ask: (v) => `A plan has a surplus above the asset ceiling. The effect of the ceiling was ${inr(v.x)} at the start of the year and is ${inr(v.x + v.up)} at the end. The discount rate is ${v.r}%. What amount of the change goes to OCI?`,
+      unit: 'rupees',
+      answer: (v) => v.up - (v.x * v.r) / 100,
+      check: (v) => v.x + v.up - (v.x * (100 + v.r)) / 100,
+      wrong: [
+        [(v) => v.up, 'Whole change sent to OCI', 'Interest on the opening effect belongs in profit or loss.'],
+        [(v) => v.x + v.up, 'Closing effect sent to OCI', 'Only this year’s change is recorded this year.'],
+        [(v) => (v.x * v.r) / 100, 'Interest part given', 'That part is in net interest, in profit or loss.'],
+        [(v) => v.up + (v.x * v.r) / 100, 'Interest added to the change', 'Interest is already inside the total change, so take it out.'],
+      ],
+      hint: 'Total change less one year of interest on the opening effect.',
+      work: (v) => [
+        ['Total change', inr(v.up)],
+        ['Interest', `${inr(v.x)} × ${v.r}% = ${inr((v.x * v.r) / 100)} (profit or loss)`],
+        ['To OCI', inr(v.up - (v.x * v.r) / 100)],
+      ],
+      why: 'A change in the ceiling effect beyond its interest is a remeasurement.',
+      note: WHOLE,
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'The year began on 1 April. On 1 October a company settles part of its pension plan and measures the plan again. Which assumptions set service cost and net interest?',
+      right: 'Old ones up to the settlement and new ones after it',
+      wrong: [
+        ['The opening ones, for all twelve months of the year', 'Mid-year measurement ignored', 'After the plan is measured again, the updated figures apply.'],
+        ['The new ones, for all twelve months of the year', 'New figures pushed back in time', 'The months already passed are not reworked.'],
+        ['An average of the old and the new for the year', 'Two sets of figures averaged', 'Each part of the year uses its own assumptions.'],
+      ],
+      hint: 'Split the year at the event.',
+      work: [['April to September', 'Assumptions at the start of the year'], ['October to March', 'Assumptions and balance after the settlement']],
+      why: 'The remaining period is measured with the assumptions used at the event.',
+    }),
+    mcq({
+      c: 'c2', d: 'medium',
+      ask: 'A subsidiary’s staff belong to a pension plan legally sponsored by the parent. No agreement or policy says how the net cost is shared. What does the subsidiary expense in its own accounts?',
+      right: 'Its contribution payable for the period',
+      wrong: [
+        ['Its share of the net defined benefit cost', 'Charge assumed without any agreement', 'A share is booked only where an agreement or policy charges it.'],
+        ['Nothing, because the parent runs the plan', 'Own contribution forgotten', 'The contribution it owes for the period is still its cost.'],
+        ['The whole net defined benefit cost of the plan', 'Sponsor’s entry given to the subsidiary', 'The sponsoring employer books the net cost.'],
+      ],
+      hint: 'Who is the sponsor, and is there a charging policy?',
+      work: [['Charging policy', 'None'], ['Parent (sponsor)', 'Whole net defined benefit cost'], ['Subsidiary', 'Contribution for the period']],
+      why: 'Without a charging policy the sponsor carries the defined benefit cost.',
     }),
   ],
   glossary: [

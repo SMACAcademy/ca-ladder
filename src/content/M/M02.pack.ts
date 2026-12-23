@@ -32,7 +32,7 @@ export const { pack, templates } = defineGuide('M02', {
           ['Strategic', 'The strategy stops working: new technology, new rival, changed demand, costlier inputs', 'Keep adapting the plan'],
           ['Compliance', 'Rules are broken, leading to fines or imprisonment', 'Sharpest on entering a new line or area'],
           ['Operational', 'Failure of people or processes in daily work', 'A second check or an automatic alert'],
-          ['Counterparty', 'The other side does not deliver or repay', 'Due diligence, exposure limits, guarantees, insurance'],
+          ['Counterparty', 'The other side does not deliver or repay', 'Signs: short of funds, government curbs, insolvency. Remedy: due diligence, exposure limits, guarantees, insurance'],
           ['Political', 'A foreign government takes assets or blocks money', 'Joint venture, local sourcing and finance, prior negotiation'],
           ['Interest rate', 'A change in rates alters income, cost or values', 'Watch policy, data and markets'],
           ['Currency', 'A change in exchange rates alters cash flows', 'Watch rates, inflation and events'],
@@ -70,9 +70,9 @@ export const { pack, templates } = defineGuide('M02', {
     { type: 'why', md: 'A trader who is told “do not take too much risk” has no rule to follow. A trader told “your one-day value at risk must stay under ₹ 5 lakh” has one. A single figure lets a board set limits, compare desks and act before a loss grows.' },
   ],
   cards: [
-    ['c1', 'What is strategic risk?', 'The risk that a company’s strategy becomes less effective and it struggles to reach its goal.', 'A film-roll maker that ignores digital cameras.', 'Calling a clerk’s wrong payment strategic risk.'],
-    ['c1', 'What is compliance risk, and when is it sharpest?', 'The risk of penalty for breaking rules; sharpest when a firm enters a new business or area with different laws.', 'A cement maker starts a sugar mill in another state.', 'Thinking it arises only from tax law.'],
-    ['c1', 'What is operational risk?', 'Internal risk from failure to cope with daily problems; it covers both people and processes.', 'An employee transfers ten times the right amount.', 'Treating it as a market price risk.'],
+    ['c1', 'What is strategic risk?', 'The risk that a company’s strategy becomes less effective and it struggles to reach its goal.', 'A taxi firm that ignores app booking.', 'Calling a clerk’s wrong payment strategic risk.'],
+    ['c1', 'What is compliance risk, and when is it sharpest?', 'The risk of penalty for breaking rules; sharpest when a firm enters a new business or area with different laws.', 'A garment maker starts packing baby food.', 'Thinking it arises only from tax law.'],
+    ['c1', 'What is operational risk?', 'Internal risk from failure to cope with daily problems; it covers both people and processes.', 'A clerk pays the same supplier bill twice.', 'Treating it as a market price risk.'],
     ['c2', 'What is counterparty risk?', 'Loss because the other party does not honour its obligation; it includes credit risk.', 'Goods paid for in advance never arrive.', 'Limiting it to loans only.'],
     ['c2', 'Name forms that political risk takes.', 'Confiscation of property, limits on remittance, conversion or borrowing, invalidated patents and price control.', 'A host country stops dividends from being sent home.', 'Calling it a purely domestic risk; it bears mostly on overseas investors.'],
     ['c2', 'Why is interest rate risk large for banks?', 'Their balance sheet items are interest sensitive and they earn the spread between borrowing and lending rates.', 'Deposit rates rise while old home loans stay fixed.', 'Believing that a fixed rate carries no risk at all.'],
@@ -89,7 +89,7 @@ export const { pack, templates } = defineGuide('M02', {
     ['c6', 'How can a firm assess country risk?', 'Published political rankings, the country’s macro-economic state, the government’s popularity and stability, and embassy advice.', 'Reading the ranking and inflation data before building a plant.', 'Relying only on the project’s own cash flows.'],
     ['c6', 'Four ways to reduce political risk?', 'Local sourcing of materials and labour, joint ventures, local financing and prior negotiations.', 'Borrowing in the host country’s currency from its banks.', 'Thinking that it cannot be reduced at all.'],
     ['c7', 'Signs used to identify interest rate risk?', 'Monetary policy, government action, economic growth, industrial data, foreign investment and stock market changes.', 'A policy rate announcement moves borrowing costs.', 'Watching only the company’s own loan agreement.'],
-    ['c7', 'What helps to identify currency risk?', 'Government action, nominal interest rates, inflation, natural calamities, war or coup, and change of government.', 'A vote to leave a trading union weakens a currency.', 'Looking at exchange quotes alone.'],
+    ['c7', 'What helps to identify currency risk?', 'Government action, nominal interest rates, inflation, natural calamities, war or coup, and change of government.', 'A flood that halts exports weakens a currency.', 'Looking at exchange quotes alone.'],
   ],
   questions: [
     mcq({

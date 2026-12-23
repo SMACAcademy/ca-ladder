@@ -51,7 +51,7 @@ export const { pack, templates } = defineGuide('M12', {
     {
       type: 'example',
       title: 'Settling an FRA',
-      md: 'A borrower buys a **3 × 6 FRA** (starts in 3 months, lasts 3 months) on ₹ 20 crore at 7%. On the fixing date the reference rate is 7.80%, and the period is 91 days on a 365-day basis.\n\nInterest saved = 20 crore × 0.80% × 91/365 = ₹ 3,98,904. It is paid at the **start** of the period, so discount it: ÷ (1 + 0.078 × 91/365). The borrower receives about **₹ 3,91,294**.',
+      md: 'A borrower buys a **3 × 6 FRA** (starts in 3 months, lasts 3 months) on ₹ 20 crore at 7%. On the fixing date the reference rate is 7.80%, and the period is 91 days on a 365-day basis.\n\nInterest saved = 20 crore × 0.80% × 91/365 = ₹ 3,98,904. It is paid at the **start** of the period, so discount it: ÷ (1 + 0.078 × 91/365). The borrower receives about **₹ 3,91,295**.',
     },
     {
       type: 'steps',
@@ -428,6 +428,40 @@ export const { pack, templates } = defineGuide('M12', {
       hint: 'Say who gains, when, and what it costs.',
       work: [['Order', 'Cap, floor, collar, swaption, conclusion']],
       why: 'Option-style hedges differ from FRAs and swaps, which fix a rate in both directions.',
+    }),
+    calc({
+      c: 'c7', d: 'complex',
+      vars: { n: range(10, 60, 10), fixed: [6, 6.5, 7, 7.5], r1: [5.75, 6.25, 6.9, 7.4], r2: [5.8, 6.4, 7.1, 7.6], r3: [5.6, 6.3, 7.2, 7.8] },
+      when: (v) => Math.abs(v.r1 + v.r2 + 3 * v.r3 - 5 * v.fixed) > 0.75,
+      ask: (v) => `Under an overnight index swap on ₹ ${v.n} crore, a bank receives the overnight MIBOR rate, compounded, and pays ${v.fixed}% fixed. The swap runs for 5 days from Wednesday to Sunday. MIBOR is ${v.r1}% on Wednesday, ${v.r2}% on Thursday and ${v.r3}% on Friday, and the weekend is a holiday. What net amount does the bank receive (negative means it pays)?`,
+      unit: 'rupees',
+      answer: (v) => v.n * 10000000 * ((1 + v.r1 / 36500) * (1 + v.r2 / 36500) * (1 + (3 * v.r3) / 36500) - 1) - (v.n * 10000000 * v.fixed * 5) / 36500,
+      check: (v) => {
+        const start = v.n * 10000000;
+        let bal = start;
+        for (const [rate, days] of [[v.r1, 1], [v.r2, 1], [v.r3, 3]] as const) bal += (bal * rate * days) / 36500;
+        return bal - start - start * (v.fixed / 100) * (5 / 365);
+      },
+      wrong: [
+        [(v) => v.n * 10000000 * ((1 + v.r1 / 36500) * (1 + v.r2 / 36500) * (1 + v.r3 / 36500) - 1) - (v.n * 10000000 * v.fixed * 5) / 36500, 'Friday’s rate used for one day', 'Friday’s rate also covers Saturday and Sunday, so it runs for 3 days.'],
+        [(v) => -(v.n * 10000000 * ((1 + v.r1 / 36500) * (1 + v.r2 / 36500) * (1 + (3 * v.r3) / 36500) - 1) - (v.n * 10000000 * v.fixed * 5) / 36500), 'Direction reversed', 'The bank receives the floating leg and pays the fixed leg.'],
+        [(v) => v.n * 10000000 * ((1 + v.r1 / 36500) * (1 + v.r2 / 36500) * (1 + (3 * v.r3) / 36500) - 1), 'Floating leg only', 'Take off the fixed interest for the 5 days.'],
+      ],
+      hint: ['Add each day’s interest to the balance before the next day. Friday counts for 3 days.', 'Then deduct the fixed interest for 5 days.'],
+      work: (v) => {
+        const start = v.n * 10000000;
+        const a = (start * v.r1) / 36500;
+        const b = ((start + a) * v.r2) / 36500;
+        const c = ((start + a + b) * v.r3 * 3) / 36500;
+        return [
+          ['Floating leg', `Wednesday ${inr(Math.round(a))}; Thursday ${inr(Math.round(b))}; Friday to Sunday ${inr(Math.round(c))}`],
+          ['Fixed leg', `₹ ${v.n} crore × ${v.fixed}% × 5/365 = ${inr(Math.round((start * v.fixed * 5) / 36500))}`],
+          ['Net', 'Floating − fixed'],
+        ];
+      },
+      why: 'The floating leg compounds business day by business day; over a holiday the last rate runs on as simple interest.',
+      note: 'Use 365 days. Round only the final answer, to whole rupees.',
+      marks: 3,
     }),
   ],
   glossary: [

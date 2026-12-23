@@ -363,7 +363,7 @@ export const { pack, templates } = defineGuide('V21', {
     }),
     long({
       c: 'c5', d: 'complex',
-      ask: 'Meenal, a Chartered Accountant, is director (finance) of a listed company. A review of expenses shows Meenal that money was paid to obtain a safety certificate for a plant that does not meet the rules. The board does not yet know. State what the Code expects of Meenal.',
+      ask: 'Meenal, a Chartered Accountant, is director (finance) of a listed company. While checking vendor accounts, Meenal finds that customers have been billed for a maintenance service that was never provided. The board does not yet know. State what the Code expects of Meenal.',
       steps: [
         ['Provision: a member who is key managerial personnel of a listed entity must respond to non-compliance or suspected non-compliance; a blind eye is not acceptable', 1],
         ['Obtain an understanding of the matter, the law concerned and the likely harm', 1],

@@ -91,6 +91,7 @@ export const { pack, templates } = defineGuide('V18', {
     ['c6', 'How is disagreement with management handled?', 'The draft is discussed; unresolved matters appear in the final report with both positions and reasons, for escalation.', 'Management denies a stock shortage; both views are stated.', 'Deleting the point.'],
     ['c7', 'When may the statutory auditor not use the internal audit function’s work?', 'When its status and policies do not support objectivity, it lacks competence, or it does not follow a systematic, disciplined approach with quality control.', 'A team reporting to the accounts manager it audits.', 'Relying because the team is large.'],
     ['c7', 'Where is direct assistance barred?', 'Significant judgements, higher assessed risks needing more than limited judgement, work the internal auditors did and reported, and decisions on using their work.', 'Judging going concern.', 'Asking them to assess misstatement risk.'],
+    ['c7', 'What must be in writing before direct assistance starts?', 'The entity agrees that the internal auditors may follow the auditor’s instructions and that it will not interfere; the internal auditors agree to keep matters confidential and to report any threat to their objectivity.', 'Both agreements, and the working papers the internal auditors prepare, stay in the audit file.', 'Leaving their working papers out of the audit file.'],
     ['c8', 'What should an audit trail record?', 'When a change was made, who made it, what data changed and whether it succeeded, for creation, update and deletion.', 'User ID and time against an edited rate.', 'Keeping only the final figure.'],
   ],
   questions: [
@@ -166,15 +167,15 @@ export const { pack, templates } = defineGuide('V18', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'Nilgiri Retail Ltd., a listed company, asks its Chief Internal Auditor to report to the Chief Financial Officer and to redesign the billing process. What is the best response?',
-      right: 'Seek reporting to the Audit Committee and limit the design role',
+      ask: 'A listed hospital chain wants its head of internal audit to report to the operations head, and to approve vendor payments for six months while a post is vacant. What is the best response?',
+      right: 'Report to the Audit Committee and decline the approval duty',
       wrong: [
         ['Accept both, as the Board has the power to fix any duties', 'Board power put above independence', 'Both arrangements threaten independence.'],
-        ['Accept the reporting line but run billing fully for a year', 'Larger operating role taken', 'This deepens the threat.'],
-        ['Refuse all advice, as internal audit can never advise', 'Advisory role denied', 'Advice is allowed if independence is kept.'],
+        ['Report to the Audit Committee but approve payments for now', 'Executive duty accepted', 'Approving payments is a management decision, and the function would later audit its own work.'],
+        ['Decline both, and refuse any advice on payment controls', 'Advisory role denied', 'Advice is allowed if independence is kept.'],
       ],
       hint: 'Two threats: who you report to and what you operate.',
-      work: [['Reporting', 'Outside the audited function'], ['Operations', 'Only limited, short-term, with no decisions']],
+      work: [['Reporting', 'Outside the audited function'], ['Approving payments', 'An executive decision, so not for internal audit']],
       why: 'Independence of position and freedom from operating duties protect the function.',
     }),
     mcq({

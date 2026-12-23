@@ -68,6 +68,19 @@ export const { pack, templates } = defineGuide('X18', {
         { title: 'Add the other consequences', md: 'Detention, confiscation or prosecution may apply as well.' },
       ],
     },
+    {
+      type: 'table',
+      table: {
+        caption: 'Further points on penalty and offences',
+        head: ['Point', 'Rule'],
+        rows: [
+          ['Who handles a penalty-only notice under s.122, CGST amount', 'Superintendent up to ₹ 10 lakh; Deputy or Assistant Commissioner up to ₹ 1 crore; Additional or Joint Commissioner above that'],
+          ['Same, CGST and IGST together', 'Limits are ₹ 20 lakh and ₹ 2 crore'],
+          ['Officer or portal agent who wilfully discloses information, s.133', 'Up to 6 months in jail, or fine up to ₹ 25,000, or both'],
+          ['Statement signed in answer to a summons, s.136', 'Can prove its facts if the maker is dead, cannot be found or is kept away, or where the court admits it in the interest of justice'],
+        ],
+      },
+    },
     { type: 'why', md: 'Without a cost for breaking the law, honest traders would lose to those who dodge tax. The law sets a heavier cost for deliberate fraud than for honest slips.' },
   ],
   cards: [

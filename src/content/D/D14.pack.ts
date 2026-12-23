@@ -60,14 +60,16 @@ export const { pack, templates } = defineGuide('D14', {
     ['c2', 'Time limit to object to jurisdiction when a return was filed?', 'One month from service of the notice under section 268(1) or 270(8), or before the assessment is completed, whichever is earlier.', 'Notice served on 3 June: object by about 3 July.', 'Raising the objection for the first time in appeal.'],
     ['c2', 'When is no hearing needed before a case is transferred?', 'When the offices of all the Assessing Officers concerned are in the same city, locality or place.', 'A transfer from Ward 2 to Ward 5 in one city.', 'Saying that a hearing is never needed for transfer.'],
     ['c3', 'Which four matters carry civil court powers under section 246(1)?', 'Discovery and inspection; enforcing attendance and examining on oath; compelling books and documents; issuing commissions.', 'Summoning a bank officer to explain a ledger.', 'Adding seizure of cash to the list.'],
-    ['c3', 'How long may an Assessing Officer keep impounded books under section 246?', 'Up to 15 days excluding holidays; longer only with the sanction of the approving authority, and reasons must be recorded.', 'Ledgers produced on Monday and kept for three weeks need sanction.', 'Saying that the officer may keep them as long as it thinks fit.'],
+    ['c3', 'How long may an Assessing Officer keep impounded books under section 246?', 'Up to 15 days excluding holidays; longer only with the sanction of the approving authority, and reasons must be recorded.', 'Ledgers produced on 1 June and kept till the end of July need sanction.', 'Saying that the officer may keep them as long as it thinks fit.'],
+    ['c4', 'Who approves a search, and who carries it out?', 'Approving authority: a Commissioner, a Director or an officer above them. Authorised officer: a Joint or Assistant Director or Commissioner, or an Income-tax Officer.', 'A Joint Commissioner may hold the information and form the belief, but a Commissioner or higher officer must approve the search.', 'Letting a Joint Commissioner order a search on that officer’s own authority.'],
+    ['c4', 'Must the recorded reasons for a search be shown to the person searched?', 'No. Under section 249 the reason to believe or to suspect is not disclosed to any person, authority or the Appellate Tribunal.', 'The Tribunal hearing the appeal asks for the reasons: they need not be given.', 'Saying that the reasons must be handed over with the warrant.'],
     ['c4', 'What can never be seized in a search?', 'Stock-in-trade of the business. It is noted and listed only.', 'A jeweller’s showroom stock is inventoried, not taken away.', 'Saying that all jewellery is protected, including personal jewellery.'],
     ['c4', 'What presumption applies to things found with a person in a search or survey?', 'They may be presumed to belong to that person, contents of documents to be true, and signatures and handwriting to be genuine. It can be rebutted.', 'A cash book in a director’s drawer is presumed to be the director’s.', 'Treating the presumption as final.'],
     ['c4', 'How long can a prohibitory order last, and for how long is a provisional attachment valid?', 'Prohibitory order: up to 60 days. Provisional attachment: six months from the end of the month of the order.', 'Attachment ordered on 9 May runs to 30 November.', 'Counting the six months from the date of the order.'],
     ['c5', 'Which liabilities can be met out of seized assets?', 'Existing defaults under this Act, the 1961 Act and the black money law (not advance tax), and demands on completion of the assessments connected with the search, with penalty and interest.', 'A default of ₹ 3 lakh is recovered first from seized cash.', 'Adjusting unpaid advance tax as an existing liability.'],
     ['c5', 'When may seized assets be released on explanation?', 'On application within 30 days from the end of the month of seizure, after satisfaction on source, recovery of existing liability and prior approval. Release within 120 days of the last authorisation.', 'Cash seized on 8 June: apply by 30 July.', 'Counting 30 days from the date of seizure.'],
     ['c5', 'How long may seized books be retained?', 'Up to one month from the end of the quarter of the assessment order; longer with recorded reasons and approval, but not beyond 30 days after all proceedings end.', 'Order in May: keep till 31 July.', 'Counting one month from the date of the order.'],
-    ['c6', 'When may an officer enter for a survey?', 'A business place only during its business hours; any other place only between sunrise and sunset. Prior approval is needed.', 'A shop open till 11 p.m. may be entered at 10 p.m.', 'Saying that every survey must be in daylight.'],
+    ['c6', 'When may an officer enter for a survey?', 'A business place only during its business hours; any other place only between sunrise and sunset. Prior approval of a Chief Commissioner or Director General (or Principal) is needed.', 'A shop open till 11 p.m. may be entered at 10 p.m.', 'Forgetting that a survey only on tax deducted or collected at source must start between sunrise and sunset.'],
     ['c6', 'What is barred in a survey only to check tax deducted or collected at source?', 'Impounding books or computer systems, and listing assets or stock. Marking, copying and recording statements are allowed.', 'A payroll TDS survey cannot take away the ledger.', 'Applying all survey powers to a TDS survey.'],
     ['c7', 'What statement about payments may every assessee be asked for under section 252?', 'Names and addresses of persons paid rent, interest, commission, royalty, brokerage or annuity (not salary) above ₹ 10,000 in a tax year, with details.', 'A firm lists the landlord paid ₹ 1,80,000.', 'Including salary annuities.'],
     ['c7', 'When may a member of the public get information about an assessee?', 'On application in the prescribed form, if the Principal Chief Commissioner, Chief Commissioner, Principal Commissioner or Commissioner is satisfied that it is in the public interest. The decision is final.', 'A court of law cannot question the refusal.', 'Treating it as a right of any applicant.'],
@@ -98,7 +100,7 @@ export const { pack, templates } = defineGuide('D14', {
     }),
     mcq({
       c: 'c6', d: 'easy',
-      ask: 'A survey team enters a restaurant that is open from 11 a.m. to midnight. At which time is a fresh entry permitted?',
+      ask: 'A team wants to survey the books and stock of a restaurant that is open from 11 a.m. to midnight. At which time may it enter?',
       right: '11.30 p.m.',
       wrong: [
         ['8.00 a.m.', 'Daylight rule applied to a business place', 'The place is not open at 8 a.m.'],
@@ -111,13 +113,13 @@ export const { pack, templates } = defineGuide('D14', {
     }),
     tf({
       c: 'c2', d: 'easy',
-      ask: 'A person can never question the jurisdiction of an Assessing Officer.',
+      ask: 'A person objects to the Assessing Officer’s jurisdiction in time. The officer disagrees, so the officer may complete the assessment first and refer the question afterwards.',
       right: false,
-      reason: 'It can be questioned within the time limit; if the officer does not agree, the matter goes to a higher specified authority.',
-      slip: ['Jurisdiction treated as purely internal', 'The Act gives a right to object, with a deadline.'],
-      hint: 'Think of the one-month limit.',
+      reason: 'An officer who does not accept the objection must refer it to the specified higher authority before completing the assessment.',
+      slip: ['Reference left till later', 'The question of jurisdiction is settled before the assessment is made.'],
+      hint: 'Can an order stand if the officer had no power to make it?',
       work: [['Right', 'Object within the limit'], ['Next step', 'Officer refers it before completing the assessment if not satisfied']],
-      why: 'The right exists, but delay loses it.',
+      why: 'Jurisdiction goes to the root of the order, so it is decided first.',
     }),
     mcq({
       c: 'c3', d: 'easy',
@@ -158,6 +160,7 @@ export const { pack, templates } = defineGuide('D14', {
     calc({
       c: 'c5', d: 'medium',
       vars: { cash: range(2500000, 6000000, 250000), old: range(200000, 700000, 50000), adv: range(100000, 500000, 50000), dem: range(800000, 1600000, 100000) },
+      when: (v) => v.cash - v.old - v.adv - v.dem >= 200000,
       ask: (v) => `Cash of ${inr(v.cash)} was seized. The person is in default of ${inr(v.old)} of earlier tax and also owes ${inr(v.adv)} of advance tax. The assessment for the block period creates a demand of ${inr(v.dem)}, on which the person defaults. No assets are released earlier. How much of the cash goes back to the person?`,
       unit: 'rupees',
       answer: (v) => v.cash - v.old - v.dem,
@@ -253,7 +256,7 @@ export const { pack, templates } = defineGuide('D14', {
     }),
     caseSet({
       c: 'c4', d: 'complex',
-      facts: 'The Principal Commissioner holds information that Nandini Exports Ltd. has not disclosed money lying in a locker and that records are kept on a remote cloud server. A search is authorised. On 3 September 2027 the officer finds ₹ 36,00,000 in cash, a ledger in the drawer of Tarun, a director, and boxes of finished garments. A search of the cloud account needs a password, which the company refuses to give.',
+      facts: 'The Principal Commissioner holds information that Nandini Exports Ltd. has not disclosed money lying in a locker and that records are kept on a remote cloud server. A search is authorised. On 3 September 2027 the officer finds ₹ 36,00,000 in cash, a private cash diary in a desk used and locked only by Tarun, a director, and boxes of finished garments. A search of the cloud account needs a password, which the company refuses to give.',
       parts: [
         {
           ask: 'What may the officer do about the refused password?',
@@ -276,7 +279,7 @@ export const { pack, templates } = defineGuide('D14', {
           why: 'Stock-in-trade is noted and left with the business.',
         },
         {
-          ask: 'What can be presumed about the ledger in Tarun’s drawer?',
+          ask: 'What can be presumed about the diary in Tarun’s desk?',
           right: 'It belongs to Tarun and its contents are true, unless disproved',
           wrong: [
             ['It belongs to the company, and nobody can dispute this', 'Presumption made final', 'The presumption attaches to the person in possession and can be rebutted.'],
@@ -329,18 +332,32 @@ export const { pack, templates } = defineGuide('D14', {
       work: [['Apply', 'By 30 December 2027'], ['Recover', 'Existing liability'], ['Release', 'Within 120 days']],
       why: 'Release needs a timely application, a satisfactory explanation, recovery of dues and approval.',
     }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A Joint Commissioner has information that a trader keeps undisclosed gold at home, and has reason to believe it. No higher officer has approved anything. May the Joint Commissioner order a search?',
+      right: 'No, a Commissioner, Director or higher officer must approve it',
+      wrong: [
+        ['Yes, as the officer has information and reason to believe', 'Belief and approval treated as one step', 'The belief is needed, but approval must come from the approving authority.'],
+        ['No, as only the Board can approve the search of a home', 'Approval placed too high', 'The Act gives this power to Commissioners, Directors and officers above them.'],
+        ['Yes, if an Income-tax Officer goes along to the house', 'Execution confused with approval', 'Who carries out the search does not cure the missing approval.'],
+      ],
+      hint: 'Forming the belief and approving the search are two steps.',
+      work: [['Competent authority', 'Includes a Joint Commissioner or Joint Director: may form the belief'], ['Approving authority', 'Commissioner or Director and above: authorises the search']],
+      why: 'Section 247 separates the officer who forms the belief from the approving authority who authorises the search.',
+    }),
     long({
       c: 'c5', d: 'complex',
-      ask: 'Cash of ₹ 56,00,000 was seized from Gopal in a search on 4 June 2027. Gopal applied on 15 July 2027 for release, but the officer was not satisfied with the source of the money. Advise whether the department can keep the money, and state what happens to it.',
+      ask: 'A one-day search of Gopal on 4 June 2027 ends with ₹ 56,00,000 in cash seized. On 26 July 2027 Gopal applies for release and proves that ₹ 20,00,000 of it came from the sale of a plot. Gopal is in default of ₹ 4,50,000 of old income-tax and owes ₹ 1,20,000 of advance tax. (a) How much can be released now, on what conditions and by when? (b) The block assessment is completed 5 months and 10 days after the 120-day period ends, with a demand of ₹ 24,00,000 on which Gopal defaults. What is Gopal paid then, with interest?',
       steps: [
-        ['Provision: application within 30 days from the end of the month of seizure; release needs a satisfactory explanation, recovery of existing liability and prior approval (section 250)', 2],
-        ['Application of the time limit: 30 days from 30 June run to 30 July 2027, so 15 July is in time', 1],
-        ['As the officer is not satisfied, the cash need not be released', 1],
-        ['Money may be applied to existing defaults (not advance tax) and to demands on completion of the block assessment and connected assessments, with penalty and interest', 2],
-        ['Any balance after meeting these is released; the Government pays ½% per month or part on the excess from the day after 120 days until completion of assessment', 2],
+        ['Provision: section 250(2) allows release on an application within 30 days from the end of the month of seizure, if the source is explained, existing liability is recovered and a Commissioner or higher officer approves', 2],
+        ['The limit is 30 July 2027, so the application of 26 July is in time', 1],
+        ['Release now: ₹ 20,00,000 − ₹ 4,50,000 = ₹ 15,50,000; advance tax is not an existing liability', 2],
+        ['It should be released within 120 days of the last authorisation: by 2 October 2027', 1],
+        ['Balance after the assessment: 56,00,000 − 15,50,000 − (4,50,000 + 24,00,000) = ₹ 12,00,000', 2],
+        ['Interest: 12,00,000 × ½% × 6 months = ₹ 36,000, so Gopal is paid ₹ 12,36,000', 2],
       ],
-      hint: 'Separate the release application from the use of the money.',
-      work: [['Order', 'Provision, apply to the dates, conclude, then interest']],
+      hint: 'Recover the old default before the release, then find the excess.',
+      work: [['120 days', '26 in June, 31 in July, 31 in August, 30 in September and 2 in October'], ['Liabilities met', '4,50,000 + 24,00,000 = ₹ 28,50,000'], ['Months', '5 months and 10 days counts as 6']],
       why: 'Seized money is held as security for liabilities until they are known.',
     }),
     long({
@@ -348,7 +365,7 @@ export const { pack, templates } = defineGuide('D14', {
       ask: 'An Income-tax Officer enters the godown of Meghna Traders for a survey, approved by the Principal Commissioner’s office but not by any Chief Commissioner or Director General. The officer counts stock and carries away 40 cartons for safe keeping. Discuss.',
       steps: [
         ['Survey needs the prior approval of the Principal Director General, Director General, Principal Chief Commissioner or Chief Commissioner; approval from a lower office is not enough', 2],
-        ['A godown where stock is said to be kept is covered as a place of business; entry is in business hours, or sunrise to sunset for other places', 1],
+        ['A godown where the trader says stock is kept can be entered: during its business hours, or between sunrise and sunset if no business is carried on there', 1],
         ['The officer may inspect books, verify stock and make an inventory', 1],
         ['The officer is barred from removing any asset or stock; taking cartons is not permitted', 2],
         ['Conclusion: the removal is unlawful, and the survey is open to challenge for want of the required approval', 1],

@@ -63,7 +63,7 @@ export const { pack, templates } = defineGuide('V01', {
     },
     {
       type: 'text',
-      md: '**Who reviews the reviewers?** The **Peer Review Board**, set up by the Institute’s Council, examines whether a practice unit has proper systems for assurance work and issues a peer review certificate. The **Quality Review Board**, set up by the Central Government, reviews the quality of members’ services, including audits, and recommends and guides.\n\nThe **National Financial Reporting Authority (NFRA)**, under section 132 of the Companies Act, 2013, oversees auditors of listed companies, banks, insurers and other classes set out in its rules. The Quality Review Board covers audits outside that class, and those that NFRA refers to it.',
+      md: '**Who reviews the reviewers?** The **Peer Review Board**, set up by the Institute’s Council, examines whether a practice unit has proper systems for assurance work and issues a peer review certificate. If the reviewer’s report is qualified, no certificate is given and a follow-on review is fixed. The **Quality Review Board**, set up by the Central Government, reviews the quality of members’ services, including audits, and recommends and guides.\n\nThe **National Financial Reporting Authority (NFRA)**, under section 132 of the Companies Act, 2013, oversees auditors of listed companies, banks, insurers and other classes set out in its rules. The Quality Review Board covers audits outside that class, and those that NFRA refers to it.',
     },
     { type: 'why', md: 'An audit opinion is only as good as the system behind it. Most quality failures are not about hard accounting. They are about a client that should have been refused, a team that was too thin, or a review that was rushed.' },
   ],
@@ -80,11 +80,13 @@ export const { pack, templates } = defineGuide('V01', {
     ['c3', 'The firm learns something that would have made it decline. What does it consider?', 'Its professional and legal duties, including any duty to report, and withdrawing from the engagement or also from the client.', 'A serious fraud allegation surfaces midway through the year.', 'Walking away silently without talking to those charged with governance.'],
     ['c4', 'When is consultation needed, and what follows it?', 'On difficult or contentious matters, with people inside or outside the firm; the conclusions are documented and carried out.', 'A small firm takes outside advice on a complex hedge and files the note.', 'Taking advice by phone and recording nothing.'],
     ['c4', 'What does the engagement partner take responsibility for in performance?', 'Direction, supervision and performance of the audit, review of documentation before the report, consultation and an appropriate report.', 'The partner reads the key working papers before signing.', 'Saying that review is the job of the team alone.'],
+    ['c4', 'By when is the audit file assembled, and how long is it kept?', 'Within 60 days after the date of the auditor’s report. It is ordinarily kept for at least 7 years from that date or, if later, from the date of the group auditor’s report.', 'A report dated 30 June: the file is complete by 29 August.', 'Counting the 60 days from the year end.'],
     ['c5', 'For which engagements is a quality control review mandatory?', 'All audits of financial statements of listed entities. The firm sets criteria for any others.', 'A listed textile company’s audit gets a second partner.', 'Making it optional when an expert has been consulted.'],
     ['c5', 'What must the engagement partner do where a quality review is required?', 'See that a reviewer is appointed, discuss significant matters with the reviewer, and not date the report until the review is complete.', 'The report waits until the reviewer finishes on the revenue issue.', 'Signing first and letting the review follow.'],
     ['c5', 'What does the reviewer evaluate?', 'The team’s significant judgements and conclusions: by discussion, reading the statements and draft report, and reviewing selected papers.', 'The reviewer reads the working on a disputed warranty provision.', 'Expecting the reviewer to re-audit everything.'],
     ['c5', 'What three extra matters are considered for a listed entity review under SA 220?', 'The team’s view on independence, whether consultation took place on differences and hard matters, and whether the papers support the judgements.', 'The reviewer asks for the independence assessment file.', 'Saying independence is for the engagement partner alone.'],
     ['c5', 'A reviewer and the engagement partner disagree. What happens to the report?', 'It is not issued until the difference is resolved by the firm’s procedures, such as consulting another practitioner or a professional body.', 'A dispute on revenue is taken to an outside technical panel.', 'Letting the engagement partner’s view win by default.'],
+    ['c5', 'What does the quality control reviewer document?', 'That the firm’s review procedures were performed, that the review was complete on or before the date of the report, and that no unresolved matter puts the team’s significant judgements in doubt.', 'A signed review note dated two days before the report.', 'Leaving the review unrecorded because the report was clean.'],
     ['c6', 'What does monitoring under SQC 1 include?', 'Ongoing evaluation of the system, periodic inspection of completed engagements, dealing with complaints and remedying deficiencies.', 'A partner outside the team picks five closed files each year.', 'Checking files only after a complaint.'],
     ['c6', 'Which body oversees the audit quality of listed companies?', 'The National Financial Reporting Authority, under section 132 of the Companies Act, 2013.', 'It can monitor compliance with auditing standards and investigate auditors of listed companies.', 'Naming the Peer Review Board as the statutory overseer.'],
   ],
@@ -225,17 +227,17 @@ export const { pack, templates } = defineGuide('V01', {
     }),
     caseSet({
       c: 'c3', d: 'medium',
-      facts: 'Bhatt & Rao, a firm of three partners, is asked to audit Nilgiri Fintech Ltd., which is about to list its shares. The company offers a fee well above the market rate and wants the report in 25 days. Its earlier auditor resigned and has not explained why in the company’s papers. The firm has never audited a lending business. The senior partner’s daughter is a director of the company.',
+      facts: 'Bhatt & Rao, a firm of three partners, is asked to audit Nilgiri Fintech Ltd., which is about to list its shares. The company offers a fee well above the market rate and wants the report in 25 days. Its earlier auditor resigned and has not explained why in the company’s papers. The firm has never audited a lending business. The senior partner’s cousin heads the company’s finance team.',
       parts: [
         {
           ask: 'Which fact raises a threat to independence?',
-          right: 'The senior partner’s daughter is a director',
+          right: 'The senior partner’s cousin heads its finance team',
           wrong: [
             ['The company wants the report within 25 days', 'Time pressure taken as an independence threat', 'It affects whether the firm has time and resources.'],
             ['The firm has never audited a lending business', 'Competence mixed up with independence', 'It affects whether the firm can do the work.'],
             ['The company is about to list its shares', 'Public interest taken as a threat in itself', 'It raises the importance of quality but creates no relationship with the firm.'],
           ],
-          why: 'A close family member in a director’s seat is a relationship that threatens independence and must be reported within the firm.',
+          why: 'A family tie with the person who prepares the accounts is a familiarity threat. It must be reported within the firm and dealt with before acceptance.',
           c: 'c2',
         },
         {
@@ -288,7 +290,7 @@ export const { pack, templates } = defineGuide('V01', {
           why: 'The firm may consult another practitioner or a professional or regulatory body, and the report waits.',
         },
         {
-          ask: 'What should replace Leela once the involvement became significant?',
+          ask: 'Who should take over the review once Leela’s involvement became significant?',
           right: 'Another reviewer who has stayed out of the decisions',
           wrong: [
             ['The most junior member of the engagement team', 'Any spare person taken as eligible', 'The reviewer needs the experience and authority to act as a listed audit partner.'],
@@ -304,16 +306,16 @@ export const { pack, templates } = defineGuide('V01', {
     }),
     long({
       c: 'c2', d: 'medium',
-      ask: 'Sahyadri & Co. has grown quickly. The partner put in charge of quality has never led an audit, bonuses depend only on new business, and the training budget was cut to pay for advertising events. Examine the position under SQC 1.',
+      ask: 'Sahyadri & Co. has nine offices. Its head of quality is a young manager who must ask each office partner for permission before opening a file. A partner whose files failed two inspections got the top rating because office fees rose. The audit manual was last revised four years ago, as nobody is given time for it. Examine the position under SQC 1.',
       steps: [
         ['The facts concern leadership responsibilities for quality within the firm', 1],
         ['Policies must promote a culture in which quality is essential; the managing partners carry ultimate responsibility', 1],
-        ['A person given operational responsibility needs sufficient and appropriate experience, ability and authority; this partner lacks experience', 1],
-        ['Commercial considerations must not override quality, and pay and promotion must show the commitment to quality; bonuses on new business alone fail this', 1],
-        ['Sufficient resources must go into developing, documenting and supporting the policies; the cut in training fails this', 1],
-        ['Conclusion: the firm should appoint a suitably experienced person, change the reward system and restore resources', 1],
+        ['A person given operational responsibility needs enough experience, ability and authority; a manager who needs permission to open a file has no authority', 1],
+        ['Commercial considerations must not override quality, and appraisal, pay and promotion must show the commitment to quality; a top rating after two failed inspections fails this', 1],
+        ['Sufficient resources must go into developing, documenting and supporting the policies; the old manual shows that they do not', 1],
+        ['Conclusion: the firm should give the role to a senior person with full access, link ratings to quality and set aside time and people for the manual', 1],
       ],
-      hint: 'One element, three faults: person, pay and resources.',
+      hint: 'One element, three faults: authority, rewards and resources.',
       work: [['Order', 'Name the element, state each requirement, apply, then give the remedy']],
       why: 'Leadership failures spread to every engagement, so they are repaired at the top.',
     }),
@@ -360,6 +362,32 @@ export const { pack, templates } = defineGuide('V01', {
       hint: 'Reliance on the firm has a condition.',
       work: [['SA 220', 'Teams may rely on the firm’s system unless information suggests otherwise'], ['Here', 'Fresh information, so evaluate and report']],
       why: 'The engagement partner must identify and deal with threats that come to light during the audit.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'The audit report of Palar Engines Ltd. for the year ended 31 March 2026 is dated 12 June 2026. The group auditor’s report is dated 28 July 2026. Ordinarily, the audit file is kept at least until',
+      right: '28 July 2033',
+      wrong: [
+        ['12 June 2033', 'Later group report ignored', 'The seven years run from the group auditor’s report where that is later.'],
+        ['31 March 2033', 'Counted from the year end', 'The period runs from the date of a report, not from the year end.'],
+        ['11 August 2033', 'Counted from the last day for assembling the file', 'The 60 days are for putting the file together; they do not move the start of the seven years.'],
+      ],
+      hint: 'Two report dates: which one is later?',
+      work: [['Rule', 'At least 7 years from the auditor’s report or, if later, the group auditor’s report'], ['Here', '28 July 2026 + 7 years = 28 July 2033']],
+      why: 'The file must remain available for as long as the group opinion that rests on it may be examined.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'CA Veena leaves the firm when the audit of Tista Papers Ltd. is almost finished. CA Omar becomes the engagement partner. What must Omar do before signing?',
+      right: 'Review the work done up to the date of the change',
+      wrong: [
+        ['Sign on the strength of the notes left by CA Veena', 'Earlier partner’s work taken as final', 'Omar answers for the opinion and must be satisfied with the work behind it.'],
+        ['Repeat the whole audit from the planning stage', 'Takeover thought to cancel earlier work', 'Work that is properly done and recorded may be relied on after review.'],
+        ['State in the report that CA Veena did the work', 'Report used to share the responsibility', 'The responsibility for the report is not divided inside a firm.'],
+      ],
+      hint: 'Omar may rely on the work, but on what condition?',
+      work: [['Check', 'Work follows the Standards, hard matters were consulted on, and evidence supports the conclusions'], ['Then', 'Add procedures if needed, and sign']],
+      why: 'A partner who takes over during an audit takes on full responsibility, so the review comes before the signature.',
     }),
   ],
   glossary: [

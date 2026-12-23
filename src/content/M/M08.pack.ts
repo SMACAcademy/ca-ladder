@@ -93,12 +93,13 @@ export const { pack, templates } = defineGuide('M08', {
     ['c2', 'What is an interval fund?', 'A mix of open and close-ended: it sells and buys back units in set windows at NAV-based prices; listing is not required.', 'A window every quarter.', 'Calling it open every day.'],
     ['c2', 'What are direct plans?', 'Plans without distribution expenses, trail fees and transaction charges; their NAV and returns are higher than regular plans.', 'Introduced from 1 January 2013.', 'Saying they hold different securities.'],
     ['c3', 'Dividend payout and reinvestment options?', 'Payout: cash is paid and NAV falls by the dividend. Reinvestment: the dividend buys more units at the ex-dividend NAV.', 'NAV ₹ 30 less ₹ 3 gives ₹ 27.', 'Expecting NAV to stay the same after a dividend.'],
-    ['c3', 'What is an ELSS?', 'An equity linked savings scheme: a tax saving equity fund with a lock-in of 3 years.', 'No switching out before 3 years.', 'Treating it as open to exit any day.'],
+    ['c3', 'What is an ELSS?', 'An equity linked savings scheme: an equity fund with a lock-in of 3 years, whose tax deduction is open only under the optional (old) tax regime.', 'No switching out before 3 years.', 'Treating it as open to exit any day.'],
     ['c3', 'ETF: how does it differ from an open-ended fund?', 'It trades on the exchange through the day at market price, near NAV; a normal open-ended fund deals at the end-of-day NAV.', 'Buy at 11 a.m. through a broker.', 'Saying its price always equals NAV.'],
     ['c3', 'What is a capital protection oriented scheme?', 'A close-ended, listed scheme whose portfolio is built to protect capital; the structure must be rated. It is not a guarantee.', 'Most money in high-grade debt, the rest in equity.', 'Calling it capital guaranteed.'],
     ['c4', 'What goes into net assets?', 'Market value of investments + receivables + accrued income + other assets − accrued expenses − payables − other liabilities.', 'Unpaid management fee reduces NAV.', 'Using the purchase cost of shares.'],
-    ['c5', 'Where does the exit load go?', 'Into the pool of the scheme, not to the asset management company.', 'It protects those who stay.', 'Treating it as the company’s fee.'],
-    ['c5', 'What is the expense ratio?', 'The share of assets spent on running the fund; it excludes brokerage on portfolio trades.', 'Management, audit, custodian and registrar fees.', 'Adding brokerage into it.'],
+    ['c5', 'Where does the exit load go?', 'Into the pool of the scheme, not to the asset management company. In an open-ended scheme it cannot be more than 3% of NAV.', 'It protects those who stay.', 'Treating it as the company’s fee.'],
+    ['c5', 'Prices with load: which convention?', 'Load as a percentage of NAV: buy at NAV × (1 + entry load), redeem at NAV × (1 − exit load). Load as a percentage of the price: buy at NAV ÷ (1 − entry load), redeem at NAV ÷ (1 + exit load). State the one you use.', 'NAV ₹ 40, exit load 2% of NAV: ₹ 39.20.', 'Mixing the two in one answer. In India no entry load is charged now.'],
+    ['c5', 'What is the expense ratio?', 'The share of assets spent on running the fund; it excludes brokerage on portfolio trades. The base expense ratio, in use from 1 April 2026, also leaves out statutory levies.', 'Management, audit, custodian and registrar fees.', 'Adding brokerage into it.'],
     ['c5', 'What is a trail commission?', 'A yearly commission paid to the distributor on the value that stays invested, usually about 0.30% to 0.75%.', 'Paid monthly on average daily assets.', 'Calling it an entry load.'],
     ['c5', 'What is side pocketing?', 'Separating doubtful or illiquid assets into a segregated portfolio so the rest of the fund is valued and traded fairly.', 'After a default, holders keep a claim on the recovery.', 'Thinking the doubtful asset is written off for free.'],
     ['c6', 'How is dividend equalisation used?', 'Buyers of new units pay the income already earned per unit on top; sellers receive it on repurchase, so each holder’s income share stays fair.', 'Undistributed income ₹ 0.10 is added to the issue price.', 'Treating it as extra profit for the fund.'],
@@ -106,6 +107,7 @@ export const { pack, templates } = defineGuide('M08', {
     ['c7', 'How does the Sortino ratio differ from Sharpe?', 'It divides excess return by downside deviation only, not by total standard deviation.', 'Upward swings do not count against the fund.', 'Using beta.'],
     ['c7', 'Name quantitative and qualitative checks.', 'Numbers: risk-adjusted return, benchmark, peers, cycles, expense and risk ratios. Quality: portfolio quality, manager’s record, fund house.', 'Low portfolio turnover is usually preferred.', 'Judging on a few weeks of returns.'],
     ['c8', 'Drawbacks of mutual funds?', 'No guaranteed return, diversification caps gains, choosing the scheme is hard, and fees are paid whatever the result.', 'A doubling share barely moves a fund of 80 shares.', 'Saying a fund cannot lose principal.'],
+    ['c8', 'What is a foreign portfolio investor?', 'An overseas investor, such as a pension or mutual fund, registered to buy Indian securities. The term has replaced foreign institutional investor.', 'An overseas pension fund buys shares on an Indian exchange.', 'Confusing it with a foreign company setting up a factory here.'],
   ],
   questions: [
     calc({
@@ -163,7 +165,7 @@ export const { pack, templates } = defineGuide('M08', {
       hint: 'An exit load is deducted.',
       work: (v) => [['Load', `${v.load}% of ₹ ${v.nav}`], ['Proceeds', 'NAV − load']],
       why: 'Exit load is deducted from NAV at redemption.',
-      note: 'Answer to two decimals.',
+      note: 'Load is taken as a percentage of NAV: proceeds = NAV × (1 − load). Answer to two decimals.',
     }),
     tf({
       c: 'c3', d: 'easy',
@@ -246,7 +248,8 @@ export const { pack, templates } = defineGuide('M08', {
     calc({
       c: 'c7', d: 'complex',
       vars: { d1: [0.2, 0.4, 0.6], d2: [-0.4, -0.2, 0], d3: [0.1, 0.3, 0.5], d4: [-0.3, -0.1] },
-      ask: (v) => `An index fund beat or trailed its index by these monthly figures (percentage points): ${v.d1}, ${v.d2}, ${v.d3} and ${v.d4}. Find the tracking error.`,
+      when: (v) => v.d1 + v.d2 + v.d3 + v.d4 > 0.05,
+      ask: (v) => `An index fund beat or trailed its index by these monthly figures (percentage points): ${v.d1}, ${v.d2}, ${v.d3} and ${v.d4}. Find the monthly tracking error, dividing by n − 1.`,
       ...PC,
       dp: 3,
       answer: (v) => {
@@ -265,7 +268,7 @@ export const { pack, templates } = defineGuide('M08', {
           const d = [v.d1, v.d2, v.d3, v.d4];
           const m = d.reduce((s, x) => s + x, 0) / 4;
           return Math.sqrt(d.reduce((s, x) => s + (x - m) ** 2, 0) / 4);
-        }, 'Divided by n', 'Tracking error here divides by n − 1.'],
+        }, 'Divided by n', 'The question asks for n − 1, that is, 3.'],
         [(v) => Math.sqrt((v.d1 ** 2 + v.d2 ** 2 + v.d3 ** 2 + v.d4 ** 2) / 3), 'Average not deducted', 'Deviations are measured from the average difference.'],
         [(v) => (v.d1 + v.d2 + v.d3 + v.d4) / 4, 'Average difference given', 'Tracking error measures the spread of the differences.'],
         [(v) => (Math.abs(v.d1) + Math.abs(v.d2) + Math.abs(v.d3) + Math.abs(v.d4)) / 4, 'Average of absolute gaps', 'Use the standard deviation of the differences.'],
@@ -295,7 +298,7 @@ export const { pack, templates } = defineGuide('M08', {
       ],
       hint: 'Find the new value, then what is above the old highest.',
       work: (v) => [
-        ['New value', `${v.assets} × ${1 + v.ret / 100}`],
+        ['New value', `${v.assets} × ${(1 + v.ret / 100).toFixed(2)}`],
         ['Excess', `New value − ${v.assets + v.over}`],
         ['Fee', `${v.fixed}% of ${v.assets} + ${v.inc}% of the excess`],
       ],
@@ -345,7 +348,7 @@ export const { pack, templates } = defineGuide('M08', {
           wrong: [
             ['29,600', 'Money divided by 15', 'Use the NAV of ₹ 14.80.'],
             ['31,268', 'NAV without cash used', 'NAV includes cash.'],
-            ['44,400', 'Wrong divisor', '₹ 4,44,000 ÷ ₹ 14.80 gives 30,000.'],
+            ['44,400', 'Money divided by a ₹ 10 face value', 'Units are issued at NAV, not at face value.'],
           ],
           why: '4,44,000 ÷ 14.80 = 30,000 units.',
         },
@@ -355,7 +358,7 @@ export const { pack, templates } = defineGuide('M08', {
           wrong: [
             ['₹ 15.53', 'Old number of units used', 'Farah’s units must be added.'],
             ['₹ 14.80', 'Change in prices ignored', 'The investments rose by 2%.'],
-            ['₹ 14.66', 'New money left out', 'That money is now part of the cash.'],
+            ['₹ 14.65', 'New money left out', 'That money is now part of the cash.'],
           ],
           why: 'Net assets 146.88 + 10.44 − 2 = ₹ 155.32 lakh; ÷ 10.30 lakh units = ₹ 15.08.',
         },
@@ -458,7 +461,7 @@ export const { pack, templates } = defineGuide('M08', {
     ['Expense ratio', 'Running costs as a share of the fund’s assets.'],
     ['Tracking error', 'How far a fund’s returns stray from its benchmark’s.'],
     ['Alpha', 'Return above what the fund’s risk or benchmark called for.'],
-    ['Foreign institutional investor', 'A large overseas investor allowed to buy Indian securities.'],
+    ['Foreign portfolio investor', 'An overseas investor registered to buy Indian securities; earlier called a foreign institutional investor.'],
     ['Side pocket', 'A separate portfolio holding the doubtful assets of a scheme.'],
   ],
 });

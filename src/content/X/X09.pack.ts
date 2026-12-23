@@ -251,7 +251,7 @@ export const { pack, templates } = defineGuide('X09', {
     }),
     mcq({
       c: 'c3', d: 'medium',
-      ask: 'A cinema hall that is not a multiplex sells tickets. A retailer sells sweets for ₹ 140 to unregistered buyers who ask for no bill. What may the retailer do?',
+      ask: 'A retailer sells sweets for ₹ 140 to unregistered buyers who ask for no bill. What may the retailer do?',
       right: 'Issue one consolidated invoice at the close of the day',
       wrong: [
         ['Issue no document for any sale under ₹ 200', 'Small sales thought free of documents', 'A consolidated invoice is still required.'],

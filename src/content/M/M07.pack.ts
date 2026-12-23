@@ -87,6 +87,8 @@ export const { pack, templates } = defineGuide('M07', {
     ['c6', 'Name the investor’s risks.', 'Credit or counterparty risk, legal risk and market risks (macroeconomic, prepayment and interest rate).', 'A fall in truck values can raise defaults on truck loans.', 'Treating prepayment as credit risk.'],
     ['c6', 'Name the problems of securitisation in India.', 'Stamp duty, taxation, accounting, lack of standardisation, a thin debt market and weak foreclosure.', 'Each lender’s own documents make deals costly to compare.', 'Listing credit rating as a problem.'],
     ['c7', 'Who started securitisation in India and with what?', 'Citi Bank, by bundling auto loans.', 'Later came sales tax deferrals and aircraft receivables.', 'Saying it began with home loans.'],
+    ['c7', 'How does the SARFAESI Act, 2002 help securitisation?', 'It lets banks and other covered lenders enforce their security and sell the asset without first going to court, and lets asset reconstruction companies buy bad loans.', 'A bank takes over a mortgaged shop after default and notice.', 'Thinking every recovery must start with a court case.'],
+    ['c6', 'Who pays tax on the income of a securitisation trust?', 'The investors, as if they had earned it directly; the income keeps its nature in their hands (section 221, Income-tax Act, 2025).', 'Interest earned by the trust is taxed as interest of the investor.', 'Taxing the same income again when it is paid out.'],
     ['c7', 'What is tokenisation and how is it like securitisation?', 'Turning tangible and intangible assets into blockchain tokens. Both add liquidity, help diversify, are tradable and earn fees for institutions.', 'A building split into many tradable tokens.', 'Treating a token as a paper certificate.'],
   ],
   questions: [
@@ -294,7 +296,7 @@ export const { pack, templates } = defineGuide('M07', {
     }),
     caseSet({
       c: 'c5', d: 'complex',
-      facts: 'Nandini Housing Finance sells floating-rate home loans to an SPV. The SPV issues two pay-through tranches, A with a short maturity and B with a long one. Loan repayments are received monthly, but the securities pay interest half-yearly. Later, market rates fall sharply and many borrowers repay early.',
+      facts: 'Nandini Housing Finance sells fixed-rate home loans to an SPV. The SPV issues two pay-through tranches, A with a short maturity and B with a long one. Loan repayments are received monthly, but the securities pay interest half-yearly. Later, market rates fall sharply and many borrowers repay early.',
       parts: [
         {
           ask: 'What may the SPV do with surplus cash from early repayments?',
@@ -351,7 +353,7 @@ export const { pack, templates } = defineGuide('M07', {
       ask: 'Discuss the main problems that hold back securitisation in India.',
       steps: [
         ['Stamp duty: transfer of mortgage debt attracts duty that is high in some states, although pass-through certificates that do not evidence debt are exempt', 1],
-        ['Taxation: uncertainty over how the vehicle and investors are taxed, including capital gain effects', 1],
+        ['Taxation: doubts on the transfer to the vehicle, such as capital gains, add cost; the income itself is taxed in the investors’ hands as if they had earned it directly (section 221, Income-tax Act, 2025)', 1],
         ['Accounting: treatment in the originator’s books, especially transfers without recourse', 1],
         ['Lack of standard documents and administration between originators', 1],
         ['Inadequate debt market, so a weak secondary market', 1],

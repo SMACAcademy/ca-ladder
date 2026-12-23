@@ -1,7 +1,7 @@
 import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide';
 
 const RUPEES = { unit: 'rupees', dp: 0 } as const;
-const RATE = { unit: 'rupees', dp: 4 } as const;
+const RATE = { unit: 'rupees', dp: 2 } as const;
 const PC = { unit: 'percent', dp: 2 } as const;
 const usd = (n: number) => `US$ ${n.toLocaleString('en-IN')}`;
 
@@ -81,7 +81,7 @@ export const { pack, templates } = defineGuide('M10', {
     ['c4', 'What is transaction exposure?', 'Risk that a rate change alters the home currency value of a cash flow already contracted.', 'A dollar invoice due in 90 days.', 'Calling a consolidation loss a transaction one.'],
     ['c4', 'Four hedging strategies', 'Low risk low reward (hedge all), low risk reasonable reward (selective), high risk low reward (hedge none), high risk high reward (active trading).', 'A small importer hedges everything.', 'Ranking unhedged as safe.'],
     ['c5', 'What are leading and lagging?', 'Paying early or late to gain from an expected rise or fall in a currency.', 'Pay early if the invoice currency is expected to rise.', 'Ignoring interest lost on early payment.'],
-    ['c5', 'Netting and matching', 'Netting settles group debts for the difference; matching uses receipts in a currency to make payments in it.', 'Owe 10, owed 7: pay 3.', 'Netting where rules forbid it.'],
+    ['c5', 'Netting and matching', 'Netting settles group debts for the difference; matching uses receipts in a currency to make payments in it. In India a bank may allow export dues to be set off against import dues of the same overseas party or its group.', 'Owe 10, owed 7: pay 3.', 'Setting off dues without going through the bank.'],
     ['c6', 'How does a money market hedge of a receivable work?', 'Borrow the present value in the foreign currency, convert at spot, invest in rupees; the receipt repays the loan.', 'Exporter borrows dollars.', 'Borrowing the full invoice amount.'],
     ['c6', 'Money market hedge of a payable', 'Borrow rupees, buy the present value of foreign currency, deposit it until the payment date.', 'Deposit grows to the invoice.', 'Using the borrowing rate on the foreign deposit.'],
     ['c7', 'What is automatic cancellation?', 'An overdue forward with no instructions is cancelled within 3 working days; the customer bears the loss and gets no gain.', 'Due Monday, cancelled by Thursday.', 'Passing the gain to the customer.'],
@@ -107,7 +107,7 @@ export const { pack, templates } = defineGuide('M10', {
       hint: 'Ask × ask.',
       work: (v) => [['₹ per £ ask', `${(v.a + v.sp).toFixed(2)} × ${(v.g + v.gsp).toFixed(4)}`]],
       why: 'The customer buys pounds at the product of the two ask rates.',
-      note: 'Answer to four decimals.',
+      note: 'Rate to two decimals.',
     }),
     calc({
       c: 'c2', d: 'easy',
@@ -136,12 +136,12 @@ export const { pack, templates } = defineGuide('M10', {
       wrong: [
         [(v) => (v.s * (1 + (v.rf * v.m) / 1200)) / (1 + (v.ri * v.m) / 1200), 'Rates swapped', 'For rupees per dollar, the rupee rate is on top.'],
         [(v) => (v.s * (1 + v.ri / 100)) / (1 + v.rf / 100), 'Annual rates used', 'Scale each rate to the period.'],
-        [(v) => v.s * (1 + ((v.ri - v.rf) * v.m) / 1200), 'Rate gap added without discounting', 'Divide by one plus the foreign rate.'],
+        [(v) => v.s * (1 + (v.ri * v.m) / 1200), 'Dollar interest ignored', 'Divide by one plus the dollar rate for the period.'],
       ],
       hint: 'Rupee side on top.',
-      work: (v) => [['Factors', `${1 + (v.ri * v.m) / 1200} and ${1 + (v.rf * v.m) / 1200}`], ['Forward', `${v.s} × first ÷ second`]],
+      work: (v) => [['Factors', `${(1 + (v.ri * v.m) / 1200).toFixed(5)} and ${(1 + (v.rf * v.m) / 1200).toFixed(5)}`], ['Forward', `${v.s} × first ÷ second`]],
       why: 'F = S × (1 + rupee rate) ÷ (1 + dollar rate).',
-      note: 'Answer to four decimals.',
+      note: 'Rate to two decimals.',
     }),
     calc({
       c: 'c3', d: 'medium',
@@ -153,12 +153,12 @@ export const { pack, templates } = defineGuide('M10', {
       wrong: [
         [(v) => (v.s * (1 + v.ih / 100)) / (1 + v.iff / 100), 'One year only', 'Raise the ratio to the number of years.'],
         [(v) => v.s * ((1 + v.iff / 100) / (1 + v.ih / 100)) ** v.n, 'Inflation rates swapped', 'The higher inflation currency weakens.'],
-        [(v) => v.s * (1 + ((v.ih - v.iff) * v.n) / 100), 'Simple rate gap used', 'Compound the ratio each year.'],
+        [(v) => v.s * (1 + v.ih / 100) ** v.n, 'Inflation in the USA ignored', 'Divide by the growth in US prices.'],
       ],
       hint: 'Ratio of price levels, compounded.',
       work: (v) => [['Ratio', `(1 + ${v.ih}%) ÷ (1 + ${v.iff}%)`], ['Rate', `${v.s} × ratio to the power ${v.n}`]],
       why: 'Relative PPP moves the rate by the inflation ratio each year.',
-      note: 'Answer to four decimals.',
+      note: 'Rate to two decimals.',
     }),
     calc({
       c: 'c6', d: 'complex',
@@ -174,9 +174,9 @@ export const { pack, templates } = defineGuide('M10', {
       ],
       hint: 'Borrow present value, convert, deposit.',
       work: (v) => [
-        ['Borrow', `${v.n} ÷ ${1 + (v.rf * v.m) / 1200}`],
+        ['Borrow', `${v.n} ÷ ${(1 + (v.rf * v.m) / 1200).toFixed(5)}`],
         ['Convert', `× ${v.s}`],
-        ['Deposit', `× ${1 + (v.rd * v.m) / 1200}`],
+        ['Deposit', `× ${(1 + (v.rd * v.m) / 1200).toFixed(5)}`],
       ],
       why: 'The loan and receipt cancel, leaving a certain rupee amount.',
       note: 'Simple interest; answer to the nearest rupee.',
@@ -244,7 +244,7 @@ export const { pack, templates } = defineGuide('M10', {
       wrong: [
         ['₹ 83.70/83.70', 'Points added', 'Falling points mean a discount and are deducted.'],
         ['₹ 83.20/83.20', 'Points crossed', 'The first point goes with the bid.'],
-        ['₹ 83.20/83.40', 'Points reversed', 'Deduct 0.30 from the bid and 0.20 from the ask.'],
+        ['₹ 83.10/83.20', 'First point taken off both rates', 'Deduct 0.30 from the bid but 0.20 from the ask.'],
       ],
       hint: 'First point larger than second.',
       work: [['Bid', '83.40 − 0.30 = 83.10'], ['Ask', '83.50 − 0.20 = 83.30']],

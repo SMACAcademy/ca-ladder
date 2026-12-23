@@ -34,8 +34,8 @@ export const { pack, templates } = defineGuide('V10', {
     },
     {
       type: 'example',
-      title: 'The same ledger, two jobs',
-      md: 'Ujjain Hardware Ltd. has 420 customer accounts.\n\n**Job 1:** the company and its lender ask you to confirm every balance above ₹ 8 lakh and list differences. That is agreed-upon procedures: report “62 letters sent, 55 replies, 4 differences totalling ₹ 6.3 lakh”. Do not add “debtors are fairly stated”.\n\n**Job 2:** the company asks you to prepare its accounts from its trial balance. That is a compilation: you do not confirm the debtors. But if you **know** that a ₹ 9 lakh debt is lost, you propose a write-off.',
+      title: 'One company, two jobs',
+      md: 'Ujjain Hardware Ltd. has a shop in a mall and pays a share of its sales as rent.\n\n**Job 1:** the company and the mall owner ask you to work out the rent of each month again and list differences. That is agreed-upon procedures: report “12 months recomputed, 10 agree, rent for 2 months was short by ₹ 6.3 lakh in total”. Do not add “rent is fairly stated”.\n\n**Job 2:** the company asks you to prepare its accounts from its trial balance. That is a compilation: you do not confirm the debtors. But if you **know** that a ₹ 9 lakh debt is lost, you propose a write-off.',
     },
     {
       type: 'steps',
@@ -47,6 +47,10 @@ export const { pack, templates } = defineGuide('V10', {
         { title: 'Refused', md: 'Withdraw and give reasons. If withdrawal is not possible, work out your professional and legal duties.' },
         { title: 'Finish', md: 'Get management’s acknowledgement of responsibility for the final version, then sign.' },
       ],
+    },
+    {
+      type: 'text',
+      md: '**Why people ask for a compilation.** There are three usual reasons. A law asks for regular financial information. Management, or an outside party under an agreement, needs it for its own purpose. Or a deal is planned, such as a merger or new funding.\n\n**The path of the work.** Learn the business, its records and the framework. Compile from what management gives. Discuss the important judgements that you helped with. Before finishing, **read** the result against what you know of the business. On repeat work, ask each time whether the terms need a change.\n\n**Ethics still count.** Independence is not needed, but integrity is. A practitioner who knowingly lets misleading figures pass breaks that principle.\n\n**Quality.** SQC 1 applies to the firm’s compilation work. SA 220 does not, as it is only for audits. The final file is put together in good time, within the limit that the firm sets.',
     },
     { type: 'why', md: 'Users may think that a chartered accountant’s name means the figures were checked. Clear terms and careful wording stop that mistake, and protect both users and the practitioner.' },
   ],
@@ -65,11 +69,12 @@ export const { pack, templates } = defineGuide('V10', {
     ['c4', 'What must be agreed before accepting a compilation?', 'Intended use and distribution, framework, objective and scope, both parties’ responsibilities and the form of report, in writing.', 'An engagement letter before work starts.', 'Agreeing only the fee.'],
     ['c4', 'Management’s four responsibilities in a compilation?', 'The information and an acceptable framework; needed internal control; accuracy and completeness of what is given; and the judgements needed.', 'Including judgements the practitioner helped with.', 'Passing the estimates to the practitioner.'],
     ['c5', 'Is verification required in a compilation?', 'No. There is no need to verify accuracy or completeness or to gather evidence for an opinion or conclusion.', 'No confirmations sent to customers.', 'Ignoring errors that are already known.'],
-    ['c5', 'Three grounds for proposing amendments?', 'The framework is not adequately described; material misstatement; or the information is otherwise misleading.', 'Expenditure on a new unit left out.', 'Waiting for an audit to find them.'],
-    ['c5', 'Management refuses the amendments. What next?', 'Withdraw and give reasons to management and those charged with governance; if not possible, fix professional and legal duties.', 'A lost claim still shown as an asset.', 'Signing with a qualification in the report.'],
+    ['c5', 'Three grounds for proposing amendments?', 'The framework is not adequately described; material misstatement; or the information is otherwise misleading.', 'A partner’s loan shown as capital.', 'Waiting for an audit to find them.'],
+    ['c5', 'Management refuses the amendments. What next?', 'Withdraw and give reasons to management and those charged with governance; if not possible, fix professional and legal duties.', 'A dead debt still shown in full.', 'Signing with a qualification in the report.'],
     ['c6', 'Which paragraph is added for a special purpose framework?', 'One giving the purpose and users, and warning that the information may not suit other purposes.', 'Accounts for a grant body.', 'Leaving the warning to the reader.'],
     ['c6', 'Does SQC 1 apply to a compilation?', 'Yes. The engagement partner is responsible for quality and for following firm policies.', 'Firm review rules apply to the compilation too.', 'Assuming no quality rules without assurance.'],
     ['c6', 'What three items go in a compilation file?', 'Significant matters and how handled; reconciliation with management’s records; and the final acknowledged information with the report.', 'A trial balance may also be kept.', 'Keeping only the signed report.'],
+    ['c4', 'For what purposes may a compilation be needed?', 'Regular reporting required by law; management’s own use; reporting to an outside party under an agreement; or a deal that changes ownership or funding.', 'Accounts for a merger proposal.', 'Thinking that it is only for tax returns.'],
   ],
   questions: [
     mcq({
@@ -194,15 +199,15 @@ export const { pack, templates } = defineGuide('V10', {
     }),
     caseSet({
       c: 'c5', d: 'complex',
-      facts: 'CA Harish is compiling the accounts of Palar Agencies, a partnership firm, for a bank loan. Management supplied the trial balance. It shows ₹ 14 lakh as stock that Harish learns was destroyed in a fire with no insurance. The partners say this is not an audit, so the figure should be left in.',
+      facts: 'CA Harish is compiling the accounts of Palar Travels Pvt. Ltd. to support a merger. Management supplied and signed the trial balance. It shows ₹ 14 lakh, a material sum, due from a tour operator. From a letter in the files Harish learns that the operator has been wound up and that nothing will be paid. The directors say that Harish was hired only to arrange the figures, so the amount must stay.',
       parts: [
         {
-          ask: 'Is the partners’ point right?',
+          ask: 'Is the directors’ point right?',
           right: 'No, a known material error must be addressed',
           wrong: [
             ['Yes, as verification is not required at all', 'Nothing to verify read as nothing to fix', 'A known error cannot be passed on.'],
-            ['Yes, since the partners signed the trial balance', 'Signature taken as correcting the figure', 'Signing does not make it right.'],
-            ['No, because Harish must now audit all stock', 'Compilation turned into audit', 'No audit is needed to act on a known fact.'],
+            ['Yes, since management signed the trial balance', 'Signature taken as correcting the figure', 'Signing does not make it right.'],
+            ['No, because Harish must now audit all debtors', 'Compilation turned into audit', 'No audit is needed to act on a known fact.'],
           ],
           why: 'Not verifying differs from ignoring what is known.',
         },
@@ -210,19 +215,19 @@ export const { pack, templates } = defineGuide('V10', {
           ask: 'What should Harish do first?',
           right: 'Propose the amendment to management',
           wrong: [
-            ['Qualify the compilation report for the stock', 'Qualification used in a compilation', 'The report carries no opinion to qualify.'],
+            ['Qualify the compilation report for the debt', 'Qualification used in a compilation', 'The report carries no opinion to qualify.'],
             ['Withdraw at once without raising the point', 'Withdrawal taken as the first step', 'Amendment is proposed first.'],
             ['Change the figure without telling management', 'Management’s role taken over', 'The information is management’s responsibility.'],
           ],
           why: 'The practitioner proposes appropriate amendments.',
         },
         {
-          ask: 'The partners still refuse. What next?',
+          ask: 'The directors still refuse. What next?',
           right: 'Withdraw and give the reasons',
           wrong: [
             ['Issue the report with a note about the dispute', 'Note used to pass on a known error', 'The information would be misleading.'],
             ['Complete the accounts and keep the letter filed', 'File record taken as enough', 'The error remains in the figures.'],
-            ['Inform the bank of the partners’ refusal', 'Confidentiality forgotten', 'The reasons go to management and those charged with governance.'],
+            ['Inform the merger partner of the refusal', 'Confidentiality forgotten', 'The reasons go to management and those charged with governance.'],
           ],
           why: 'Refusal leads to withdrawal where possible.',
         },
@@ -315,6 +320,42 @@ export const { pack, templates } = defineGuide('V10', {
       hint: 'One line for each heading.',
       work: [['Plan', 'Audit first, then compilation, heading by heading']],
       why: 'The two services differ in purpose, not in the need for ethics and care.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'Which quality control standard covers a compilation engagement?',
+      right: 'SQC 1, but not SA 220',
+      wrong: [
+        ['SA 220, but not SQC 1', 'The two standards interchanged', 'SA 220 is only for audits of financial statements.'],
+        ['Both SQC 1 and SA 220', 'Audit standard added', 'A compilation is not an audit, so SA 220 stays out.'],
+        ['Neither of the two', 'No assurance taken as no quality rules', 'SQC 1 covers related services too.'],
+      ],
+      hint: 'One is for the whole firm, the other only for audits.',
+      work: [['SQC 1', 'Audits, reviews, other assurance and related services'], ['SA 220', 'Audits only']],
+      why: 'SQC 1 applies to all engagements under the engagement standards, including related services.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'While compiling accounts, CA Farhan asks twice for the loan agreements. Management does not give them, and the work cannot be completed without them. Farhan should',
+      right: 'withdraw, and tell management and the board why',
+      wrong: [
+        ['finish with best guesses, and sign the report', 'Gap filled by guesswork', 'Management must provide the information; a guess hides the gap.'],
+        ['disclaim an opinion on the loans in the report', 'Audit response used', 'A compilation report carries no opinion to disclaim.'],
+        ['obtain the agreements directly from the lender', 'Evidence gathering added', 'The work rests on what management provides.'],
+      ],
+      hint: 'The request has been made and has failed.',
+      work: [['First', 'Ask for the missing information'], ['Still not given', 'Withdraw and give the reasons']],
+      why: 'If management’s failure to provide records makes completion impossible, the practitioner withdraws and informs management and those charged with governance.',
+    }),
+    tf({
+      c: 'c4', d: 'easy',
+      ask: 'As a compilation gives no assurance, the practitioner need not follow the Code of Ethics.',
+      right: false,
+      reason: 'Only the independence rules fall away, unless law asks for them; the other ethical requirements apply.',
+      slip: ['Freedom from independence read as freedom from ethics', 'Integrity, objectivity, competence and confidentiality still bind the practitioner.'],
+      hint: 'Which one rule is relaxed?',
+      work: [['Independence', 'Not required unless law asks'], ['Other principles', 'Apply in full']],
+      why: 'SRS 4410 requires compliance with relevant ethical requirements.',
     }),
   ],
   glossary: [

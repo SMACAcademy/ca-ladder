@@ -391,14 +391,14 @@ export const { pack, templates } = defineGuide('X08', {
     }),
     mcq({
       c: 'c2', d: 'complex',
-      ask: 'Ramesh makes intra-State sales of goods of ₹ 9 lakh in a year through an e-commerce operator, and nothing else. Ramesh has a PAN, sells in one State only and has an enrolment number. Is Ramesh liable to register?',
-      right: 'No, Ramesh is exempt within the threshold limit',
+      ask: 'Lalitha makes intra-State sales of goods of ₹ 9 lakh in a year through an e-commerce operator, and nothing else. Lalitha has a PAN, sells in one State only and has an enrolment number. Is Lalitha liable to register?',
+      right: 'No, Lalitha is exempt within the threshold limit',
       wrong: [
         ['Yes, any sale through an operator needs registration', 'Section 24 read without the exemption', 'Intra-State goods sales up to the threshold are exempted by notification.'],
         ['Yes, but only for the sales made on the platform', 'Partial registration assumed', 'No registration is needed while the conditions hold.'],
         ['No, because e-commerce sales are outside GST law', 'E-commerce thought not to be taxed', 'Such supplies are within GST.'],
       ],
-      hint: 'Which conditions did Ramesh meet?',
+      hint: 'Which conditions did Lalitha meet?',
       work: [['Conditions', 'PAN, one State, intra-State only, enrolment number'], ['Result', 'Exempt up to the threshold']],
       why: 'The exemption for goods through an operator applies when all conditions are met.',
     }),

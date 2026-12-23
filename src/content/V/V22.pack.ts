@@ -315,10 +315,10 @@ export const { pack, templates } = defineGuide('V22', {
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'CA Vikram audited Palm Grove Resorts Ltd. Vikram knew that a loan of ₹ 90 lakh taken by the company was missing from the accounts and said nothing. Vikram accepted the management’s figure for investments without seeing any certificate or statement. A trust had also given Vikram ₹ 12 lakh to buy bonds, which stayed in the firm’s own savings account for five months.',
+      facts: 'CA Vikram audited Palm Grove Resorts Ltd. Vikram knew that a large disputed tax demand on the company was not disclosed as a contingent liability and said nothing. Vikram accepted the management’s figure for investments without seeing any certificate or statement. Another client had also given Vikram ₹ 17 lakh to pay its advance tax, which lay in the firm’s own current account for two months.',
       parts: [
         {
-          ask: 'The silence about the loan falls mainly under',
+          ask: 'The silence about the tax demand falls mainly under',
           right: 'Clause 5, Part I, Second Schedule',
           wrong: [
             ['Clause 1, Part I, Second Schedule', 'Duty of secrecy wrongly used', 'Secrecy does not excuse omitting a fact that statements need.'],
@@ -338,7 +338,7 @@ export const { pack, templates } = defineGuide('V22', {
           why: 'The auditor was grossly negligent and lacked sufficient information.',
         },
         {
-          ask: 'Holding the trust’s money attracts',
+          ask: 'Holding the client’s money attracts',
           right: 'Clause 10 of Part I, Second Schedule',
           wrong: [
             ['Clause 4 of Part II, Second Schedule only if spent', 'Use thought necessary', 'The separate account rule is broken even without spending.'],
@@ -349,22 +349,22 @@ export const { pack, templates } = defineGuide('V22', {
         },
       ],
       hint: 'Take the three failures one at a time.',
-      work: [['Loan', 'Clause 5'], ['Investments', 'Clauses 7 and 8'], ['Money', 'Clause 10']],
+      work: [['Tax demand', 'Clause 5'], ['Investments', 'Clauses 7 and 8'], ['Money', 'Clause 10']],
       why: 'A single audit can break several clauses.',
     }),
     long({
       c: 'c4', d: 'medium',
-      ask: 'CA Priya, in practice, speaks at a traders’ meeting, says that the firm is the best in tax matters at low fees and hands out visiting cards that describe Priya as a “Tax Expert”. Discuss.',
+      ask: 'CA Priya, in practice, puts up a banner at a housing society’s fair offering to file every member’s return at the lowest fee in town, and prints “Tax Expert” below the name on the firm’s letterhead. Discuss.',
       steps: [
         ['Provision: Clause 6 of Part I of the First Schedule bars soliciting clients or work directly or indirectly by any means', 1],
         ['Provision: Clause 7 bars advertising professional attainments or services and using designations other than chartered accountant', 1],
         ['Read with section 7 on designations', 1],
-        ['Apply: claims about the firm and the distribution of cards seek work and advertise services; “Tax Expert” is not a permitted designation', 1],
+        ['Apply: the banner and its offer of low fees seek work and advertise services; “Tax Expert” is not a permitted designation', 1],
         ['Conclude that Priya is guilty of professional misconduct under Clauses 6 and 7', 1],
       ],
-      hint: 'Separate the speech, the cards and the title.',
+      hint: 'Separate the banner from the title.',
       work: [['Clauses', '6 and 7'], ['Result', 'Guilty']],
-      why: 'A talk may be given as a professional view, but never to promote the firm.',
+      why: 'Members may share professional views, but never to promote the firm.',
     }),
     long({
       c: 'c3', d: 'complex',

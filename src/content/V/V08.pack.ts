@@ -50,7 +50,7 @@ export const { pack, templates } = defineGuide('V08', {
     {
       type: 'example',
       title: 'One fact, several homes',
-      md: 'A cashier of Pampa Traders Ltd. diverts ₹ 1.30 crore with false supplier bills over the year.\n\n**Accounts:** are the losses recorded and disclosed? **Section 143(12):** the amount is ₹ 1 crore or more, so it starts on the road to the Central Government. **CARO clause (xi):** state the nature and amount, and whether Form ADT-4 was filed. **Controls:** a failure in payment checks may affect the report on internal financial controls. **Opinion:** modify only if the accounts themselves remain wrong.',
+      md: 'A depot cashier of Pampa Traders Ltd. keeps back ₹ 1.30 crore of cash sales over the year.\n\n**Accounts:** are the losses recorded and disclosed? **Section 143(12):** the amount is ₹ 1 crore or more, so it starts on the road to the Central Government. **CARO clause (xi):** state the nature and amount, and whether Form ADT-4 was filed. **Controls:** a failure in checks on cash may affect the report on internal financial controls. **Opinion:** modify only if the accounts themselves remain wrong.',
     },
     {
       type: 'steps',
@@ -70,10 +70,10 @@ export const { pack, templates } = defineGuide('V08', {
     ['c1', 'Who may sign a company’s audit report?', 'The person appointed as auditor or, for a firm, a partner who is a chartered accountant.', 'A partner of the appointed firm.', 'Letting a senior manager sign for the partner.'],
     ['c2', 'What must go with a negative or qualified statutory answer?', 'The reasons for it.', 'Proper books not kept: say which and why.', 'Answering “No” and stopping.'],
     ['c2', 'What does Rule 11 ask about funds routed through intermediaries?', 'Management’s representations that no funds went or came for hidden ultimate beneficiaries, except as disclosed, and that the auditor’s procedures found nothing materially misstated in them.', 'A loan to a shell firm meant for a director’s friend.', 'Reporting the representation without any procedures.'],
-    ['c3', 'Which private companies need no report on internal financial controls?', 'A one person or small company, or one with turnover under ₹ 50 crore and borrowings under ₹ 25 crore.', 'Turnover ₹ 30 crore, borrowings ₹ 8 crore.', 'Exempting a public company of the same size.'],
+    ['c3', 'Which private companies need no report on internal financial controls?', 'A one person or small company, or one with turnover under ₹ 50 crore in the latest audited accounts and borrowings under ₹ 25 crore at every point in the year.', 'Turnover ₹ 30 crore, borrowings ₹ 8 crore.', 'Exempting a public company of the same size.'],
     ['c3', 'What four things does audit trail reporting cover?', 'Software has the feature; it worked all year for all transactions; it was not tampered with; the trail was preserved.', 'Edit log switched off for two months.', 'Checking only that the feature exists.'],
     ['c4', 'Fraud of ₹ 1 crore or more: first step and time?', 'Report to the Board or audit committee within 2 days of knowledge, seeking a reply within 45 days.', 'Known on 3 May: report by 5 May.', 'Writing to the government before the Board.'],
-    ['c4', 'Penalty on an auditor for not complying with section 143(12)?', '₹ 5 lakh for a listed company and ₹ 1 lakh for any other company.', 'The rule also covers cost and secretarial auditors.', 'Believing that good faith is needed to report and is not protected.'],
+    ['c4', 'Penalty on an auditor for not complying with section 143(12)?', '₹ 5 lakh for a listed company and ₹ 1 lakh for any other company.', 'The rule also covers cost and secretarial auditors.', 'Fearing that a report made in good faith breaches a duty to the company.'],
     ['c5', 'Which companies are outside CARO 2020 by their type?', 'Banking, insurance, section 8, one person and small companies.', 'A company licensed for charitable objects.', 'Excluding every private company.'],
     ['c5', 'Limits for the private company exemption from CARO?', 'Not a holding or subsidiary of a public company; capital and reserves to ₹ 1 crore, borrowings to ₹ 1 crore, revenue to ₹ 10 crore.', 'All three must be met together.', 'Ignoring revenue of discontinued operations.'],
     ['c5', 'Small company limits?', 'Paid-up capital up to ₹ 10 crore and turnover up to ₹ 100 crore; holding, subsidiary, section 8 and special Act companies are excluded.', 'Capital ₹ 4 crore, turnover ₹ 60 crore.', 'Using the old limits of ₹ 4 crore and ₹ 40 crore.'],
@@ -84,6 +84,8 @@ export const { pack, templates } = defineGuide('V08', {
     ['c7', 'What does clause (xix) ask?', 'Whether no material uncertainty exists that liabilities at the balance sheet date can be met as they fall due within one year.', 'Based on ratios, ageing and management plans.', 'Treating it as the same as a going concern opinion.'],
     ['c7', 'What are the three parts of the fraud clause (xi)?', 'Fraud by or on the company noticed or reported; any Form ADT-4 filed; whether whistle-blower complaints were considered.', 'State nature and amount of the fraud.', 'Reporting only frauds that the auditor filed.'],
     ['c7', 'Where must unspent CSR money go?', 'Not an ongoing project: a Schedule VII fund within six months of year end. Ongoing project: the special account.', 'Clause (xx) asks both.', 'Leaving it in the current account.'],
+    ['c1', 'What happens to adverse remarks at the general meeting?', 'Remarks on financial matters that have an adverse effect on the company’s functioning are read out there, and any member may inspect them (section 145).', 'A remark that dues have put a licence at risk.', 'Thinking that only a qualified opinion is read out.'],
+    ['c6', 'What does clause (viii) ask about hidden income?', 'Whether income kept out of the books of account was admitted in a tax assessment during the year, and whether it has now been properly recorded.', 'Rent received but never recorded, then admitted.', 'Thinking that paying the tax settles the matter.'],
   ],
   questions: [
     mcq({
@@ -176,7 +178,7 @@ export const { pack, templates } = defineGuide('V08', {
         [(v) => v.pct / 2, 'Difference halved', 'The whole difference counts.'],
       ],
       hint: 'Difference over the recorded value.',
-      work: (v) => [['Difference', inr(v.books * v.pct * 1000)], ['Percentage', `${v.pct}%`], ['Report', 'Treatment in the accounts is stated where it is 10% or more for the class']],
+      work: (v) => [['Difference', inr(v.books * v.pct * 1000)], ['Percentage', `${v.pct}%`], ['Report', v.pct >= 10 ? '10% or more for the class: say how the accounts dealt with it' : 'Below 10% for the class: this part of the clause is not triggered']],
       why: 'Discrepancies of 10% or more in the aggregate for a class call for a statement on their treatment.',
       note: 'Round to the nearest whole percent.',
     }),
@@ -195,16 +197,16 @@ export const { pack, templates } = defineGuide('V08', {
     }),
     mcq({
       c: 'c6', d: 'medium',
-      ask: 'A bank sanctioned cash credit of ₹ 8 crore against stock and debtors. The company used at most ₹ 3 crore. Quarterly statements to the bank differ from the accounts. Under clause (ii)(b) the auditor',
+      ask: 'From May to December a company had sanctioned limits of ₹ 3.5 crore each from two banks, secured on stock and debtors. One limit was closed in January. The quarterly statements sent to the banks differ from the books of account. Under clause (ii)(b) the auditor',
       right: 'reports the differences with details',
       wrong: [
-        ['ignores them, as the use stayed below ₹ 5 crore', 'Utilisation used in place of sanction', 'The test is the sanctioned limit.'],
-        ['ignores them, as the year-end figures agree', 'Year-end test only', 'The quarterly statements are compared.'],
+        ['ignores them, as only ₹ 3.5 crore remained at year end', 'Year-end limit taken as the test', 'The test is any point of time in the year.'],
+        ['ignores them, as neither limit alone exceeds ₹ 5 crore', 'Each bank tested alone', 'The limits of all banks are added together.'],
         ['reports them only if the bank complains', 'Bank’s reaction taken as the trigger', 'The duty does not depend on a complaint.'],
       ],
-      hint: 'Sanctioned or used?',
-      work: [['Limit', '₹ 8 crore exceeds ₹ 5 crore'], ['Result', 'Compare and report differences']],
-      why: 'A sanctioned limit above ₹ 5 crore brings the clause into play.',
+      hint: 'Add the limits, and look at the whole year.',
+      work: [['Limit', '₹ 3.5 crore + ₹ 3.5 crore = ₹ 7 crore from May to December, above ₹ 5 crore'], ['Result', 'Compare and report differences']],
+      why: 'Sanctioned limits above ₹ 5 crore in total, at any point of the year, bring the clause into play, whatever amount is used.',
     }),
     tf({
       c: 'c7', d: 'medium',
@@ -271,7 +273,7 @@ export const { pack, templates } = defineGuide('V08', {
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'At Nandi Infra Ltd., a public company, the auditor finds three things. A term loan of ₹ 14 crore taken for a new plant was partly used to repay a supplier. The company gave a director a flat in exchange for the director’s plot, with no cash. The previous auditor resigned during the year, raising doubts about revenue.',
+      facts: 'At Nandi Infra Ltd., a public company, the auditor finds three things. A term loan of ₹ 14 crore taken for a new plant was partly used to repay a supplier. The company gave two of its cars to a director in return for software that the director owned, with no cash. The previous auditor resigned during the year, raising doubts about revenue.',
       parts: [
         {
           ask: 'How is the loan use reported?',
@@ -288,11 +290,11 @@ export const { pack, templates } = defineGuide('V08', {
           ask: 'Which clause deals with the exchange with the director?',
           right: 'Non-cash transactions and section 192',
           wrong: [
-            ['Deposits and sections 73 to 76', 'Flat taken as a deposit', 'No deposit is involved.'],
-            ['Benami property proceedings', 'Title change taken as benami', 'No benami proceeding is mentioned.'],
+            ['Deposits and sections 73 to 76', 'Asset given taken as a deposit', 'No deposit is involved.'],
+            ['Benami property proceedings', 'Change of owner taken as benami', 'No benami proceeding is mentioned.'],
             ['Private placement and section 42', 'Transfer taken as an allotment', 'No securities are issued.'],
           ],
-          why: 'Clause (xv) asks about non-cash deals with directors and compliance with section 192.',
+          why: 'Clause (xv) asks about non-cash deals with directors and compliance with section 192. Clause (xiii) on related parties is considered as well.',
         },
         {
           ask: 'What must be stated about the resignation?',
@@ -311,7 +313,7 @@ export const { pack, templates } = defineGuide('V08', {
     }),
     long({
       c: 'c4', d: 'medium',
-      ask: 'While auditing Brahmaputra Cables Ltd., you find that the purchase head has taken ₹ 1.8 crore through false invoices. Explain your duties on reporting this fraud.',
+      ask: 'While auditing Brahmaputra Cables Ltd., you find that the stores manager has secretly sold copper worth ₹ 1.8 crore and kept the money. Explain your duties on reporting this fraud.',
       steps: [
         ['Section 143(12) applies: fraud by an officer or employee, of ₹ 1 crore or more', 1],
         ['Report to the Board or audit committee within 2 days of knowledge, seeking a reply within 45 days', 1],
@@ -351,6 +353,42 @@ export const { pack, templates } = defineGuide('V08', {
       hint: 'Two sub-clauses of clause (i).',
       work: [['Order', 'Name the sub-clause, apply the facts, say what is stated']],
       why: 'CARO asks for facts and figures, not only a yes or no.',
+    }),
+    mcq({
+      c: 'c7', d: 'complex',
+      ask: 'Palani Power Ltd. prepares consolidated accounts. Its own CARO report has an adverse remark under clause (vii), and its Indian subsidiary’s report has one under clause (ix). A third group company, set up abroad, is outside CARO. What goes under clause (xxi)?',
+      right: 'Both Indian companies’ names, with the paragraph numbers',
+      wrong: [
+        ['The subsidiary alone, as the parent has its own report', 'Parent’s remark left out', 'The clause covers every company in the group accounts that has a CARO report.'],
+        ['All three companies, with fresh remarks on the foreign one', 'Order stretched to a company outside it', 'Only companies to which CARO applies are covered.'],
+        ['The full text of each remark, copied from both reports', 'Details taken to mean the full text', 'The names and the paragraph numbers are asked for.'],
+      ],
+      hint: 'Which companies in the group have a CARO report?',
+      work: [['Parent', 'Clause (vii)'], ['Indian subsidiary', 'Clause (ix)'], ['Foreign company', 'No CARO report']],
+      why: 'Clause (xxi) lists the companies, including the parent, and the paragraph numbers that hold adverse remarks.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'Interest on a bank deposit was kept out of the books of account for years. The company admitted it in a tax assessment this year and paid the tax, but has still not recorded it. Under CARO the auditor',
+      right: 'reports that the admitted income is still unrecorded',
+      wrong: [
+        ['reports nothing, as the tax has been paid in full', 'Tax payment taken as the test', 'The clause also asks whether the income was recorded.'],
+        ['reports it as an unpaid statutory due in clause (vii)', 'Wrong clause chosen', 'The tax is paid; the gap is in the books of account.'],
+        ['reports nothing, as the interest is of earlier years', 'Year of income taken as the test', 'The clause looks at income admitted during this year.'],
+      ],
+      hint: 'Two questions: was it admitted, and was it recorded?',
+      work: [['Admitted this year', 'Yes'], ['Recorded', 'No'], ['Clause', '(viii)']],
+      why: 'Clause (viii) asks whether income admitted in a tax assessment has been properly recorded.',
+    }),
+    tf({
+      c: 'c6', d: 'medium',
+      ask: 'If the auditor is unable to form a view on a matter in CARO 2020, that clause may simply be left out of the report.',
+      right: false,
+      reason: 'The report must say that no opinion can be given on the matter, and why.',
+      slip: ['Silence taken as a safe answer', 'A reader would think that the matter did not arise.'],
+      hint: 'What will the reader think of a missing clause?',
+      work: [['Unfavourable answer', 'State the basis'], ['No opinion possible', 'State that fact and the reasons']],
+      why: 'The order asks for reasons both for unfavourable answers and for being unable to answer.',
     }),
   ],
   glossary: [
