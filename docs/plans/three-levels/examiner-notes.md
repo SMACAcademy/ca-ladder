@@ -6,14 +6,6 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
 - **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
 - **D03** case-law holdings: check. Partner pay under presumptive schemes left out.
-- **D04** buy-back additional tax rates: check.
-- **D06** house property set-off by regime: check.
-- **D07** section 127 'up to' and the limits table: check.
-- **D08** minimum alternate tax and tonnage sums: check; marginal relief not taught.
-- **D09** firm case, alternate minimum tax, tonnage daily rates: check.
-- **D10** taxing only the offending cash donation: check.
-- **D13** section 425 and TDS sums: check; non-resident TDS left out.
-- **D19** 15/45-day rule sum: check. **D20** sections 72(6) and 215: check. **D21** foreign tax credit sum: check. **D22** range and median sum, meaning of total interest in section 177: check.
 - **X08–X12** cancellation reply period (X08), interest rate on wrongly used credit (X10), GSTR-5 due date, late fees and practitioner rules missing from the extract (X12): check.
 - **X13–X17** refund changes of 1 November 2026 and the ₹2 lakh boundary (X14), refund interest dates and audit notice days (X16), instalment refusal (X17), interest on unreturned job-work goods (X15): check.
 
@@ -63,3 +55,6 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **X18–X22** examined 23 December 2026, 69 questions worked and 19 added. X18: both conditions of section 122(1A) are needed, corrected. The May 2027 GST statutory update is still unread.
 - **X23–X27** examined 23 December 2026, 86 questions worked. X27: One Star needs exports in all three preceding years; the relaxed test of 21 August 2026 comes after the exam's cut-off and is left out. To recheck: the export remission scheme after 31 December 2026.
 - **R31–R35** examined 23 December 2026, 82 questions worked and 9 added. R35: units and vouchers were printed with a rupee sign, corrected.
+- **D04–D08** examined 23 December 2026 with D05, 86 questions worked and 7 added, no marked answer wrong. House property loss set-off: the regime matters only for individuals and HUFs. The 25% surcharge in D08 rests on the chapter; no gazette copy seen.
+- **D09–D13** examined 23 December 2026 with D11 and D12, 79 questions worked. D13: a wrong reason and a wrong instalment rule corrected. Not settled: the optional-regime rebate on virtual digital assets; D12 says nothing on it.
+- **D19–D22** examined 23 December 2026, 71 questions worked. D19 (cash paid to fishermen is exempt) and D20 (unlisted shares under section 72(6)) corrected. Rule 26, 197(4) and 380 points rest on secondary sites.

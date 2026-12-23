@@ -69,7 +69,7 @@ export const { pack, templates } = defineGuide('D19', {
     },
     {
       type: 'text',
-      md: '**When the client and the auditor disagree**, or some information is missing, the auditor does not hold back the report. They record both views, or the gap, in paragraph 5 of Part A or Part B. Where they rely on a certificate from the client, or on a court decision, they say so there.\n\nTest checks are enough for large volumes, but the depth of checking must fit the risk. A business that deals in cash every day, such as a wholesaler who buys the morning catch at a harbour, needs far more than a signed statement from the management.',
+      md: '**When the client and the auditor disagree**, or some information is missing, the auditor does not hold back the report. They record both views, or the gap, in paragraph 5 of Part A or Part B. Where they rely on a certificate from the client, or on a court decision, they say so there.\n\nTest checks are enough for large volumes, but the depth of checking must fit the risk. A business that deals in cash every day, such as a dealer who buys scrap metal from street collectors, needs far more than a signed statement from the management.\n\n**Other reports** follow the same care: Form 112 for a registered non-profit (section 348), Form 32 for specified business and several Chapter VIII deductions, Forms 66 and 67 for minimum and alternate minimum tax, and Form 146 for payments abroad when they exceed ₹ 5 lakh in the year.',
     },
     { type: 'why', md: 'A tax audit saves the department from checking every voucher. It works only if the auditor really checks, writes down what was checked, and says plainly what could not be checked.' },
   ],
@@ -79,7 +79,7 @@ export const { pack, templates } = defineGuide('D19', {
     ['c1', 'When does a presumptive assessee need a tax audit?', 'When profit is claimed below the deemed profit under section 58(2) or 61(2) (Table Sl. 4 and 5), or section 58(8) applies and total income exceeds the basic exemption.', 'A goods carriage owner declares less than the deemed profit.', 'Saying that every presumptive assessee needs an audit.'],
     ['c2', 'Which discounts reduce turnover?', 'Discount in the invoice, turnover discount and a rebate that is really a trade discount. Cash discount outside the invoice and commission do not.', 'A year-end quantity discount by credit note is deducted.', 'Deducting a cash discount given for early payment.'],
     ['c2', 'Which sales are left out of turnover?', 'Sales of fixed assets, and of property, shares or securities held as investments.', 'Sale of an old delivery van is not turnover.', 'Leaving out shares that are held as stock-in-trade.'],
-    ['c2', 'Name four receipts that form part of business gross receipts.', 'Export incentives, a money lender’s interest, liquidated damages, scrap sales, advances forfeited, and business benefits or perquisites.', 'Duty drawback of ₹ 3 lakh is added.', 'Adding an insurance claim for a damaged fixed asset.'],
+    ['c2', 'Besides sales, which receipts form part of business gross receipts?', 'Export incentives, a money lender’s interest, liquidated damages, scrap sales, advances forfeited, and business benefits or perquisites.', 'Duty drawback of ₹ 3 lakh is added.', 'Adding an insurance claim for a damaged fixed asset.'],
     ['c3', 'By when must the tax audit report be furnished?', 'One month before the due date of the return under section 263(1).', 'Return due 31 October: report by 30 September.', 'Taking the return due date itself.'],
     ['c3', 'Fee for not furnishing the tax audit report in time?', '₹ 75,000 for a delay up to one month; ₹ 1,50,000 beyond one month (section 428(c)).', 'Report 10 days late: ₹ 75,000.', 'Computing it as a percentage of turnover.'],
     ['c3', 'When may Form 26 be revised under Rule 47(3)?', 'When a later payment requires the disallowance under section 35 or 37 to be worked again; before the end of the financial year after the tax year.', 'For tax year 2026-27: by 31 March 2028.', 'Saying that a report once filed can never change.'],
@@ -87,8 +87,8 @@ export const { pack, templates } = defineGuide('D19', {
     ['c4', 'Which methods of accounting are allowed?', 'Cash or mercantile, regularly followed (section 276). A mixture is not allowed, though different businesses may use different methods.', 'Cash for a consultancy, mercantile for a shop.', 'Calling a change in stock valuation a change in method of accounting.'],
     ['c4', 'Which ratios does Form 26 ask for?', 'Gross profit, net profit and stock-in-trade to turnover, and material consumed to finished goods produced, for this year and the last.', 'Stock ratio uses closing finished goods only.', 'Adding raw material and work-in-progress to stock-in-trade.'],
     ['c5', 'When is employees’ contribution to PF or ESI allowed?', 'If credited to the employee’s fund account by the due date of the return (section 29(1)(e)).', 'Deducted in March, deposited in August for a 31 October return: allowed.', 'Applying the due date of the fund law.'],
-    ['c5', 'Cash expense limit reported in Form 26?', 'Payments to one person in a day above ₹ 10,000 (₹ 35,000 for goods carriages) otherwise than through banking or online mode (section 36(4)).', '₹ 12,000 cash to a supplier in one day is disallowed.', 'Testing each bill instead of the day’s total.'],
-    ['c5', 'What is the rule for late payment to a micro or small enterprise?', 'Not paid within 45 days at most (15 days without a written agreement) and still unpaid at year end: deductible only when paid (section 37(2)(g)). Payment by the return due date does not help.', 'Unpaid on 31 March, paid on 10 April after the limit: allowed next year.', 'Giving it the benefit of the return due date.'],
+    ['c5', 'Cash expense limit reported in Form 26?', 'Payments to one person in a day above ₹ 10,000 (₹ 35,000 for goods carriages) otherwise than through banking or online mode (section 36(4)). Rule 26 has exceptions, such as farm produce or fish bought from the producer.', '₹ 12,000 cash to a supplier in one day is disallowed.', 'Testing each bill instead of the day’s total.'],
+    ['c5', 'What is the rule for late payment to a micro or small enterprise?', 'Pay by the date agreed in writing, at most 45 days; 15 days if nothing is agreed in writing. If late and still unpaid at year end, it is deductible only when paid (section 37(2)(g)). Payment by the return due date does not help.', 'Unpaid on 31 March, paid on 10 April after the limit: allowed next year.', 'Giving it the benefit of the return due date.'],
     ['c6', 'When is excess interest reported under section 177?', 'When interest on debt from a non-resident associated enterprise exceeds ₹ 1 crore. The excess over 30% of EBITDA is disallowed and may be carried forward 8 tax years.', 'A guarantee by the associate brings a third-party loan within the rule.', 'Testing all interest paid, to anyone, against ₹ 1 crore.'],
     ['c6', 'Which loan and cash limits does the report test?', 'Loans and deposits taken or repaid: ₹ 20,000 (sections 185 and 188). Cash receipts and payments: ₹ 2,00,000 (section 186).', 'A journal entry that closes a loan is a repayment in the wrong mode.', 'Ignoring amounts split across days for one event.'],
     ['c6', 'Disallowance for failure to deduct tax?', '30% of the sum for a resident payee (section 35(b)(i)); 100% for a non-resident (section 35(b)(ii)).', 'Fee of ₹ 2,00,000 to a resident without TDS: ₹ 60,000 disallowed.', 'Disallowing 30% for a non-resident too.'],
@@ -200,11 +200,12 @@ export const { pack, templates } = defineGuide('D19', {
       ask: (v) => `An Indian company has EBITDA of ${inr(v.ebitda)}. All its interest, ${inr(v.intr)}, is paid to its non-resident associated enterprise and is otherwise deductible business interest. Find the excess interest that section 177 disallows.`,
       unit: 'rupees',
       answer: (v) => v.intr - (v.ebitda * 30) / 100,
-      check: (v) => Math.min(v.intr - 0.3 * v.ebitda, v.intr),
+      check: (v) => (v.ebitda * 7) / 10 - (v.ebitda - v.intr),
       wrong: [
         [(v) => (v.ebitda * 30) / 100, 'Allowable limit given as the excess', '30% of EBITDA is what may be allowed; the excess is above it.'],
         [(v) => v.intr - 10000000, 'Interest above ₹ 1 crore disallowed', '₹ 1 crore only decides whether the rule applies.'],
-        [(v) => v.intr - (v.ebitda * 50) / 100, 'A 50% limit used', 'The limit is 30% of EBITDA.'],
+        [(v) => v.intr, 'All the interest disallowed', 'Only the part above 30% of EBITDA is disallowed.'],
+        [(v) => v.intr - (v.ebitda * 20) / 100, 'A 20% limit used', 'The limit is 30% of EBITDA.'],
       ],
       hint: ['₹ 1 crore is only the entry test.', 'Compare the interest with 30% of EBITDA.'],
       work: (v) => [
@@ -230,7 +231,7 @@ export const { pack, templates } = defineGuide('D19', {
     }),
     mcq({
       c: 'c5', d: 'medium',
-      ask: 'Tara Engineering received goods from a small enterprise on 2 March 2027 with no written agreement. It paid on 20 April 2027, before filing its return. When is the expense deductible?',
+      ask: 'Tara Engineering, which follows the mercantile system, received goods from a small enterprise on 2 March 2027 with no written agreement. It paid on 20 April 2027, before filing its return. When is the expense deductible?',
       right: 'In tax year 2027-28, when it was paid',
       wrong: [
         ['In tax year 2026-27, as it was paid before the return', 'Return due date benefit applied', 'That benefit is not available for micro and small enterprise dues.'],
@@ -296,7 +297,7 @@ export const { pack, templates } = defineGuide('D19', {
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'CA Vikram did the tax audit of Konkan Marine Foods Ltd., which buys fish each morning from many boat owners. The purchase app held lakhs of entries. A director signed a letter saying that no boat owner was ever paid more than ₹ 10,000 in cash on a day. Vikram traced a handful of bank payments, answered “No” to the clause on cash disallowance, and did not mention the letter. Harbour registers later showed regular cash payments of ₹ 40,000 and more to single owners.',
+      facts: 'CA Vikram did the tax audit of Konkan Metal Recyclers Ltd., which buys scrap each morning in Pune from many street collectors. The purchase app held lakhs of entries. A director signed a letter saying that no collector was ever paid more than ₹ 10,000 in cash on a day. Vikram traced a handful of bank payments, answered “No” to the clause on cash disallowance, and did not mention the letter. Weighbridge slips later showed regular cash payments of ₹ 40,000 and more in a day to single collectors.',
       parts: [
         {
           ask: 'Which amounts should have been reported?',
@@ -306,7 +307,7 @@ export const { pack, templates } = defineGuide('D19', {
             ['All cash purchases of any amount', 'Every cash payment treated as barred', 'Only amounts above ₹ 10,000 to a person in a day are disallowed.'],
             ['Nothing, as the management certified it', 'Certificate taken as proof', 'A certificate does not remove the duty to check.'],
           ],
-          why: 'Section 36(4) disallows such expenditure, and clause 30 asks for it.',
+          why: 'Section 36(4) disallows such expenditure, clause 30 asks for it, and no Rule 26 exception covers scrap bought in a city.',
           c: 'c5',
         },
         {
@@ -331,7 +332,7 @@ export const { pack, templates } = defineGuide('D19', {
         },
       ],
       hint: 'Think about the nature of the business and what a careful auditor would test.',
-      work: [['Risk', 'Purchases from many small sellers at a harbour'], ['Duty', 'Use data tools and test the cash book'], ['Result', 'Clauses (7) and (8)']],
+      work: [['Risk', 'Purchases from many small sellers, settled in cash'], ['Duty', 'Use data tools and test the cash book'], ['Result', 'Clauses (7) and (8)']],
       why: 'The more risk in the business, the less a management statement can replace checking.',
     }),
     long({

@@ -237,7 +237,7 @@ export const { pack, templates } = defineGuide('D21', {
       ask: (v) => `A resident received a dividend of $ ${v.usd} from a foreign company, declared in July. The buying rate was ₹ ${v.decl} on 30 June, ₹ ${v.recv} on the date of receipt and ₹ ${v.year} on 31 March. Tax was not deducted in India. At what rupee value is the dividend taken?`,
       unit: 'rupees',
       answer: (v) => v.usd * v.decl,
-      check: (v) => v.decl * v.usd,
+      check: (v) => v.usd * v.year - v.usd * (v.year - v.decl),
       wrong: [
         [(v) => v.usd * v.year, 'Rate on the last day of the year used', 'That date applies to house property, business and other incomes, not dividends.'],
         [(v) => v.usd * v.recv, 'Rate on receipt used', 'The specified date is fixed by rule.'],

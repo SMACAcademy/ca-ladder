@@ -38,6 +38,8 @@ export const { pack, templates } = defineGuide('D13', {
           ['Purchase of goods (buyer’s turnover above ₹ 10 crore)', '0.1% of the excess', '₹ 50 lakh from one seller'],
           ['Benefit or perquisite in business', '10%', '₹ 20,000'],
           ['Lottery, gambling / horse race', '30%', '₹ 10,000 a transaction'],
+          ['Online game winnings', '30% of net winnings', 'No limit'],
+          ['Sale through an e-commerce operator', '0.1% of the gross amount', 'No limit (individual or HUF giving PAN or Aadhaar: ₹ 5 lakh)'],
           ['Partner’s salary, interest and the like', '10%', '₹ 20,000'],
           ['Cash withdrawal from a bank', '2%', '₹ 1 crore (co-operative society ₹ 3 crore)'],
         ],
@@ -74,7 +76,7 @@ export const { pack, templates } = defineGuide('D13', {
         { title: 'What is it?', md: 'Fit the payment into one head: rent, contract, fee, interest, and so on.' },
         { title: 'Has the threshold been crossed?', md: 'Test each limit as the Act words it: per bill, per month or per year.' },
         { title: 'On how much, and when?', md: 'Leave out GST shown separately. Deduct at credit (a suspense account counts) or payment, whichever is earlier.' },
-        { title: 'PAN and certificates', md: 'No PAN raises the rate. A certificate under section 395 can lower it.' },
+        { title: 'PAN and certificates', md: 'No PAN raises the rate. A certificate under section 395 can lower it. A written declaration that the year’s tax will be nil (section 393(6)) stops deduction on sums such as interest, rent, dividend and insurance commission.' },
       ],
     },
     {
@@ -98,7 +100,7 @@ export const { pack, templates } = defineGuide('D13', {
     ['c5', 'By when is tax deducted by a non-government person deposited?', 'Within 7 days from the end of the month; tax for March by 30 April.', 'Tax deducted in August is due by 7 September.', 'Using 7 April for March.'],
     ['c5', 'When is a payer who failed to deduct not treated as in default?', 'When the resident payee filed a return, included the sum, paid the tax and an accountant certifies this. Interest at 1% still runs up to the date of that return.', 'Interest stops at the payee’s return date.', 'Thinking the interest also disappears.'],
     ['c6', 'Who need not pay advance tax?', 'A resident senior citizen (60 or above) with no business or professional income, and anyone whose liability is below ₹ 10,000.', 'A retired teacher with pension and interest pays none.', 'Exempting a senior citizen who runs a shop.'],
-    ['c6', 'When is advance tax due for a person taxed on a presumptive basis?', 'The whole amount by 15 March.', 'A small trader under section 58 pays in one instalment.', 'Applying the four-instalment plan.'],
+    ['c6', 'When is advance tax due for a person taxed on a presumptive basis?', 'The whole amount by 15 March, for a presumptive business or profession. An owner of goods carriages on that basis follows the four instalments.', 'A small trader under section 58 pays in one instalment.', 'Applying the four-instalment plan.'],
     ['c7', 'When is no interest charged for a short first or second instalment?', 'If at least 12% is paid by 15 June and at least 36% by 15 September.', 'Paying 13% by 15 June escapes interest on that date.', 'Thinking the targets drop to 12% and 36%.'],
     ['c7', 'From when does interest on a refund of TDS run?', 'From 1 April after the tax year if the return is filed by the due date; otherwise from the filing date. No interest if the refund is below 10% of the tax determined.', 'A late return loses the months before filing.', 'Running interest from the date of deduction.'],
     ['c8', 'What time does a demand notice allow?', '30 days; it may be shortened with the approval of the Joint Commissioner. Interest at 1% a month follows.', 'Instalments may be asked for before the due date ends.', 'Applying for more time after the date has passed.'],
@@ -250,9 +252,9 @@ export const { pack, templates } = defineGuide('D13', {
     mcq({
       c: 'c2', d: 'medium',
       ask: 'Suresh, a salaried individual with no business, pays a resident painter ₹ 62,000 to paint the family home. Which statement is correct?',
-      right: 'No tax is deductible: the payment is personal and below ₹ 50,00,000 in total',
+      right: 'Deduct nothing, as the sum is within ₹ 50,00,000',
       wrong: [
-        ['Deduct 1%, as the sum exceeds ₹ 30,000', 'Business contract rule used', 'That rule does not reach an individual’s personal work.'],
+        ['Deduct 1%, as the sum exceeds ₹ 30,000', 'Business contract rule used', 'That rule binds only payers above the turnover limits, and Suresh has no business.'],
         ['Deduct 2%, as the sum exceeds ₹ 50,000', 'Rent threshold borrowed', 'The 2% rule for individuals starts only above ₹ 50 lakh.'],
         ['Deduct 10% as a professional fee', 'Painting treated as a profession', 'It is a works contract, and the payer is not specified.'],
       ],
@@ -288,9 +290,9 @@ export const { pack, templates } = defineGuide('D13', {
     }),
     tf({
       c: 'c5', d: 'easy',
-      ask: 'A payee without a PAN suffers the same rate of tax deduction as one with a PAN.',
+      ask: 'A resident contractor who does not give a PAN suffers the same rate of tax deduction as one who does.',
       right: false,
-      reason: 'Without a PAN the rate is the highest of the specified rate, the rate in force and 20% (5% for purchase of goods and e-commerce sales).',
+      reason: 'Without a PAN the rate is the highest of the specified rate, the rate in force and 20%, so 1% or 2% becomes 20%. (For purchase of goods and e-commerce sales, 5% replaces 20%.)',
       slip: ['PAN thought to be a formality', 'The missing number raises the rate sharply.'],
       hint: 'Think of the floor rate.',
       work: [['Rule', 'Section 397 raises the rate']],
@@ -367,7 +369,7 @@ export const { pack, templates } = defineGuide('D13', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Ritu, a resident consultant aged 45 (not on the presumptive basis), estimates tax of ₹ 5,20,000 for the year including cess. Clients will deduct ₹ 1,20,000 at source. There is no other credit. By 15 June, Ritu pays ₹ 40,000.',
+      facts: 'Ritu, a resident consultant aged 45 (not on the presumptive basis), estimates tax of ₹ 5,20,000 for the year including cess. Clients will deduct ₹ 1,20,000 at source. There is no other credit. By 15 June, Ritu pays ₹ 40,000. The return later shows the same tax and the same TDS.',
       parts: [
         {
           ask: 'What is the advance tax for the year?',
@@ -436,6 +438,43 @@ export const { pack, templates } = defineGuide('D13', {
       hint: 'Charges first, then the officer, then third parties.',
       work: [['Order', 'Interest, penalty, certificate, other modes']],
       why: 'Several routes exist so that the demand can be reached wherever the money or property lies.',
+    }),
+    mcq({
+      c: 'c2', d: 'medium',
+      ask: 'Four residents earn bank interest above the TDS limit. Who can give a written declaration so that the bank deducts no tax?',
+      right: 'Lata, aged 52, whose only income is interest of ₹ 1,60,000',
+      wrong: [
+        ['Mohan, aged 45, whose only income is interest of ₹ 4,60,000', 'Nil tax taken as the only test', 'Below 60 years of age, such income must also be within the basic exemption limit of ₹ 4,00,000.'],
+        ['Tulsi Pvt. Ltd., with interest of ₹ 1,60,000 and a loss', 'Company allowed to declare', 'A company or a firm cannot give this declaration.'],
+        ['Farhan, aged 38, with the same interest and a salary of ₹ 18,00,000', 'Interest looked at alone', 'Tax on the estimated total income must be nil, and here it is not.'],
+      ],
+      hint: 'Two tests: tax on total income, and the size of the interest itself.',
+      work: [['Tax test', 'Tax on estimated total income must be nil'], ['Limit test', 'Interest and similar sums within ₹ 4,00,000 (default regime), except for a resident aged 60 or more'], ['Who', 'Not a company or a firm']],
+      why: 'Section 393(6) helps people whose income is too small to be taxed.',
+      note: ACT,
+    }),
+    calc({
+      c: 'c3', d: 'complex',
+      vars: { open: range(1000, 9000, 1000), dep: range(10000, 60000, 5000), wd: range(90000, 300000, 10000), close: range(5000, 40000, 5000) },
+      when: (v) => v.wd > v.dep + v.open + 10000 && v.close !== v.open && v.close !== 10000,
+      ask: (v) => `Arjun has one account with an online gaming platform. It opened the tax year with ${inr(v.open)}. During the year Arjun put in ${inr(v.dep)} of own taxed money and then made a single withdrawal of ${inr(v.wd)}. The balance on 31 March is ${inr(v.close)}. Find the total tax the platform must deduct for the year.`,
+      unit: 'rupees',
+      answer: (v) => ((v.wd + v.close - v.dep - v.open) * 3) / 10,
+      check: (v) => (v.wd - (v.dep + v.open)) * 0.3 + v.close * 0.3,
+      wrong: [
+        [(v) => ((v.wd - v.dep - v.open) * 3) / 10, 'Balance at the year end left out', 'Winnings still in the account on 31 March are also liable.'],
+        [(v) => ((v.wd + v.close - v.dep) * 3) / 10, 'Opening balance not removed', 'The opening balance is not a winning of this year.'],
+        [(v) => ((v.wd + v.close - v.dep - v.open - 10000) * 3) / 10, '₹ 10,000 limit of a lottery used', 'Online games have no limit, and a limit is never an exemption.'],
+        [(v) => (v.wd * 3) / 10, 'Whole withdrawal taxed', 'Own deposits and the opening balance come out first.'],
+      ],
+      hint: ['Net winnings = what came out and what is left, less what was put in and what was there.', 'The rate is 30%, with no limit.'],
+      work: (v) => [
+        ['At withdrawal', `${inr(v.wd)} − (${inr(v.dep)} + ${inr(v.open)}) = ${inr(v.wd - v.dep - v.open)}; tax ${inr(((v.wd - v.dep - v.open) * 3) / 10)}`],
+        ['At the year end', `Balance ${inr(v.close)}; tax ${inr((v.close * 3) / 10)}`],
+        ['Total', inr(((v.wd + v.close - v.dep - v.open) * 3) / 10)],
+      ],
+      why: 'Tax is deducted at 30% on net winnings when money is withdrawn and again on what remains at the year end.',
+      note: ACT,
     }),
   ],
   glossary: [

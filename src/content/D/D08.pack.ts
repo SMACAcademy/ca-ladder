@@ -30,7 +30,7 @@ export const { pack, templates } = defineGuide('D08', {
           ['Domestic, turnover of 2024-25 up to ₹ 400 crore', '25%', '7% above ₹ 1 crore, 12% above ₹ 10 crore'],
           ['Other domestic', '30%', 'Same'],
           ['Foreign', '35%', '2% above ₹ 1 crore, 5% above ₹ 10 crore'],
-          ['Domestic under section 200', '22%', '10% flat'],
+          ['Domestic under section 200', '22%', '10% flat; 25% for a special purpose vehicle of a business trust'],
           ['Domestic manufacturer under section 201', '15% (other income 22%)', '10% flat'],
           ['Add on all', 'Health and education cess 4%', 'Special-rate gains keep their own rates'],
         ],
@@ -89,6 +89,10 @@ export const { pack, templates } = defineGuide('D08', {
     ['c6', 'How does a foreign company use it?', 'Against the excess of normal tax over minimum alternate tax in the year.', 'Normal 40, floor 35: use 5.', 'Applying the 25% limit.'],
     ['c7', 'Who may take tonnage tax?', 'An Indian company managed in India, owning at least one qualifying ship, with shipping as its main object.', 'Apply within three months of qualifying.', 'Counting fishing vessels or pleasure craft.'],
     ['c7', 'Reserve and use of tonnage tax?', 'At least 20% of shipping book profit to a reserve, spent on a new ship within 8 years and held 3 years.', 'Shortfall taxed in proportion under normal rules.', 'Paying dividends from the reserve.'],
+    ['c1', 'Does a company get marginal relief on surcharge?', 'Yes, just above ₹ 1 crore and ₹ 10 crore under the normal rates. Never for the flat 10% under section 200 or 201.', 'Income of ₹ 1,01,00,000 at 25%: tax and surcharge stop at ₹ 26,00,000.', 'Taking the full 7% just above the line.'],
+    ['c4', 'Three incomes to test in book profit?', 'Special economic zone profit and capital gains stay in. A share from an association of persons that paid the tax comes out.', 'Remove the expenses linked to that share too.', 'Removing whatever is taxed at a special rate.'],
+    ['c6', 'What ends an old MAT credit?', 'The 15-year limit, or conversion of the company into a limited liability partnership.', 'The successor partnership gets none of it.', 'Passing the credit on at conversion.'],
+    ['c7', 'What else can break the tonnage tax option?', 'Chartering in above 49% of net tonnage for two years running, no reserve for two years running, or no minimum training for five.', 'A company that opts out or defaults is barred for 10 years.', 'Thinking one year over 49% ends the scheme for good.'],
     ['c8', 'What must a liquidator do?', 'Tell the officer within 30 days, then set aside the amount notified before parting with assets.', 'Failure makes the liquidator personally liable.', 'Distributing to shareholders first.'],
   ],
   questions: [
@@ -194,7 +198,7 @@ export const { pack, templates } = defineGuide('D08', {
     }),
     calc({
       c: 'c6', d: 'medium',
-      vars: { ti: range(2000000, 6000000, 500000), cr: range(500000, 1500000, 100000) },
+      vars: { ti: range(2500000, 6500000, 500000), cr: range(600000, 1500000, 100000) },
       when: (v) => v.cr > (v.ti * 6292) / 100000,
       ask: (v) => `A domestic company opts for section 200 in 2026-27. Total income is ${inr(v.ti)} and the unused MAT credit at 31 March 2026 is ${inr(v.cr)}, within its time limit. How much credit is carried forward after this year?`,
       unit: 'rupees',
@@ -229,7 +233,7 @@ export const { pack, templates } = defineGuide('D08', {
     }),
     calc({
       c: 'c7', d: 'complex',
-      vars: { b: range(200, 600, 50), s: range(260, 700, 20), k: [5, 6, 7, 8] },
+      vars: { b: range(200, 600, 50), s: range(260, 700, 20), k: [4, 6, 7, 8] },
       ask: (v) => `A tonnage tax company has shipping book profit of ${inr(v.b * 100000)} and relevant shipping income of ${inr(v.s * 100000)}. It credits only ${inr(v.b * 2000 * v.k)} to the reserve. What amount is taxable under the normal provisions for the shortfall?`,
       unit: 'rupees',
       answer: (v) => v.s * 10000 * (10 - v.k),
@@ -282,7 +286,7 @@ export const { pack, templates } = defineGuide('D08', {
     }),
     caseSet({
       c: 'c2', d: 'medium',
-      facts: 'Arunodaya Cells Ltd. was set up in 2020 to make batteries, began production in 2022 and took section 201 with its first return. In 2026-27 it has manufacturing profit ₹ 4,00,00,000 and interest income ₹ 50,00,000, both at its total income.',
+      facts: 'Arunodaya Cells Ltd. was set up in 2020 to make batteries, began production in 2022 and took section 201 with its first return. In 2026-27 it has manufacturing profit ₹ 4,00,00,000 and interest income ₹ 50,00,000, both included in its total income.',
       parts: [
         {
           ask: 'The interest is taxed at',
@@ -391,6 +395,23 @@ export const { pack, templates } = defineGuide('D08', {
       hint: 'Compare like with like, then look ahead.',
       work: [['Normal', '1,42,50,000 × 1.07 × 1.04 = 1,58,57,400'], ['Section 200', '6,00,00,000 × 25.168% = 1,51,00,800'], ['Saving', '7,56,600']],
       why: 'The lower rate can outweigh a given-up relief, but it binds for later years.',
+    }),
+    calc({
+      c: 'c5', d: 'complex',
+      vars: { p: range(4000000, 9000000, 500000), g: range(100000, 400000, 50000), r: range(600000, 1500000, 100000), t: range(1000000, 3000000, 250000) },
+      ask: (v) => `A company moves to Ind AS on 1 April 2026. For 2026-27 its profit before other comprehensive income is ${inr(v.p)}. Other comprehensive income has a gain of ${inr(v.g)} on remeasuring a benefit plan and a revaluation surplus of ${inr(v.r)} on land still held. The transition amount, a net increase in other equity, is ${inr(v.t)}. With no other adjustment, what is its book profit?`,
+      unit: 'rupees',
+      answer: (v) => v.p + v.g + v.t / 5,
+      check: (v) => v.p + v.g + v.r + v.t - v.r - (v.t * 4) / 5,
+      wrong: [
+        [(v) => v.p + v.g + v.r + v.t / 5, 'Revaluation surplus counted now', 'It waits until the land is disposed of.'],
+        [(v) => v.p + v.g + v.t, 'Whole transition amount taken', 'One-fifth is taken in each of five years.'],
+        [(v) => v.p + v.t / 5, 'Benefit plan gain left out', 'Remeasurement gains enter book profit every year.'],
+      ],
+      hint: 'Ask of each item: now, later or in fifths?',
+      work: (v) => [['Start', inr(v.p)], ['Benefit plan gain', inr(v.g)], ['Transition', `${inr(v.t)} ÷ 5 = ${inr(v.t / 5)}`], ['Revaluation', 'Nothing until disposal']],
+      why: 'Each item has its own time of entry into book profit.',
+      note: UNDER,
     }),
   ],
   glossary: [

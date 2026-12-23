@@ -45,6 +45,7 @@ export const { pack, templates } = defineGuide('D12', {
           ['Rate', '30% on income from transfer, plus surcharge and cess as they apply'],
           ['Deductions', 'Only the cost of acquisition; no expenses, no allowances'],
           ['Losses', 'No set-off against any income, including another such asset; no carry forward'],
+          ['Exemption limit and rebate', 'Any unused basic exemption does not reduce this income; under the default regime the section 156 rebate does not reduce this tax'],
           ['Gift or low price', 'Section 92(2)(m) if above ₹ 50,000'],
           ['TDS', '1% of consideration paid to a resident'],
         ],
@@ -374,6 +375,33 @@ export const { pack, templates } = defineGuide('D12', {
       hint: 'Name each player and the net amount.',
       work: [['Order', 'Ownership, who deducts, base, reporting']],
       why: 'The guidelines place the duty at the last link that pays the owner, to avoid repeated deduction.',
+    }),
+    calc({
+      c: 'c5', d: 'complex',
+      vars: { other: range(450000, 780000, 10000), sale: range(150000, 400000, 10000), cost: range(40000, 140000, 10000) },
+      when: (v) => v.sale - v.cost > 60000 && v.other + v.sale - v.cost < 1150000,
+      ask: (v) => `Anil, a resident under the default regime, has income of ${inr(v.other)} from salary (after the standard deduction). Anil also sells a crypto-asset for ${inr(v.sale)}, which had cost ${inr(v.cost)}. Find the total tax for the year, with cess, before any credit for tax deducted at source.`,
+      unit: 'rupees',
+      answer: (v) => ((v.sale - v.cost) * 312) / 1000,
+      check: (v) => {
+        const slab = (v.other - 400000) * 0.05;
+        const special = (v.sale - v.cost) * 0.3;
+        return (slab + special - Math.min(slab, 60000)) * 1.04;
+      },
+      wrong: [
+        [() => 0, 'Rebate set against the special tax', 'Under the default regime the rebate meets only the tax at slab rates.'],
+        [(v) => ((v.other - 400000) * 0.05 + (v.sale - v.cost) * 0.3) * 1.04, 'Rebate forgotten', 'Total income is within ₹ 12,00,000, so the slab tax is wiped out by the rebate.'],
+        [(v) => (v.sale - v.cost) * 0.3, 'Cess left out', 'Cess at 4% is added.'],
+        [(v) => (v.sale * 312) / 1000, 'Cost not deducted', 'The cost of acquisition is allowed.'],
+      ],
+      hint: ['Work the slab tax and the 30% tax separately.', 'Which of the two can the rebate reduce?'],
+      work: (v) => [
+        ['Tax on salary', `5% × (${inr(v.other)} − ₹ 4,00,000) = ${inr((v.other - 400000) * 0.05)}; the section 156 rebate brings it to nil`],
+        ['Tax on the crypto-asset', `30% × ${inr(v.sale - v.cost)} = ${inr((v.sale - v.cost) * 0.3)}`],
+        ['With 4% cess', inr(((v.sale - v.cost) * 312) / 1000)],
+      ],
+      why: 'In the default regime the rebate covers tax at slab rates only, so the 30% tax stays payable even when total income is within ₹ 12,00,000.',
+      note: RATE,
     }),
   ],
   glossary: [
