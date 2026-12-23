@@ -46,7 +46,7 @@ export const { pack, templates } = defineGuide('X02', {
     },
     {
       type: 'text',
-      md: 'Also under reverse charge are transfer of development rights, floor space index and long leases of land to a **promoter**, the RBI overseeing committee members, and agents of business correspondents.\n\n**Goods** under reverse charge include unshelled cashew nuts, tendu leaves, tobacco leaves and raw cotton from an agriculturist; certain mint oils from an unregistered person; silk yarn; lottery from the State; used goods and scrap sold by government (not Railways); priority sector lending certificates; and metal scrap from an unregistered person. The recipient is a registered person (for lottery, the distributor or selling agent).\n\n**Section 9(4)** covers only notified cases, mainly a promoter who buys less than 80% of inputs from registered suppliers, or buys cement or capital goods from an unregistered person.\n\nSeparately, for notified services through an **e-commerce operator**, the operator pays the tax. **Goods transport** is at 5% without credit, or 18% with credit where the agency opts to pay itself. **Vehicle renting** with fuel is at 5% with limited credit, or 18%.',
+      md: 'Also under reverse charge are transfer of development rights, floor space index and long leases of land to a **promoter**, the RBI overseeing committee members, and agents of business correspondents.\n\nAn author may instead opt to register and pay the tax on royalty; the option then stays for at least one year.\n\n**Goods** under reverse charge, in short form (the notification has the full wording): unshelled cashew nuts, tendu leaves, tobacco leaves and raw cotton from an agriculturist; certain mint oils from an unregistered person; silk yarn from its manufacturer; lottery from a State, Union territory or local authority; used vehicles, confiscated and old goods, waste and scrap sold by government (not Railways) or a local authority; priority sector lending certificates; and metal scrap from an unregistered person. The recipient is a registered person (for lottery, the distributor or selling agent).\n\n**Section 9(4)** covers only notified cases, mainly a promoter who buys less than 80% of inputs from registered suppliers, or buys cement or capital goods from an unregistered person.\n\nSeparately, for notified services through an **e-commerce operator**, the operator pays the tax. **Goods transport** is at 5% without credit (reverse charge, or forward charge if the agency opts to pay itself), or at 18% with credit, always under forward charge. **Vehicle renting** with fuel is at 5% with limited credit, or 18%.',
     },
     {
       type: 'table',
@@ -68,7 +68,7 @@ export const { pack, templates } = defineGuide('X02', {
       title: 'Testing composition eligibility',
       steps: [
         { title: 'Aggregate turnover of the PAN last year', md: 'All India: taxable, exempt, export and inter-State. Leave out taxes, inward reverse charge and interest on loans or deposits.' },
-        { title: 'Any bar?', md: 'Non-taxable goods (liquor), inter-State outward supply, services through a tax-collecting e-commerce operator, notified goods (ice cream, pan masala, tobacco, aerated water, fly ash and building bricks, roofing tiles), casual or non-resident person.' },
+        { title: 'Any bar?', md: 'Non-taxable goods (liquor), inter-State outward supply, services through a tax-collecting e-commerce operator, making notified goods (ice cream, pan masala, tobacco, aerated water, fly ash and building bricks, roofing tiles), casual or non-resident person.' },
         { title: 'Every registration on the PAN', md: 'All opt, or none.' },
         { title: 'Tax', md: 'Leave out turnover before registration and interest. Collect nothing, take no credit, and still pay reverse charge at normal rates.' },
         { title: 'Watch the limit', md: 'The option lapses on the day the limit is crossed. File withdrawal within 7 days.' },
@@ -77,7 +77,7 @@ export const { pack, templates } = defineGuide('X02', {
     {
       type: 'example',
       title: 'A trader’s services allowance',
-      md: 'Latha, a trader in Kerala under composition, had State turnover of ₹ 90,00,000 last year. The allowance for other services is 10% of it, **₹ 9,00,000**, or ₹ 5,00,000, whichever is higher. So the cap is ₹ 9,00,000.\n\nThis year the sales are taxable goods of ₹ 70,00,000, exempt goods of ₹ 10,00,000, and repair services of ₹ 7,50,000; deposit interest is ₹ 1,00,000.\n\nInterest is ignored for the cap. Tax is 1% of taxable supplies: 1% × (70,00,000 + 7,50,000) = **₹ 77,500**.',
+      md: 'Latha, a trader in Odisha under composition, had State turnover of ₹ 90,00,000 last year. The allowance for other services is 10% of it, **₹ 9,00,000**, or ₹ 5,00,000, whichever is higher. So the cap is ₹ 9,00,000.\n\nThis year the sales are taxable goods of ₹ 70,00,000, exempt goods of ₹ 10,00,000, and repair services of ₹ 7,50,000; deposit interest is ₹ 1,00,000.\n\nInterest is ignored for the cap. Tax is 1% of taxable supplies: 1% × (70,00,000 + 7,50,000) = **₹ 77,500**.',
     },
     { type: 'why', md: 'Reverse charge moves compliance to the party that is easier to track. Composition gives up credit and collection for a low flat rate and simple returns. Both turn on exact words: who supplies, who receives, and which turnover.' },
   ],
@@ -153,7 +153,7 @@ export const { pack, templates } = defineGuide('X02', {
       c: 'c5', d: 'medium',
       vars: { prev: range(3000000, 14000000, 500000) },
       when: (v) => v.prev !== 5000000,
-      ask: (v) => `A trader opts for composition under section 10(1). State turnover last year was ${inr(v.prev)}. Up to what value may services other than restaurant service be supplied this year?`,
+      ask: (v) => `A trader in Rajasthan opts for composition under section 10(1). State turnover last year was ${inr(v.prev)}. Up to what value may services other than restaurant service be supplied this year?`,
       unit: 'rupees',
       answer: (v) => Math.max(v.prev / 10, 500000),
       check: (v) => (v.prev > 5000000 ? v.prev * 0.1 : 500000),
@@ -206,8 +206,8 @@ export const { pack, templates } = defineGuide('X02', {
     }),
     calc({
       c: 'c6', d: 'complex',
-      vars: { q1: range(1600000, 2000000, 100000), q2: range(900000, 1400000, 100000), q3: range(400000, 900000, 100000) },
-      ask: (v) => `Nisha started a design service on 1 April in Pune, all within the State. Turnover: April to June ${inr(v.q1)}, July to September ${inr(v.q2)}, October to December ${inr(v.q3)}. Liability to register arose on 30 June. Nisha registered and opted under section 10(2A) from 1 July. Total turnover stays within the limit. Find the composition tax for July to December.`,
+      vars: { q1: range(2050000, 2400000, 50000), q2: range(900000, 1400000, 100000), q3: range(400000, 900000, 100000) },
+      ask: (v) => `Nisha started a design service on 1 April in Pune, all within the State. Turnover: April to June ${inr(v.q1)}, July to September ${inr(v.q2)}, October to December ${inr(v.q3)}. On 30 June the turnover crossed ₹ 20 lakh and the liability to register arose. Nisha registered and opted under section 10(2A) from 1 July. Total turnover stays within the limit. Find the composition tax for July to December.`,
       unit: 'rupees',
       answer: (v) => ((v.q2 + v.q3) * 6) / 100,
       check: (v) => (v.q1 + v.q2 + v.q3 - v.q1) * 0.06,
@@ -220,12 +220,12 @@ export const { pack, templates } = defineGuide('X02', {
       hint: 'Exclude turnover up to liability.',
       work: (v) => [['Base', inr(v.q2 + v.q3)], ['Tax', `6% = ${inr(((v.q2 + v.q3) * 6) / 100)}`]],
       why: 'Explanation 2 leaves out pre-registration supplies.',
-      note: [LAW, 'Ignore the ₹ 20 lakh point beyond what is stated; treat liability as arising on 30 June.'],
+      note: [LAW, 'Treat all supplies up to 30 June as made before the liability to register.'],
     }),
     calc({
       c: 'c3', d: 'complex',
       vars: { adv: range(50000, 300000, 10000), sit: range(20000, 100000, 5000), gta: range(30000, 150000, 10000), spon: range(40000, 200000, 10000), rent: range(60000, 240000, 10000) },
-      ask: (v) => `Sagar Ltd., a registered company, pays in a month, all within the State: advocate fees ${inr(v.adv)}; sitting fees to a non-employee director ${inr(v.sit)}; freight to a goods transport agency that has not opted for forward charge ${inr(v.gta)}; sponsorship fee to a club that is not a body corporate ${inr(v.spon)}; and rent for a godown to a registered individual ${inr(v.rent)}. Rates: transport 5%, others 18%. Find the tax payable by Sagar Ltd. under reverse charge.`,
+      ask: (v) => `Sagar Ltd., a registered company with turnover of ₹ 6 crore last year, pays in a month, all within the State: advocate fees ${inr(v.adv)}; sitting fees to a non-employee director ${inr(v.sit)}; freight to a goods transport agency that has not opted for forward charge ${inr(v.gta)}; sponsorship fee to a club that is not a body corporate ${inr(v.spon)}; and rent for a godown to a registered individual ${inr(v.rent)}. Rates: transport 5%, others 18%. Find the tax payable by Sagar Ltd. under reverse charge.`,
       unit: 'rupees',
       answer: (v) => ((v.adv + v.sit + v.spon) * 18) / 100 + (v.gta * 5) / 100,
       check: (v) => (v.adv * 18) / 100 + (v.sit * 18) / 100 + (v.spon * 18) / 100 + v.gta / 20,
@@ -242,10 +242,10 @@ export const { pack, templates } = defineGuide('X02', {
     }),
     mcq({
       c: 'c4', d: 'medium',
-      ask: 'A registered scrap yard buys iron scrap from an unregistered household. Who pays GST?',
+      ask: 'A registered scrap yard buys iron scrap from an unregistered scrap dealer. Who pays GST?',
       right: 'The scrap yard, under reverse charge',
       wrong: [
-        ['The household, under forward charge', 'Seller made liable', 'Metal scrap from an unregistered person is reverse charged.'],
+        ['The dealer, under forward charge', 'Seller made liable', 'Metal scrap from an unregistered person is reverse charged.'],
         ['Nobody, as the seller is unregistered', 'Unregistered sale read as free', 'The entry exists for this case.'],
         ['The yard only if scrap is over 80% of purchases', 'Promoter rule imported', 'The 80% test is for promoters.'],
       ],
@@ -301,7 +301,7 @@ export const { pack, templates } = defineGuide('X02', {
           why: '₹ 92 lakh exceeds both limits for Tripura.',
         },
         {
-          ask: 'S can opt under 10(1)?',
+          ask: 'Can S opt under section 10(1)?',
           right: 'No, ice cream is a notified good',
           wrong: [
             ['Yes, being within ₹ 1.5 crore', 'Bar overlooked', 'Notified manufacturers are barred.'],
@@ -317,7 +317,7 @@ export const { pack, templates } = defineGuide('X02', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'Tara Constructions, a registered partnership firm, in one month: hires guards from Vigil Services, a proprietorship; hires cars with fuel from Mohan, an individual, who invoices at 5% (Tara is a firm); takes a flat on rent from an unregistered owner for a site engineer; and pays an arbitral tribunal. All within one State.',
+      facts: 'Tara Constructions, a partnership firm registered under GST in the regular scheme, in one month: hires guards from Vigil Services, a proprietorship; hires cars with fuel from Mohan, an individual, who invoices at 5% (Tara is a firm); takes a flat on rent from an unregistered owner for a site engineer; and pays an arbitral tribunal. All within one State.',
       parts: [
         {
           ask: 'On the guards, GST is paid by',
@@ -356,7 +356,7 @@ export const { pack, templates } = defineGuide('X02', {
     }),
     long({
       c: 'c5', d: 'medium',
-      ask: 'A firm with two registered shops in one State wants composition for one shop and regular tax for the other. Its last year’s turnover was ₹ 88,00,000. Advise.',
+      ask: 'A trading firm with two separately registered shops in Gujarat wants composition for one shop and regular tax for the other. Its last year’s turnover was ₹ 88,00,000. Advise.',
       steps: [
         ['Provision: aggregate turnover of a PAN is computed on an all-India basis; limit ₹ 1.5 crore for section 10(1)', 1],
         ['Proviso to section 10(2): registered persons with the same PAN cannot opt unless all of them opt', 1],
@@ -375,7 +375,7 @@ export const { pack, templates } = defineGuide('X02', {
         ['Provision: a person making inter-State outward supplies of goods cannot opt for composition (s.10(2)(c))', 1],
         ['Procedure: proper officer issues a show cause notice and, after reply, passes an order denying the option', 1],
         ['Denial may take effect from a past date, but not earlier than the contravention', 1],
-        ['Tax at normal rates and penalty under s.10(5), determined under sections 73, 74 or 74A as applicable', 1],
+        ['Tax at normal rates and penalty under s.10(5), determined under section 74A (sections 73 and 74 serve only years up to 2023-24)', 1],
         ['Stock statement within 30 days of the order, and the denial covers all places on the same PAN', 1],
       ],
       hint: 'Notice, order, date, money, follow-up.',

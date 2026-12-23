@@ -2,7 +2,6 @@ import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide'
 
 const LAW = 'Income-tax Act, 2025, tax year 2026-27.';
 const cap = (ebitda: number) => (ebitda * 30) / 100;
-const disallowed = (total: number, ae: number, ebitda: number) => Math.max(0, Math.min(total - cap(ebitda), ae));
 const CR = (n: number) => `${inr(n)} crore`;
 
 export const { pack, templates } = defineGuide('D23', {
@@ -46,7 +45,7 @@ export const { pack, templates } = defineGuide('D23', {
     {
       type: 'example',
       title: 'The interest limit of section 177',
-      md: 'An Indian company has earnings before interest, tax, depreciation and amortisation (EBITDA) of ₹ 20 crore. Total interest is ₹ 9 crore, of which ₹ 4 crore goes to a non-resident associated enterprise.\n\n30% of EBITDA is ₹ 6 crore, so interest above that limit is ₹ 3 crore. Compare it with the ₹ 4 crore paid to the associated enterprise and take the **lower**: **₹ 3 crore** is not deductible. It is carried forward for up to **8 tax years** and allowed against business income when there is room under the limit.\n\nIf only ₹ 2 crore had gone to the associated enterprise, only ₹ 2 crore would be disallowed.',
+      md: 'An Indian company has earnings before interest, tax, depreciation and amortisation (EBITDA) of ₹ 20 crore. It pays interest of ₹ 9 crore, all to a non-resident associated enterprise.\n\n30% of EBITDA is ₹ 6 crore, so interest above that limit is ₹ 3 crore. Compare it with the ₹ 9 crore paid to the associated enterprise and take the **lower**: **₹ 3 crore** is not deductible. It is carried forward for up to **8 tax years** and allowed against business income when there is room under the limit.\n\nIf the interest had been ₹ 5 crore, it would be within the limit and nothing would be disallowed.',
     },
     {
       type: 'steps',
@@ -55,7 +54,7 @@ export const { pack, templates } = defineGuide('D23', {
         { title: 'Is the borrower covered?', md: 'An Indian company or the permanent establishment of a foreign company. Banks, insurers, IFSC finance companies and notified non-banking finance companies are out.' },
         { title: 'Is the debt covered?', md: 'Debt from a non-resident associated enterprise. A loan from an outsider counts if the associated enterprise guarantees it, expressly or by implication, or places a matching deposit with the lender. A loan from the Indian permanent establishment of a non-resident bank is out.' },
         { title: 'Is the threshold crossed?', md: 'The interest on such debt must exceed **₹ 1 crore**.' },
-        { title: 'Compute', md: 'Disallow the lower of (total interest − 30% of EBITDA) and the interest to associated enterprises. Carry the amount forward.' },
+        { title: 'Compute', md: 'Disallow the lower of (total interest − 30% of EBITDA) and the interest to associated enterprises. For the exam, read **total interest** as the interest to the non-resident associated enterprise, with lenders it guarantees. Carry the amount forward.' },
       ],
     },
     {
@@ -73,7 +72,7 @@ export const { pack, templates } = defineGuide('D23', {
     },
     {
       type: 'text',
-      md: 'At Intermediate you learned **business connection** as a link between a non-resident and India, usually through people or activity here. The Final point is that the link can now exist with **no physical presence at all**. Only the income reasonably attributable to those transactions or users is taxed in India.\n\nA treaty may still protect the non-resident, because a treaty normally taxes business profits only through a permanent establishment.',
+      md: 'At Intermediate you learned **business connection** as a link between a non-resident and India, usually through people or activity here. The Final point is that the link can now exist with **no physical presence at all**. Only the income reasonably attributable to those transactions or users is taxed in India.\n\nA treaty may still protect the non-resident, because a treaty normally taxes business profits only through a permanent establishment.\n\n**Options studied under Action 1**: a permanent establishment based on significant digital presence, a virtual fixed place through a website, and a final withholding tax or an equalisation levy on digital payments.\n\n**What a hybrid mismatch can give**: a double deduction, a deduction with no matching income, misuse of foreign tax credit, or misuse of a participation exemption.\n\n**Nexus approach of Action 5**: a patent regime may give a low rate only to the extent that the taxpayer’s own research was really done in that country.\n\n**How an MLI article meets a treaty**: “in place of”, “applies to or modifies” and “in the absence of” work only if both countries notify. “In place of or in the absence of” applies either way and overrides the treaty where the two conflict.',
     },
     { type: 'why', md: 'Exam questions on international tax rarely stop at one Act. BEPS explains **why** s.9(9), s.177, the country-by-country report and the treaty changes exist, so you can tie each rule to its action.' },
   ],
@@ -83,11 +82,11 @@ export const { pack, templates } = defineGuide('D23', {
     ['c1', 'Which actions are the four minimum standards?', 'Actions 5, 6, 13 and 14. Every member of the Inclusive Framework has committed to them and is peer reviewed.', 'Harmful practices, treaty abuse, country-by-country report, dispute resolution.', 'Adding Action 15 or Action 4 to the list.'],
     ['c1', 'What is a best practice under BEPS?', 'An optional recommendation that a country may follow, for example on CFC rules or mandatory disclosure.', 'A country may choose to have no disclosure regime.', 'Treating it as binding.'],
     ['c2', 'When does a non-resident have significant economic presence?', 'Transactions with persons in India where payments exceed ₹ 2 crore in the tax year, or systematic soliciting or interaction with at least 3 lakh users in India.', 'A foreign app with 5 lakh Indian users and no Indian revenue.', 'Requiring both tests together.'],
-    ['c2', 'What do Pillar One and Pillar Two do?', 'Pillar One re-allocates profit and revises nexus rules towards market countries. Pillar Two is a global minimum tax of 15%.', 'Top-up tax where a country’s effective rate is 9%.', 'Saying that Pillar Two re-allocates profit to users.'],
+    ['c2', 'What do Pillar One and Pillar Two do?', 'Pillar One re-allocates profit and revises nexus rules towards market countries. Pillar Two is a global minimum tax of 15%, charged on profit after a carve-out for payroll and tangible assets.', 'Top-up tax where a country’s effective rate is 9%.', 'Saying that Pillar Two re-allocates profit to users.'],
     ['c2', 'Who is within the Pillar Two rules?', 'Multinational groups with consolidated revenue of at least EUR 750 million and a foreign presence. Government bodies, non-profits, pension, investment and real estate funds are excluded.', 'A purely domestic group is outside.', 'Applying the rules to every company with a foreign branch.'],
     ['c3', 'What is a hybrid mismatch?', 'An arrangement that uses a different tax treatment of an entity or instrument in two countries to get double non-taxation or long deferral.', 'A payment deducted as interest in one country and received as exempt dividend in the other.', 'Thinking that either country’s law has been broken.'],
     ['c3', 'What do CFC rules do?', 'They tax the parent country shareholder on certain income of a controlled foreign company even before it is paid out.', 'Interest income left in a haven subsidiary is taxed at home now.', 'Confusing them with transfer pricing of intra-group prices.'],
-    ['c3', 'Formula for the disallowance under s.177?', 'The lower of total interest minus 30% of EBITDA, and interest paid or payable to associated enterprises.', 'Total 11, limit 8, associated enterprise 5: disallow 3.', 'Disallowing the whole interest paid to the associated enterprise.'],
+    ['c3', 'Formula for the disallowance under s.177?', 'The lower of total interest minus 30% of EBITDA, and interest to associated enterprises. For the exam, total interest is read as interest to the non-resident associated enterprise, though the bare words are wider.', 'EBITDA 30, interest of 11 to the foreign parent: 11 − 9 = 2 is disallowed.', 'Disallowing the whole interest paid to the associated enterprise.'],
     ['c3', 'Conditions and carry forward under s.177?', 'Interest on debt from a non-resident associated enterprise exceeds ₹ 1 crore. Excess is carried forward for 8 tax years.', 'Interest of ₹ 80 lakh: the section does not apply.', 'Carrying forward for 4 years.'],
     ['c4', 'What is the Indian patent box rule?', 'Royalty of a resident patentee from a patent developed and registered in India is taxed at 10% plus surcharge and cess, s.194(1) Table Sl. No. 2.', 'At least 75% of the development spend must be in India.', 'Applying it to a patent developed abroad.'],
     ['c4', 'In what three ways may a treaty meet the Action 6 minimum standard?', 'A principal purpose test with a limitation of benefits rule; a principal purpose test alone; or a limitation of benefits rule with a mechanism against conduit financing.', 'India applies the principal purpose test where the treaty has it.', 'Saying that a limitation of benefits rule alone is enough.'],
@@ -96,6 +95,7 @@ export const { pack, templates } = defineGuide('D23', {
     ['c5', 'When does the country-by-country report requirement apply?', 'When consolidated group revenue of the preceding accounting year exceeds ₹ 6,400 crore, s.511 with rule 124.', 'Revenue of ₹ 6,000 crore: no report.', 'Testing the current year’s revenue.'],
     ['c5', 'What are the four areas of the Action 14 standard?', 'Preventing disputes, access to the mutual agreement procedure, resolving cases and implementing the agreements.', 'Rule 121 sets the Indian procedure.', 'Treating the procedure as binding arbitration.'],
     ['c6', 'What is a Covered Tax Agreement?', 'A tax treaty in force between parties to the MLI that each of them has notified as one to be modified.', 'If only India lists the treaty, it is not covered.', 'Assuming that signing the MLI covers every treaty.'],
+    ['c6', 'When does the MLI take effect for withholding taxes?', 'By default, from the first day of the next calendar year after the later entry into force. India chose “taxable period” instead, so tax withheld in India changes from the next 1 April.', 'India and Japan: withholding in India from 1 April 2020, in Japan from 1 January 2020.', 'Using 1 January for tax withheld in India.'],
     ['c6', 'When does the MLI take effect for other than withholding taxes?', 'For taxable periods beginning on or after six calendar months from the later date of entry into force for the two sides.', 'Later entry into force 1 June 2024: taxable periods from 1 December 2024, so India’s year from 1 April 2025.', 'Counting the six months from the date of signature.'],
   ],
   questions: [
@@ -124,24 +124,23 @@ export const { pack, templates } = defineGuide('D23', {
     }),
     calc({
       c: 'c3', d: 'easy',
-      vars: { ebitda: range(10, 60, 5), total: range(8, 40, 1), ae: range(2, 30, 1) },
-      when: (v) => v.total - cap(v.ebitda) > 1 && v.ae < v.total && v.ae > 1 && v.total - cap(v.ebitda) !== v.ae,
-      ask: (v) => `An Indian manufacturing company has EBITDA of ${CR(v.ebitda)}. Total interest for the year is ${CR(v.total)}, including ${CR(v.ae)} to a non-resident associated enterprise. How much interest (in ₹ crore) is disallowed under s.177?`,
+      vars: { ebitda: range(10, 60, 5), interest: range(8, 40, 1) },
+      when: (v) => v.interest - cap(v.ebitda) > 1 && v.interest < v.ebitda,
+      ask: (v) => `An Indian manufacturing company has EBITDA of ${CR(v.ebitda)}. Its only borrowing is from its non-resident associated enterprise, and the interest for the year is ${CR(v.interest)}. How much interest (in ₹ crore) is disallowed under s.177?`,
       unit: 'plain', dp: 2, suffix: 'crore',
-      answer: (v) => disallowed(v.total, v.ae, v.ebitda),
-      check: (v) => v.ae - Math.max(0, v.ae - (v.total - 0.3 * v.ebitda)),
+      answer: (v) => v.interest - cap(v.ebitda),
+      check: (v) => (10 * v.interest - 3 * v.ebitda) / 10,
       wrong: [
-        [(v) => v.total - cap(v.ebitda), 'Excess over 30% taken without the ceiling', 'The disallowance cannot exceed the interest paid to associated enterprises.'],
-        [(v) => v.ae, 'All interest to the associated enterprise disallowed', 'Only the part above the 30% limit can be lost, up to that interest.'],
-        [(v) => (v.total * 30) / 100, '30% applied to interest instead of EBITDA', 'The 30% is a share of EBITDA.'],
-        [(v) => Math.abs(v.total - cap(v.ebitda) - v.ae), 'The two figures netted off', 'The lower of the two is taken, not their difference.'],
+        [(v) => v.interest, 'All interest to the associated enterprise disallowed', 'Only the part above 30% of EBITDA is lost.'],
+        [(v) => (v.interest * 30) / 100, '30% applied to interest instead of EBITDA', 'The 30% is a share of EBITDA.'],
+        [(v) => (v.interest * 70) / 100, '30% of the interest allowed', 'The amount allowed is 30% of EBITDA, not of interest.'],
         [(v) => cap(v.ebitda), 'The allowed limit given as the disallowance', 'That is the 30% ceiling, not the excess.'],
       ],
       hint: 'Find 30% of EBITDA first, then take the lower of two figures.',
       work: (v) => [
         ['Limit', `30% × ${CR(v.ebitda)} = ${cap(v.ebitda)} crore`],
-        ['Excess interest', `${v.total} − ${cap(v.ebitda)} = ${Number((v.total - cap(v.ebitda)).toFixed(2))} crore`],
-        ['Disallowance', `Lower of that excess and ${v.ae} crore`],
+        ['Excess interest', `${v.interest} − ${cap(v.ebitda)} = ${Number((v.interest - cap(v.ebitda)).toFixed(2))} crore`],
+        ['Disallowance', `Lower of that excess and ${v.interest} crore paid to the associated enterprise`],
       ],
       why: 'Section 177 disallows the lower of the excess over 30% of EBITDA and the interest to associated enterprises.',
       note: [LAW, 'Answer in ₹ crore to two decimal places.'],
@@ -171,7 +170,7 @@ export const { pack, templates } = defineGuide('D23', {
     }),
     calc({
       c: 'c4', d: 'medium',
-      vars: { royalty: range(2000000, 9000000, 500000), sur: [7, 10, 12] },
+      vars: { royalty: range(2000000, 9000000, 500000), sur: [10, 15, 25] },
       ask: (v) => `Dr. Kavya Menon, resident in India and the true and first inventor, earns royalty of ${inr(v.royalty)} on a patent developed and registered in India. Surcharge applicable is ${v.sur}% and cess is 4%. Find the tax on this royalty under the concessional rule.`,
       unit: 'rupees',
       answer: (v) => (v.royalty * 10 * (100 + v.sur) * 104) / 1000000,
@@ -197,7 +196,7 @@ export const { pack, templates } = defineGuide('D23', {
     calc({
       c: 'c2', d: 'medium',
       vars: { income: range(100, 900, 50), etr: [3, 5, 6, 8, 9, 11, 12] },
-      ask: (v) => `A group within Pillar Two has a profit of ${CR(v.income)} in one country, where its effective tax rate is ${v.etr}%. Ignoring all exclusions and any domestic minimum tax, what top-up tax (in ₹ crore) arises?`,
+      ask: (v) => `A group within Pillar Two has a profit of ${CR(v.income)} in one country, where its effective tax rate is ${v.etr}%. Ignoring the carve-out for payroll and assets, all exclusions and any domestic minimum tax, what top-up tax (in ₹ crore) arises?`,
       unit: 'plain', dp: 2, suffix: 'crore',
       answer: (v) => (v.income * (15 - v.etr)) / 100,
       check: (v) => v.income * 0.15 - (v.income * v.etr) / 100,
@@ -208,8 +207,8 @@ export const { pack, templates } = defineGuide('D23', {
       ],
       hint: 'How far is the effective rate below 15%?',
       work: (v) => [['Shortfall', `15% − ${v.etr}% = ${15 - v.etr}%`], ['Top-up', `${15 - v.etr}% × ${v.income} crore`]],
-      why: 'The top-up tax is the difference between the 15% minimum and the effective rate of that jurisdiction.',
-      note: [LAW, 'Simplified: no exclusions. Answer in ₹ crore to two decimal places.'],
+      why: 'The top-up rate is the 15% minimum less the effective rate of that country. The full rules first take a carve-out for payroll and tangible assets off the profit.',
+      note: ['OECD model rules for the global minimum tax; India has not enacted them.', 'Simplified: the carve-out for payroll and tangible assets, and all other exclusions, are ignored. Answer in ₹ crore to two decimal places.'],
     }),
     mcq({
       c: 'c5', d: 'medium',
@@ -263,7 +262,7 @@ export const { pack, templates } = defineGuide('D23', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'Neelgiri Alloys Ltd., an Indian company, has EBITDA of ₹ 50 crore in tax year 2026-27. It pays interest of ₹ 13 crore to its foreign parent in Germany, ₹ 6 crore to an Indian bank on a loan that the parent has guaranteed, and ₹ 2 crore on a loan from the Indian branch of a French bank with no guarantee. The parent is a non-resident associated enterprise.',
+      facts: 'Neelgiri Alloys Ltd., an Indian company, has EBITDA of ₹ 50 crore in tax year 2026-27. It pays interest of ₹ 13 crore to its foreign parent in Germany and ₹ 6 crore to an Indian bank on a loan that the parent has guaranteed. It has no other interest. The parent is a non-resident associated enterprise.',
       parts: [
         {
           ask: 'How is the Indian bank loan treated for s.177?',
@@ -280,20 +279,20 @@ export const { pack, templates } = defineGuide('D23', {
           right: '₹ 19 crore',
           wrong: [
             ['₹ 13 crore', 'Guaranteed loan left out', 'The guaranteed loan counts as associated enterprise debt.'],
-            ['₹ 21 crore', 'French branch loan added', 'It has no guarantee and is not from an associated enterprise.'],
+            ['₹ 15 crore', 'The 30% limit given as the interest', 'That is 30% of EBITDA, not interest paid.'],
             ['₹ 6 crore', 'Only the guaranteed loan counted', 'The parent’s own loan plainly counts.'],
           ],
           why: '13 + 6 = ₹ 19 crore.',
         },
         {
           ask: 'What amount is disallowed this year?',
-          right: '₹ 6 crore',
+          right: '₹ 4 crore',
           wrong: [
             ['₹ 19 crore', 'All associated enterprise interest disallowed', 'Only the excess over 30% of EBITDA, at most this figure.'],
-            ['₹ 4 crore', 'French branch interest left out of total interest', 'Total interest is ₹ 21 crore: 13 + 6 + 2.'],
+            ['₹ 5.7 crore', '30% applied to the interest', 'The 30% is a share of EBITDA.'],
             ['₹ 15 crore', 'The 30% limit given as the answer', 'That is the ceiling on allowable interest.'],
           ],
-          why: 'Limit is 30% × 50 = ₹ 15 crore. Excess is 21 − 15 = ₹ 6 crore, lower than ₹ 19 crore.',
+          why: 'Limit is 30% × 50 = ₹ 15 crore. Excess is 19 − 15 = ₹ 4 crore, lower than ₹ 19 crore.',
         },
         {
           ask: 'What happens to the amount disallowed?',
@@ -306,9 +305,9 @@ export const { pack, templates } = defineGuide('D23', {
           why: 'It is deducted in later years from business income, within the maximum allowable interest.',
         },
       ],
-      hint: 'First decide which loans are associated enterprise debt, then total all interest.',
-      work: [['AE debt', '13 + 6 = 19 crore'], ['Total', '21 crore'], ['Limit', '15 crore'], ['Disallow', 'Lower of 6 and 19 = 6 crore']],
-      why: 'The test compares total interest with 30% of EBITDA and caps the result at associated enterprise interest.',
+      hint: 'First decide which loans are associated enterprise debt, then total the interest on them.',
+      work: [['AE debt', '13 + 6 = 19 crore'], ['Limit', '30% × 50 = 15 crore'], ['Disallow', 'Lower of 4 and 19 = 4 crore']],
+      why: 'Interest on associated enterprise debt, guaranteed loans included, is compared with 30% of EBITDA.',
     }),
     caseSet({
       c: 'c2', d: 'medium',
@@ -356,7 +355,7 @@ export const { pack, templates } = defineGuide('D23', {
         ['s.177 applies to an Indian company or a permanent establishment of a foreign company that borrows from a non-resident associated enterprise', 1],
         ['Debt is deemed to be from the associated enterprise where it guarantees, expressly or implicitly, or places a matching deposit with the lender', 1],
         ['It applies when the interest on such debt exceeds ₹ 1 crore', 1],
-        ['Disallowance: the lower of total interest above 30% of EBITDA and the interest to associated enterprises', 1],
+        ['Disallowance: the lower of total interest above 30% of EBITDA and the interest to associated enterprises; total interest is read as that to the non-resident associated enterprise', 1],
         ['Disallowed interest is carried forward for 8 tax years and allowed against business income within the limit', 1],
         ['Exclusions: banking and insurance, IFSC finance company, notified NBFCs, and debt from the Indian permanent establishment of a non-resident bank', 1],
       ],
@@ -371,7 +370,7 @@ export const { pack, templates } = defineGuide('D23', {
         ['A treaty with Country Y must be in force', 1],
         ['Both countries must be signatories to the MLI and have ratified and deposited it, so that it is in force for both', 1],
         ['Both must have notified the treaty, making it a Covered Tax Agreement', 1],
-        ['Check entry into effect: withholding taxes from the next calendar year, other taxes from periods after six months', 1],
+        ['Check entry into effect: for tax withheld in India, from the next taxable period (1 April), as India chose this in place of the calendar year; for other taxes, taxable periods beginning six months or more after the later entry into force', 1],
         ['Check reservations and the compatibility and notification clauses for each provision', 1],
         ['Two examples of no: a country that has not signed (USA); one that has not listed the treaty (Mauritius) or not ratified (Italy, as on 10 April 2026)', 2],
       ],
@@ -382,7 +381,7 @@ export const { pack, templates } = defineGuide('D23', {
     calc({
       c: 'c4', d: 'complex',
       vars: { india: range(20, 90, 5), abroad: range(10, 60, 5) },
-      when: (v) => (v.india * 100) / (v.india + v.abroad) !== 75,
+      when: (v) => (v.india * 100) / (v.india + v.abroad) !== 75 && v.india !== v.abroad,
       ask: (v) => `A patentee spent ₹ ${v.india} lakh in India and ₹ ${v.abroad} lakh abroad on an invention. What percentage of the development spend was in India?`,
       unit: 'percent', dp: 2,
       answer: (v) => (v.india * 100) / (v.india + v.abroad),
@@ -396,6 +395,19 @@ export const { pack, templates } = defineGuide('D23', {
       work: (v) => [['Total', `${v.india} + ${v.abroad} = ${v.india + v.abroad} lakh`], ['Share', `${v.india} ÷ ${v.india + v.abroad} × 100; the concessional rate needs at least 75%`]],
       why: 'A patent counts as developed in India only when at least 75% of the expenditure is incurred in India.',
       note: [LAW, 'Answer to two decimal places.'],
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'An MLI article applies “in place of or in the absence of” a treaty provision. The treaty is a Covered Tax Agreement, neither side has made a reservation, and the treaty has no such provision. What follows?',
+      right: 'The MLI article is added to the treaty’s working',
+      wrong: [
+        ['Nothing, as there is no provision to replace', 'Clause read as “in place of” only', 'The clause also covers the case where the treaty is silent.'],
+        ['Nothing, until the treaty text is amended', 'Textual amendment thought necessary', 'The MLI works beside the treaty without amending its text.'],
+        ['The article binds only the source State', 'Treated as one-sided', 'A treaty is modified for both sides or for neither.'],
+      ],
+      hint: 'Read both halves of the clause.',
+      work: [['Clause', 'Replaces a provision that exists; fills the gap where none exists']],
+      why: 'The second half of the clause deals with a silent treaty, so the article is added.',
     }),
   ],
   glossary: [

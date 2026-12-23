@@ -48,7 +48,7 @@ export const { pack, templates } = defineGuide('D25', {
     {
       type: 'example',
       title: 'One country, one year',
-      md: 'A group’s entities in Country P have net GloBE income of EUR 40 million and adjusted covered taxes of EUR 4.8 million. Payroll is EUR 10 million and tangible assets EUR 20 million. The year begins in 2026.\n\nEffective rate = 4.8 ÷ 40 = **12%**, so the top-up percentage is 3%. Carve-out = 9.4% × 10 + 7.4% × 20 = 0.94 + 1.48 = EUR 2.42 million. Excess profit = 40 − 2.42 = EUR 37.58 million. Top-up tax = 3% × 37.58 = **EUR 1.1274 million**.',
+      md: 'A group’s entities in Country P have net GloBE income of EUR 40 million and adjusted covered taxes of EUR 4.8 million. Payroll is EUR 15 million and tangible assets EUR 30 million. The year begins in 2026.\n\nEffective rate = 4.8 ÷ 40 = **12%**, so the top-up percentage is 3%. Carve-out = 9.4% × 15 + 7.4% × 30 = 1.41 + 2.22 = EUR 3.63 million. Excess profit = 40 − 3.63 = EUR 36.37 million. Top-up tax = 3% × 36.37 = **EUR 1.0911 million**.',
     },
     {
       type: 'table',
@@ -68,7 +68,7 @@ export const { pack, templates } = defineGuide('D25', {
     ['c1', 'What are the two pillars?', 'Pillar One: new nexus and profit allocation to market countries (Amounts A and B). Pillar Two: GloBE rules and the subject to tax rule.', 'Pillar One re-shares; Pillar Two sets a floor.', 'Calling the minimum tax Pillar One.'],
     ['c1', 'Are countries compelled to adopt GloBE?', 'No. It is a common approach: a country that adopts it agrees to do so consistently with the agreed outcomes.', 'A country may stay out but accept that others apply their rules.', 'Saying that all members must legislate it.'],
     ['c2', 'What is Amount A?', '25% of residual profit, meaning profit above 10% of revenue, allocated to market countries with nexus by revenue-based keys.', 'Profit of 15% of revenue leaves 5% as residual.', 'Taking 25% of the whole profit.'],
-    ['c2', 'Scope thresholds for Amount A?', 'Group revenue above EUR 20 billion and profitability above 10%; a disclosed segment meeting both can also be in scope.', 'Any line of business qualifies once the figures are met.', 'Using the EUR 750 million figure.'],
+    ['c2', 'Scope thresholds for Amount A?', 'Group revenue above EUR 20 billion and profitability above 10%; a disclosed segment meeting both can also be in scope.', 'Revenue of EUR 30 billion with profit at 14% of revenue.', 'Using the EUR 750 million figure.'],
     ['c2', 'What is the status of Amount A?', 'The multilateral convention text was released in October 2023 but is not open for signature, so Amount A is not in force.', 'No Amount A tax is payable now.', 'Treating it as already operating.'],
     ['c2', 'How are online advertising revenues sourced under Amount A?', 'By where the viewer is, using data such as IP address or geolocation, not where the advertiser is.', 'An advertiser abroad whose adverts are seen in India.', 'Sourcing to the advertiser’s country.'],
     ['c3', 'What does Amount B cover?', 'Simplified arm’s length pricing for baseline marketing and distribution activity.', 'A distributor of household goods with routine functions.', 'Treating it as a new tax on digital firms.'],
@@ -77,6 +77,8 @@ export const { pack, templates } = defineGuide('D25', {
     ['c4', 'When does the STTR apply?', 'To covered payments between connected persons where the income bears a nominal corporate tax below 9% in the recipient State.', 'Interest, royalties, service fees, insurance premiums.', 'Using the 15% GloBE rate.'],
     ['c4', 'How much extra tax may the STTR allow?', '9% less the source tax already allowed by the treaty less the residence nominal rate.', 'Treaty rate 4%, residence rate 2%: 3%.', 'Charging the full 9% on top.'],
     ['c4', 'Which payments escape the STTR by the mark-up test?', 'Covered income other than interest and royalties that does not exceed cost plus 8.5%.', 'A service billed at cost plus 6%.', 'Applying the mark-up test to royalties.'],
+    ['c4', 'From when does the STTR convention operate?', 'It enters into force on 1 January 2027 for San Marino and Albania, the first two countries to ratify it.', 'It changes only treaties that both countries have listed.', 'Taking it as binding on every treaty.'],
+    ['c5', 'What did the Side-by-Side Package of January 2026 add?', 'A simplified effective-rate safe harbour, one more year of the country-by-country safe harbour, a safe harbour for substance-based tax incentives, and safe harbours for groups with parents in eligible countries. Domestic top-up taxes keep their first place.', 'A group with its parent in an eligible country.', 'Saying it ended domestic top-up taxes.'],
     ['c5', 'When is an MNE group in GloBE scope?', 'Consolidated revenue of EUR 750 million or more in at least two of the four fiscal years before the tested year.', 'Revenue of excluded entities still counts.', 'Testing only the current year.'],
     ['c5', 'Name some excluded entities.', 'Government entities, international organisations, non-profits, and pension, investment or real estate funds that are ultimate parents.', 'Entities they own are not excluded automatically.', 'Excluding every subsidiary of a pension fund.'],
     ['c5', 'In what order do QDMTT, IIR and UTPR apply?', 'QDMTT first, then IIR from the top of the chain, then UTPR as backstop.', 'A low-tax country with a QDMTT keeps the tax.', 'Putting UTPR first.'],
@@ -151,7 +153,7 @@ export const { pack, templates } = defineGuide('D25', {
     calc({
       c: 'c4', d: 'medium',
       vars: { treaty: [2, 3, 4, 5], resid: [0, 1, 2, 3] },
-      when: (v) => v.treaty + v.resid < 9 && v.treaty !== v.resid,
+      when: (v) => v.treaty + v.resid < 9 && v.treaty !== v.resid && !(v.treaty === 5 && v.resid === 1),
       ask: (v) => `A royalty between connected persons bears ${v.treaty}% tax in the source State under the treaty. The recipient’s State taxes it at a nominal ${v.resid}%. Both conditions of the STTR are otherwise met. What further rate may the source State impose?`,
       unit: 'percent', dp: 0,
       answer: (v) => 9 - v.treaty - v.resid,
@@ -170,6 +172,7 @@ export const { pack, templates } = defineGuide('D25', {
     calc({
       c: 'c6', d: 'medium',
       vars: { b: range(20, 90, 5), c: range(10, 60, 5), tb: [1, 2, 3, 4, 5, 6], tc: [1, 2, 3, 4, 5, 6] },
+      when: (v) => v.tb * 4 <= v.b && v.tc * 4 <= v.c && v.b !== v.c && Math.abs(v.tb / v.b - v.tc / v.c) > 0.02,
       ask: (v) => `In one country a group has two entities. B Ltd. has GloBE income of EUR ${v.b} million and covered taxes of EUR ${v.tb} million. C Ltd. has GloBE income of EUR ${v.c} million and covered taxes of EUR ${v.tc} million. What is the effective tax rate of the country?`,
       unit: 'percent', dp: 2,
       answer: (v) => ((v.tb + v.tc) * 100) / (v.b + v.c),
@@ -178,7 +181,7 @@ export const { pack, templates } = defineGuide('D25', {
         [(v) => ((v.tb * 100) / v.b + (v.tc * 100) / v.c) / 2, 'Simple average of the two rates', 'The income and taxes are blended, not the rates averaged.'],
         [(v) => (v.tb * 100) / v.b, 'Only the first entity tested', 'All entities in the jurisdiction are blended.'],
         [(v) => (v.tc * 100) / v.c, 'Only the second entity tested', 'All entities in the jurisdiction are blended.'],
-        [(v) => ((v.tb + v.tc) * 100) / Math.abs(v.b - v.c), 'Incomes netted instead of added', 'Both are incomes; only losses reduce the total.'],
+        [(v) => (v.tb * 100) / (v.b + v.c), 'Taxes of the second entity left out', 'Covered taxes of all entities in the country are added.'],
       ],
       hint: 'Total taxes over total income.',
       work: (v) => [['Taxes', `${v.tb + v.tc}`], ['Income', `${v.b + v.c}`], ['Rate', `${v.tb + v.tc} ÷ ${v.b + v.c}`]],

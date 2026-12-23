@@ -50,6 +50,7 @@ export const { pack, templates } = defineGuide('D24', {
         rows: [
           ['Leaning', 'Residence State', 'Source State'],
           ['Building or installation site is a PE', 'More than 12 months', 'More than 6 months, including supervision'],
+          ['Dependent agent PE', 'Concludes contracts, or plays the principal role leading to them', 'The same; also an agent who keeps stock and regularly delivers from it'],
           ['Services PE', 'No express rule', 'More than 183 days in any 12 months'],
           ['Force of attraction', 'No', 'Limited: similar sales and activities'],
           ['Interest ceiling in the source State', '10%', 'Left to negotiation'],
@@ -195,7 +196,7 @@ export const { pack, templates } = defineGuide('D24', {
     calc({
       c: 'c5', d: 'medium',
       vars: { pe: range(2000000, 8000000, 250000), similar: range(300000, 2000000, 100000), other: range(400000, 1500000, 100000) },
-      ask: (v) => `A UK company has a permanent establishment in India selling pumps. Profit attributable to it is ${inr(v.pe)}. Its head office also earns ${inr(v.similar)} on similar pumps sold directly to Indian buyers, and ${inr(v.other)} on unrelated consultancy done wholly abroad. The treaty follows the UN Model with limited force of attraction. What profit may India tax as business profits?`,
+      ask: (v) => `A company of State P has a permanent establishment in India selling pumps. Profit attributable to it is ${inr(v.pe)}. Its head office also earns ${inr(v.similar)} on similar pumps sold directly to Indian buyers, and ${inr(v.other)} on unrelated consultancy done wholly abroad. The treaty follows the UN Model with limited force of attraction. What profit may India tax as business profits?`,
       unit: 'rupees',
       answer: (v) => v.pe + v.similar,
       check: (v) => v.pe + v.similar + v.other - v.other,
@@ -235,7 +236,7 @@ export const { pack, templates } = defineGuide('D24', {
     calc({
       c: 'c5', d: 'medium',
       vars: { first: range(50, 130, 5), second: range(40, 120, 5) },
-      when: (v) => v.first + v.second !== 183,
+      when: (v) => v.first + v.second !== 183 && v.first + v.second !== 180,
       ask: (v) => `A company of State A sends staff to render services in India for ${v.first} days on one project and ${v.second} days on a connected project, without overlap, within the same 12 months. By how many days does the total exceed or fall short of the UN services PE limit? Give the difference as a positive figure.`,
       unit: 'count',
       answer: (v) => Math.abs(v.first + v.second - 183),

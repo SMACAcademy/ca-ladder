@@ -3,14 +3,6 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **D14** who approves and who authorises a search: check.
-- **D15** block assessment rate and time limit, updated-return dates: check. Approving Panel detail and the 40% coffee rule left out.
-- **D16** revision time limits (sections 377 and 378) and vacation of a stay: check.
-- **D17** fee and penalty rates: check. Repeal, representatives' disqualification and sections 533 to 535 are light.
-- **D18** sections 470, 472 and 494, penalty sums and dates: check. Black money rules rest on the chapter alone.
-- **D23** the start date of the multilateral instrument for withholding tax, and the simplified top-up tax: check.
-- **D25** subject-to-tax-rule formula: check.
-- **X01, X02** reverse charge table and sum, section 9(5) coverage: check.
 - **X03–X07** section 14 rate change (X05), fine paid to a department (X04), credit reversal on sale of capital goods and rule 43 (X07), after-sale discounts (X06), money-changing value: check. Vouchers, telecom tower and pharma return points left out.
 - **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
 - **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
@@ -67,3 +59,6 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **M06–M10** examined 23 December 2026, 80 questions worked, no marked answer wrong. M07: securitisation trusts are taxed by pass-through under section 221 of the 2025 Act; that and the three-day cancellation of forwards (M10) rest on secondary sources.
 - **I05–I08** examined 23 December 2026, 66 questions worked. I07: goods imported only for repair take the recipient's location, corrected. The section 188(3) ratification rule rests on secondary pages.
 - **I01–I04** examined 23 December 2026, 64 questions worked. Advice to write on the question paper removed: an official 2017 notice counts it as unfair means (no 2026–27 instruction repeating it was found).
+- **D14–D18** examined 23 December 2026, 92 questions worked. D16 (a question with two defensible answers), D15 (a time-barred year) and D18 (an impossible date) corrected. Black money rules rest on the chapter alone.
+- **D23–D25** examined 23 December 2026 with D24, 46 questions worked. D23: total interest in section 177 is read as interest to the non-resident associate, as the transfer pricing chapter says. India's 'taxable period' choice and the D25 formula were confirmed on secondary pages only.
+- **X01–X02** examined 23 December 2026, 31 questions worked. X01: the chapter's end questions held points the topic had missed; added.
