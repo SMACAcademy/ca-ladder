@@ -1,0 +1,428 @@
+import { calc, caseSet, defineGuide, long, mcq, pct, range, tf } from '../guide';
+
+const LAKH = { unit: 'plain', dp: 2, suffix: 'lakh' } as const;
+const SGR_NOTE = 'Return on equity is on opening equity. No new shares are issued. Percentages to two decimal places.';
+const EFR_NOTE = 'Assets and the named liabilities move in proportion to sales. Amounts are in ₹ lakh, to two decimal places.';
+
+export const { pack, templates } = defineGuide('M01', {
+  summary: 'Link strategy to money decisions, plan finance, and find how fast a firm can grow and how much outside funding it needs.',
+  theory: true,
+  under: 'Return on equity is taken on opening equity unless the question says otherwise.',
+  concepts: [
+    { id: 'c1', title: 'The wider role of the CFO', oneLiner: 'The finance head now shares in strategy and operations, not only in controls and compliance, to create lasting value.', links: ['c2'] },
+    { id: 'c2', title: 'Strategic financial management', oneLiner: 'Apply financial techniques to strategic decisions: financing, investment, dividend and portfolio.', links: ['c3', 'c5'] },
+    { id: 'c3', title: 'Three levels of strategy', oneLiner: 'Corporate picks the businesses, a business unit wins in its market, and each function carries the plan out.', links: ['c2', 'c5'] },
+    { id: 'c4', title: 'Financial planning', oneLiner: 'Financial planning = financial resources + financial tools + financial goals.', links: ['c5', 'c7'] },
+    { id: 'c5', title: 'Financial policy meets strategy', oneLiner: 'Funding, capital structure, fund allocation and dividend policy are settled with the corporate plan, not after it.', links: ['c2', 'c4'] },
+    { id: 'c6', title: 'Sustainable growth rate', oneLiner: 'SGR = ROE × (1 − dividend payout ratio): the fastest growth with no new shares and no change in policy.', links: ['c7', 'c8'] },
+    { id: 'c7', title: 'External funding requirement', oneLiner: 'EFR = extra assets − extra spontaneous liabilities − profit retained on the new level of sales.', links: ['c6', 'c4'] },
+    { id: 'c8', title: 'Lasting growth and sustainability', oneLiner: 'Growth must match both strategy and capability; too fast and too slow both do harm.', links: ['c6', 'c1'] },
+  ],
+  lesson: [
+    {
+      type: 'text',
+      md: 'Think of a family planning a long road trip. Someone chooses **where to go**, someone works out **what it costs**, and someone **drives**. If the three do not talk, the car runs out of fuel half way. A business is the same: **strategy, finance and management** must work together.\n\n**Strategy** is the long-term direction and scope of an organisation, to gain an edge over rivals in a changing world. **Strategic financial management** applies financial techniques to those long-term choices. Accounting looks back and reports. Strategic financial management also looks forward and decides how scarce capital is used to raise market value.\n\nAt Intermediate you met wealth maximisation and the financing, investment and dividend decisions. Here a fourth is added, the **portfolio decision**: judge each investment by what it adds to the whole company, not on its own.',
+    },
+    {
+      type: 'table',
+      table: {
+        caption: 'Three levels of strategy, and who asks what',
+        head: ['Level', 'Main question', 'Finance angle'],
+        rows: [
+          ['Corporate', 'Which businesses should we be in? Is the plan suitable, feasible and acceptable?', 'Share capital among the businesses'],
+          ['Business unit', 'How does this unit win and keep an edge in its market?', 'Fund the unit and measure its return'],
+          ['Functional', 'What must each department do to deliver the unit plan?', 'Raise money and use it well'],
+        ],
+      },
+    },
+    {
+      type: 'example',
+      title: 'Can Vaigai Appliances grow by 25%?',
+      md: 'Sales are ₹ 80 crore, assets ₹ 50 crore, payables and provisions ₹ 10 crore, and opening equity ₹ 25 crore. Net margin is 8% and 40% of profit is paid as dividend. The plan is 25% growth.\n\n**Sustainable growth:** ROE = profit ₹ 6.4 crore ÷ equity ₹ 25 crore = 25.6%. SGR = 25.6% × (1 − 0.40) = **15.36%**. The plan is well above this.\n\n**Outside funds:** new sales are ₹ 100 crore. Extra assets net of extra payables = (50 − 10) ÷ 80 × 20 = ₹ 10 crore. Profit retained = 100 × 8% × 60% = ₹ 4.8 crore. **EFR = 10 − 4.8 = ₹ 5.2 crore.**',
+    },
+    {
+      type: 'steps',
+      title: 'Solving a funding requirement question',
+      steps: [
+        { title: 'Project sales', md: 'New sales = old sales × (1 + growth). The change in sales is new less old.' },
+        { title: 'Pick what moves with sales', md: 'Assets rise with sales. So do **spontaneous liabilities** (those that grow on their own, such as payables). Loans and capital do not, unless the question says so.' },
+        { title: 'Retain profit on new sales', md: 'Retained profit = new sales × net margin × (1 − payout).' },
+        { title: 'Find the gap', md: 'EFR = change in assets − change in spontaneous liabilities − retained profit.' },
+        { title: 'Split the gap', md: 'Apply the conditions in turn: short-term borrowing, then long-term loans. What is left is new equity. Then check the debt-equity limit.' },
+      ],
+    },
+    {
+      type: 'table',
+      table: {
+        caption: 'Where financial policy touches strategy',
+        head: ['Policy area', 'What must be decided', 'Points to note'],
+        rows: [
+          ['Sources of funds', 'Owner funds or borrowed funds; long or short term', 'Shares, debentures, public deposits, bank credit, trade credit'],
+          ['Capital structure', 'Mix of debt and equity', 'Usual debt-equity norm 1:1 for public sector, 2:1 for private firms; it varies by industry'],
+          ['Fund allocation', 'Which proposals get money', 'New product, more capacity, or cost saving; compare within each group'],
+          ['Dividend', 'Pay out or retain', 'A stable dividend helps the share price; a fixed percentage or a minimum plus extra are other choices'],
+        ],
+      },
+    },
+    { type: 'why', md: 'Many companies fail while their sales are rising. Growth needs stock, debtors and machines before it brings cash. A finance manager who knows the sustainable rate sees the cash gap a year early, when there is still time to arrange money on good terms.' },
+  ],
+  cards: [
+    ['c1', 'What was the traditional role of a CFO?', 'Wealth maximisation through the financial health of the firm and adequate financial controls.', 'Signing off budgets and watching that payments follow approval rules.', 'Saying the role today is still only this.'],
+    ['c1', 'Four newer areas where the CFO’s role has grown?', 'Risk management, supply chain, mergers and restructuring, and ESG (environmental, social and governance) financing.', 'Arranging a green loan for a solar roof is ESG financing.', 'Forgetting supply chain, which is a money question too.'],
+    ['c2', 'Name the three fundamentals of a business.', 'Strategy + finance + management: a clear strategy, the money and controls to see it through, and the team and processes to make it happen.', 'A good plan for a new hotel fails if there is no money to finish the building.', 'Treating a good strategy as enough on its own.'],
+    ['c2', 'What is strategic financial management?', 'Applying financial management techniques to strategic decisions so that the decision maker’s objectives are achieved.', 'Choosing between two expansion plans by their effect on market value.', 'Calling it another name for financial accounting.'],
+    ['c2', 'Five functions behind investment and financial decisions?', 'Search for opportunities, select the best, fix the mix of funds, set up internal controls, and analyse results.', 'A review after one year of a new plant is the last function.', 'Stopping once the project is selected.'],
+    ['c2', 'Name the four key decisions of financial strategy.', 'Financing, investment, dividend and portfolio decisions.', 'Judging a hotel division by what it does to the group’s total risk is a portfolio decision.', 'Leaving out the portfolio decision.'],
+    ['c2', 'Strategy, tactics and operations: who decides each?', 'Senior management decides strategy (long term), middle management decides tactics, and line management runs operations (short term).', 'Entering a new country is strategy; this week’s delivery plan is operations.', 'Calling a daily cash sweep a strategy.'],
+    ['c3', 'Three tests a corporate strategy must pass?', 'Suitability (will it meet the objective?), feasibility (what resources are needed?) and acceptability (are stakeholders satisfied?).', 'A plan lenders will not accept fails the third test.', 'Treating acceptability as only financial; it can be non-financial too.'],
+    ['c3', 'What is a strategic business unit?', 'A profit centre that can be planned independently of the other units of the company.', 'The paints division of a group, with its own market and profit.', 'Calling every department, such as accounts, a business unit.'],
+    ['c4', 'What are the three components of financial planning?', 'Financial resources, financial tools and financial goals.', 'Savings (resource) invested in a fund (tool) for a child’s fees (goal).', 'Listing only the money available.'],
+    ['c4', 'Three outcomes of financial planning?', 'Financial objectives, financial decision making and financial measures to judge performance.', 'Ratio analysis and cash flow analysis are financial measures.', 'Setting the objectives last, after decisions are made.'],
+    ['c5', 'Three kinds of investment proposal from business units?', 'Adding a new product, raising the output of an existing one, and cutting cost or using resources better.', 'A second bottling line is a capacity proposal.', 'Comparing all of them in one heap; first compare within each group.'],
+    ['c5', 'What is dividend, seen from long-term funding?', 'The part of earnings that the company cannot use profitably in the business.', 'With no good project in hand, a firm raises its payout.', 'Treating dividend as separate from expansion plans.'],
+    ['c6', 'Formula of the sustainable growth rate?', 'SGR = ROE × (1 − dividend payout ratio).', 'ROE 20% and payout 30% give 14%.', 'Multiplying by the payout ratio in place of the retention ratio.'],
+    ['c6', 'Three assumptions behind sustainable growth?', 'Target capital structure with no new equity, a set dividend payout ratio, and sales growing as fast as the market allows.', 'Retained profit plus the debt it can support is the only new money.', 'Assuming that new shares are issued every year.'],
+    ['c6', 'What does inflation do to the sustainable growth rate?', 'It lowers it where lenders hold the historical-cost debt-equity ratio constant, because price rises must also be financed.', 'Costlier stock needs money even when units sold are flat.', 'Thinking that inflationary growth in sales finances itself.'],
+    ['c7', 'Formula for the external funding requirement?', 'EFR = (A ÷ S) × ΔS − (L ÷ S) × ΔS − m × S1 × (1 − d).', 'A: assets, L: spontaneous liabilities, m: net margin, S1: new sales, d: payout.', 'Applying the margin to the old sales instead of S1.'],
+    ['c8', 'Options of a mature firm that grows below its sustainable rate?', 'Pay more dividend, buy back shares, repay debt, hold more liquid assets, or acquire a fast-growing company.', 'A cash-rich tea company buys back its shares.', 'Borrowing still more when there is nothing to invest in.'],
+    ['c8', 'Name some marks of a financially sustainable organisation.', 'More than one source and way of income, regular planning, adequate financial systems, a good public image, clear values and financial autonomy.', 'A school living on one donor is not sustainable.', 'Judging sustainability by this year’s surplus alone.'],
+    ['c8', 'Weak and strong sustainability: how do they differ?', 'Weak sustainability preserves critical resources over a long horizon; the strong form preserves resources with the working of the ecosystem coming first.', 'A very weak form only keeps the total stock of capital constant.', 'Treating the two as the same test.'],
+  ],
+  questions: [
+    mcq({
+      c: 'c2', d: 'easy',
+      ask: 'A group judges a proposed cold-storage business by how it changes the risk and return of the whole company. Which key decision of financial strategy is this?',
+      right: 'Portfolio decision',
+      wrong: [
+        ['Dividend decision', 'Any board decision read as dividend', 'Dividend decisions split earnings between payout and retention.'],
+        ['Financing decision', 'Choice of activity read as choice of funds', 'Financing decisions fix the mix of equity and debt.'],
+        ['Liquidity decision', 'Working capital idea brought in', 'Liquidity is not the test described here.'],
+      ],
+      hint: 'The test is the effect on the company as a whole.',
+      work: [['Test used', 'Contribution of one investment to total performance'], ['Name', 'Portfolio decision']],
+      why: 'Portfolio decisions judge investments by their contribution to the aggregate performance of the company.',
+    }),
+    mcq({
+      c: 'c3', d: 'easy',
+      ask: 'A board asks whether the company has, or can get, the people and money needed to carry out a new corporate strategy. Which test is it applying?',
+      right: 'Feasibility',
+      wrong: [
+        ['Suitability', 'Fit with objective mixed up with resources', 'Suitability asks whether the strategy would achieve the objective.'],
+        ['Acceptability', 'Stakeholder view mixed up with resources', 'Acceptability asks whether stakeholders are satisfied.'],
+        ['Sustainability', 'A later idea taken as a test', 'It is not one of the three tests of corporate strategy.'],
+      ],
+      hint: 'Which of the three tests is about resources?',
+      work: [['Question asked', 'Kind and number of resources'], ['Test', 'Feasibility']],
+      why: 'Feasibility settles the kind and number of resources needed to form and carry out the strategy.',
+    }),
+    tf({
+      c: 'c4', d: 'easy',
+      ask: 'The financial objectives of a company should be settled after its main financial decisions have been taken.',
+      right: false,
+      reason: 'Objectives are set at the very outset, consistent with the mission, so that later decisions can follow them.',
+      slip: ['Order of planning reversed', 'Without objectives there is nothing to judge a decision against.'],
+      hint: 'What guides a decision?',
+      work: [['Objectives', 'Set first'], ['Decisions and measures', 'Follow the objectives']],
+      why: 'Financial planning starts with objectives that agree with the corporate mission.',
+    }),
+    calc({
+      c: 'c6', d: 'easy',
+      vars: { roe: [12, 14, 15, 16, 18, 20, 22, 24, 25, 28], payout: [20, 25, 30, 35, 40, 60, 65, 70] },
+      ask: (v) => `A company earns a return of ${v.roe}% on its opening equity and pays ${v.payout}% of its earnings as dividend. Find its sustainable growth rate.`,
+      unit: 'percent',
+      answer: (v) => v.roe * (1 - v.payout / 100),
+      check: (v) => v.roe - (v.roe * v.payout) / 100,
+      wrong: [
+        [(v) => (v.roe * v.payout) / 100, 'Payout ratio used', 'Only the profit kept in the business can fund growth.'],
+        [(v) => v.roe, 'Dividend ignored', 'The full return would be available only if nothing were paid out.'],
+        [(v) => v.roe / (v.payout / 100), 'Return divided by payout', 'The return is multiplied by the retention ratio.'],
+      ],
+      hint: 'First find the share of profit retained.',
+      work: (v) => [['Retention ratio', `1 − ${v.payout}% = ${100 - v.payout}%`], ['SGR', `${v.roe}% × ${100 - v.payout}% = ${pct((v.roe * (100 - v.payout)) / 100, 2)}`]],
+      why: 'Sustainable growth rate = return on equity × (1 − payout ratio).',
+      note: SGR_NOTE,
+    }),
+    mcq({
+      c: 'c1', d: 'easy',
+      ask: 'Which of these shows the newer, strategic part of a CFO’s role rather than the traditional part?',
+      right: 'Shaping the funding of a plan to cut carbon emissions',
+      wrong: [
+        ['Checking that payment approval limits are followed', 'Control work taken as strategic', 'This is the traditional control role.'],
+        ['Filing the statutory returns of the company on time', 'Compliance taken as strategic', 'Compliance is part of the traditional role.'],
+        ['Reconciling the bank accounts at the end of each month', 'Accounting task taken as strategic', 'This is routine record keeping.'],
+      ],
+      hint: 'Think of ESG financing.',
+      work: [['Traditional', 'Governance, compliance, controls'], ['Newer', 'Risk, supply chain, mergers, ESG financing']],
+      why: 'Sustainability financing is one of the areas where the CFO now helps to create long-term value.',
+    }),
+    calc({
+      c: 'c6', d: 'medium',
+      vars: { margin: [4, 5, 6, 8, 10], turn: [1.25, 1.5, 1.6, 2, 2.5], mult: [1.5, 1.8, 2, 2.5], payout: [20, 30, 40, 50, 60] },
+      ask: (v) => `Net profit margin is ${v.margin}%, sales are ${v.turn} times total assets, total assets are ${v.mult} times opening equity, and ${v.payout}% of profit is paid as dividend. Find the sustainable growth rate.`,
+      unit: 'percent',
+      answer: (v) => v.margin * v.turn * v.mult * (1 - v.payout / 100),
+      check: (v) => {
+        const equity = 100;
+        const sales = equity * v.mult * v.turn;
+        const profit = (sales * v.margin) / 100;
+        return ((profit - (profit * v.payout) / 100) / equity) * 100;
+      },
+      wrong: [
+        [(v) => v.margin * v.turn * v.mult * (v.payout / 100), 'Payout used for retention', 'Growth is funded by profit kept, not profit paid out.'],
+        [(v) => v.margin * v.turn * v.mult, 'Return on equity given', 'Take out the share paid as dividend.'],
+        [(v) => v.margin * v.turn * (1 - v.payout / 100), 'Assets-to-equity left out', 'That gives growth from return on assets only.'],
+      ],
+      hint: ['Return on equity = margin × asset turnover × assets ÷ equity.', 'Then multiply by the retention ratio.'],
+      work: (v) => [
+        ['Return on equity', `${v.margin}% × ${v.turn} × ${v.mult} = ${pct(v.margin * v.turn * v.mult, 2)}`],
+        ['SGR', `${pct(v.margin * v.turn * v.mult, 2)} × ${100 - v.payout}% = ${pct(v.margin * v.turn * v.mult * (1 - v.payout / 100), 2)}`],
+      ],
+      why: 'Margin, asset use, leverage and retention together set how fast a firm can grow from its own policy.',
+      note: SGR_NOTE,
+    }),
+    calc({
+      c: 'c6', d: 'medium',
+      vars: { roe: [16, 18, 20, 24, 25, 30, 32], g: [6, 8, 9, 10, 12, 15] },
+      when: (v) => v.g < v.roe * 0.8 && v.g * 2 !== v.roe,
+      ask: (v) => `A company earns ${v.roe}% on opening equity. It wants to grow at ${v.g}% a year without new shares or any change in its other policies. What is the highest dividend payout ratio it can afford?`,
+      unit: 'percent',
+      answer: (v) => (1 - v.g / v.roe) * 100,
+      check: (v) => ((v.roe - v.g) / v.roe) * 100,
+      wrong: [
+        [(v) => (v.g / v.roe) * 100, 'Retention ratio given', 'g ÷ ROE is the share to be kept. The payout is the rest.'],
+        [(v) => v.roe - v.g, 'Gap in percentage points', 'The gap must be divided by the return on equity.'],
+        [(v) => 100 - v.g, 'Growth taken from 100', 'The return on equity decides how much profit growth uses up.'],
+      ],
+      hint: 'Solve g = ROE × (1 − payout) for the payout.',
+      work: (v) => [['Retention needed', `${v.g} ÷ ${v.roe} = ${pct((v.g / v.roe) * 100, 2)}`], ['Highest payout', `100% − retention = ${pct((1 - v.g / v.roe) * 100, 2)}`]],
+      why: 'The retention ratio must equal growth ÷ return on equity; only the balance can be paid out.',
+      note: SGR_NOTE,
+    }),
+    calc({
+      c: 'c7', d: 'medium',
+      vars: { s: range(300, 900, 100), g: [20, 25, 30, 40], a: [70, 80, 90], l: [10, 15, 20], m: [5, 6, 8], d: [30, 40, 60] },
+      when: (v) => (v.s * (v.a - v.l) * v.g) / 10000 - ((v.s * (100 + v.g)) / 100) * (v.m / 100) * (1 - v.d / 100) > 5,
+      ask: (v) => `Sales are ₹ ${v.s} lakh and are expected to rise by ${v.g}%. Total assets are ₹ ${(v.s * v.a) / 100} lakh and payables and provisions are ₹ ${(v.s * v.l) / 100} lakh; both move with sales. Net margin is ${v.m}% and the payout ratio is ${v.d}%. Find the external funding requirement.`,
+      ...LAKH,
+      answer: (v) => (((v.s * v.a) / 100 - (v.s * v.l) / 100) * v.g) / 100 - v.s * (1 + v.g / 100) * (v.m / 100) * (1 - v.d / 100),
+      check: (v) => {
+        const s1 = (v.s * (100 + v.g)) / 100;
+        const assets = (s1 * v.a) / 100 - (v.s * v.a) / 100;
+        const liab = (s1 * v.l) / 100 - (v.s * v.l) / 100;
+        const profit = (s1 * v.m) / 100;
+        return assets - liab - (profit - (profit * v.d) / 100);
+      },
+      wrong: [
+        [(v) => (((v.s * v.a) / 100 - (v.s * v.l) / 100) * v.g) / 100 - v.s * (v.m / 100) * (1 - v.d / 100), 'Profit on old sales retained', 'The margin is earned on the new, higher sales.'],
+        [(v) => (((v.s * v.a) / 100) * v.g) / 100 - v.s * (1 + v.g / 100) * (v.m / 100) * (1 - v.d / 100), 'Payables ignored', 'Payables rise with sales and finance part of the new assets.'],
+        [(v) => (((v.s * v.a) / 100 - (v.s * v.l) / 100) * v.g) / 100 - v.s * (1 + v.g / 100) * (v.m / 100) * (v.d / 100), 'Dividend treated as retained', 'Only the profit not paid out stays in the business.'],
+        [(v) => (((v.s * v.a) / 100 - (v.s * v.l) / 100) * v.g) / 100, 'Retained profit left out', 'Profit kept in the business reduces the outside money needed.'],
+      ],
+      hint: ['Find the new sales first.', 'Extra net assets minus retained profit.'],
+      work: (v) => [
+        ['New sales', `${v.s} × ${1 + v.g / 100} = ${(v.s * (100 + v.g)) / 100} lakh`],
+        ['Extra net assets', `(${(v.s * v.a) / 100} − ${(v.s * v.l) / 100}) × ${v.g}% lakh`],
+        ['Retained profit', `${(v.s * (100 + v.g)) / 100} × ${v.m}% × ${100 - v.d}% lakh`],
+        ['EFR', 'Extra net assets − retained profit'],
+      ],
+      why: 'Outside funds fill the part of the new net assets that retained profit cannot pay for.',
+      note: EFR_NOTE,
+    }),
+    calc({
+      c: 'c7', d: 'complex',
+      vars: { fa: [500, 600, 800, 1000], g: [20, 25, 30], ratio: [2, 2.5], old: range(160, 400, 20), efr: range(200, 420, 20) },
+      when: (v) => {
+        const add = (v.fa * (1 + v.g / 100)) / v.ratio - v.old;
+        return add > 10 && v.efr - add > 10;
+      },
+      ask: (v) => `Fixed assets of ₹ ${v.fa} lakh will rise by ${v.g}% with sales. The external funding requirement is ₹ ${v.efr} lakh. Fixed assets must be ${v.ratio} times long-term loans, which now stand at ₹ ${v.old} lakh. No short-term money is to be raised. How much new equity is needed?`,
+      ...LAKH,
+      answer: (v) => v.efr - ((v.fa * (1 + v.g / 100)) / v.ratio - v.old),
+      check: (v) => v.efr + v.old - (v.fa * (100 + v.g)) / (100 * v.ratio),
+      wrong: [
+        [(v) => v.efr - ((v.fa * (1 + v.g / 100)) / v.ratio), 'Existing loan not deducted', 'Only the addition to the loan is new money.'],
+        [(v) => v.efr - (v.fa / v.ratio - v.old), 'Old fixed assets used', 'The loan limit is tested on the fixed assets after growth.'],
+        [(v) => (v.fa * (1 + v.g / 100)) / v.ratio - v.old, 'Loan addition given', 'That is the new loan. Equity is the balance of the requirement.'],
+      ],
+      hint: ['Find the long-term loan the new fixed assets allow.', 'Equity is what the loan leaves uncovered.'],
+      work: (v) => [
+        ['New fixed assets', `${v.fa} × ${1 + v.g / 100} lakh`],
+        ['Loan allowed', `New fixed assets ÷ ${v.ratio}`],
+        ['New loan', `Loan allowed − ${v.old}`],
+        ['New equity', `${v.efr} − new loan`],
+      ],
+      why: 'Split the requirement by the stated conditions first; equity is the balancing figure.',
+      note: 'Amounts are in ₹ lakh, to two decimal places.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'A planner has three proposals: a new product, a larger plant for an existing product and an energy-saving boiler. How should they be handled first?',
+      right: 'Compare each with others of its own kind by capital budgeting',
+      wrong: [
+        ['Fund the new product first, since new lines bring growth', 'Type of proposal taken as its merit', 'No kind of proposal has a right to funds; each is appraised.'],
+        ['Accept all three and then look for the money they need', 'Capital treated as unlimited', 'Funds are limited, so they must be allocated.'],
+        ['Rank them by the order in which the units sent them in', 'Timing taken as merit', 'The order of arrival says nothing about return or risk.'],
+      ],
+      hint: 'Think of within-group comparison.',
+      work: [['Groups', 'New product, more capacity, cost saving'], ['Method', 'Compare within each group, then allocate limited funds']],
+      why: 'Project evaluation and selection, group by group, are the core jobs of fund allocation.',
+    }),
+    tf({
+      c: 'c8', d: 'medium',
+      ask: 'A company that grows faster than its sustainable rate can always do so from retained earnings and the debt they support, provided demand is strong.',
+      right: false,
+      reason: 'Above the sustainable rate the firm needs more equity or more leverage, or must change its margin, asset use or payout.',
+      slip: ['Demand read as a source of money', 'Strong demand raises the need for assets; it does not pay for them.'],
+      hint: 'What does the sustainable rate hold constant?',
+      work: [['Sustainable rate', 'Fixed policies and no new equity'], ['Faster growth', 'Needs a change in policy or new money']],
+      why: 'The sustainable rate is the ceiling under unchanged operating and financial policies.',
+    }),
+    mcq({
+      c: 'c8', d: 'medium',
+      ask: 'An oil company runs a campaign asking people to use less fuel, to protect supply for later users. Which strategy does this show?',
+      right: 'A stable growth strategy under a resource limit',
+      wrong: [
+        ['A rapid growth strategy to win more customers', 'Every campaign taken as selling more', 'The message asks customers to buy less.'],
+        ['A strategy of entering an unrelated new business', 'Restraint read as diversification', 'No new business is mentioned.'],
+        ['A strategy of closing down the fuel business', 'Restraint read as exit', 'The aim is long-run survival of the business.'],
+      ],
+      hint: 'The aim is survival over many years.',
+      work: [['Signal', 'Demarketing and conservation'], ['Strategy', 'Stable growth']],
+      why: 'Where resources are limited, a stable growth strategy puts long-run survival ahead of quick sales growth.',
+    }),
+    caseSet({
+      c: 'c6', d: 'complex',
+      facts: 'Kadamba Snacks Ltd. has sales of ₹ 240 lakh, a net margin of 6%, total assets of ₹ 160 lakh, payables of ₹ 40 lakh and opening equity of ₹ 90 lakh. It pays 25% of profit as dividend. The sales head wants 30% growth next year. Assets and payables move with sales. The board does not want to issue shares.',
+      parts: [
+        {
+          ask: 'The sustainable growth rate of the company is',
+          right: '12.00%',
+          wrong: [
+            ['16.00%', 'Return on equity given', 'Dividend of 25% leaves only 75% of the return for growth.'],
+            ['4.00%', 'Payout used for retention', '16% × 25% is the share paid out.'],
+            ['6.75%', 'Return on assets used', 'The formula uses return on equity, ₹ 14.4 lakh on ₹ 90 lakh.'],
+          ],
+          why: 'Profit ₹ 14.4 lakh ÷ equity ₹ 90 lakh = 16%; 16% × 75% = 12%.',
+        },
+        {
+          ask: 'The external funding requirement for 30% growth is',
+          right: '₹ 21.96 lakh',
+          wrong: [
+            ['₹ 25.20 lakh', 'Profit on old sales retained', 'Retained profit is on new sales of ₹ 312 lakh.'],
+            ['₹ 33.96 lakh', 'Payables ignored', 'Payables rise by ₹ 12 lakh and finance part of the assets.'],
+            ['₹ 17.28 lakh', 'Dividend ignored', 'A quarter of the profit leaves the business.'],
+          ],
+          why: '(160 − 40) × 30% = 36; retained 312 × 6% × 75% = 14.04; gap ₹ 21.96 lakh.',
+          c: 'c7',
+        },
+        {
+          ask: 'The board cuts the dividend to nil but changes nothing else. What follows?',
+          right: 'The sustainable rate becomes 16%, still below the plan',
+          wrong: [
+            ['The sustainable rate becomes 30%, matching the plan', 'Cutting dividend thought to close any gap', 'With full retention the rate equals the return on equity, 16%.'],
+            ['The sustainable rate stays at 12%, as dividend is no factor', 'Payout left out of the formula', 'Retention is a factor in the formula.'],
+            ['The plan now needs no borrowing and no other outside funds', 'Retention thought to be enough', '₹ 36 lakh is needed and at most ₹ 18.72 lakh can be retained.'],
+          ],
+          why: 'The highest rate from retention alone is the return on equity of 16%.',
+        },
+      ],
+      hint: 'Find the profit and the return on equity before anything else.',
+      work: [['SGR', '16% × 0.75 = 12%'], ['EFR', '36 − 14.04 = 21.96'], ['No dividend', '16% and EFR 36 − 18.72 = 17.28']],
+      why: 'A sales target well above the sustainable rate must come with a funding plan.',
+      note: 'Return on equity is on opening equity; amounts are in ₹ lakh.',
+    }),
+    caseSet({
+      c: 'c3', d: 'medium',
+      facts: 'Sahyadri Group makes tyres and also runs hotels. Its board is thinking of leaving hotels and entering electric-vehicle parts. The head of the tyre division is planning how to beat a new low-price rival. The plant manager is planning next month’s shifts. The CFO is asked to join all three discussions.',
+      parts: [
+        {
+          ask: 'The choice between hotels and electric-vehicle parts is a matter of',
+          right: 'corporate level strategy',
+          wrong: [
+            ['business unit level strategy', 'Unit level confused with choice of units', 'Unit strategy is about competing within a chosen business.'],
+            ['functional level strategy', 'Department level chosen', 'Functional strategy carries out higher plans.'],
+            ['short-term operational planning', 'Long-term choice read as routine', 'Entering a business is a long-term commitment.'],
+          ],
+          why: 'Corporate strategy selects the businesses in which the company competes.',
+        },
+        {
+          ask: 'The tyre division head’s plan against the rival is a matter of',
+          right: 'business unit level strategy',
+          wrong: [
+            ['corporate level strategy', 'Any senior manager read as corporate', 'The plan concerns one business, not the mix of businesses.'],
+            ['functional level strategy', 'Division mixed up with department', 'A division is a business unit; a function is such as marketing or finance.'],
+            ['portfolio level strategy', 'A level that does not exist here', 'The three levels are corporate, business unit and functional.'],
+          ],
+          why: 'Gaining and keeping a competitive edge for a product is the concern of the business unit.',
+        },
+        {
+          ask: 'What should the CFO bring to these discussions?',
+          right: 'A view on funding, risk and value in each of them',
+          wrong: [
+            ['A check of past vouchers before any plan is made', 'Traditional control seen as the whole role', 'The role now includes strategic and operational decisions.'],
+            ['Silence until the board has taken its final decision', 'Finance seen as following strategy', 'Financial policy should be framed during planning, not later.'],
+            ['A rule that only projects paid from cash are allowed', 'One funding source made a rule', 'The funding mix is itself a decision to be studied.'],
+          ],
+          why: 'Finance has to be part of corporate planning from the start.',
+          c: 'c1',
+        },
+      ],
+      hint: 'Ask of each discussion: which business, how to compete, or how to carry out?',
+      work: [['Board', 'Corporate level'], ['Division head', 'Business unit level'], ['Plant manager', 'Operations'], ['CFO', 'Funding, risk and value at every level']],
+      why: 'Each level of strategy answers a different question, and each has money consequences.',
+    }),
+    long({
+      c: 'c5', d: 'medium',
+      ask: 'Narmada Dairy Ltd. plans to double its milk-processing capacity in five years. Explain the areas in which its financial policy must be settled together with this strategy.',
+      steps: [
+        ['Point of departure: money is where a business starts and ends, and no expansion can run without an internal or external financial base', 1],
+        ['Sources of funds: owner funds through equity or preference shares, borrowed funds through debentures, deposits and bank credit, chosen for long and short needs', 1],
+        ['Capital structure: decide the debt-equity mix, with the usual norm and the industry’s nature in mind', 1],
+        ['Fund allocation: appraise new product, capacity and cost-saving proposals and allot limited funds between fixed and current assets', 2],
+        ['Dividend policy: how much to retain for expansion and how much to pay, with stability of dividend in view', 1],
+        ['Conclusion: the two are interdependent, so financial policy is framed during corporate planning and not after it', 1],
+      ],
+      hint: 'Think of where money comes from, where it goes, and what is paid back to owners.',
+      work: [['Frame', 'Sources, structure, allocation, dividend'], ['Link', 'Each one both limits and follows the capacity plan']],
+      why: 'Strategy sets the need for money, and financial policy sets what strategy can afford.',
+    }),
+    long({
+      c: 'c7', d: 'complex',
+      ask: 'Periyar Components Ltd. has sales of ₹ 2,000 lakh, expected to rise by 15%. Net margin will be 7% and the payout ratio 45%. All assets and the payables move with sales.\n\nConditions for new money: sales must be 5 times short-term loans plus payables; fixed assets must be 2.25 times long-term loans; long-term debt must not exceed 1.5 times shareholders’ funds.\n\nFind (a) the external funding requirement and (b) how much is raised as short-term loan, long-term loan and equity.',
+      table: {
+        head: ['Liabilities', '₹ lakh', 'Assets', '₹ lakh'],
+        rows: [
+          ['Share capital', '500', 'Fixed assets', '900'],
+          ['Reserves', '300', 'Inventory', '400'],
+          ['Long-term loan', '400', 'Receivables', '220'],
+          ['Short-term loan', '150', 'Cash', '50'],
+          ['Payables', '250', 'Other current assets', '30'],
+          ['Total', '1,600', 'Total', '1,600'],
+        ],
+      },
+      steps: [
+        ['New sales ₹ 2,300 lakh; assets rise by ₹ 240 lakh and payables by ₹ 37.50 lakh', 1],
+        ['Retained profit = 2,300 × 7% × 55% = ₹ 88.55 lakh', 1],
+        ['EFR = 240 − 37.50 − 88.55 = ₹ 113.95 lakh', 1],
+        ['Short-term: 2,300 ÷ 5 = 460, less new payables 287.50 = loan of 172.50, so ₹ 22.50 lakh is raised', 1],
+        ['Long-term: fixed assets 1,035 ÷ 2.25 = 460, so ₹ 60 lakh is raised', 1],
+        ['Equity = 113.95 − 22.50 − 60 = ₹ 31.45 lakh', 1],
+        ['Check: debt 460 ÷ shareholders’ funds 920 = 0.5, within the limit of 1.5', 1],
+      ],
+      hint: ['Short-term loan is not spontaneous here; its new level comes from the condition.', 'Equity is the balancing figure.'],
+      work: [['EFR', '240 − 37.50 − 88.55 = 113.95'], ['Funding', '22.50 + 60 + 31.45 = 113.95'], ['Equity funds', '500 + 31.45 + 300 + 88.55 = 920']],
+      why: 'The requirement is found first from operations; the conditions then decide which source fills it.',
+      note: 'Amounts are in ₹ lakh. Debt in the limit means long-term loans.',
+    }),
+  ],
+  glossary: [
+    ['Strategy', 'The long-term direction and scope of an organisation in a changing world.'],
+    ['Strategic financial management', 'Using financial techniques for long-term strategic decisions.'],
+    ['Strategic business unit', 'A profit centre that can be planned on its own.'],
+    ['Sustainable growth rate', 'The fastest growth in sales possible with unchanged policies and no new shares.'],
+    ['Retention ratio', 'The share of profit kept in the business: 1 − payout ratio.'],
+    ['Spontaneous liabilities', 'Dues such as payables that rise on their own as sales rise.'],
+    ['External funding requirement', 'The money for growth that retained profit and spontaneous liabilities do not cover.'],
+    ['ESG', 'Environmental, social and governance matters.'],
+  ],
+});

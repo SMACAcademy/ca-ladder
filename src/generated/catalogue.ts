@@ -380,14 +380,842 @@ export const catalogue: Record<string, CatalogueEntry> = {
     pack: () => import('./topics/E23'),
     templates: () => import('./topics/E23'),
   },
+  B01: {
+    pack: () => import('./topics/B01'),
+    templates: () => import('./topics/B01'),
+  },
+  B02: {
+    pack: () => import('./topics/B02'),
+    templates: () => import('./topics/B02'),
+  },
+  B03: {
+    pack: () => import('./topics/B03'),
+    templates: () => import('./topics/B03'),
+  },
+  B04: {
+    pack: () => import('./topics/B04'),
+    templates: () => import('./topics/B04'),
+  },
+  B05: {
+    pack: () => import('./topics/B05'),
+    templates: () => import('./topics/B05'),
+  },
+  B06: {
+    pack: () => import('./topics/B06'),
+    templates: () => import('./topics/B06'),
+  },
+  B07: {
+    pack: () => import('./topics/B07'),
+    templates: () => import('./topics/B07'),
+  },
+  B08: {
+    pack: () => import('./topics/B08'),
+    templates: () => import('./topics/B08'),
+  },
+  B09: {
+    pack: () => import('./topics/B09'),
+    templates: () => import('./topics/B09'),
+  },
+  B10: {
+    pack: () => import('./topics/B10'),
+    templates: () => import('./topics/B10'),
+  },
+  B11: {
+    pack: () => import('./topics/B11'),
+    templates: () => import('./topics/B11'),
+  },
+  B12: {
+    pack: () => import('./topics/B12'),
+    templates: () => import('./topics/B12'),
+  },
+  B13: {
+    pack: () => import('./topics/B13'),
+    templates: () => import('./topics/B13'),
+  },
+  B14: {
+    pack: () => import('./topics/B14'),
+    templates: () => import('./topics/B14'),
+  },
+  B15: {
+    pack: () => import('./topics/B15'),
+    templates: () => import('./topics/B15'),
+  },
+  B16: {
+    pack: () => import('./topics/B16'),
+    templates: () => import('./topics/B16'),
+  },
+  B17: {
+    pack: () => import('./topics/B17'),
+    templates: () => import('./topics/B17'),
+  },
+  B18: {
+    pack: () => import('./topics/B18'),
+    templates: () => import('./topics/B18'),
+  },
+  B19: {
+    pack: () => import('./topics/B19'),
+    templates: () => import('./topics/B19'),
+  },
+  B20: {
+    pack: () => import('./topics/B20'),
+    templates: () => import('./topics/B20'),
+  },
+  B21: {
+    pack: () => import('./topics/B21'),
+    templates: () => import('./topics/B21'),
+  },
+  B22: {
+    pack: () => import('./topics/B22'),
+    templates: () => import('./topics/B22'),
+  },
+  B23: {
+    pack: () => import('./topics/B23'),
+    templates: () => import('./topics/B23'),
+  },
+  B24: {
+    pack: () => import('./topics/B24'),
+    templates: () => import('./topics/B24'),
+  },
+  B25: {
+    pack: () => import('./topics/B25'),
+    templates: () => import('./topics/B25'),
+  },
+  B26: {
+    pack: () => import('./topics/B26'),
+    templates: () => import('./topics/B26'),
+  },
+  B27: {
+    pack: () => import('./topics/B27'),
+    templates: () => import('./topics/B27'),
+  },
+  B28: {
+    pack: () => import('./topics/B28'),
+    templates: () => import('./topics/B28'),
+  },
+  C01: {
+    pack: () => import('./topics/C01'),
+    templates: () => import('./topics/C01'),
+  },
+  C02: {
+    pack: () => import('./topics/C02'),
+    templates: () => import('./topics/C02'),
+  },
+  C03: {
+    pack: () => import('./topics/C03'),
+    templates: () => import('./topics/C03'),
+  },
+  C04: {
+    pack: () => import('./topics/C04'),
+    templates: () => import('./topics/C04'),
+  },
+  C05: {
+    pack: () => import('./topics/C05'),
+    templates: () => import('./topics/C05'),
+  },
+  C06: {
+    pack: () => import('./topics/C06'),
+    templates: () => import('./topics/C06'),
+  },
+  C07: {
+    pack: () => import('./topics/C07'),
+    templates: () => import('./topics/C07'),
+  },
+  C08: {
+    pack: () => import('./topics/C08'),
+    templates: () => import('./topics/C08'),
+  },
+  C09: {
+    pack: () => import('./topics/C09'),
+    templates: () => import('./topics/C09'),
+  },
+  C10: {
+    pack: () => import('./topics/C10'),
+    templates: () => import('./topics/C10'),
+  },
+  C11: {
+    pack: () => import('./topics/C11'),
+    templates: () => import('./topics/C11'),
+  },
+  C12: {
+    pack: () => import('./topics/C12'),
+    templates: () => import('./topics/C12'),
+  },
+  C13: {
+    pack: () => import('./topics/C13'),
+    templates: () => import('./topics/C13'),
+  },
+  C14: {
+    pack: () => import('./topics/C14'),
+    templates: () => import('./topics/C14'),
+  },
+  C15: {
+    pack: () => import('./topics/C15'),
+    templates: () => import('./topics/C15'),
+  },
+  C16: {
+    pack: () => import('./topics/C16'),
+    templates: () => import('./topics/C16'),
+  },
+  T01: {
+    pack: () => import('./topics/T01'),
+    templates: () => import('./topics/T01'),
+  },
+  T02: {
+    pack: () => import('./topics/T02'),
+    templates: () => import('./topics/T02'),
+  },
+  T03: {
+    pack: () => import('./topics/T03'),
+    templates: () => import('./topics/T03'),
+  },
+  T04: {
+    pack: () => import('./topics/T04'),
+    templates: () => import('./topics/T04'),
+  },
+  T05: {
+    pack: () => import('./topics/T05'),
+    templates: () => import('./topics/T05'),
+  },
+  T06: {
+    pack: () => import('./topics/T06'),
+    templates: () => import('./topics/T06'),
+  },
+  T07: {
+    pack: () => import('./topics/T07'),
+    templates: () => import('./topics/T07'),
+  },
+  T08: {
+    pack: () => import('./topics/T08'),
+    templates: () => import('./topics/T08'),
+  },
+  T09: {
+    pack: () => import('./topics/T09'),
+    templates: () => import('./topics/T09'),
+  },
+  T10: {
+    pack: () => import('./topics/T10'),
+    templates: () => import('./topics/T10'),
+  },
+  T11: {
+    pack: () => import('./topics/T11'),
+    templates: () => import('./topics/T11'),
+  },
+  T12: {
+    pack: () => import('./topics/T12'),
+    templates: () => import('./topics/T12'),
+  },
+  T13: {
+    pack: () => import('./topics/T13'),
+    templates: () => import('./topics/T13'),
+  },
+  T14: {
+    pack: () => import('./topics/T14'),
+    templates: () => import('./topics/T14'),
+  },
+  G01: {
+    pack: () => import('./topics/G01'),
+    templates: () => import('./topics/G01'),
+  },
+  G02: {
+    pack: () => import('./topics/G02'),
+    templates: () => import('./topics/G02'),
+  },
+  G03: {
+    pack: () => import('./topics/G03'),
+    templates: () => import('./topics/G03'),
+  },
+  G04: {
+    pack: () => import('./topics/G04'),
+    templates: () => import('./topics/G04'),
+  },
+  G05: {
+    pack: () => import('./topics/G05'),
+    templates: () => import('./topics/G05'),
+  },
+  G06: {
+    pack: () => import('./topics/G06'),
+    templates: () => import('./topics/G06'),
+  },
+  G07: {
+    pack: () => import('./topics/G07'),
+    templates: () => import('./topics/G07'),
+  },
+  G08: {
+    pack: () => import('./topics/G08'),
+    templates: () => import('./topics/G08'),
+  },
+  G09: {
+    pack: () => import('./topics/G09'),
+    templates: () => import('./topics/G09'),
+  },
+  G10: {
+    pack: () => import('./topics/G10'),
+    templates: () => import('./topics/G10'),
+  },
+  G11: {
+    pack: () => import('./topics/G11'),
+    templates: () => import('./topics/G11'),
+  },
+  G12: {
+    pack: () => import('./topics/G12'),
+    templates: () => import('./topics/G12'),
+  },
+  G13: {
+    pack: () => import('./topics/G13'),
+    templates: () => import('./topics/G13'),
+  },
+  K01: {
+    pack: () => import('./topics/K01'),
+    templates: () => import('./topics/K01'),
+  },
+  K02: {
+    pack: () => import('./topics/K02'),
+    templates: () => import('./topics/K02'),
+  },
+  K03: {
+    pack: () => import('./topics/K03'),
+    templates: () => import('./topics/K03'),
+  },
+  K04: {
+    pack: () => import('./topics/K04'),
+    templates: () => import('./topics/K04'),
+  },
+  K05: {
+    pack: () => import('./topics/K05'),
+    templates: () => import('./topics/K05'),
+  },
+  K06: {
+    pack: () => import('./topics/K06'),
+    templates: () => import('./topics/K06'),
+  },
+  K07: {
+    pack: () => import('./topics/K07'),
+    templates: () => import('./topics/K07'),
+  },
+  K08: {
+    pack: () => import('./topics/K08'),
+    templates: () => import('./topics/K08'),
+  },
+  K09: {
+    pack: () => import('./topics/K09'),
+    templates: () => import('./topics/K09'),
+  },
+  K10: {
+    pack: () => import('./topics/K10'),
+    templates: () => import('./topics/K10'),
+  },
+  K11: {
+    pack: () => import('./topics/K11'),
+    templates: () => import('./topics/K11'),
+  },
+  K12: {
+    pack: () => import('./topics/K12'),
+    templates: () => import('./topics/K12'),
+  },
+  K13: {
+    pack: () => import('./topics/K13'),
+    templates: () => import('./topics/K13'),
+  },
+  K14: {
+    pack: () => import('./topics/K14'),
+    templates: () => import('./topics/K14'),
+  },
+  U01: {
+    pack: () => import('./topics/U01'),
+    templates: () => import('./topics/U01'),
+  },
+  U02: {
+    pack: () => import('./topics/U02'),
+    templates: () => import('./topics/U02'),
+  },
+  U03: {
+    pack: () => import('./topics/U03'),
+    templates: () => import('./topics/U03'),
+  },
+  U04: {
+    pack: () => import('./topics/U04'),
+    templates: () => import('./topics/U04'),
+  },
+  U05: {
+    pack: () => import('./topics/U05'),
+    templates: () => import('./topics/U05'),
+  },
+  U06: {
+    pack: () => import('./topics/U06'),
+    templates: () => import('./topics/U06'),
+  },
   U07: {
     pack: () => import('./topics/U07'),
     templates: () => import('./topics/U07'),
+  },
+  U08: {
+    pack: () => import('./topics/U08'),
+    templates: () => import('./topics/U08'),
+  },
+  U09: {
+    pack: () => import('./topics/U09'),
+    templates: () => import('./topics/U09'),
+  },
+  U10: {
+    pack: () => import('./topics/U10'),
+    templates: () => import('./topics/U10'),
+  },
+  U11: {
+    pack: () => import('./topics/U11'),
+    templates: () => import('./topics/U11'),
+  },
+  U12: {
+    pack: () => import('./topics/U12'),
+    templates: () => import('./topics/U12'),
+  },
+  U13: {
+    pack: () => import('./topics/U13'),
+    templates: () => import('./topics/U13'),
+  },
+  F01: {
+    pack: () => import('./topics/F01'),
+    templates: () => import('./topics/F01'),
+  },
+  F02: {
+    pack: () => import('./topics/F02'),
+    templates: () => import('./topics/F02'),
+  },
+  F03: {
+    pack: () => import('./topics/F03'),
+    templates: () => import('./topics/F03'),
+  },
+  F04: {
+    pack: () => import('./topics/F04'),
+    templates: () => import('./topics/F04'),
+  },
+  F05: {
+    pack: () => import('./topics/F05'),
+    templates: () => import('./topics/F05'),
   },
   F06: {
     pack: () => import('./topics/F06'),
     templates: () => import('./topics/F06'),
   },
+  F07: {
+    pack: () => import('./topics/F07'),
+    templates: () => import('./topics/F07'),
+  },
+  F08: {
+    pack: () => import('./topics/F08'),
+    templates: () => import('./topics/F08'),
+  },
+  F09: {
+    pack: () => import('./topics/F09'),
+    templates: () => import('./topics/F09'),
+  },
+  F10: {
+    pack: () => import('./topics/F10'),
+    templates: () => import('./topics/F10'),
+  },
+  F11: {
+    pack: () => import('./topics/F11'),
+    templates: () => import('./topics/F11'),
+  },
+  S01: {
+    pack: () => import('./topics/S01'),
+    templates: () => import('./topics/S01'),
+  },
+  S02: {
+    pack: () => import('./topics/S02'),
+    templates: () => import('./topics/S02'),
+  },
+  S03: {
+    pack: () => import('./topics/S03'),
+    templates: () => import('./topics/S03'),
+  },
+  S04: {
+    pack: () => import('./topics/S04'),
+    templates: () => import('./topics/S04'),
+  },
+  S05: {
+    pack: () => import('./topics/S05'),
+    templates: () => import('./topics/S05'),
+  },
+  S06: {
+    pack: () => import('./topics/S06'),
+    templates: () => import('./topics/S06'),
+  },
+  R01: {
+    pack: () => import('./topics/R01'),
+    templates: () => import('./topics/R01'),
+  },
+  R02: {
+    pack: () => import('./topics/R02'),
+    templates: () => import('./topics/R02'),
+  },
+  R03: {
+    pack: () => import('./topics/R03'),
+    templates: () => import('./topics/R03'),
+  },
+  R04: {
+    pack: () => import('./topics/R04'),
+    templates: () => import('./topics/R04'),
+  },
+  R05: {
+    pack: () => import('./topics/R05'),
+    templates: () => import('./topics/R05'),
+  },
+  R06: {
+    pack: () => import('./topics/R06'),
+    templates: () => import('./topics/R06'),
+  },
+  R07: {
+    pack: () => import('./topics/R07'),
+    templates: () => import('./topics/R07'),
+  },
+  R08: {
+    pack: () => import('./topics/R08'),
+    templates: () => import('./topics/R08'),
+  },
+  R09: {
+    pack: () => import('./topics/R09'),
+    templates: () => import('./topics/R09'),
+  },
+  R10: {
+    pack: () => import('./topics/R10'),
+    templates: () => import('./topics/R10'),
+  },
+  R11: {
+    pack: () => import('./topics/R11'),
+    templates: () => import('./topics/R11'),
+  },
+  R12: {
+    pack: () => import('./topics/R12'),
+    templates: () => import('./topics/R12'),
+  },
+  R13: {
+    pack: () => import('./topics/R13'),
+    templates: () => import('./topics/R13'),
+  },
+  R14: {
+    pack: () => import('./topics/R14'),
+    templates: () => import('./topics/R14'),
+  },
+  R15: {
+    pack: () => import('./topics/R15'),
+    templates: () => import('./topics/R15'),
+  },
+  R16: {
+    pack: () => import('./topics/R16'),
+    templates: () => import('./topics/R16'),
+  },
+  R17: {
+    pack: () => import('./topics/R17'),
+    templates: () => import('./topics/R17'),
+  },
+  R18: {
+    pack: () => import('./topics/R18'),
+    templates: () => import('./topics/R18'),
+  },
+  R19: {
+    pack: () => import('./topics/R19'),
+    templates: () => import('./topics/R19'),
+  },
+  R20: {
+    pack: () => import('./topics/R20'),
+    templates: () => import('./topics/R20'),
+  },
+  R21: {
+    pack: () => import('./topics/R21'),
+    templates: () => import('./topics/R21'),
+  },
+  R22: {
+    pack: () => import('./topics/R22'),
+    templates: () => import('./topics/R22'),
+  },
+  R23: {
+    pack: () => import('./topics/R23'),
+    templates: () => import('./topics/R23'),
+  },
+  R24: {
+    pack: () => import('./topics/R24'),
+    templates: () => import('./topics/R24'),
+  },
+  R25: {
+    pack: () => import('./topics/R25'),
+    templates: () => import('./topics/R25'),
+  },
+  R26: {
+    pack: () => import('./topics/R26'),
+    templates: () => import('./topics/R26'),
+  },
+  R27: {
+    pack: () => import('./topics/R27'),
+    templates: () => import('./topics/R27'),
+  },
+  R28: {
+    pack: () => import('./topics/R28'),
+    templates: () => import('./topics/R28'),
+  },
+  R29: {
+    pack: () => import('./topics/R29'),
+    templates: () => import('./topics/R29'),
+  },
+  R30: {
+    pack: () => import('./topics/R30'),
+    templates: () => import('./topics/R30'),
+  },
+  R31: {
+    pack: () => import('./topics/R31'),
+    templates: () => import('./topics/R31'),
+  },
+  R32: {
+    pack: () => import('./topics/R32'),
+    templates: () => import('./topics/R32'),
+  },
+  R33: {
+    pack: () => import('./topics/R33'),
+    templates: () => import('./topics/R33'),
+  },
+  R34: {
+    pack: () => import('./topics/R34'),
+    templates: () => import('./topics/R34'),
+  },
+  R35: {
+    pack: () => import('./topics/R35'),
+    templates: () => import('./topics/R35'),
+  },
+  M01: {
+    pack: () => import('./topics/M01'),
+    templates: () => import('./topics/M01'),
+  },
+  M02: {
+    pack: () => import('./topics/M02'),
+    templates: () => import('./topics/M02'),
+  },
+  M03: {
+    pack: () => import('./topics/M03'),
+    templates: () => import('./topics/M03'),
+  },
+  M04: {
+    pack: () => import('./topics/M04'),
+    templates: () => import('./topics/M04'),
+  },
+  M06: {
+    pack: () => import('./topics/M06'),
+    templates: () => import('./topics/M06'),
+  },
+  M07: {
+    pack: () => import('./topics/M07'),
+    templates: () => import('./topics/M07'),
+  },
+  M08: {
+    pack: () => import('./topics/M08'),
+    templates: () => import('./topics/M08'),
+  },
+  M09: {
+    pack: () => import('./topics/M09'),
+    templates: () => import('./topics/M09'),
+  },
+  M11: {
+    pack: () => import('./topics/M11'),
+    templates: () => import('./topics/M11'),
+  },
+  M12: {
+    pack: () => import('./topics/M12'),
+    templates: () => import('./topics/M12'),
+  },
+  M13: {
+    pack: () => import('./topics/M13'),
+    templates: () => import('./topics/M13'),
+  },
+  V01: {
+    pack: () => import('./topics/V01'),
+    templates: () => import('./topics/V01'),
+  },
+  V02: {
+    pack: () => import('./topics/V02'),
+    templates: () => import('./topics/V02'),
+  },
+  V03: {
+    pack: () => import('./topics/V03'),
+    templates: () => import('./topics/V03'),
+  },
+  V04: {
+    pack: () => import('./topics/V04'),
+    templates: () => import('./topics/V04'),
+  },
+  V05: {
+    pack: () => import('./topics/V05'),
+    templates: () => import('./topics/V05'),
+  },
+  V06: {
+    pack: () => import('./topics/V06'),
+    templates: () => import('./topics/V06'),
+  },
+  V07: {
+    pack: () => import('./topics/V07'),
+    templates: () => import('./topics/V07'),
+  },
+  V08: {
+    pack: () => import('./topics/V08'),
+    templates: () => import('./topics/V08'),
+  },
+  V09: {
+    pack: () => import('./topics/V09'),
+    templates: () => import('./topics/V09'),
+  },
+  V10: {
+    pack: () => import('./topics/V10'),
+    templates: () => import('./topics/V10'),
+  },
+  V11: {
+    pack: () => import('./topics/V11'),
+    templates: () => import('./topics/V11'),
+  },
+  V12: {
+    pack: () => import('./topics/V12'),
+    templates: () => import('./topics/V12'),
+  },
+  V13: {
+    pack: () => import('./topics/V13'),
+    templates: () => import('./topics/V13'),
+  },
+  V14: {
+    pack: () => import('./topics/V14'),
+    templates: () => import('./topics/V14'),
+  },
+  V16: {
+    pack: () => import('./topics/V16'),
+    templates: () => import('./topics/V16'),
+  },
+  V17: {
+    pack: () => import('./topics/V17'),
+    templates: () => import('./topics/V17'),
+  },
+  V18: {
+    pack: () => import('./topics/V18'),
+    templates: () => import('./topics/V18'),
+  },
+  V19: {
+    pack: () => import('./topics/V19'),
+    templates: () => import('./topics/V19'),
+  },
+  V21: {
+    pack: () => import('./topics/V21'),
+    templates: () => import('./topics/V21'),
+  },
+  V22: {
+    pack: () => import('./topics/V22'),
+    templates: () => import('./topics/V22'),
+  },
+  D01: {
+    pack: () => import('./topics/D01'),
+    templates: () => import('./topics/D01'),
+  },
+  D04: {
+    pack: () => import('./topics/D04'),
+    templates: () => import('./topics/D04'),
+  },
+  D05: {
+    pack: () => import('./topics/D05'),
+    templates: () => import('./topics/D05'),
+  },
+  D06: {
+    pack: () => import('./topics/D06'),
+    templates: () => import('./topics/D06'),
+  },
+  D10: {
+    pack: () => import('./topics/D10'),
+    templates: () => import('./topics/D10'),
+  },
+  D11: {
+    pack: () => import('./topics/D11'),
+    templates: () => import('./topics/D11'),
+  },
+  D12: {
+    pack: () => import('./topics/D12'),
+    templates: () => import('./topics/D12'),
+  },
+  D14: {
+    pack: () => import('./topics/D14'),
+    templates: () => import('./topics/D14'),
+  },
+  D15: {
+    pack: () => import('./topics/D15'),
+    templates: () => import('./topics/D15'),
+  },
+  D16: {
+    pack: () => import('./topics/D16'),
+    templates: () => import('./topics/D16'),
+  },
+  D17: {
+    pack: () => import('./topics/D17'),
+    templates: () => import('./topics/D17'),
+  },
+  D19: {
+    pack: () => import('./topics/D19'),
+    templates: () => import('./topics/D19'),
+  },
+  D20: {
+    pack: () => import('./topics/D20'),
+    templates: () => import('./topics/D20'),
+  },
+  D23: {
+    pack: () => import('./topics/D23'),
+    templates: () => import('./topics/D23'),
+  },
+  D24: {
+    pack: () => import('./topics/D24'),
+    templates: () => import('./topics/D24'),
+  },
+  D25: {
+    pack: () => import('./topics/D25'),
+    templates: () => import('./topics/D25'),
+  },
+  X03: {
+    pack: () => import('./topics/X03'),
+    templates: () => import('./topics/X03'),
+  },
+  X04: {
+    pack: () => import('./topics/X04'),
+    templates: () => import('./topics/X04'),
+  },
+  X05: {
+    pack: () => import('./topics/X05'),
+    templates: () => import('./topics/X05'),
+  },
+  X08: {
+    pack: () => import('./topics/X08'),
+    templates: () => import('./topics/X08'),
+  },
+  X13: {
+    pack: () => import('./topics/X13'),
+    templates: () => import('./topics/X13'),
+  },
+  X18: {
+    pack: () => import('./topics/X18'),
+    templates: () => import('./topics/X18'),
+  },
+  X23: {
+    pack: () => import('./topics/X23'),
+    templates: () => import('./topics/X23'),
+  },
+  X24: {
+    pack: () => import('./topics/X24'),
+    templates: () => import('./topics/X24'),
+  },
+  I01: {
+    pack: () => import('./topics/I01'),
+    templates: () => import('./topics/I01'),
+  },
+  I02: {
+    pack: () => import('./topics/I02'),
+    templates: () => import('./topics/I02'),
+  },
+  I05: {
+    pack: () => import('./topics/I05'),
+    templates: () => import('./topics/I05'),
+  },
+  I06: {
+    pack: () => import('./topics/I06'),
+    templates: () => import('./topics/I06'),
+  },
 };
 
-export const allTopicIds: string[] = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24', 'L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'Q01', 'Q02', 'Q14', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11', 'Q12', 'Q13', 'Q15', 'Q16', 'Q17', 'Q18', 'Q19', 'Q20', 'Q21', 'Q22', 'Q23', 'Q24', 'Q25', 'Q26', 'E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10', 'E11', 'E12', 'E13', 'E14', 'E15', 'E16', 'E17', 'E18', 'E19', 'E20', 'E21', 'E22', 'E23', 'U07', 'F06'];
+export const allTopicIds: string[] = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19', 'A20', 'A21', 'A22', 'A23', 'A24', 'L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18', 'L19', 'L20', 'Q01', 'Q02', 'Q14', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11', 'Q12', 'Q13', 'Q15', 'Q16', 'Q17', 'Q18', 'Q19', 'Q20', 'Q21', 'Q22', 'Q23', 'Q24', 'Q25', 'Q26', 'E01', 'E02', 'E03', 'E04', 'E05', 'E06', 'E07', 'E08', 'E09', 'E10', 'E11', 'E12', 'E13', 'E14', 'E15', 'E16', 'E17', 'E18', 'E19', 'E20', 'E21', 'E22', 'E23', 'B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B09', 'B10', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22', 'B23', 'B24', 'B25', 'B26', 'B27', 'B28', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14', 'G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'K01', 'K02', 'K03', 'K04', 'K05', 'K06', 'K07', 'K08', 'K09', 'K10', 'K11', 'K12', 'K13', 'K14', 'U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'U07', 'U08', 'U09', 'U10', 'U11', 'U12', 'U13', 'F01', 'F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08', 'F09', 'F10', 'F11', 'S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08', 'R09', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35', 'M01', 'M02', 'M03', 'M04', 'M06', 'M07', 'M08', 'M09', 'M11', 'M12', 'M13', 'V01', 'V02', 'V03', 'V04', 'V05', 'V06', 'V07', 'V08', 'V09', 'V10', 'V11', 'V12', 'V13', 'V14', 'V16', 'V17', 'V18', 'V19', 'V21', 'V22', 'D01', 'D04', 'D05', 'D06', 'D10', 'D11', 'D12', 'D14', 'D15', 'D16', 'D17', 'D19', 'D20', 'D23', 'D24', 'D25', 'X03', 'X04', 'X05', 'X08', 'X13', 'X18', 'X23', 'X24', 'I01', 'I02', 'I05', 'I06'];

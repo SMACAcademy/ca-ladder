@@ -14,7 +14,7 @@ const titleOf = (id: string) => COURSES.find((c) => c.id === id)?.title ?? id;
 export default function PlanPage() {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      <PageTitle title="Study plan" />
+      <PageTitle title="What to study first, and how" />
       <PathNav here={routes.plan} />
       <header>
         <h1 className="text-2xl font-bold">What to study first, and how</h1>
@@ -38,12 +38,13 @@ export default function PlanPage() {
                 <ol className="grid gap-3 lg:grid-cols-2">
                   {papers.map((id) => {
                     const p = PAPER_PLANS[id];
+                    const PaperTitle = exam.groups.length > 1 ? 'h4' : 'h3';
                     return (
                       <li key={id} className={`fl-card fl-card-hued ${paperHue(id)} flex flex-col gap-2 p-4 pt-5`}>
                         <p className="text-xs font-semibold tracking-wide text-muted uppercase">
                           Paper {paperNumber(id)} · about {p.hours.replace('-', '–')} hours
                         </p>
-                        <h4 className="font-semibold leading-snug">{titleOf(id)}</h4>
+                        <PaperTitle className="font-semibold leading-snug">{titleOf(id)}</PaperTitle>
                         <p className="text-sm">{p.howItIsExamined}</p>
                         <p className="text-sm">
                           <strong>Daily habit:</strong> {p.habit}

@@ -3,45 +3,63 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **B07** net realisable value of stock held for firm sales contracts (contract price) is missing: add it. Amortisation of production intangibles omitted.
-- **B08** discounting of dismantling cost is not taught.
-- **C01** subsidiary layer limit and IFSC exceptions left out.
-- **C06** IFSC 300-day registration, charges before 2-11-2018 and s.446B lower penalties left out; check the "sufficient cause" wording for late registration.
-- **C10** IFSC, Nidhi and government-company relaxations mostly omitted. Check day counting in the s.137 penalty question.
-- **C11** internal financial control reporting exemption, IFSC deemed approval, NFRA-1 and NFRA-2 omitted. Check the case dates.
-- **C12** conditions for issuing Indian Depository Receipts are not in the chapter. s.381 "calendar year" against the rules' financial year: taught as six months from the rule. Check day counting in s.392.
-- **C13** the partnership firm's name is taught as not protected (section text), against one answer in the chapter. Filing date of the solvency statement given only "as prescribed". Check day counting in ss.10 and 35, and the case dates.
-- **C14** repeal against omission: later Supreme Court rulings may doubt the older cases; unverified.
-- **C16** residence on arrival for work, business or an uncertain stay: the chapter says resident from arrival, the statute also needs more than 182 days in the preceding year. No question tests it: word the lesson so that both parts are stated. Ceilings and Schedule I to III lists come from the chapter only.
-- **C07** reduced penalties for small and one-person companies left out. Check the indirect-holding case (a majority stake attributes the whole 18%), and "after the first day" counting. Significant beneficial owner taught at the rules' 10%.
-- **C08** IFSC variants and the e-voting advertisement left out; Rule 17(1) 21-day requisition wording unclear. Check "after the first day" counting.
-- **C09** Fund administration details left out. s.127 taught from the section (jail, ₹1,000 a day, 18% interest). Interim dividend is allowed during the year too, as the Act says. Check the Rule 3 sum.
-- **B13** MSME relief follows the ruling, not the chapter's older test.
-- **B14** spreading past service cost over the vesting period, the government-bond discount rate and smaller-entity leave relief left out. Check the termination and balance-sheet rules (an approved plan alone is taught as not enough).
-- **B15** "onerous" explained from general knowledge. The chapter's answers on restructuring and on one legal claim contradict themselves: check against the standard.
-- **B16** a later non-adjusting event is reported in the approving authority's report, not the notes: check.
-- **B17** check paragraph 46A, and the speculative forward (year-end mark to market).
-- **C02** 120-day residence for a one-person company, most reliefs, Nidhi service rule left out. Check the s.12, s.15 and s.10A penalty sums.
-- **C03** SEBI 25% application money taught on issue price. Private placement limit taught as 200 persons (the chapter's old answers say 50). Check the s.42 penalty sums.
-- **C04** rights offer taught as open 7 to 30 days: check s.62 with Rule 12A. s.67 private-company exemption, buy-back timetable and the debenture redemption reserve exemptions left out. Check the buy-back sum and its example (25% equity cap applied to the amount paid).
-- **C05** check rounding on early repayment.
-- **B06** AS 24 taught as not applying to MSMEs (ruling). Check AS 24 items on the face of profit and loss, and AS 25 minimum components.
-- **B10** check the exchange difference method (interest saving limit).
-- **B11, B12** MSME disclosure reliefs left out. B12: the renewable-patent amortisation problem is not taught; check packing cost in the software long answer.
-- **B01** SMC limits left out; check the non-company relief table (AS 18 and AS 28 limits).
-- **B02** "disclosure cannot remedy a wrong treatment" is not taught.
-- **B03** check the activity classification table, and the Companies Act cash-flow exemption (includes start-up private companies).
-- **B05** the rights factor is kept unrounded where the chapter rounds. Check the case sets and long answers.
-- **B18** MSME non-company relief (current tax only) follows the ruling; SMC reliefs left out. Check the tax holiday and minimum tax sums.
-- **B20** repurchase interest is spread over time, where the chapter books it at settlement: check.
-- **B21** check the refund sums; matching revenue grants with their costs.
-- **B22** staged acquisitions, cross holdings and foreign subsidiaries left out. Check the consolidation figures (case 1 and both long answers).
-- **T01–T04** check that no card example mirrors a chapter illustration, and re-run every worked figure in the lessons and cards.
-- **T03** several Schedule III field-area allowances, most Schedule IV exemptions for non-citizens and judges' exemptions left out. Helper, research and uniform allowances taught as optional regime only (Rule 280(3)): check. Gifts nil only below ₹15,000. Check the allowance table and the retirement deduction limits.
-- **T04** s.21 stock-in-trade and s.22(6) only brief. Check the self-occupied interest limits and the vacancy rule.
 - **B23** AS 27 excess-loss rule and the contributed-asset example left out.
 - **B24** s.124 penalty and SMC limits left out. Check the Schedule III heads and the rules on dividends out of reserves.
 - **B25** s.68 penalty and old SEBI percentages left out: use the law in force. 25% test taught on paid-up equity capital.
 - **B26** transferee's existing shares beyond the 90% test and pooling liquidation expenses left out. Check the long answer's unrealised profit.
 - **B27** Tribunal taught where the chapter says Court.
 - **B28** inventory translated at the historical rate: check. Check the translation and invoice-price loading sums.
+- **G09** online information services, online gaming and distributor detail left out; rule 10A timing for bank details is inconsistent in the chapter.
+- **G10** discount rule from 1 November 2026 mentioned only in one long answer: check the note.
+- **G11** job-worker inter-State e-way bill left out; check the 15-day validity of Part A.
+- **G12** rules 86A and 86B, s.52 operator notices left out (check G05–G07 have the credit rules).
+- **G13** late fee amounts, practitioner eligibility and the invoice management system left out. GSTR-5 due date taught as the 13th: check. Check rule 88C and 88D thresholds.
+- **K06, K08** service cost sheets and contract costing left out. Check the K08 spoilage case and stated conventions (FIFO stock at current cost, half-batch average stock).
+- **K09** check the abnormal gain figure and inter-process stock profit.
+- **K10** check the by-product and further-processing cases.
+- **G05** school-boarding composite supply: the chapter allows another view.
+- **G06** s.14 rate change and vouchers left out (check X topics cover s.14).
+- **G07** after-sale discount: old rule is the main text, with a note for 1 November 2026.
+- **G08** sale of capital goods taught at 5% a quarter; check that and the move to composition. Blocked credit for demands limited to s.74.
+- **U06** vouching of consignment, subsidy, scrap and advertising left out. Check the s.53 penalty and 12% refund sums.
+- **U08** check case dates.
+- **U09** SA 720 only named; SA 600 and branch audit are in U10.
+- **U10** check the fraud dates, the overdue-days sum, statutory dues sum, and and/or in the private-company internal-control test.
+- **U01** inherent limitations follow the chapter's five heads: check against SA 200. 
+- **U03, U04** normalised-profit and projection sums use a stated convention: check.
+- **U05** "else modify the opinion" after a missed count is an inference from SA 501 and SA 705. SA 550 is thin.
+- **F02** founding years of the institutions left out. Check the public deposit ceiling, external borrowing terms and commercial paper limits against the regulators' current rules.
+- **F04** check yield to maturity and convertible questions (given factors, rounding).
+- **F05** levered cost of equity taught as Keu + (Keu − Kd) × D(1−t)/E: check.
+- **S04** check the GE and BCG tables; integration classed under concentric diversification in one card only. ADL cell actions left out.
+- **S05** check the formulation and implementation table and the efficiency cells (read from scrambled figures).
+- **S01–S06** check that case facts do not give the answer away.
+- **F07** block depreciation and capital gains taught as the chapter's treatment with rates given in the question.
+- **F08** tax on dividends, capital gains and buy-backs left out (the chapter's text is outdated). Check the reverse-Walter question's wrong options.
+- **F10** Miller-Orr spread formula left out; commercial paper written as 7 days to a year.
+- **F11** ABC analysis and just-in-time from general knowledge (compare K02); check the factoring sums (interest in advance).
+- **R02** physical capital maintenance: the chapter deducts drawings twice; the right method is taught. Check.
+- **R03** check covenant and classification dates (amended Ind AS 1).
+- **R04** interim impairment reversal taught for goodwill only. Check effective-tax-rate and overhead sums.
+- **R05** first-year reliefs for supplier finance disclosures left out. Check interest, lease and acquisition classification.
+- **R07** loan waiver after the year end taught by the ruling (stays current). Check covenants.
+- **R09** a market fall after the year end taught as non-adjusting. Check the spare-parts long answer.
+- **R10** ceiling on a fall in a decommissioning liability under revaluation: check, and the last long answer. Mine stripping costs left out.
+- **G02** gifts to employees over ₹50,000: whole or excess? Later Schedule III entries left out.
+- **G03** check specified premises and the rate lists.
+- **G04** check bill-to-ship-to and advertising rules.
+
+## Settled
+
+- **C11–C16** examined 23 December 2026, 99 questions reworked. Still open: whether a maximum penalty covers the basic and daily parts together (stated in the notes of C11 q05 and C13 q06); C16 ceilings and schedule lists rest on the chapter alone.
+- **B01–B06** examined 23 December 2026, 106 questions reworked. SMC limits (₹250 crore turnover, ₹50 crore borrowings) confirmed on a web copy of the 2021 Rules, not on the gazette.
+- **B13–B17** examined 23 December 2026, 90 questions reworked, no wrong answer. Bond discount rate and small-entity leave relief stay out of B14.
+- **C01–C10** examined 23 December 2026, 186 questions reworked, no marked answer wrong. Rule 17(1) requisition wording (C08) stays untaught; the buy-back debt test in C04 leaves out the reserve transfer and says so, B25 includes it.
+- **B07–B12** examined 23 December 2026, 97 questions reworked; every doubt settled and the missing rules added.
+- **B18–B22** examined 23 December 2026, 79 questions reworked, no wrong marked answer. The chapter's own contradictory case on an accepted machine before a complex installation is not taught.
+- **T01–T04** examined 23 December 2026, 63 questions reworked, no wrong answer. Field-area allowances and most Schedule IV exemptions stay out as minor.
+- **K11–K14** examined 23 December 2026, 75 questions reworked, no marked answer wrong.
+- **K01–K05** examined 23 December 2026, 89 questions reworked, one case part with two defensible answers corrected. K03 overtime at twice the ordinary rate matches the chapter, not checked against the text of the new labour codes.
+- **U07, U11, U12, U13** examined 23 December 2026, 71 questions reworked. U11: the FCRA filing period is not taught (sources differ). U12 is dated to accounts up to 31 March 2027: expected-credit-loss provisioning starts on 1 April 2027, so rewrite U12 for later exams.
+- **T05–T10** examined 23 December 2026, 111 questions worked, no marked answer wrong. A default-regime house loss is not carried forward (section 202(3)). Left out: companies' additional depreciation at concessional rates (T06), detailed rules for several life policies (T08).
+- **T11–T14** examined 23 December 2026, 72 questions worked. T11 had a firm placed in the default regime; now an individual.

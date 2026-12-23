@@ -8,7 +8,7 @@ import { PageTitle } from '@/ui/shell/PageTitle';
 export default function LinksPage() {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      <PageTitle title="Official links" />
+      <PageTitle title="Official links for CA students" />
       <PathNav here={routes.links} />
       <header>
         <h1 className="text-2xl font-bold">Official links for CA students</h1>

@@ -73,7 +73,7 @@ File codes (Inter 3A): C1 = M1 `03 Ch 1`; S = `05 Ch 3 Unit 1`; HP = `06 Unit 2`
 | 6 | Standard deduction | 19(1) | 16(ia)† | 75,000 default; 50,000 optional | S [[p6]], [[p12]] |
 | 7 | HRA | Sch III Sl. 11, Rule 279 | 10(13A) | 50% now in **eight** cities: Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad, Bengaluru. Optional regime only | S [[p26]] |
 | 8 | House property | 20-22 | 22-24† | 30% of net annual value. Self-occupied interest 2L or 30,000 | HP [[p19]]-[[p21]] |
-| 9 | House property loss | 109, 110 | 71†, 71B | Against other heads up to 2L, optional regime only. Carry forward 8 years | SO [[p6]], [[p8]]-[[p9]] |
+| 9 | House property loss | 109, 110 | 71†, 71B | Against other heads up to 2L, optional regime only. Carry forward 8 years, optional regime only: section 202(3) treats a default-regime loss as fully given effect | SO [[p6]], [[p8]]-[[p9]] |
 | 10 | Depreciation | 33 | 32† | Additional depreciation 20% in the optional regime only | PG [[p36]] |
 | 11 | Partners' pay | 35(e) | 40(b)† | On the first 6L of book profit: higher of 3L or 90%. Balance 60%. Interest cap 12% | PG [[p92]]-[[p95]] |
 | 12 | Cash expenses | 36 | 40A† | Above 10,000 a day disallowed; 35,000 for transporters | PG [[p99]]-[[p100]] |

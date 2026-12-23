@@ -43,3 +43,6 @@ docs/reports/
 
 # Written by `next dev` (Next.js agent rules file)
 AGENTS.md
+
+# Working material for the three-levels content (chapter text, briefs). Never commit.
+/.work/

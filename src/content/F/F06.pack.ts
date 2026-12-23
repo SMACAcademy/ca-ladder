@@ -63,6 +63,10 @@ export const { pack, templates } = defineGuide('F06', {
         ],
       },
     },
+    {
+      type: 'text',
+      md: '**Below break-even.** If contribution is less than fixed cost, EBIT is a loss and operating leverage is **negative**. If EBIT is less than interest, financial leverage is negative too. At the break-even point itself the leverage has no finite value. A leverage is never between 0 and 1.\n\n**A double-edged sword.** Financial leverage cuts both ways. When the return on investment is above the cost of debt, it raises EPS. When the return is below that cost, it pulls EPS down and can lead to financial distress.',
+    },
     { type: 'why', md: 'Leverage tells a manager how hard a bad year will hit. A firm with a combined leverage of 4 must ask what a 25% fall in sales does: it takes EPS to zero.' },
   ],
   cards: [
@@ -76,9 +80,11 @@ export const { pack, templates } = defineGuide('F06', {
     ['c4', 'Which risk does combined leverage measure?', 'Total risk: business risk and financial risk together.', 'At a combined leverage of 5, a 20% fall in sales takes EPS to nil.', 'Calling it financial risk because EPS appears in it.'],
     ['c5', 'How are DOL and margin of safety linked?', 'DOL = 1 ÷ margin of safety (as a share of sales).', 'A margin of safety of 25% means a DOL of 4.', 'Thinking that a higher margin of safety means higher leverage.'],
     ['c5', 'What happens to DOL at the break-even point?', 'EBIT is nil, so DOL has no finite value (it is infinitely large).', 'Contribution ₹ 5 lakh, fixed cost ₹ 5 lakh: 5 ÷ 0.', 'Writing it as 0.'],
+    ['c5', 'What does a negative operating leverage mean?', 'The firm sells less than its break-even level: contribution does not cover fixed cost, so EBIT is a loss.', 'Contribution ₹ 4 lakh, fixed cost ₹ 6 lakh: 4 ÷ (−2) = −2.', 'Reading it as low risk because the figure is below 1.'],
+    ['c6', 'Why is financial leverage called a double-edged sword?', 'It raises EPS when the return on investment is above the cost of debt, and lowers EPS when the return is below it.', 'With debt at 10%, a return of 14% helps owners and a return of 8% hurts them.', 'Giving only the good side.'],
     ['c6', 'What is trading on equity?', 'Using funds with a fixed cost, such as debt, to raise the earnings of equity shareholders.', 'Borrowing at 9% to earn 15% leaves the difference for shareholders.', 'Reading it as buying and selling shares.'],
     ['c6', 'When does financial leverage hurt shareholders?', 'When the return on investment is below the cost of the debt.', 'Earning 7% on money borrowed at 10% pulls EPS down.', 'Believing that debt always raises EPS because interest saves tax.'],
-    ['c6', 'What is the financial break-even point?', 'The EBIT at which EPS is nil: interest + preference dividend ÷ (1 − tax rate).', 'Interest ₹ 2 lakh and no preference shares: EBIT of ₹ 2 lakh.', 'Mixing it up with the break-even point of sales.'],
+    ['c6', 'What is the financial break-even point?', 'The EBIT at which EPS is nil: interest + [preference dividend ÷ (1 − tax rate)].', 'Interest ₹ 2 lakh and no preference shares: EBIT of ₹ 2 lakh.', 'Mixing it up with the break-even point of sales.'],
   ],
   questions: [
     calc({
@@ -164,7 +170,7 @@ export const { pack, templates } = defineGuide('F06', {
     calc({
       c: 'c4', d: 'medium',
       vars: { sales: range(1000000, 4000000, 250000), pv: [30, 35, 40, 45, 50], fc: range(150000, 700000, 50000), intr: range(40000, 200000, 20000) },
-      when: (v) => (v.sales * v.pv) / 100 - v.fc - v.intr > 90000 && (v.sales * v.pv) / 100 - v.fc - v.intr < 700000,
+      when: (v) => (v.sales * v.pv) / 100 - v.fc - v.intr > 90000 && (v.sales * v.pv) / 100 - v.fc - v.intr < 700000 && (v.sales * v.pv) / 100 / ((v.sales * v.pv) / 100 - v.fc - v.intr) <= 8,
       ask: (v) => `Sales are ${inr(v.sales)}, the P/V ratio is ${v.pv}%, fixed cost is ${inr(v.fc)} and interest is ${inr(v.intr)}. Find the combined leverage.`,
       ...TIMES,
       answer: (v) => (v.sales * v.pv) / 100 / ((v.sales * v.pv) / 100 - v.fc - v.intr),
@@ -192,7 +198,12 @@ export const { pack, templates } = defineGuide('F06', {
       ask: (v) => `Operating leverage is ${v.dol} and financial leverage is ${v.dfl}. Sales are expected to rise by ${v.rise}%. By how much will EPS rise?`,
       unit: 'percent',
       answer: (v) => v.rise * v.dol * v.dfl,
-      check: (v) => ((1 + (v.rise * v.dol) / 100 - 1) * 100) * v.dfl,
+      check: (v) => {
+        // From an EBT of 100: contribution is 100 × DFL × DOL, and only contribution moves with sales.
+        const ebit = 100 * v.dfl;
+        const contribution = ebit * v.dol;
+        return ((contribution * (1 + v.rise / 100) - (contribution - ebit) - (ebit - 100) - 100) / 100) * 100;
+      },
       wrong: [
         [(v) => v.rise * (v.dol + v.dfl), 'Leverages added', 'They are multiplied: the change in EBIT is itself magnified.'],
         [(v) => v.rise * v.dol, 'Rise in EBIT given', 'Operating leverage only takes you as far as EBIT.'],
@@ -299,6 +310,19 @@ export const { pack, templates } = defineGuide('F06', {
       work: [['Near break-even', '1.25 ÷ 0.25 = 5'], ['Far above', '5 ÷ 4 = 1.25']],
       why: 'Operating leverage is the reciprocal of the margin of safety, which grows as sales grow.',
     }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'In a bad year a firm’s contribution is ₹ 6 lakh and its fixed cost is ₹ 8 lakh. What is its operating leverage, and what does it show?',
+      right: '−3: it sells less than break-even',
+      wrong: [
+        ['3: it sells more than break-even', 'Sign of EBIT ignored', 'EBIT is a loss of ₹ 2 lakh, so the figure is negative.'],
+        ['0.75: it has very little leverage', 'Contribution divided by fixed cost', 'The divisor is EBIT. Leverage never lies between 0 and 1.'],
+        ['Nil: it has no leverage in a loss', 'Loss read as no leverage', 'It is nil only when contribution itself is nil.'],
+      ],
+      hint: 'Find EBIT first, with its sign.',
+      work: [['EBIT', '6 − 8 = −₹ 2 lakh'], ['Operating leverage', '6 ÷ (−2) = −3']],
+      why: 'Below the break-even point EBIT is a loss, and operating leverage is negative.',
+    }),
     caseSet({
       c: 'c4', d: 'medium',
       facts: 'Two companies make the same steel furniture and each has sales of ₹ 50 lakh. Anvil Ltd. owns automated machines. Birch Ltd. gives most of its work to small workshops and pays per piece. Both pay tax at the same rate and neither has preference shares.',
@@ -375,13 +399,13 @@ export const { pack, templates } = defineGuide('F06', {
         },
         {
           ask: 'Why does the loan give the higher EPS?',
-          right: 'The company earns more on its funds than the loan costs',
+          right: 'Interest takes less profit than new shares would',
           wrong: [
             ['Interest is paid out of profit after tax', 'Order of deductions reversed', 'Interest is deducted before tax.'],
             ['A loan removes the business risk of the plant', 'Two risks mixed up', 'Business risk stays; the loan adds financial risk on top.'],
-            ['A loan always beats an equity issue on EPS', 'A rule made from one case', 'If the return fell below the cost of the loan, equity would do better.'],
+            ['A loan always beats an equity issue on EPS', 'A rule made from one case', 'If EBIT were below ₹ 14 lakh, the equity issue would give the higher EPS.'],
           ],
-          why: 'This is favourable trading on equity: a return above the cost of debt.',
+          why: 'Before tax, the loan takes ₹ 4 lakh. The new shares would take 40,000 of 1,40,000 parts of ₹ 18 lakh, which is ₹ 5.14 lakh. This is favourable trading on equity.',
         },
       ],
       hint: 'EBIT after expansion is ₹ 18 lakh under both plans.',

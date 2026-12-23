@@ -1,0 +1,477 @@
+import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide';
+
+const UNDER = 'GST law as it stands for the May 2027 exam; rates are given in the question.';
+const lakh = (n: number) => inr(n * 100000);
+
+/** States for the threshold question: name and the limit, in lakh, for a supplier only of goods. */
+const STATES: [name: string, goodsLimit: number][] = [
+  ['Gujarat', 40],
+  ['Assam', 40],
+  ['Telangana', 20],
+  ['Sikkim', 20],
+  ['Tripura', 10],
+  ['Nagaland', 10],
+];
+
+export const { pack, templates } = defineGuide('G09', {
+  summary: 'Who must register under GST, by when, from which date, and how registration is changed, cancelled and restored.',
+  theory: true,
+  under: UNDER,
+  concepts: [
+    { id: 'c1', title: 'Threshold limits and who is a taxable person', oneLiner: 'Register in the State you supply from once aggregate turnover exceeds ₹ 20 lakh (₹ 10 lakh or ₹ 40 lakh in stated cases).', links: ['c2', 'c3'] },
+    { id: 'c2', title: 'Aggregate turnover', oneLiner: 'All-India, PAN-wise value of taxable, exempt, export and inter-State supplies; taxes and reverse charge inward supplies stay out.', links: ['c1'] },
+    { id: 'c3', title: 'Compulsory registration', oneLiner: 'Some persons must register whatever their turnover, such as casual, non-resident and reverse charge taxpayers.', links: ['c4', 'c7'] },
+    { id: 'c4', title: 'Persons not liable to register', oneLiner: 'Exclusively exempt or non-taxable suppliers, agriculturists for their own produce and notified classes need not register.', links: ['c3'] },
+    { id: 'c5', title: 'Applying for registration', oneLiner: 'Apply within 30 days of becoming liable; registration is State-wise and PAN based.', links: ['c6', 'c1'] },
+    { id: 'c6', title: 'Verification, Aadhaar and fast track', oneLiner: 'With Aadhaar authentication approval takes 7 working days; site verification cases take up to 30 days.', links: ['c5'] },
+    { id: 'c7', title: 'Casual and non-resident taxable persons', oneLiner: 'Apply at least 5 days before business, deposit estimated tax in advance; valid for up to 90 days.', links: ['c3', 'c5'] },
+    { id: 'c8', title: 'Amendment, cancellation and revocation', oneLiner: 'Report changes in 15 days; cancellation triggers payment on stock and capital goods; revocation must be sought in 90 days.', links: ['c5'] },
+  ],
+  lesson: [
+    {
+      type: 'text',
+      md: 'Think of a vehicle that must be registered before it goes on the road. A business too gets a number, the **GSTIN**, before it may collect GST or pass on input tax credit (the tax paid on purchases, set off against tax on sales). The GSTIN has 15 characters: State code, PAN, an entity code, a fixed letter and a check character.\n\nA **taxable person** is one who is registered **or liable to be registered**. So a trader who should have registered but did not is still a taxable person. Registration is taken **State by State**, never centrally, and in the State **from where** the taxable supply is made, not where the goods end up.',
+    },
+    {
+      type: 'table',
+      table: {
+        caption: 'Threshold of aggregate turnover (register when it is exceeded)',
+        head: ['Where and what', 'Only goods (intra-State)', 'Services, or goods and services'],
+        rows: [
+          ['Manipur, Mizoram, Nagaland, Tripura', '₹ 10 lakh', '₹ 10 lakh'],
+          ['Arunachal Pradesh, Meghalaya, Sikkim, Uttarakhand, Puducherry, Telangana', '₹ 20 lakh', '₹ 20 lakh'],
+          ['All other States and Union territories', '₹ 40 lakh', '₹ 20 lakh'],
+          ['Only goods: ice cream, pan masala, tobacco, fly ash and building bricks, roofing tiles', '₹ 20 lakh (₹ 10 lakh in the first row States)', 'Not relevant'],
+        ],
+      },
+    },
+    {
+      type: 'example',
+      title: 'Adding up before comparing',
+      md: 'Kavya, in Pune, supplies only goods: taxable sales ₹ 29 lakh, exempt sales ₹ 8 lakh, exports ₹ 5 lakh, all before tax. Kavya also pays ₹ 1 lakh of freight on which the tax is payable by Kavya under reverse charge (the buyer pays the tax instead of the supplier).\n\nAggregate turnover = 29 + 8 + 5 = **₹ 42 lakh**. The freight stays out. ₹ 42 lakh is above even the highest limit of ₹ 40 lakh. Kavya must in fact register whatever the total is: an export is an inter-State supply of goods, and paying tax under reverse charge also makes registration compulsory.',
+    },
+    {
+      type: 'table',
+      table: {
+        caption: 'Time limits to copy',
+        head: ['Event', 'Limit'],
+        rows: [
+          ['Apply after becoming liable', '30 days'],
+          ['Casual or non-resident taxable person applies', 'At least 5 days before business'],
+          ['Change in registration details', 'Apply within 15 days of the change'],
+          ['Own application to cancel', 'Within 30 days of the event'],
+          ['Give bank account details', '30 days from grant, or before filing GSTR-1 or IFF, if earlier'],
+          ['Business bought as a going concern', 'New owner liable from the date of transfer'],
+          ['Reply to notice to cancel', '7 days'],
+          ['Apply for revocation', '90 days from service of the order, extendable by up to 180 days'],
+        ],
+      },
+    },
+    {
+      type: 'text',
+      md: '**Must register whatever the turnover:** inter-State suppliers of goods, casual and non-resident taxable persons, persons who pay tax under reverse charge, agents who supply for others, input service distributors, TDS deductors and e-commerce operators who collect tax.\n\n**Need not register:** suppliers of only exempt or non-taxable items, agriculturists for their own produce, and suppliers whose whole supply is taxed under reverse charge (except metal scrap). Suppliers of services or of notified handicraft goods to other States get relief up to the ₹ 20 lakh or ₹ 10 lakh limit.',
+    },
+    {
+      type: 'steps',
+      title: 'Answering “is this person liable to register?”',
+      steps: [
+        { title: 'Check for a bar', md: 'Is the person only an agriculturist for own produce, or only an exempt or non-taxable supplier? Then no registration.' },
+        { title: 'Check compulsory cases', md: 'Inter-State supply of goods, casual or non-resident person, reverse charge, agent, e-commerce and so on. Look for the exemptions that save small suppliers.' },
+        { title: 'Pick the limit', md: 'Look at the State of supply, whether only goods are supplied, and whether the goods are barred from the ₹ 40 lakh limit.' },
+        { title: 'Compute aggregate turnover', md: 'Add all-India values under the PAN; leave out taxes and reverse charge inward supplies.' },
+        { title: 'State the date', md: 'Apply within 30 days; on time means effective from the date of liability.' },
+      ],
+    },
+    { type: 'why', md: 'A missed registration costs money: the trader owes tax from the day of liability but could not collect it on time, and buyers lose credit. Knowing the limit and the date avoids both.' },
+  ],
+  cards: [
+    ['c1', 'Who is a taxable person?', 'A person who is registered or liable to be registered under section 22 or section 24.', 'A dealer over the limit who never applied is still a taxable person.', 'Saying that only registered persons are taxable persons.'],
+    ['c1', 'Normal threshold for registration under section 22?', 'Aggregate turnover above ₹ 20 lakh in a financial year; ₹ 10 lakh if a taxable supply is made from Manipur, Mizoram, Nagaland or Tripura.', 'An architect in Jaipur crosses ₹ 20 lakh in December and becomes liable.', 'Treating all the north-eastern States as ₹ 10 lakh States.'],
+    ['c1', 'When is the ₹ 40 lakh limit available?', 'Only to a person supplying only goods, within the State, outside the ten excluded States and Union territories and not dealing in the barred goods.', 'A shoe seller in Kerala with ₹ 35 lakh need not register.', 'Giving ₹ 40 lakh to a person who also supplies services.'],
+    ['c1', 'Does interest on loans spoil “exclusively goods”?', 'No. Exempt services of deposits, loans or advances paid for by interest or discount are ignored for this test.', 'A grocer earning bank deposit interest still counts as only supplying goods.', 'Dropping to ₹ 20 lakh because of bank interest.'],
+    ['c2', 'What does aggregate turnover include?', 'Taxable supplies, exempt supplies, exports and inter-State supplies between places under the same PAN, on an all-India basis.', 'Kerala and Odisha sales of one dealer are added together.', 'Computing it State by State.'],
+    ['c2', 'What does aggregate turnover leave out?', 'CGST, SGST, UTGST, IGST, cess and the value of inward supplies on which the person pays tax under reverse charge.', 'Legal fees paid to an advocate do not enter the client’s turnover.', 'Also leaving out the supplier’s own outward reverse charge supplies.'],
+    ['c3', 'Name persons who must register whatever their turnover.', 'Inter-State taxable suppliers, casual and non-resident taxable persons, reverse charge payers, agents, input service distributors, TDS deductors and e-commerce operators who collect tax.', 'A Bhopal trader making one sale into Gujarat must register.', 'Applying the ₹ 40 lakh limit to inter-State sales of goods.'],
+    ['c3', 'Which inter-State suppliers still get the ₹ 20 lakh limit?', 'Suppliers of services and of notified handicraft or hand-made goods (₹ 10 lakh in Manipur, Mizoram, Nagaland, Tripura).', 'A Goa designer billing Mumbai clients ₹ 14 lakh need not register.', 'Extending the relief to all inter-State goods.'],
+    ['c3', 'When must a supplier through an e-commerce operator register?', 'For goods sold inter-State, always; for services up to ₹ 20 lakh, and intra-State goods within the limit on set conditions, not yet.', 'An online chess coach with ₹ 9 lakh is not liable.', 'Saying that every seller on a portal must register.'],
+    ['c4', 'Who is not liable under section 23?', 'A person supplying only exempt or non-taxable items, and an agriculturist to the extent of produce from cultivation of land.', 'A dealer selling only petrol needs no GSTIN.', 'Extending the agriculturist relief to a company farm.'],
+    ['c4', 'Must a supplier whose supplies are all taxed under reverse charge register?', 'No, it is exempted, except a person supplying metal scrap (Chapters 72 to 81).', 'A goods transport agency whose tax is paid by its customers need not register.', 'Forgetting the metal scrap exception.'],
+    ['c5', 'Time limit and effective date of registration?', 'Apply within 30 days: effective from the date of liability. Apply later: effective from the date of grant.', 'Liable 5 May, applied 30 May: effective 5 May.', 'Taking the date of application as the effective date.'],
+    ['c5', 'One or many registrations in a State?', 'Normally one per State or Union territory; separate ones for separate places of business may be taken. An SEZ unit or developer must register separately.', 'A firm with shops in Surat and Rajkot may hold one or two GSTINs.', 'Thinking that each branch must have its own.'],
+    ['c5', 'What is a Unique Identity Number (UIN)?', 'A number given to UN agencies, notified organisations, embassies and consulates, used mainly to claim refund of tax. Its holder is not a registered person.', 'An embassy quotes its UIN on purchases.', 'Treating a UIN holder as a taxable person.'],
+    ['c6', 'How soon is registration granted after Aadhaar authentication?', 'Within 7 working days, unless a notice issues; low-risk applicants under rule 9A or opting for rule 14A get it in 3 working days.', 'Silence of the officer beyond the time means deemed approval.', 'Saying that 30 days always apply.'],
+    ['c6', 'Who can use rule 14A?', 'An applicant whose output tax on supplies to registered persons is not above ₹ 2.5 lakh a month, with successful Aadhaar authentication; one such registration per State per PAN.', 'B2B tax ₹ 1.4 lakh and B2C tax ₹ 9 lakh: eligible.', 'Counting tax on sales to consumers in the ₹ 2.5 lakh.'],
+    ['c7', 'Special rules for casual and non-resident taxable persons?', 'Apply 5 days before starting, deposit the estimated tax in advance, and supply only after the certificate. Validity is the period applied for or 90 days, whichever is earlier, extendable by up to 90 days.', 'A trader at a 10-day fair in another State deposits tax first.', 'Allowing supplies before the certificate is issued.'],
+    ['c8', 'Core and non-core amendments?', 'Core: legal name (same PAN), stakeholders, principal or additional place within the State; officer’s approval needed. Others change on submission.', 'A new mobile number needs no approval.', 'Using amendment for a change of PAN; that needs a fresh registration.'],
+    ['c8', 'When may the officer cancel registration on their own?', 'For prescribed contraventions, returns not filed (composition: beyond 3 months after the annual due date; monthly: 6 months; quarterly: 2 periods), no business within 6 months of voluntary registration, or fraud.', 'A monthly filer silent for 6 months gets a notice.', 'Cancelling without a hearing.'],
+    ['c8', 'What is payable on cancellation?', 'On stock of inputs: the credit in it or output tax on it, whichever is higher. On capital goods: credit less usage, or tax on transaction value, whichever is higher.', 'Credit on a 5-year life is reduced month by month, ignoring part of a month left.', 'Paying the lower of the two amounts.'],
+  ],
+  questions: [
+    mcq({
+      c: 'c1', d: 'easy',
+      ask: 'Farah, of Nagaland, supplies only goods within the State. Above what aggregate turnover must Farah register?',
+      right: '₹ 10 lakh',
+      wrong: [
+        ['₹ 40 lakh', 'Goods-only limit applied everywhere', 'The higher limit is not available in Nagaland.'],
+        ['₹ 20 lakh', 'General limit applied', 'Nagaland is one of the four States with the lower limit.'],
+        ['₹ 5 lakh', 'A limit that does not exist', 'No ₹ 5 lakh limit is prescribed.'],
+      ],
+      hint: 'Which four States have the lowest limit?',
+      work: [['State', 'Nagaland is in the lowest group'], ['Limit', '₹ 10 lakh for goods, services or both']],
+      why: 'For Manipur, Mizoram, Nagaland and Tripura the limit is ₹ 10 lakh.',
+    }),
+    mcq({
+      c: 'c3', d: 'easy',
+      ask: 'Which of these must register even with a very small turnover?',
+      right: 'A trader selling goods into another State',
+      wrong: [
+        ['A dealer selling only petrol and diesel', 'Non-taxable supply treated as taxable', 'A person only in non-taxable supplies is not liable.'],
+        ['A farmer selling the wheat grown on own land', 'Agriculture treated like trade', 'An agriculturist is not liable for own produce.'],
+        ['A tutor billing ₹ 8 lakh within one State', 'Every service supplier thought liable', 'The tutor is below the ₹ 20 lakh limit and in no compulsory class.'],
+      ],
+      hint: 'Look for a compulsory class.',
+      work: [['Rule', 'Inter-State taxable supply of goods needs compulsory registration']],
+      why: 'Section 24 applies irrespective of turnover; only services and notified handicraft goods get relief.',
+    }),
+    tf({
+      c: 'c2', d: 'easy',
+      ask: 'Exports are left out of aggregate turnover because no tax is collected on them.',
+      right: false,
+      reason: 'Aggregate turnover expressly includes exports, along with exempt and taxable supplies.',
+      slip: ['Zero tax read as zero turnover', 'The test is the value of supplies, not the tax on them.'],
+      hint: 'Recall the four things the definition adds up.',
+      work: [['Includes', 'Taxable, exempt, export and inter-State supplies of the same PAN']],
+      why: 'Aggregate turnover is a measure of size, so exports count.',
+    }),
+    mcq({
+      c: 'c5', d: 'easy',
+      ask: 'A person becomes liable to register on 8 September and applies on 24 September. From which date is the registration effective?',
+      right: '8 September',
+      wrong: [
+        ['24 September', 'Date of application used', 'The application date never decides it.'],
+        ['The date of grant', 'Late-application rule applied to a timely one', 'The grant date applies only when the application is after 30 days.'],
+        ['1 October', 'Start of next month assumed', 'No such rule applies.'],
+      ],
+      hint: 'Was the application within 30 days?',
+      work: [['Gap', '16 days, within 30'], ['Effect', 'Effective from the date of liability']],
+      why: 'A timely application dates the registration back to the day of liability.',
+    }),
+    tf({
+      c: 'c7', d: 'easy',
+      ask: 'A casual taxable person may start supplying goods as soon as the application for registration is filed.',
+      right: false,
+      reason: 'Taxable supplies may be made only after the certificate of registration is issued.',
+      slip: ['Filing treated as registration', 'The application is only a request; the certificate gives the authority.'],
+      hint: 'What must the officer issue first?',
+      work: [['Order', 'Apply 5 days before, deposit tax, receive certificate, then supply']],
+      why: 'Section 27 allows supply only after the certificate is issued.',
+    }),
+    calc({
+      c: 'c2', d: 'medium',
+      vars: { a: range(1400000, 3000000, 100000), b: range(200000, 900000, 100000), c: range(300000, 1100000, 100000), d: range(50000, 250000, 50000) },
+      ask: (v) => `In a year, a supplier has taxable supplies of ${inr(v.a)} (before GST at 18%), exempt supplies of ${inr(v.b)} and exports of ${inr(v.c)}. The supplier also bought services worth ${inr(v.d)} on which it pays tax under reverse charge. Find the aggregate turnover.`,
+      unit: 'rupees',
+      answer: (v) => v.a + v.b + v.c,
+      check: (v) => (v.a * 118) / 100 + v.b + v.c + v.d - (v.a * 18) / 100 - v.d,
+      wrong: [
+        [(v) => v.a + v.b + v.c + v.d, 'Reverse charge purchases added', 'Inward supplies taxed under reverse charge belong to the seller’s turnover, not the buyer’s.'],
+        [(v) => v.a + v.c, 'Exempt supplies left out', 'Exempt supplies are part of aggregate turnover.'],
+        [(v) => v.a + v.b + v.c + v.a * 0.18, 'GST added to taxable supplies', 'Taxes are excluded from aggregate turnover.'],
+        [(v) => v.a + v.b, 'Exports left out', 'Exports are part of aggregate turnover.'],
+      ],
+      hint: 'Add outward values only, without tax.',
+      work: (v) => [
+        ['Include', `${inr(v.a)} + ${inr(v.b)} + ${inr(v.c)} = ${inr(v.a + v.b + v.c)}`],
+        ['Exclude', `GST on sales, and reverse charge purchases of ${inr(v.d)}`],
+      ],
+      why: 'Aggregate turnover takes taxable, exempt and export supplies and leaves out taxes and reverse charge inward supplies.',
+      note: UNDER,
+    }),
+    calc({
+      c: 'c1', d: 'medium', as: 'numeric',
+      vars: { s: [0, 1, 2, 3, 4, 5], t: range(400000, 1500000, 100000), e: range(100000, 400000, 50000) },
+      when: (v) => v.t + v.e < (STATES[v.s]?.[1] ?? 0) * 100000,
+      ask: (v) => `A supplier of only goods (none of the barred items), making intra-State supplies from ${STATES[v.s]?.[0]}, has so far this year made taxable supplies of ${inr(v.t)} and exempt supplies of ${inr(v.e)}. By how much can aggregate turnover still rise before the threshold limit is exceeded?`,
+      unit: 'rupees',
+      answer: (v) => (STATES[v.s]?.[1] ?? 0) * 100000 - v.t - v.e,
+      check: (v) => {
+        const limit = (STATES[v.s]?.[1] ?? 0) * 100000;
+        return limit * (1 - (v.t + v.e) / limit);
+      },
+      wrong: [
+        [(v) => (STATES[v.s]?.[1] ?? 0) * 100000 - v.t, 'Exempt supplies left out', 'Exempt supplies count towards aggregate turnover.'],
+        [(v) => 2000000 - v.t - v.e, '₹ 20 lakh used for every State', 'The limit depends on the State for a goods-only supplier.'],
+        [(v) => 4000000 - v.t - v.e, '₹ 40 lakh used for every State', 'Several States do not allow the higher limit.'],
+        [(v) => (STATES[v.s]?.[1] ?? 0) * 100000, 'Nothing deducted', 'Turnover already made uses up part of the limit.'],
+      ],
+      hint: 'Find the limit of the State first, then take off both kinds of supply.',
+      work: (v) => [
+        ['Limit', `${lakh(STATES[v.s]?.[1] ?? 0)} for ${STATES[v.s]?.[0]}`],
+        ['Used up', `${inr(v.t)} + ${inr(v.e)} = ${inr(v.t + v.e)}`],
+        ['Balance', 'Limit less the amount used'],
+      ],
+      why: 'Liability arises when aggregate turnover, exempt supplies included, exceeds the limit of the State.',
+      note: UNDER,
+    }),
+    calc({
+      c: 'c8', d: 'medium',
+      vars: { value: range(100000, 500000, 50000), p: [10, 12, 14, 20, 22, 25], rate: [18] },
+      ask: (v) => `On cancellation of registration, a dealer holds inputs on which credit of ${inr((v.value * v.p) / 100)} was taken. The stock is valued at ${inr(v.value)} and the tax rate is ${v.rate}%. What amount must the dealer pay for this stock?`,
+      unit: 'rupees',
+      answer: (v) => Math.max((v.value * v.p) / 100, (v.value * v.rate) / 100),
+      check: (v) => {
+        const credit = (v.value * v.p) / 100;
+        const out = (v.value * v.rate) / 100;
+        return (credit + out + Math.abs(credit - out)) / 2;
+      },
+      wrong: [
+        [(v) => (v.value * Math.min(v.p, v.rate)) / 100, 'Lower amount taken', 'The law asks for whichever is higher.'],
+        [(v) => (v.value * (v.p + v.rate)) / 100, 'Both amounts added', 'Only one of the two is paid.'],
+        [(v) => (v.value * Math.abs(v.rate - v.p)) / 100, 'Only the difference paid', 'The whole of the higher amount is debited.'],
+      ],
+      hint: 'Compare credit in the stock with the tax on it.',
+      work: (v) => [['Credit', inr((v.value * v.p) / 100)], ['Output tax', `${inr(v.value)} × ${v.rate}% = ${inr((v.value * v.rate) / 100)}`], ['Payable', 'The higher of the two']],
+      why: 'Section 29(5) takes the higher of the input tax credit on stock and the output tax on it.',
+      note: UNDER,
+    }),
+    calc({
+      c: 'c8', d: 'complex',
+      vars: { k: range(1, 10, 1), r: [10, 20, 30, 50], y: [1, 2, 3, 4], m: range(1, 10, 1), days: range(5, 25, 5) },
+      when: (v) => 59 - 12 * v.y - v.m !== 0.6 * v.r,
+      ask: (v) => `A machine on which credit of ${inr(36000 * v.k)} was taken had been used for ${v.y} year(s), ${v.m} month(s) and ${v.days} days when the registration was cancelled. Its transaction value under section 15 is ${inr(2000 * v.k * v.r)} and the tax rate is 18%. Useful life is taken as 5 years. What must be paid for the machine?`,
+      unit: 'rupees',
+      answer: (v) => Math.max(600 * v.k * (59 - 12 * v.y - v.m), 360 * v.k * v.r),
+      check: (v) => {
+        const remaining = Math.floor(60 - (12 * v.y + v.m + v.days / 30));
+        const credit = ((36000 * v.k) / 60) * remaining;
+        const tax = (2000 * v.k * v.r * 18) / 100;
+        return credit > tax ? credit : tax;
+      },
+      wrong: [
+        [(v) => Math.min(600 * v.k * (59 - 12 * v.y - v.m), 360 * v.k * v.r), 'Lower amount taken', 'The higher of the credit figure and the tax on transaction value is paid.'],
+        [(v) => Math.max(600 * v.k * (60 - 12 * v.y - v.m), 360 * v.k * v.r), 'Part month counted as remaining life', 'A part of a month is ignored in the life still left.'],
+        [(v) => Math.max(600 * v.k * (12 * v.y + v.m), 360 * v.k * v.r), 'Used portion of credit taken', 'The credit for the unused life is what goes back.'],
+        [(v) => 36000 * v.k, 'Whole credit reversed', 'The credit is reduced for the time the machine was used.'],
+      ],
+      hint: ['Find the remaining useful life in whole months.', 'Then compare with tax on the transaction value.'],
+      work: (v) => [
+        ['Life left', `60 − ${12 * v.y + v.m} months and ${v.days} days = ${59 - 12 * v.y - v.m} whole months`],
+        ['Credit for life left', `${inr(36000 * v.k)} × ${59 - 12 * v.y - v.m} ÷ 60 = ${inr(600 * v.k * (59 - 12 * v.y - v.m))}`],
+        ['Tax on value', `${inr(2000 * v.k * v.r)} × 18% = ${inr(360 * v.k * v.r)}`],
+        ['Pay', 'The higher figure'],
+      ],
+      why: 'Rule 44 spreads the credit over 60 months and section 29(5) compares it with the tax on transaction value.',
+      note: UNDER,
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'Harpreet grows cotton on own land and also starts selling garden tools within the State. How is registration decided?',
+      right: 'Cotton and tool turnover are added against the limit',
+      wrong: [
+        ['Only the tool turnover counts towards the limit', 'Farm produce thought outside turnover', 'Once Harpreet supplies other goods, the whole aggregate turnover is tested.'],
+        ['No registration, as Harpreet is still an agriculturist', 'Relief stretched to trading', 'The relief covers only produce from cultivation.'],
+        ['Registration is compulsory from the first tool sale', 'Trading seen as a compulsory case', 'Intra-State trading alone is not in section 24.'],
+      ],
+      hint: 'The relief is “to the extent of” produce out of cultivation.',
+      work: [['Status', 'Not exclusively an agriculturist supplier'], ['Test', 'Aggregate turnover of both against the limit']],
+      why: 'A person who also makes other supplies is liable on the threshold computed on aggregate turnover.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'An applicant completes Aadhaar authentication and is not picked for a site visit, and the officer issues no notice and takes no action. When is registration deemed approved?',
+      right: 'After 7 working days from submission',
+      wrong: [
+        ['After 30 calendar days from submission', 'Site verification time applied', 'Thirty days apply where authentication is not done or a site check is needed.'],
+        ['After 15 working days from submission', 'Amendment time limit used', 'Fifteen working days relate to amendment applications.'],
+        ['After 90 days from the date of liability', 'Unrelated limit used', 'Ninety days relate to revocation and to casual persons.'],
+      ],
+      hint: 'Separate the Aadhaar route from the site check route.',
+      work: [['Aadhaar done, no notice', '7 working days'], ['Otherwise', '30 days']],
+      why: 'Successful authentication gives the faster 7 working day track.',
+    }),
+    mcq({
+      c: 'c8', d: 'medium',
+      ask: 'Which change can be made without the approval of the proper officer?',
+      right: 'A new e-mail address for the business',
+      wrong: [
+        ['A change of the principal place of business', 'Address treated as a minor detail', 'The principal place is a core field.'],
+        ['Addition of a new partner with the same PAN', 'Stakeholders treated as minor', 'Adding or removing stakeholders is a core change.'],
+        ['A change in the legal name with the same PAN', 'Name change thought automatic', 'The legal name is a core field.'],
+      ],
+      hint: 'Sort into core and non-core fields.',
+      work: [['Core', 'Legal name, stakeholders, places of business'], ['Non-core', 'Contact details and day-to-day functionaries']],
+      why: 'Non-core fields stand amended when the application is submitted.',
+    }),
+    caseSet({
+      c: 'c1', d: 'medium',
+      facts: 'Pranav sells steel furniture. The shop in Odisha has a turnover of ₹ 19 lakh this year and the shop in Mizoram ₹ 5 lakh. All are taxable intra-State sales of goods, the values are before tax, and no other supplies exist.',
+      parts: [
+        {
+          ask: 'What threshold limit applies to Pranav?',
+          right: '₹ 10 lakh, as Mizoram supplies are taxable',
+          wrong: [
+            ['₹ 40 lakh, as Pranav supplies only goods', 'Lower-limit State ignored', 'A taxable supply from a ₹ 10 lakh State pulls the limit down.'],
+            ['₹ 20 lakh, as sales are made from two States', 'Number of States used', 'Which State the supply is from matters, not how many there are.'],
+            ['₹ 40 lakh in Odisha and ₹ 10 lakh in Mizoram', 'Limit fixed State by State', 'There is one limit, tested on all-India turnover.'],
+          ],
+          why: 'Making a taxable supply from Mizoram reduces the limit to ₹ 10 lakh.',
+        },
+        {
+          ask: 'What is the aggregate turnover?',
+          right: '₹ 24 lakh, both shops together',
+          wrong: [
+            ['₹ 19 lakh, the Odisha shop alone', 'State-wise computation', 'Turnover is computed PAN-wise for all India.'],
+            ['₹ 5 lakh, the Mizoram shop alone', 'Only the lower-limit State counted', 'The Odisha sales also count.'],
+            ['₹ 14 lakh, the difference of the two', 'Figures netted off', 'Turnovers are added, never netted.'],
+          ],
+          c: 'c2',
+          why: '₹ 19 lakh plus ₹ 5 lakh.',
+        },
+        {
+          ask: 'Where must Pranav register?',
+          right: 'In both Odisha and Mizoram',
+          wrong: [
+            ['In Mizoram only', 'Only the State with the lower limit', 'Taxable supplies are made from Odisha as well.'],
+            ['In Odisha only', 'Only the larger State', 'Mizoram supplies also need registration.'],
+            ['Once, at any one shop', 'Central registration assumed', 'There is no centralised registration.'],
+          ],
+          why: 'Registration is taken in every State from where taxable supplies are made.',
+        },
+      ],
+      hint: 'One State in the lowest group changes the limit for the whole PAN.',
+      work: [['Limit', '₹ 10 lakh'], ['Turnover', '₹ 24 lakh'], ['States', 'Odisha and Mizoram']],
+      why: 'The limit is applied to the all-India total, and registration is then taken State-wise.',
+    }),
+    caseSet({
+      c: 'c8', d: 'complex',
+      facts: 'The proper officer cancelled the registration of Sunder Traders for not filing returns. The order is dated and served on 12 August, and cancellation takes effect from 12 August. Sunder Traders applies for revocation, and the order of revocation is passed on 20 October.',
+      parts: [
+        {
+          ask: 'What was the last ordinary date to apply for revocation?',
+          right: '10 November',
+          wrong: [
+            ['11 September', 'Thirty days counted', 'Thirty days apply to a person’s own application to cancel.'],
+            ['8 February', 'Extension period taken as the limit', 'The 180 days are a further period that must be allowed.'],
+            ['27 August', 'Amendment time used', 'Fifteen days relate to amendment.'],
+          ],
+          why: 'The period is 90 days from service: 19 days in August, 30 in September, 31 in October and 10 in November.',
+        },
+        {
+          ask: 'What must be done before the application is filed?',
+          right: 'File pending returns up to 12 August and pay the dues',
+          wrong: [
+            ['Only write a letter promising to file the returns later', 'Promise treated as enough', 'The defaults must be made good first.'],
+            ['Pay the late fee alone and leave the returns pending', 'Part compliance accepted', 'Returns, tax, interest, penalty and late fee are all needed.'],
+            ['Deposit ten per cent of the tax as a pre-deposit', 'Appeal rule applied here', 'Revocation is not an appeal.'],
+          ],
+          why: 'When cancellation runs from the date of the order, returns due up to then are filed first.',
+        },
+        {
+          ask: 'By when must the returns for 12 August to 20 October be filed?',
+          right: 'By 19 November',
+          wrong: [
+            ['By 18 January', 'Ninety days counted', 'Ninety days is the time to apply for revocation.'],
+            ['Before applying for revocation', 'Portal restriction forgotten', 'Returns after the cancellation date can be filed only after revocation.'],
+            ['With the next annual return', 'Deferred to annual return', 'The law gives a fixed period of 30 days.'],
+          ],
+          why: 'They are due within 30 days of the revocation order: 11 days in October and 19 in November.',
+        },
+      ],
+      hint: 'Separate returns before the cancellation date from returns after it.',
+      work: [['Apply', '90 days from 12 August: 10 November'], ['Before applying', 'Returns and dues up to 12 August'], ['After revocation', '30 days from 20 October: 19 November']],
+      why: 'Revocation restores the registration, so every return for the whole period must be brought up to date.',
+    }),
+    caseSet({
+      c: 'c7', d: 'medium',
+      facts: 'Deshmukh Crafts is registered in Maharashtra. It will sell its machine-made home goods at an exhibition in Lucknow, Uttar Pradesh, from 10 October to 24 October, where it has no fixed place of business. It expects a tax liability of ₹ 1,80,000 there.',
+      parts: [
+        {
+          ask: 'In what capacity must Deshmukh Crafts register in Uttar Pradesh?',
+          right: 'As a casual taxable person',
+          wrong: [
+            ['As a non-resident taxable person', 'Out-of-State treated as non-resident', 'A non-resident has no fixed place or residence in India.'],
+            ['As an input service distributor', 'Unrelated category', 'That relates to passing on credit of input services.'],
+            ['As a composition taxpayer', 'Composition assumed', 'A casual taxable person cannot opt for composition.'],
+          ],
+          why: 'It occasionally supplies in a State where it has no fixed place of business.',
+        },
+        {
+          ask: 'By when must it apply, at the latest?',
+          right: 'By 5 October, five days before it starts',
+          wrong: [
+            ['By 10 October, the day the fair opens', 'Applying on the day of start', 'At least five days’ notice is needed.'],
+            ['By 9 November, thirty days after it starts', 'Normal 30-day rule used', 'The 30-day rule does not apply to casual persons.'],
+            ['By 25 September, fifteen days before it starts', 'Fifteen-day period assumed', 'The law says five days.'],
+          ],
+          c: 'c7',
+          why: 'Casual taxable persons apply at least five days before commencing business.',
+        },
+        {
+          ask: 'What must accompany the application?',
+          right: 'An advance deposit of ₹ 1,80,000 tax',
+          wrong: [
+            ['A security deposit of ten per cent', 'Other deposit rule assumed', 'The deposit is the whole estimated liability.'],
+            ['A payment after the fair is over', 'Tax paid as usual', 'Registration is granted only after the advance deposit.'],
+            ['Nothing, if turnover is under ₹ 20 lakh', 'Threshold applied', 'The goods are not notified handicraft, so compulsory registration applies.'],
+          ],
+          why: 'Section 27(2) asks for an advance equal to the estimated tax liability, credited to the cash ledger.',
+        },
+      ],
+      hint: 'Think of casual persons: capacity, timing, deposit.',
+      work: [['Status', 'Casual taxable person'], ['Time', 'Five days before'], ['Deposit', 'Estimated tax']],
+      why: 'The special procedure secures tax before a short visit ends.',
+    }),
+    long({
+      c: 'c3', d: 'medium',
+      ask: 'State, with reasons, whether registration is required in each case: (a) Nisha, a consultant in Kochi, renders services worth ₹ 14 lakh, partly to clients in Chennai. (b) Om Bhatt, in Surat, sells ₹ 6 lakh of fabric to a buyer in Indore. (c) Lata’s company, with a turnover of only ₹ 7 lakh, pays sitting fees to a director and must pay tax on them under reverse charge.',
+      steps: [
+        ['Inter-State taxable supply makes registration compulsory as a general rule', 1],
+        ['(a) Exempted: inter-State supplies of services up to ₹ 20 lakh, so Nisha need not register', 2],
+        ['(b) No such relief for goods other than notified handicraft, so Om Bhatt must register', 2],
+        ['(c) A person who must pay tax under reverse charge must register whatever the turnover, so Lata’s company must', 2],
+      ],
+      hint: 'Test each against section 24, then against the exemptions.',
+      work: [['Order', 'Rule, facts, conclusion for each case']],
+      why: 'Section 24 overrides the threshold, but notifications give relief to small inter-State service suppliers.',
+    }),
+    long({
+      c: 'c5', d: 'medium',
+      ask: 'Explain the effective date of registration. Apply it: Mohan, a supplier of services in Bhopal, crosses ₹ 20 lakh on 6 August. Give the effective date if Mohan applies on (i) 1 September and (ii) 20 September, with registration granted on 28 September.',
+      steps: [
+        ['Application within 30 days of becoming liable: effective from the date of liability', 1],
+        ['Application after 30 days: effective from the date of grant of registration', 1],
+        ['The 30 days from 6 August end on 5 September', 1],
+        ['(i) 1 September is within time, so the effective date is 6 August', 2],
+        ['(ii) 20 September is late, so the effective date is 28 September', 2],
+      ],
+      hint: 'Count 30 days from 6 August.',
+      work: [['Limit', '6 August plus 30 days is 5 September']],
+      why: 'Late applications lose the backdating, and supplies in the gap cannot be billed with tax.',
+    }),
+    long({
+      c: 'c8', d: 'complex',
+      ask: 'A proper officer believes that a monthly return filer’s registration should be cancelled. Explain the grounds available, the procedure including suspension, and the effect on the taxpayer’s liability.',
+      steps: [
+        ['Grounds: prescribed contraventions, non-filing for 6 months, fraud or suppression, or no business within 6 months of voluntary registration', 2],
+        ['Notice to show cause and reasonable opportunity of being heard; reply within 7 days', 1],
+        ['Registration may be suspended meanwhile; no tax invoice may be issued and no return is needed', 1],
+        ['Proceedings are dropped if the reply satisfies, or if pending returns are filed with tax, interest and late fee where the default is non-filing', 1],
+        ['Order within 30 days of the reply, with an effective date that may be retrospective', 1],
+        ['Cancellation does not remove liability for earlier periods, and the amount under section 29(5) is payable', 1],
+      ],
+      hint: 'Grounds, notice, suspension, order, effect.',
+      work: [['Plan', 'Follow the order in which the officer acts']],
+      why: 'Cancellation is a serious step, so the law requires a hearing and protects the revenue for past periods.',
+    }),
+  ],
+  glossary: [
+    ['Aggregate turnover', 'The all-India value of a PAN’s taxable, exempt, export and inter-State supplies, without taxes.'],
+    ['Taxable person', 'A person who is registered or is liable to be registered.'],
+    ['Casual taxable person', 'A person who occasionally supplies in a State where they have no fixed place of business.'],
+    ['Non-resident taxable person', 'A person who occasionally makes taxable supplies but has no fixed place of business or residence in India.'],
+    ['Principal place of business', 'The main place of business named in the registration certificate.'],
+    ['Suspension of registration', 'A pause while cancellation is being decided: no tax invoice and no charge of tax.'],
+    ['Revocation', 'Withdrawing a cancellation so that the registration is restored.'],
+    ['GSTIN', 'The 15-character GST identification number.'],
+  ],
+});

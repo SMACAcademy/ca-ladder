@@ -54,6 +54,7 @@ export const { pack, templates } = defineGuide('U07', {
     ['c1', 'What is audit documentation?', 'The record of audit procedures performed, relevant audit evidence obtained and conclusions reached.', 'A stock-count sheet with test counts, differences and the conclusion.', 'Thinking of it as the client’s vouchers and ledgers.'],
     ['c1', 'What two things must audit documentation provide?', 'A sufficient and appropriate record of the basis for the report, and evidence that the audit followed the SAs and the law.', 'The file shows both the test on sales and that it was planned.', 'Giving only the first half of the objective.'],
     ['c1', 'Name three purposes beyond supporting the report.', 'Helping to plan and perform the audit, supervision and review, accountability, future audits, and quality reviews and inspections.', 'Last year’s notes on a disputed claim help this year’s planning.', 'Saying that it is useful only after the audit is over.'],
+    ['c1', 'Give examples of audit documentation.', 'Audit programmes, analyses, issues memoranda, summaries of significant matters, letters of confirmation and representation, checklists, and correspondence on significant matters.', 'An email to the finance director about a disputed claim.', 'Thinking that emails are too informal to belong in the file.'],
     ['c2', 'Who is the imagined reader of the working papers?', 'An experienced auditor who has had no previous connection with the audit.', 'A partner from another office who opens the file for the first time.', 'Writing for the team only, with details left “understood”.'],
     ['c2', 'What must that reader be able to understand?', 'The nature, timing and extent of procedures, their results and evidence, and the significant matters with conclusions and judgements.', 'From the debtors file: what was confirmed, on what date, how many, and the result.', 'Recording conclusions without the work behind them.'],
     ['c2', 'Name four factors that decide form, content and extent.', 'Size and complexity of the entity, nature of the procedures, risks of misstatement, importance of the evidence, exceptions found, and methods and tools used.', 'A bank needs far more paper than a small trading firm.', 'Using one standard set of papers for every client.'],
@@ -180,12 +181,12 @@ export const { pack, templates } = defineGuide('U07', {
     }),
     mcq({
       c: 'c2', d: 'medium',
-      ask: 'Two audits are planned: a family trading firm with 200 entries a month, and a listed company with factories in six states. How should their documentation compare?',
-      right: 'It should be fuller for the listed company',
+      ask: 'Two audits carry the same fee: a firm that lets one warehouse to a single tenant, and a listed maker of medicines with 900 dealers. How should their documentation compare?',
+      right: 'It should be fuller for the medicine maker',
       wrong: [
         ['It should be the same, for uniform quality', 'Quality taken to mean equal volume', 'Extent depends on size, complexity and risk.'],
-        ['It should be fuller for the trading firm', 'Weak controls taken as the only factor', 'Size and complexity weigh far more heavily here.'],
-        ['It depends only on the fee agreed upon', 'Fee treated as a factor', 'The fee is not among the factors that decide the extent.'],
+        ['It should be fuller for the warehouse firm', 'Small size taken as the main risk', 'Size and complexity point the other way.'],
+        ['It should be the same, as the fees are equal', 'Fee treated as a factor', 'The fee is not among the factors that decide the extent.'],
       ],
       hint: 'Think of size, complexity and risk.',
       work: [['Factors', 'Size and complexity, risks of misstatement, procedures needed, exceptions found']],
@@ -193,7 +194,7 @@ export const { pack, templates } = defineGuide('U07', {
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'CA Meera signed the audit report of Sagar Textiles Ltd. on 12 July 2026. A busy season followed, and the papers lay in loose folders. In February 2027 a regulator asked for the file. Meera then arranged the papers, wrote a fresh note on the valuation of old stock from memory, dated it February 2027 and placed it in the file. The note did not say why it was being added.',
+      facts: 'CA Meera signed the audit report of Sagar Textiles Ltd. on 12 July 2026, and the team finished assembling the file on 2 September 2026. In November 2026 a trainee, Kabir, needed shelf space. Kabir took from the file a handwritten stock-count sheet, of which a typed copy was also kept, and shredded it. That day Kabir also wrote, from memory, a page on a visit made to a depot in June.',
       parts: [
         {
           ask: 'By when should the file ordinarily have been assembled?',
@@ -206,42 +207,42 @@ export const { pack, templates } = defineGuide('U07', {
           why: 'Sixty days from 12 July: 19 in July, 31 in August and 10 in September.',
         },
         {
-          ask: 'What is the main weakness of a note written from memory seven months later?',
+          ask: 'Was Kabir right to shred the handwritten sheet in November?',
+          right: 'No, nothing may be discarded once assembly is complete',
+          wrong: [
+            ['Yes, as a typed copy of the sheet was kept in the file', 'Assembly rule used too late', 'Duplicates may be dropped during assembly, not after it.'],
+            ['Yes, as more than sixty days had passed since the report', 'Assembly limit mixed up with retention', 'The file is ordinarily kept for at least seven years.'],
+            ['No, unless the company had first given its permission', 'Client given a say over the file', 'The file belongs to the auditor; the client cannot permit this.'],
+          ],
+          why: 'After assembly, no paper of any kind is deleted or discarded before the retention period ends.',
+        },
+        {
+          ask: 'What is the main weakness of the page on the depot visit?',
           right: 'It is likely to be less accurate than one made at the time',
           wrong: [
-            ['It is typed instead of being written by hand', 'Form put above substance', 'The medium does not matter.'],
-            ['It carries the true date on which it was written', 'Honest dating seen as the fault', 'The true date is right; back-dating would be far worse.'],
+            ['It was written by hand instead of being typed on a computer', 'Form put above substance', 'The medium does not matter.'],
             ['It was not first sent to the company for approval', 'Client’s approval thought necessary', 'The client does not approve working papers.'],
+            ['It describes a visit and not a figure in the accounts', 'Only figures thought worth recording', 'A visit is audit work too, and its record belongs in the file.'],
           ],
           why: 'Documentation should be prepared on a timely basis, as the work is done.',
           c: 'c2',
         },
-        {
-          ask: 'What does the episode suggest about the firm?',
-          right: 'Its policies on timely assembly are missing or not followed',
-          wrong: [
-            ['Its opinion on the accounts must have been wrong', 'Poor papers taken as proof of a wrong opinion', 'The opinion may be right; what is missing is proof of its basis.'],
-            ['It should hand the file over to the company at once', 'Remedy sought in giving up ownership', 'The papers remain the property of the auditor.'],
-            ['It may destroy the file, as the limit has passed', 'Assembly limit mixed up with retention', 'The file is kept for at least seven years.'],
-          ],
-          why: 'The quality control standard requires firms to have policies for completing the assembly of files on time.',
-        },
       ],
       hint: 'Keep two limits apart: about 60 days to assemble, at least seven years to keep.',
-      work: [['Assembly', 'Within 60 days of 12 July 2026'], ['Record', 'Timely, and never made up later']],
-      why: 'Late papers weaken the proof that the audit was properly done, even when the opinion was right.',
+      work: [['Assembly', 'Within 60 days of 12 July 2026'], ['After assembly', 'Nothing is discarded until the retention period ends'], ['Record', 'Written at the time of the work']],
+      why: 'A file is reliable when its papers were written at the time and none has been removed since.',
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'During the audit of Vindhya Chemicals Ltd., the team finds that a customer owing ₹ 2.4 crore has stopped trading. The sales head says that the money will come. The finance director agrees to a provision of ₹ 1.6 crore after a meeting on 3 June. An earlier email from the customer’s lawyer, already in the file, says that creditors may get nothing.',
+      facts: 'A rival has sued Vindhya Chemicals Ltd. for ₹ 2.4 crore over the use of a patent. The works manager calls the claim weak. The finance director agrees to a provision of ₹ 1.6 crore after a meeting with the audit team on 3 June. A letter from the company’s own lawyer, already in the file, says that the whole claim is likely to succeed.',
       parts: [
         {
           ask: 'Why is this a significant matter?',
           right: 'It points to a possible material misstatement and needs judgement',
           wrong: [
-            ['Because every customer balance is a significant matter', 'All balances treated alike', 'Significance depends on the facts, not on the head of account.'],
-            ['Because the finance director attended the meeting', 'Rank of the person taken as the test', 'The facts of the debt make it significant.'],
-            ['Because the lawyer’s message came by email', 'Medium taken as the test', 'The content matters, not how it arrived.'],
+            ['Because every court case is a significant matter', 'All cases treated alike', 'Significance depends on the facts, not on the type of event.'],
+            ['Because the finance director attended the meeting', 'Rank of the person taken as the test', 'The facts of the claim make it significant.'],
+            ['Because the lawyer gave the opinion in a letter', 'Medium taken as the test', 'The content matters, not how it arrived.'],
           ],
           why: 'The amount may be material and the provision rests on an estimate.',
         },
@@ -256,7 +257,7 @@ export const { pack, templates } = defineGuide('U07', {
           why: 'The auditor records significant matters discussed, and when and with whom.',
         },
         {
-          ask: 'How should the lawyer’s email be handled?',
+          ask: 'How should the lawyer’s letter be handled?',
           right: 'Keep it, and explain why ₹ 1.6 crore was still accepted',
           wrong: [
             ['Remove it, because it conflicts with the provision', 'Contrary evidence removed', 'An inconsistency must be addressed in the file, not hidden.'],
@@ -266,7 +267,7 @@ export const { pack, templates } = defineGuide('U07', {
           why: 'Information that is inconsistent with the final conclusion must be shown to have been dealt with.',
         },
       ],
-      hint: 'Put yourself in the place of a reviewer who finds the email.',
+      hint: 'Put yourself in the place of a reviewer who finds the letter.',
       work: [['Significance', 'Possible material misstatement and a judgement'], ['Record', 'The discussion, the judgement and the inconsistency']],
       why: 'The harder the judgement, the fuller the record of the reasons for it.',
     }),
@@ -285,17 +286,30 @@ export const { pack, templates } = defineGuide('U07', {
     }),
     long({
       c: 'c5', d: 'medium',
-      ask: 'The managing director of Aravali Pumps Ltd. asks the auditor for the complete audit file: “We paid for it, and it will help our new accounts team.” Advise the auditor.',
+      ask: 'After the audit of Aravali Pumps Ltd., the managing director asks the auditor for two things: the whole audit file, “because we paid for it”, and a copy of the list of errors that the audit found in the accounts. Advise the auditor.',
       steps: [
         ['Audit documentation is the property of the auditor unless a law or regulation says otherwise', 1],
         ['So the company has no right to demand the file; payment of the fee does not change this', 1],
         ['The auditor may, at discretion, share portions or extracts', 1],
         ['Conditions: sharing must not undermine the validity of the work or the independence of the auditor or staff', 1],
-        ['Conclusion: decline to hand over the full file; offer suitable extracts if the conditions are met', 1],
+        ['Conclusion: the full file may be refused; the list of errors may be given as an extract if the conditions are met', 1],
       ],
       hint: 'State who owns the file, then what may be shared, then the conclusion.',
       work: [['Order', 'Provision, application to the facts, conclusion']],
       why: 'Ownership lies with the auditor, with a discretion to share extracts within limits.',
+    }),
+    mcq({
+      c: 'c1', d: 'medium',
+      ask: 'One purpose of audit documentation is to keep a record of matters that stay important in future audits. Which use shows this purpose?',
+      right: 'This year’s team reads how an old land dispute was judged',
+      wrong: [
+        ['The partner sees which assistant had checked the cash count', 'Accountability chosen', 'That makes the team accountable for its work.'],
+        ['The firm’s inspector picks the file for a quality review', 'Quality review chosen', 'That serves quality control and inspection.'],
+        ['The senior guides the juniors from the audit programme', 'Supervision chosen', 'That serves direction and supervision of the same audit.'],
+      ],
+      hint: 'Which one looks from one year’s audit to the next?',
+      work: [['Purpose', 'Matters of continuing importance'], ['Sign', 'An old paper used in a later audit']],
+      why: 'Good papers help the next audit as well as the present one.',
     }),
   ],
   glossary: [

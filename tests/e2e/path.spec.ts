@@ -26,15 +26,15 @@ test('a sheet leads from one level to the next, and the topic leads back', async
   await expect(sheet.getByText('Think differently:')).toBeVisible();
   await sheet.getByRole('link', { name: 'Depreciation and amortisation' }).click();
   await expect(page).toHaveURL(/\/topic\/A09\/$/);
-  await expect(page.getByRole('main').getByRole('link', { name: /Fixed assets: from one depreciation rate/ })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('region', { name: /^Fixed assets: from one depreciation rate/ }).getByRole('link', { name: 'Open the whole sheet' })).toHaveAttribute('href', '/path/compare/#property-plant-equipment');
 });
 
 test('choosing another exam shows its papers', async ({ page }) => {
   await seedLearner(page);
   await page.goto('/');
   const papers = page.getByRole('main').getByRole('region', { name: 'Your papers' });
-  await papers.getByRole('button', { name: 'Final', exact: true }).click();
+  await papers.getByRole('radio', { name: 'Final' }).check({ force: true });
   await expect(papers.getByText('Integrated Business Solutions')).toBeVisible();
-  await papers.getByRole('button', { name: 'Foundation', exact: true }).click();
+  await papers.getByRole('radio', { name: 'Foundation' }).check({ force: true });
   await expect(papers.getByText('Business Economics')).toBeVisible();
 });

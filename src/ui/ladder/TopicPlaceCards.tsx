@@ -54,6 +54,9 @@ export function TopicPlaceCards({ topicId, place }: { topicId: string; place: To
           <p className="mt-3">
             <strong>Think differently:</strong> {thread.thinkDifferently}
           </p>
+          <Link href={`${routes.compare}#${thread.id}`} prefetch={false} className={`${LINK} mt-2 inline-flex min-h-9 items-center text-sm`}>
+            Open the whole sheet
+          </Link>
         </Card>
       ))}
       {chapters.length > 0 ? (

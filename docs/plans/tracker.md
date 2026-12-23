@@ -1,6 +1,6 @@
 # Tracker
 
-What is done, what is decided, and what is still open. Mark items `[x]` as they land. Updated 2 November 2026.
+What is done, what is decided, and what is still open. Mark items `[x]` as they land. Updated 23 December 2026.
 
 ---
 
@@ -9,6 +9,23 @@ What is done, what is decided, and what is still open. Mark items `[x]` as they 
 Dropped (owner, 26 and 27 November 2026): the app is a static site on GitHub Pages with no sign-in, accounts,
 payments, database or sync. A learner's progress stays on their device; the backup export in Settings moves it.
 Hosting and deploys: [docs/deploy.md](../deploy.md).
+
+---
+
+## 2a. Intermediate and Final (started 23 December 2026)
+
+Plan and decisions: [three-levels/README.md](three-levels/README.md). Branch `feat/three-levels`.
+
+- [x] App shell for three exams; CA path, study plan, cross-reference sheets, official links
+- [x] Intermediate: 115 of 115 topics written
+- [ ] Intermediate examined: 65 of 115 (B01–B22, C01–C16, T01–T14, K01–K05, K11–K14, U07, U11–U13)
+- [ ] Final: 94 of 132 topics written, none examined
+- [ ] Final still to write (38): M05 M10 M14 M15; V15 V20; D02 D03 D07 D08 D09 D13 D18 D21 D22; X01 X02 X06 X07 X09 X10 X11 X12 X14 X15 X16 X17 X19 X20 X21 X22 X25 X26 X27; I03 I04 I07 I08
+- [ ] Examination started but cut short, so do it again in full: B23–B28, G01–G13, K06–K10, U01–U06, U08–U10, F01–F11, S01–S06, R01–R10
+
+State on 23 December 2026: the writing stopped at a usage limit that resets on 25 December, 6:30 pm. An unexamined topic passes the automatic checks, but nobody has reworked its answers against the source. The tests `guides.{D,I,M,V,X}.test.ts` fail until every topic exists: leave them failing, they stop an incomplete release. Working material (chapter text, writer and examiner briefs) is in `.work/three-levels/`, which git ignores.
+
+- [ ] Full test run, then the owner's go-ahead to publish
 
 ---
 

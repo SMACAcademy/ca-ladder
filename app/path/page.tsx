@@ -15,7 +15,7 @@ const titleOf = (id: string) => COURSES.find((c) => c.id === id)?.title ?? id;
 export default function PathPage() {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      <PageTitle title="CA path" />
+      <PageTitle title="Your path to becoming a chartered accountant" />
       <PathNav here={routes.path} />
       <header>
         <h1 className="text-2xl font-bold">Your path to becoming a chartered accountant</h1>

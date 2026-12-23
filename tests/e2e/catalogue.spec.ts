@@ -117,11 +117,11 @@ test('coming-soon topics are not links', async ({ page }) => {
 
   // Only topics with a pack link to a ladder.
   const main = page.locator('main');
-  await expect(main.locator('a[href^="/topic/"]')).toHaveCount(outlineTopicIds('A').length);
+  await expect(main.locator('li.fl-card a[href^="/topic/"]')).toHaveCount(outlineTopicIds('A').length);
 
   await page.goto('/course/L/');
   await expect(page.getByRole('heading', { level: 1, name: 'Business Laws' })).toBeVisible();
   await expect(page.getByText('Coming soon')).toHaveCount(20 - outlineTopicIds('L').length);
-  await expect(main.locator('a[href^="/topic/"]')).toHaveCount(outlineTopicIds('L').length);
+  await expect(main.locator('li.fl-card a[href^="/topic/"]')).toHaveCount(outlineTopicIds('L').length);
   await expectNoHorizontalScroll(page);
 });
