@@ -1,6 +1,8 @@
 import { calc, caseSet, defineGuide, inr, long, mcq, range, tf } from '../guide';
 
 const n = (x: number) => inr(x);
+/** A number of things, not money. */
+const count = (x: number) => x.toLocaleString('en-IN');
 
 export const { pack, templates } = defineGuide('R35', {
   summary: 'See how automation, cloud, ERP, AI and blockchain change reporting under Ind AS, and the controls they need.',
@@ -17,7 +19,7 @@ export const { pack, templates } = defineGuide('R35', {
   lesson: [
     {
       type: 'text',
-      md: 'A modern shop bills an item by scanning a barcode. At the same moment the price is fetched, stock falls, tax is recorded and the cash drawer opens only for a logged-in cashier. The accounts write themselves.\n\nThat is why technology matters to the reporting accountant: **errors now come from wrong set-up, not wrong adding.** A rule entered badly repeats the mistake thousands of times.',
+      md: 'A metro passenger taps a card at the exit gate. At the same moment the fare is worked out, the card balance falls and the day’s revenue is posted. The accounts write themselves.\n\nThat is why technology matters to the reporting accountant: **errors now come from wrong set-up, not wrong adding.** A rule entered badly repeats the mistake thousands of times.',
     },
     {
       type: 'table',
@@ -25,11 +27,11 @@ export const { pack, templates } = defineGuide('R35', {
         caption: 'Main technologies',
         head: ['Technology', 'What it does', 'Watch for'],
         rows: [
-          ['Automation and software robots', 'Enter data, consolidate, eliminate intra-group balances, draft reports', 'Training needs, data breach, wrong rules'],
+          ['Automation and software robots', 'Enter data, consolidate, eliminate intra-group balances, draft reports', 'Training needs, data breach, job losses, wrong rules'],
           ['Cloud computing', 'Software, storage and servers over the internet', 'Hacking and weak internet'],
           ['ERP', 'One database across purchase, stock, payroll and ledger', 'Access rights and change control'],
           ['Artificial intelligence', 'Learns patterns, reads documents, forecasts, flags fraud', 'Privacy, complexity, unexplained results'],
-          ['Blockchain', 'Shared ledger, checked by participants and hard to alter', 'A record is not proof of correct accounting'],
+          ['Blockchain', 'Shared ledger, checked by participants and hard to alter; less reconciling and a ready audit trail', 'A record is not proof of correct accounting'],
         ],
       },
     },
@@ -39,8 +41,8 @@ export const { pack, templates } = defineGuide('R35', {
       steps: [
         { title: 'Requirements and dates', md: 'List every reporting requirement and deadline and match the closing calendar to it.' },
         { title: 'Change control', md: 'Every change to the closing process is logged and approved by an authorised person.' },
-        { title: 'Roles and access', md: 'Keep an access matrix; separate who orders, receives and records. Review user rights when staff move.' },
-        { title: 'Non-routine entries', md: 'Document the treatment chosen, its approval and the report to the audit committee.' },
+        { title: 'Roles and access', md: 'Keep an access matrix; separate who orders, receives and records. Review user rights when staff move, and check that finance staff have the training the role needs.' },
+        { title: 'Non-routine entries', md: 'Review the journal list. Document the treatment chosen, its approval and the report to the audit committee. Check the identity behind each new account, and give related parties their own ledger codes.' },
         { title: 'Period and consolidation', md: 'Block backdating, reconcile accounts, eliminate intra-group items and clear suspense accounts.' },
       ],
     },
@@ -51,13 +53,17 @@ export const { pack, templates } = defineGuide('R35', {
     },
     {
       type: 'text',
-      md: '**Records the law requires.** Accounting software used by companies must keep an **audit trail** (edit log), compulsory for financial years from 1 April 2023, and the auditor reports on whether it was used, stayed on, was not tampered with and was preserved.\n\n**Without a good ERP**, export the data to a spreadsheet, apply formulas, reconcile with physical counts and keep the working. Judgement then rests more on people.',
+      md: '**Stock under Ind AS 2 in an ERP.** Set up a bill of materials (the parts in each product), purchase order approvals, one costing method, labour hours from the time records, and an overhead rate based on normal capacity. Then add the controls: separate people order, receive and record; only authorised users change cost data; barcodes or radio tags track movement; physical counts are matched with the records; and reports flag slow-moving stock.\n\n**Cyber risk is a reporting matter.** The Information Technology Act, 2000 and the regulators’ rules cover the care of data and the reporting of incidents. An attack can bring losses, claims and disclosures in the financial statements.',
+    },
+    {
+      type: 'text',
+      md: '**Records the law requires.** Accounting software used by companies must keep an **audit trail** (edit log), compulsory for financial years from 1 April 2023, and the auditor reports on whether it was used, stayed on, was not tampered with and was preserved.\n\n**Without a good ERP**, export the data to a spreadsheet, clean it, write the standard’s tests as formulas, reconcile with physical counts and keep the working. Judgement then rests more on people.',
     },
     { type: 'why', md: 'Investors trust figures only if the machine that produces them is controlled. The accountant must understand the system well enough to question its output.' },
   ],
   cards: [
     ['c1', 'What is robotic process automation?', 'Software robots that copy human steps to do repetitive work such as extracting, consolidating and reporting.', 'Bots that collect subsidiaries’ balances and draft eliminations.', 'Thinking a bot decides the accounting policy.'],
-    ['c1', 'Name benefits of automation.', 'Faster processing, fewer entry errors, quicker reports, lower cost and help with compliance.', 'Scanning updates stock and tax together.', 'Assuming no physical check is needed.'],
+    ['c1', 'Name benefits of automation.', 'Faster processing, fewer entry errors, quicker reports, lower cost and help with compliance.', 'One card tap posts the fare and the revenue together.', 'Assuming no physical check is needed.'],
     ['c1', 'Name challenges of automation.', 'Continuous training, risk of data breach and cyber attack, and possible job losses.', 'Retraining clerks to review exceptions.', 'Listing only the purchase price.'],
     ['c2', 'What is cloud computing?', 'Delivery of computing services over the internet, reached from any connected device.', 'Month-end done from home.', 'Confusing it with a local server.'],
     ['c2', 'Distinguish SaaS, PaaS and IaaS.', 'Software used online; a platform to build applications; rented servers, storage and network.', 'Online accounting is SaaS.', 'Swapping PaaS and IaaS.'],
@@ -69,12 +75,12 @@ export const { pack, templates } = defineGuide('R35', {
     ['c4', 'Define phishing and ransomware.', 'Phishing tricks users into giving data or clicking links; ransomware locks files and demands payment.', 'A false “bank” email.', 'Calling every attack a virus.'],
     ['c4', 'Define insider, denial-of-service and supply chain attacks.', 'Misuse by staff; flooding a system; entering through a supplier’s software or hardware.', 'A leaver copying the customer file.', 'Guarding only against outsiders.'],
     ['c4', 'Name protective measures.', 'Strong passwords, encryption, access control, network security, training, backups and an incident plan.', 'Backups stored securely and tested.', 'Relying on a firewall alone.'],
-    ['c5', 'What does AI add beyond automation?', 'Predictive analysis and pattern finding from large data.', 'Estimating how many vouchers customers will use.', 'Treating the forecast as fact.'],
+    ['c5', 'What does AI add beyond automation?', 'Predictive analysis and pattern finding from large data.', 'Estimating how many online orders will be sent back.', 'Treating the forecast as fact.'],
     ['c5', 'What is a blockchain?', 'A distributed ledger whose entries are checked by many participants and are hard to alter.', 'A supply chain recorded step by step.', 'Believing a recorded entry must be correct accounting.'],
     ['c5', 'Name risks of AI in accounting.', 'Data privacy, security, technical complexity and staff training.', 'Uploading payroll to an unvetted tool.', 'Ignoring who can explain the output.'],
     ['c6', 'How is a system used to apply Ind AS?', 'Configure validation rules at account level; capture the facts as fields; review exceptions.', 'A rule flags leases with no asset recorded.', 'Believing configuration replaces review.'],
     ['c6', 'When are purchase contracts outside Ind AS 109?', 'When they are for the entity’s own expected purchase or use, not settled net as a practice.', 'A habit of net settlement pulls them in.', 'Deciding from the contract’s title.'],
-    ['c6', 'What may be automated for aggregating operating segments?', 'Compare economic features, products, processes, customers, distribution and regulation, then document the judgement.', 'Two bus routes with different price control.', 'Aggregating only on similar revenue.'],
+    ['c6', 'What may be automated for aggregating operating segments?', 'Compare economic features, products, processes, customers, distribution and regulation, then document the judgement.', 'Two hotel chains compared on margins, guests and booking channels.', 'Aggregating only on similar revenue.'],
     ['c6', 'Name ways technology finds contract terms.', 'Contract management system with identifiers, optical character recognition, language processing and workflow triggers.', 'Scanned contracts read into fields.', 'Assuming scanned text is always read correctly.'],
   ],
   questions: [
@@ -130,45 +136,45 @@ export const { pack, templates } = defineGuide('R35', {
     calc({
       c: 'c6', d: 'medium',
       vars: { fix: range(1200000, 3000000, 300000), normal: [100000, 120000, 150000], actual: [60000, 75000, 90000], unsold: range(6000, 24000, 2000) },
-      ask: (v) => `A system allocates fixed production overhead of ${n(v.fix)}. Normal capacity is ${n(v.normal)} units; actual output is ${n(v.actual)} units, of which ${n(v.unsold)} remain unsold. How much fixed overhead belongs in closing inventory?`,
+      ask: (v) => `A system allocates fixed production overhead of ${n(v.fix)}. Normal capacity is ${count(v.normal)} units; actual output is ${count(v.actual)} units, of which ${count(v.unsold)} remain unsold. How much fixed overhead belongs in closing inventory?`,
       unit: 'rupees',
       answer: (v) => (v.fix / v.normal) * v.unsold,
-      check: (v) => v.fix * (v.unsold / v.normal),
+      check: (v) => v.fix - (v.fix * (v.normal - v.actual)) / v.normal - (v.fix * (v.actual - v.unsold)) / v.normal,
       wrong: [
         [(v) => (v.fix / v.actual) * v.unsold, 'Actual output used as the base', 'Low output must not raise the unit cost.'],
         [(v) => v.fix - (v.fix / v.normal) * v.actual, 'Unabsorbed amount taken', 'That is the expense for idle capacity.'],
         [(v) => (v.fix / v.normal) * v.actual, 'All absorbed overhead taken', 'Only unsold units stay in stock.'],
       ],
       hint: 'Which capacity gives the rate?',
-      work: (v) => [['Rate', `${n(v.fix)} ÷ ${n(v.normal)}`], ['Stock', `Rate × ${n(v.unsold)}`]],
+      work: (v) => [['Rate', `${n(v.fix)} ÷ ${count(v.normal)} units`], ['Stock', `Rate × ${count(v.unsold)} units`]],
       why: 'Ind AS 2 allocates fixed overhead on normal capacity; the rest is expensed.',
       note: ['Fixed overhead only.', 'Round to whole rupees.'],
     }),
     calc({
       c: 'c6', d: 'medium',
-      vars: { issued: range(2000, 8000, 500), value: range(100, 500, 50), rate: range(20, 80, 5) },
-      ask: (v) => `A model predicts that ${v.rate}% of ${n(v.issued)} discount vouchers, each worth ₹ ${v.value} off a later purchase, will be used. What total discount is expected to be given?`,
+      vars: { sold: range(2000, 8000, 500), price: range(400, 1500, 100), rate: [5, 8, 10, 12, 15, 20] },
+      ask: (v) => `An online shop sells ${count(v.sold)} shirts for cash at ${n(v.price)} each, and buyers may return them for a full refund. A tested model predicts that ${v.rate}% will come back. How much revenue is recognised now?`,
       unit: 'rupees',
-      answer: (v) => (v.issued * v.value * v.rate) / 100,
-      check: (v) => v.issued * ((v.value * v.rate) / 100),
+      answer: (v) => (v.sold * v.price * (100 - v.rate)) / 100,
+      check: (v) => (v.sold - (v.sold * v.rate) / 100) * v.price,
       wrong: [
-        [(v) => v.issued * v.value, 'All vouchers taken as used', 'The likelihood of use matters.'],
-        [(v) => (v.issued * v.value * (100 - v.rate)) / 100, 'Unused share taken', 'That is the part expected to lapse.'],
-        [(v) => (v.issued * v.value * v.rate) / 100 / 2, 'Halved without reason', 'The predicted rate already allows for lapse.'],
+        [(v) => v.sold * v.price, 'Expected returns ignored', 'Revenue leaves out the goods expected to come back.'],
+        [(v) => (v.sold * v.price * v.rate) / 100, 'Refund liability given', 'That is the amount expected to be paid back.'],
+        [(v) => (v.sold * v.price * (100 + v.rate)) / 100, 'Expected returns added', 'Returns reduce revenue.'],
       ],
-      hint: 'Vouchers × value × likelihood.',
-      work: (v) => [['Expected', `${n(v.issued)} × ${v.value} × ${v.rate}%`]],
-      why: 'Ind AS 115 needs the likelihood of use when measuring the option; a model can inform it, but management must test it.',
-      note: ['This is only the input to the Ind AS 115 allocation.'],
+      hint: 'Which shirts does the shop expect to stay sold?',
+      work: (v) => [['Cash received', `${count(v.sold)} × ${n(v.price)} = ${n(v.sold * v.price)}`], ['Refund liability', `${v.rate}% = ${n((v.sold * v.price * v.rate) / 100)}`], ['Revenue', 'The rest']],
+      why: 'Ind AS 115 needs an estimate of returns; a model can inform it, but management must test and own it.',
+      note: ['It is highly probable that revenue at this level will not be reversed.'],
     }),
     mcq({
       c: 'c6', d: 'medium',
-      ask: 'A company often settles a type of commodity import contract net in cash before delivery. In a system review these contracts are',
+      ask: 'A cable maker buys copper forward. In one group of contracts it usually takes the price difference in cash and lets the metal go. A system review should tag this group as',
       right: 'likely within Ind AS 109 as derivatives',
       wrong: [
-        ['outside, as every goods contract is', 'Goods taken as automatic exemption', 'A practice of net settlement removes the own-use shelter.'],
-        ['outside, until the delivery date arrives', 'Timing test invented', 'Scope is judged from the facts, not by waiting.'],
-        ['outside, as an export-import matter', 'Trade type taken as test', 'Geography does not decide scope.'],
+        ['outside Ind AS 109, as every goods contract is', 'Goods taken as automatic exemption', 'A practice of net settlement removes the own-use exemption.'],
+        ['outside Ind AS 109, until the delivery date', 'Timing test invented', 'Scope is judged from the facts, not by waiting.'],
+        ['outside Ind AS 109, as copper is its raw material', 'Line of business taken as test', 'What the company does with these contracts decides, not its trade.'],
       ],
       hint: 'What does the past practice show?',
       work: [['Test', 'Own use versus practice of net settlement']],
@@ -204,7 +210,7 @@ export const { pack, templates } = defineGuide('R35', {
       wrong: [
         ['Adding a column of invoice amounts', 'Calculation taken as learning', 'A fixed formula does not learn.'],
         ['Printing a bill after a scan', 'Fixed step taken as learning', 'The action is preset.'],
-        ['Opening a drawer after a login', 'Fixed rule taken as learning', 'It follows a set rule.'],
+        ['Sending a reminder on a set date', 'Fixed rule taken as learning', 'It follows a set rule.'],
       ],
       hint: 'Which one improves from data?',
       work: [['Learning', 'Patterns from examples']],
@@ -259,7 +265,7 @@ export const { pack, templates } = defineGuide('R35', {
           wrong: [
             ['denial of service', 'Traffic flood assumed', 'No system was flooded.'],
             ['insider fraud', 'Staff intent assumed', 'The employee was tricked, not dishonest.'],
-            ['a blockchain fork', 'Unrelated term', 'No blockchain is involved.'],
+            ['a supply chain attack', 'False name taken as the route', 'The supplier’s own systems were not used; a false email was.'],
           ],
           why: 'The email tricked the user into giving the password.',
         },
@@ -267,9 +273,9 @@ export const { pack, templates } = defineGuide('R35', {
           ask: 'Which measure would most limit the loss of data?',
           right: 'frequent, secure, tested backups',
           wrong: [
-            ['a new logo on invoices', 'Cosmetic step', 'It protects nothing.'],
-            ['longer payment terms', 'Commercial step', 'It does not restore data.'],
-            ['one shared admin login', 'Weakening step', 'It widens the damage.'],
+            ['a course on phishing for all staff', 'Prevention taken as recovery', 'It makes an attack less likely but brings no data back.'],
+            ['a longer password for every user', 'Prevention taken as recovery', 'The password was given away, so its length did not matter.'],
+            ['one shared login for the finance team', 'Weakening step', 'It widens the damage.'],
           ],
           why: 'Recent backups allow recovery without paying.',
         },
@@ -290,13 +296,13 @@ export const { pack, templates } = defineGuide('R35', {
     }),
     long({
       c: 'c6', d: 'complex',
-      ask: 'A transport company reports local routes, where an authority sets fares, separately from inter-city routes, where it sets its own prices. Management wants to combine them into one operating segment. Explain how technology can support the decision, and what judgement remains.',
+      ask: 'A hospital company reports hospitals that treat patients under a state scheme, at rates fixed by the state, separately from hospitals where it sets its own fees. Management wants to combine them into one operating segment. Explain how technology can support the decision, and what judgement remains.',
       steps: [
         ['Extract segment revenue, costs, assets and other data from the accounting system', 1],
         ['Define criteria: similar economic characteristics such as margins and trends', 1],
         ['Similarity of service, process, customer type, distribution and regulation', 1],
         ['Run comparisons over several periods with analysis tools', 1],
-        ['Here fare regulation and pricing differ, so aggregation is doubtful', 1],
+        ['Here the regulation, the pricing and the payer differ, so aggregation is doubtful', 1],
         ['Management judges, documents the reasoning and evidence, and discloses the judgement', 1],
       ],
       hint: 'Data first, then the Ind AS 108 tests.',
@@ -305,7 +311,7 @@ export const { pack, templates } = defineGuide('R35', {
     }),
     long({
       c: 'c6', d: 'medium',
-      ask: 'A company sells connections with modems and installation. It wants an automated check for whether each promise in a contract is distinct under Ind AS 115. Describe the steps and two cautions.',
+      ask: 'A lift maker signs hundreds of contracts for lifts, their installation and five years of maintenance. It wants an automated check for whether each promise in a contract is distinct under Ind AS 115. Describe the steps and two cautions.',
       steps: [
         ['Capture contract clauses and give each contract a unique identifier', 1],
         ['Tag facts as fields or yes/no values: customer can benefit on its own, available from others', 1],
@@ -330,6 +336,49 @@ export const { pack, templates } = defineGuide('R35', {
       hint: 'Which costs effort?',
       work: [['Challenges', 'Training, breach risk, jobs']],
       why: 'New tools need people who can run and check them.',
+    }),
+    long({
+      c: 'c3', d: 'complex',
+      ask: 'A furniture maker wants its ERP to value stock under Ind AS 2 and to have internal control over financial reporting built in. Describe the set-up, the controls, and what the company can do if it cannot afford an ERP.',
+      steps: [
+        ['Set up a bill of materials and purchase order approvals, so that quantities and material costs are right', 1],
+        ['Fix one costing method, link labour to time records, and absorb fixed overhead on normal capacity', 1],
+        ['Segregate duties: different users order, receive and record', 1],
+        ['Limit access to cost data by role, and route purchases for approval by value', 1],
+        ['Track movement by barcode or radio tag, and match physical counts with the records', 1],
+        ['Use reports to flag slow-moving stock and unusual costs, so that write-down to net realisable value is considered', 1],
+        ['Without an ERP: export quantities, costs and hours to a spreadsheet, and work out material, labour and overhead by formula', 1],
+        ['Then compare the result with physical counts, investigate differences and keep the working', 1],
+      ],
+      hint: 'Three parts: cost set-up, controls, then the spreadsheet route.',
+      work: [['Set-up', 'Materials, labour, overhead'], ['Controls', 'Duties, access, approval, tracking, counts'], ['Fallback', 'Spreadsheet and counts']],
+      why: 'Stock is right only when both the cost rules and the controls around them are right.',
+    }),
+    mcq({
+      c: 'c5', d: 'medium',
+      ask: 'Ten companies in a supply chain record their dealings on one blockchain. What is the main gain for their financial reporting?',
+      right: 'Less reconciling, as all share one record',
+      wrong: [
+        ['No need for judgement on revenue timing', 'Record taken as accounting policy', 'The chain does not decide when control passes.'],
+        ['Freedom to delete entries that were wrong', 'Record taken as easy to alter', 'Past entries are hard to change; a correction is a new entry.'],
+        ['One company in charge of everyone’s ledger', 'Central control assumed', 'The ledger is spread across the participants.'],
+      ],
+      hint: 'How many versions of each dealing are there now?',
+      work: [['Before', 'Each company keeps its own version'], ['After', 'One shared version with an audit trail']],
+      why: 'A shared ledger that is hard to alter cuts reconciling and gives a ready audit trail.',
+    }),
+    mcq({
+      c: 'c3', d: 'medium',
+      ask: 'A company often misses related party dealings when it prepares its notes. Which ERP control deals with this best?',
+      right: 'Identity checks and separate ledger codes',
+      wrong: [
+        ['A larger server with faster month-end reports', 'Speed taken as control', 'A faster report still lacks the tag that marks a related party.'],
+        ['A rule that locks each month after it is closed', 'Period control named', 'That protects cut-off, not the finding of related parties.'],
+        ['Daily backups of the ledger to a second site', 'Recovery control named', 'Backups protect data; they do not classify it.'],
+      ],
+      hint: 'How would the system know who is related?',
+      work: [['New account', 'Verify who is behind it'], ['Ledger code', 'Dealings add up by themselves for the note']],
+      why: 'If related parties are identified when the account is opened, their dealings can be totalled for disclosure.',
     }),
   ],
   glossary: [

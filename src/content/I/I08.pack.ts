@@ -35,7 +35,7 @@ export const { pack, templates } = defineGuide('I08', {
       steps: [
         { title: 'Read the questions first (3 minutes)', md: 'Know what you are looking for.' },
         { title: 'Read the facts and tag them (7 minutes)', md: 'Write AC, TAX, GST, AUD, LAW or FIN against each fact.' },
-        { title: 'Answer the objective part (10 minutes)', md: 'Compute on the question paper. Do not leave one unmarked.' },
+        { title: 'Answer the objective part (10 minutes)', md: 'Do the sums as rough work in the answer book: only your roll number may go on the question paper. Do not leave one unmarked.' },
         { title: 'Plan the written part (5 minutes)', md: 'One heading for each demand, with the figure that goes under it.' },
         { title: 'Write (27 minutes)', md: 'Provision, application, conclusion. Show the working.' },
         { title: 'Read back (3 minutes)', md: 'Check that each demand has a conclusion.' },

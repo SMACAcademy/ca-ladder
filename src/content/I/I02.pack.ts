@@ -22,8 +22,8 @@ export const { pack, templates } = defineGuide('I02', {
       title: 'Read a long case in five passes',
       steps: [
         { title: 'Read the questions first', md: 'They tell you what to hunt for in the story.' },
-        { title: 'Mark facts and figures', md: 'Underline dates, amounts, percentages, and who did what. Put a question mark beside opinions.' },
-        { title: 'List the issues', md: 'Write each one as a question in the margin: “Is the grant to be shown as income now?”' },
+        { title: 'Mark facts and figures', md: 'Pick out dates, amounts, percentages, and who did what. Keep opinions apart. In practice, underline them. In the exam nothing but your roll number may be written on the question paper, so put the few that matter in a short working note in your answer book.' },
+        { title: 'List the issues', md: 'Put each one as a question: “Is the grant to be shown as income now?”' },
         { title: 'Draw the timeline', md: 'Put events in date order. Mark the year end, the report date and any deadline.' },
         { title: 'Plan the answer', md: 'For each issue note the rule, the folder where it sits, and the likely conclusion.' },
       ],
@@ -81,6 +81,7 @@ export const { pack, templates } = defineGuide('I02', {
     ['c5', 'Why draw a timeline?', 'Many rules turn on whether an event came before or after a date.', 'Before or after the year end decides whether an event adjusts the figures.', 'Reading events in the order the story tells them.'],
     ['c5', 'What should you do when two figures for the same thing differ?', 'Reconcile them or say which you use and why.', 'Sales of ₹ 8 crore in the text and ₹ 8.4 crore in a table.', 'Picking the first figure you see.'],
     ['c5', 'A new event after the year end that did not exist then: what is its usual effect?', 'No adjustment to the figures; disclose it if material.', 'A fire in April for a 31 March year end.', 'Writing down the stock at 31 March.'],
+    ['c5', 'What if an event after the year end means the business cannot continue?', 'The accounts are not prepared on a going concern basis, even though the event is new.', 'A fire in April destroys the only plant and the owners decide to close.', 'Stopping at “disclose it” without testing going concern.'],
     ['c6', 'What do you read before the story?', 'The requirements, so you know what to hunt for.', 'A question on deferred tax sends you to the depreciation figures.', 'Reading the whole story twice with no target.'],
     ['c6', 'How do marks guide the length of an answer?', 'Roughly one clear point for each mark.', 'A 6-mark part needs about six distinct points.', 'A page for 2 marks and three lines for 8.'],
     ['c6', 'What order should a written answer follow?', 'Rule, application to the facts, conclusion.', 'State the rule on events after the year end; test the fire; decide.', 'Beginning with a conclusion and no support.'],
@@ -111,7 +112,7 @@ export const { pack, templates } = defineGuide('I02', {
     }),
     mcq({
       c: 'c2', d: 'easy',
-      ask: 'Which is the best way to write an issue in your margin notes?',
+      ask: 'Which is the best way to write an issue in your working notes?',
       right: 'Can the grant be shown as income this year?',
       wrong: [
         ['Government grants and their different kinds', 'A heading in place of a question', 'It does not say what has to be decided.'],
@@ -128,7 +129,7 @@ export const { pack, templates } = defineGuide('I02', {
       right: false,
       reason: 'Reading the requirements first tells you which facts to hunt for and saves time.',
       slip: ['Story order followed blindly', 'Reading without a target means a second reading is needed.'],
-      hint: 'What would guide your underlining?',
+      hint: 'What would tell you which facts to pick out?',
       work: [['First', 'Requirements'], ['Then', 'The story, with those in mind']],
       why: 'The requirements are the map of what matters.',
     }),

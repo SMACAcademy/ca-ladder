@@ -3,24 +3,15 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **M07** tax treatment of securitisation taught as uncertain: check against the Act in force.
-- **M08** entry and exit load convention: the chapter's rule and its worked answers differ. Check.
-- **M09** binomial and Black-Scholes sums, exercise style: check.
-- **M10** netting by an Indian subsidiary, cancellation period of forward contracts, money-market sums: check.
 - **D14** who approves and who authorises a search: check.
 - **D15** block assessment rate and time limit, updated-return dates: check. Approving Panel detail and the 40% coffee rule left out.
 - **D16** revision time limits (sections 377 and 378) and vacation of a stay: check.
 - **D17** fee and penalty rates: check. Repeal, representatives' disqualification and sections 533 to 535 are light.
 - **D18** sections 470, 472 and 494, penalty sums and dates: check. Black money rules rest on the chapter alone.
-- **M13** terminal value taught by the standard method, not the chapter's: check.
-- **M15** the start-up definition (10 years, ₹ 100 crore turnover) may have been widened in 2026: check.
-- **M11** GDR cooling period and listing details left out.
 - **D23** the start date of the multilateral instrument for withholding tax, and the simplified top-up tax: check.
 - **D25** subject-to-tax-rule formula: check.
 - **X01, X02** reverse charge table and sum, section 9(5) coverage: check.
 - **X03–X07** section 14 rate change (X05), fine paid to a department (X04), credit reversal on sale of capital goods and rule 43 (X07), after-sale discounts (X06), money-changing value: check. Vouchers, telecom tower and pharma return points left out.
-- **I05–I08** written without chapter files: independence, related-party ratification, 180-day credit reversal, interest to small enterprises, own-branch supply: check every rule against the source topics.
-- **I01–I04** written without chapter files: later events and evidence (I02), the figures and the eight-year loss limit after a merger (I03, I04): check.
 - **V21** two-year cooling-off after a directorship left out. **V22** disciplinary fines and suspension may have been raised by the 2022 amendment: check.
 - **D02** farm buildings on urban land: the chapter's table and conditions differ. Check.
 - **D03** case-law holdings: check. Partner pay under presumptive schemes left out.
@@ -71,3 +62,8 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **M01–M05** examined 23 December 2026, 84 questions worked. M05: free cash flow to equity now deducts the preference dividend. The valuer's code was not seen in a 2026 text.
 - **R26–R30** examined 23 December 2026, 89 questions worked and more added. R29: a reverse acquisition had two defensible prices; corrected. R27: the chapter's figure for a continuing-involvement asset differs from the standard, so only the liability is asked.
 - **V11–V15** examined 23 December 2026, 76 questions worked. V14 (depreciation rates treated as a policy difference) and V15 (branch audit of other banks, sections tied to nationalised banks only) corrected.
+- **R21–R25** examined 23 December 2026, 95 questions worked and 16 added. R22 (a rounded figure made the right answer look wrong), R24 (land put under the wrong standard) corrected.
+- **M11–M15** examined 23 December 2026, 84 questions worked. M15 start-up limits brought up to date (10 years and ₹200 crore; deep tech 20 years and ₹300 crore, notified 4 February 2026), from search extracts of official pages. To confirm: whether the Seed Fund closed on 31 May 2026.
+- **M06–M10** examined 23 December 2026, 80 questions worked, no marked answer wrong. M07: securitisation trusts are taxed by pass-through under section 221 of the 2025 Act; that and the three-day cancellation of forwards (M10) rest on secondary sources.
+- **I05–I08** examined 23 December 2026, 66 questions worked. I07: goods imported only for repair take the recipient's location, corrected. The section 188(3) ratification rule rests on secondary pages.
+- **I01–I04** examined 23 December 2026, 64 questions worked. Advice to write on the question paper removed: an official 2017 notice counts it as unfair means (no 2026–27 instruction repeating it was found).

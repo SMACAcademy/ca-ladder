@@ -30,6 +30,8 @@ export const { pack, templates } = defineGuide('I04', {
           ['Terminal value', 'Next year’s cash flow ÷ (discount rate − growth)'],
           ['Equity value', 'Enterprise value − debt + cash'],
           ['Unlevered beta', 'Equity beta ÷ [1 + (1 − tax) × debt ÷ equity]'],
+          ['Cost of equity', 'Risk-free rate + equity beta × market risk premium'],
+          ['Weighted cost of capital', 'Equity share × cost of equity + debt share × cost of debt × (1 − tax)'],
           ['Net gain to acquirer (cash)', 'Synergy − (price paid − target value)'],
           ['Highest ratio with no fall in acquirer’s EPS', 'Target EPS ÷ acquirer EPS, with no synergy'],
           ['Goodwill', 'Consideration + non-controlling interest + earlier holding − net identifiable assets'],
@@ -75,7 +77,7 @@ export const { pack, templates } = defineGuide('I04', {
     ['c6', 'How is a contingent consideration measured at acquisition?', 'At fair value, as part of consideration, classed as liability or equity.', 'An earn-out worth ₹ 6 crore today.', 'Recording it only when paid.'],
     ['c6', 'How long may the measurement period run?', 'Until the missing information is obtained, but not beyond one year from the acquisition date.', 'A valuation of a patent finalised in month nine.', 'Changing goodwill in year three.'],
     ['c6', 'How is a business combination of entities under common control accounted?', 'By the pooling of interests method, at carrying amounts, with no new goodwill.', 'A subsidiary merged into its sister company.', 'Fair valuing the assets and creating goodwill.'],
-    ['c7', 'What share of shareholders must move in an amalgamation?', 'Holders of at least three-fourths in value of the shares of the amalgamating company.', '80% in value accept the new shares.', 'Counting heads instead of value.'],
+    ['c7', 'What share of shareholders must move in an amalgamation?', 'Holders of at least three-fourths in value of the shares of the amalgamating company, leaving out shares the buyer or its subsidiary already holds.', '80% in value accept the new shares.', 'Counting heads instead of value.'],
     ['c7', 'How is a slump sale gain measured?', 'Fair market value of the capital assets, as prescribed, less net worth of the undertaking.', 'Value ₹ 45 crore less net worth ₹ 28 crore.', 'Splitting the price asset by asset.'],
     ['c7', 'For how long may a loss moved on amalgamation on or after 1.4.2025 be carried?', 'Only within eight tax years after the year it was first computed for the original company.', 'A loss of 2022-23 ends with 2030-31.', 'Giving a fresh eight years after the merger.'],
   ],
@@ -110,7 +112,7 @@ export const { pack, templates } = defineGuide('I04', {
       wrong: [
         ['₹ 20 crore', 'Multiple added to earnings', 'The multiple is applied by multiplying.'],
         ['₹ 1.5 crore', 'Multiple divided into earnings', 'Value is earnings times the multiple.'],
-        ['₹ 66 crore', 'Earnings yield taken off', 'No deduction is made.'],
+        ['₹ 88 crore', 'One year’s earnings taken off', 'The multiple already gives the whole value.'],
       ],
       hint: 'Multiply.',
       work: [['Value', '8 × 12']],
@@ -218,6 +220,24 @@ export const { pack, templates } = defineGuide('I04', {
       note: 'Debt beta is nil. Do not round the unlevered beta; round the answer to two decimals.',
     }),
     calc({
+      c: 'c3', d: 'medium',
+      vars: { rf: [6, 7], beta: [1, 1.2, 1.5, 1.8], prem: [5, 6], eq: [60, 70, 75, 80], kd: [8, 10, 12] },
+      when: (v) => v.rf + v.beta * v.prem > v.kd,
+      ask: (v) => `A buyer will fund a deal ${v.eq}% by equity and ${100 - v.eq}% by debt. The risk-free rate is ${v.rf}%, the equity beta at this mix is ${v.beta} and the market risk premium is ${v.prem}%. Debt costs ${v.kd}% before tax and the tax rate is 25%. What is the weighted cost of capital?`,
+      unit: 'percent', dp: 2,
+      answer: (v) => (v.eq * (v.rf + v.beta * v.prem) + (100 - v.eq) * v.kd * 0.75) / 100,
+      check: (v) => v.kd * 0.75 + (v.eq / 100) * (v.rf + v.beta * v.prem - v.kd * 0.75),
+      wrong: [
+        [(v) => (v.eq * (v.rf + v.beta * v.prem) + (100 - v.eq) * v.kd) / 100, 'Debt taken before tax', 'Interest saves tax, so use the cost after tax.'],
+        [(v) => ((100 - v.eq) * (v.rf + v.beta * v.prem) + v.eq * v.kd * 0.75) / 100, 'Weights swapped', 'The equity share goes with the cost of equity.'],
+        [(v) => v.rf + v.beta * v.prem, 'Cost of equity used alone', 'Lenders fund a part of the deal at a lower cost.'],
+      ],
+      hint: ['Cost of equity first.', 'Then weigh it with the after-tax cost of debt.'],
+      work: (v) => [['Cost of equity', `${v.rf} + ${v.beta} × ${v.prem} = ${Number((v.rf + v.beta * v.prem).toFixed(2))}%`], ['Cost of debt', `${v.kd} × 0.75 = ${v.kd * 0.75}%`], ['Weighted', `${v.eq / 100} × ${Number((v.rf + v.beta * v.prem).toFixed(2))} + ${Number((1 - v.eq / 100).toFixed(2))} × ${v.kd * 0.75}`]],
+      why: 'This rate discounts cash flows to the whole firm, because both lenders and owners fund it.',
+      note: 'Weights are at market value. Round to two decimals.',
+    }),
+    calc({
       c: 'c6', d: 'complex', unit: 'rupees', as: 'numeric', marks: 3,
       vars: { paid: range(80, 200, 5), na: range(60, 150, 10), pct: [70, 75, 80, 90], cont: range(2, 10, 2) },
       when: (v) => (v.paid + v.cont) * 100 + (100 - v.pct) * v.na > v.na * 100,
@@ -272,7 +292,7 @@ export const { pack, templates } = defineGuide('I04', {
       ],
       hint: 'Terminal value, present values, then from firm to share.',
       work: [['Terminal', '182 crore'], ['Enterprise', '158.05 crore'], ['Per share', '₹ 62.02']],
-      why: 'The buyer must find at least ₹ 15.95 crore of synergy (₹ 7.98 × 2 crore shares).',
+      why: 'The buyer must find at least ₹ 15.95 crore of synergy (₹ 140 crore offered − ₹ 124.05 crore).',
     }),
     caseSet({
       c: 'c5', d: 'complex',
@@ -316,7 +336,7 @@ export const { pack, templates } = defineGuide('I04', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'On 1 April 2026 Kosi Pharma Ltd. buys 80% of Teesta Biotech Ltd., an unrelated company, for ₹ 90 crore cash and a contingent payment with a fair value of ₹ 6 crore. Legal fees are ₹ 1.2 crore. Teesta’s net assets are ₹ 70 crore, and plant is worth ₹ 10 crore more than its carrying amount. Tax is 25.168%. In May 2027 the earn-out is re-estimated at ₹ 8 crore on better sales after the acquisition. Non-controlling interest is at its share of net assets.',
+      facts: 'On 1 April 2026 Kosi Pharma Ltd. buys 80% of Teesta Biotech Ltd., an unrelated company, for ₹ 90 crore cash and a further cash payment that depends on sales, with a fair value of ₹ 6 crore. Legal fees are ₹ 1.2 crore. Teesta’s net assets are carried at ₹ 70 crore, equal to their tax base, and plant is worth ₹ 10 crore more than its carrying amount. Tax is 25.168%. In May 2027 the earn-out is re-estimated at ₹ 8 crore on better sales after the acquisition. Non-controlling interest is at its share of net assets.',
       parts: [
         {
           ask: 'What are Teesta’s net identifiable assets at acquisition?',
@@ -355,7 +375,7 @@ export const { pack, templates } = defineGuide('I04', {
     }),
     caseSet({
       c: 'c7', d: 'complex',
-      facts: 'Godavari Steel Ltd. absorbs Mahi Alloys Ltd., a maker of alloys, in an amalgamation effective in tax year 2026-27. Holders of 82% in value of Mahi’s shares take Godavari shares and all assets and liabilities pass. Mahi has been in the business for nine years. Its business loss of ₹ 12 crore was first computed for tax year 2022-23. Conditions on assets and business are met at the date.',
+      facts: 'Godavari Steel Ltd. absorbs Mahi Alloys Ltd., a maker of alloys, in an amalgamation effective in tax year 2026-27. Holders of 82% in value of Mahi’s shares take Godavari shares and all assets and liabilities pass. Mahi has been in the business for nine years. Its business loss of ₹ 12 crore was first computed for the year 2022-23. Conditions on assets and business are met at the date.',
       parts: [
         {
           ask: 'Until which tax year may the loss be carried forward by Godavari?',

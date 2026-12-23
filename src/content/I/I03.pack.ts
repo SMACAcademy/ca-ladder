@@ -57,7 +57,7 @@ export const { pack, templates } = defineGuide('I03', {
     },
     {
       type: 'text',
-      md: '**Regime and MAT.** A domestic company may choose section 200 (22% plus 10% surcharge and 4% cess). Such a company cannot claim some deductions, such as additional depreciation, and is **not liable to minimum alternate tax**. Other companies pay the higher of normal tax and MAT, which is 14% of book profit (9% for a unit in an International Financial Services Centre), plus surcharge and cess. In working book profit, deferred tax and provisions for unascertained liabilities are added back.',
+      md: '**Regime and MAT.** A domestic company may choose section 200 (22% plus 10% surcharge and 4% cess). Such a company cannot claim some deductions, such as additional depreciation, and is **not liable to minimum alternate tax**. A new manufacturing company under section 201 is outside it too. Other domestic companies pay the higher of normal tax and MAT, which is 14% of book profit (9% for a unit in an International Financial Services Centre), plus surcharge and cess. In working book profit, deferred tax and provisions for unascertained liabilities are added back.',
     },
     { type: 'why', md: 'A case examiner likes this pairing because one fact, such as an unpaid bill or a revaluation, decides both a tax figure and a balance sheet figure. Get the fact into the right year and both follow.' },
   ],
@@ -292,7 +292,7 @@ export const { pack, templates } = defineGuide('I03', {
     }),
     caseSet({
       c: 'c3', d: 'complex',
-      facts: 'Sahyadri Textiles Ltd. accrued at 31 March 2027: ₹ 18,00,000 to a micro enterprise for yarn accepted on 1 February 2027, on written terms of 60 days, paid on 10 April 2027; a provision of ₹ 12,00,000 for doubtful debts, not written off; and bank interest of ₹ 9,00,000, which the bank turned into a new term loan in June 2027. The return is due on 31 October 2027.',
+      facts: 'Sahyadri Textiles Ltd. accrued at 31 March 2027: ₹ 18,00,000 to a micro enterprise that spins yarn, for goods accepted on 1 February 2027, on written terms of 60 days, paid on 10 April 2027; a provision of ₹ 12,00,000 for doubtful debts, not written off; and bank interest of ₹ 9,00,000, which the bank turned into a new term loan in June 2027. The return is due on 31 October 2027.',
       parts: [
         {
           ask: 'How much of these three sums is allowed in tax year 2026-27?',
@@ -375,7 +375,7 @@ export const { pack, templates } = defineGuide('I03', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Periyar Electronics Ltd. has unused tax losses of ₹ 10 crore at 31 March 2027, after several loss years. Signed orders give convincing evidence of ₹ 4 crore of taxable profit within the carry-forward period, apart from ₹ 1 crore of taxable temporary differences that reverse in time. It claimed a deduction of ₹ 2 crore that the authority is unlikely to accept fully. Disallowance of nil, ₹ 1 crore and ₹ 2 crore has chances of 30%, 20% and 50%.',
+      facts: 'Periyar Electronics Ltd. has unused tax losses of ₹ 10 crore at 31 March 2027, after several loss years. Signed orders give convincing evidence of ₹ 4 crore of taxable profit within the carry-forward period, apart from ₹ 1 crore of taxable temporary differences that reverse in time. For an earlier, profitable year, taxed at the same rate, it claimed a deduction of ₹ 2 crore that the authority is unlikely to accept fully. The later losses cannot be set off against that year. Disallowance of nil, ₹ 1 crore and ₹ 2 crore has chances of 30%, 20% and 50%.',
       parts: [
         {
           ask: 'On how much of the losses may a deferred tax asset be recognised?',
@@ -393,7 +393,7 @@ export const { pack, templates } = defineGuide('I03', {
           wrong: [
             ['₹ 2 crore', 'Most likely amount used', 'The question asks for the probability-weighted figure.'],
             ['₹ 1 crore', 'Simple average of the three', 'Weight each by its chance.'],
-            ['₹ 0.5 crore', 'Middle outcome weighted alone', 'All outcomes must be weighted.'],
+            ['₹ 0.2 crore', 'Middle outcome weighted alone', 'All outcomes must be weighted.'],
           ],
           why: '0 × 30% + 1 × 20% + 2 × 50% = 1.2.',
         },
@@ -439,7 +439,7 @@ export const { pack, templates } = defineGuide('I03', {
         ['Profit or loss gets ₹ 39,78,000, on the ₹ 15 crore recognised there', 1],
         ['Other comprehensive income gets ₹ 13,26,000, on the ₹ 5 crore revaluation', 1],
         ['No MAT applies under section 200 and no new MAT credit arises', 1],
-        ['The 31 March 2026 credit of a domestic company can be used after moving to section 200, up to 25% of the tax each year, within 15 years; recognise the asset only if recovery is probable', 2],
+        ['The 31 March 2026 credit of a domestic company can be used after moving to section 200, up to 25% of the tax payable each year, until the 15th tax year after the year in which the credit first arose; recognise the asset only if recovery is probable', 2],
       ],
       note: 'Tax year 2026-27. Rates as stated in the question.',
       hint: 'Remeasure, split by where the tax first went, then take the credit.',
