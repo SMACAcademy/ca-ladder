@@ -4,6 +4,14 @@ What each writer left out or was unsure of. An examiner settles each point again
 (`law-in-force.md`), then strikes it out here.
 
 
+## Blind test, 23 December 2026
+
+Fresh readers answered all 4,842 objective questions (one draw of each sum) without the key (`scripts/blind-test.ts`).
+4,836 agreed. The six differences were checked against the chapters: every marked answer stood. The readers flagged some
+25 questions as unclear or as giving an answer away; these were reworded. One of them hid a real mistake: T13 said that a
+motorcycle above ₹5 lakh needs no PAN, but rule 159 now includes motorcycles (only tractors are left out). Corrected.
+Long answers, cards and lessons were not part of this test.
+
 ## Settled
 
 - **C11–C16** examined 23 December 2026, 99 questions reworked. Still open: whether a maximum penalty covers the basic and daily parts together (stated in the notes of C11 q05 and C13 q06); C16 ceilings and schedule lists rest on the chapter alone.

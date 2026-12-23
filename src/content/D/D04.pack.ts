@@ -394,7 +394,7 @@ export const { pack, templates } = defineGuide('D04', {
           why: 'Vaigai holds all the shares and Noyyal is Indian.',
         },
         {
-          ask: 'What follows from the share sale in April 2031?',
+          ask: 'What follows for the gain on the plot when the shares are sold in April 2031?',
           right: 'The 2026-27 gain is taxed in Vaigai’s hands',
           wrong: [
             ['The gain is taxed in Noyyal’s hands for 2031-32', 'Receiver taxed in the year of breach', 'The charge is on the transferor for the year of the original transfer.'],

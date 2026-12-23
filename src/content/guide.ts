@@ -243,6 +243,18 @@ export function showFigure(value: number, unit: NumericUnit, dp: number, suffix?
   }
 }
 
+/** "1 months" and "3 month(s)", which drawn figures leave behind, put right in every text of a question. */
+function tidyCounts<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replace(/(\d[\d,.]*) ((?:[a-z]+ ){0,2}[a-z]+)\(s\)/g, (_, n: string, noun: string) => `${n} ${noun}${n === '1' ? '' : 's'}`)
+      .replace(/(^|[^\d.,/–−-])1 (month|day|year|share|unit|quarter|week|hour)s\b(?!’)/g, (_, before: string, noun: string) => `${before}1 ${noun}`) as T;
+  }
+  if (Array.isArray(value)) return value.map((v: unknown) => tidyCounts(v)) as T;
+  if (value !== null && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidyCounts(v as unknown)])) as T;
+  return value;
+}
+
 /** How many draws a calculation may look at to avoid poor wrong options. */
 const REDRAWS = 12;
 
@@ -263,7 +275,7 @@ export function calc<const K extends string>(spec: CalcSpec<K>): GuideQuestion {
     const dp = spec.dp ?? (spec.unit === 'rupees' || spec.unit === 'count' ? 0 : 2);
     const names = Object.keys(spec.vars) as K[];
     const draw = (rng: Rng): Vars<K> => Object.fromEntries(names.map((k) => [k, rng.pick(spec.vars[k])])) as Vars<K>;
-    const show = (n: number) => showFigure(n, spec.unit, dp, spec.suffix);
+    const show = (n: number) => tidyCounts(showFigure(n, spec.unit, dp, spec.suffix));
     const kind = spec.as ?? 'mcq';
 
     /** The question for one draw and how many poor options it shows, or null when its figures do not work. */
@@ -273,13 +285,13 @@ export function calc<const K extends string>(spec: CalcSpec<K>): GuideQuestion {
       const exact = spec.answer(v);
       if (!Number.isFinite(exact)) return null;
       const answer = roundTo(exact, dp);
-      const body = {
+      const body = tidyCounts({
         prompt: rich(spec.ask(v), spec.table ? [spec.table(v)] : undefined),
         conventions: list(spec.note),
         hints: list(spec.hint),
         working: steps(spec.work(v)),
         explanation: typeof spec.why === 'string' ? spec.why : spec.why(v),
-      };
+      });
       const errors = spec.wrong
         .map(([value, mistake, why], i) => ({ value: roundTo(value(v), dp), mistake, why, ...(i === 0 ? { key: true as const } : {}) }))
         .filter((e) => Number.isFinite(e.value) && show(e.value) !== show(answer));

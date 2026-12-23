@@ -310,7 +310,7 @@ export const { pack, templates } = defineGuide('X26', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Sumedha Appliances paid duty of ₹ 4,20,000 on 5 June 2026 on imported motors, and ₹ 60,000 of it was paid in excess due to a wrong rate applied in the bill of entry. The excess could not be seen from the bill of entry itself. All motors have since been sold at a price that included the full duty. It files a refund claim on 20 April 2027 with the correct assessment obtained on appeal.',
+      facts: 'Sumedha Appliances paid duty of ₹ 4,20,000 on 5 June 2026 on imported motors, and ₹ 60,000 of it was paid in excess due to a wrong rate applied in the bill of entry. The excess could not be seen from the bill of entry itself. All motors have since been sold at a price that included the full duty. It files a refund claim on 20 April 2027 with the correct assessment obtained by an appeal order of 10 February 2027.',
       parts: [
         {
           ask: 'Who receives the excess ₹ 60,000?',
@@ -334,7 +334,7 @@ export const { pack, templates } = defineGuide('X26', {
         },
         {
           ask: 'Is the claim of 20 April 2027 within time?',
-          right: 'Yes, as time may run from the appeal order',
+          right: 'Yes, as a year has not passed since the appeal order',
           wrong: [
             ['No, as one year from 5 June has passed', 'Date arithmetic wrong', 'One year from 5 June 2026 ends on 5 June 2027.'],
             ['No, as appeal orders give no fresh time', 'Judgment rule missed', 'The year runs from the date of the order.'],

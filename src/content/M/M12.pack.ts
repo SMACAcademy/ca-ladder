@@ -157,7 +157,7 @@ export const { pack, templates } = defineGuide('M12', {
       c: 'c4', d: 'medium',
       vars: { n: range(10, 80, 5), fr: [6, 6.5, 7, 7.25], rr: [5.5, 6, 7.5, 7.75, 8, 8.5], days: [90, 91, 180] },
       when: (v) => v.rr !== v.fr,
-      ask: (v) => `A borrower bought an FRA on ₹ ${v.n} crore at ${v.fr}%. On the fixing date the reference rate is ${v.rr}%. The period is ${v.days} days on a 365-day basis. How much does the borrower receive (a negative figure means the borrower pays)?`,
+      ask: (v) => `A borrower bought an FRA on ₹ ${v.n} crore at ${v.fr}%. On the fixing date the reference rate is ${v.rr}%. The period is ${v.days} days on a 365-day basis. Settlement is paid at the start of the period. How much does the borrower receive (a negative figure means the borrower pays)?`,
       unit: 'rupees',
       answer: (v) => (v.n * 10000000 * (v.rr - v.fr) * v.days) / 36500 / (1 + (v.rr * v.days) / 36500),
       check: (v) => (v.n * 10000000 * (v.rr - v.fr) * v.days) / (36500 + v.rr * v.days),
@@ -323,20 +323,20 @@ export const { pack, templates } = defineGuide('M12', {
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'Vindhya Cements Ltd. will borrow ₹ 48 crore for 6 months, starting 3 months from now. It fears rates will rise and buys a 3 × 9 FRA at 8%. On the fixing date the reference rate is 8.90%. Interest is calculated on months over 12.',
+      facts: 'Vindhya Cements Ltd. will borrow ₹ 48 crore for 6 months, starting 3 months from now. It wants to be safe if rates rise, and the bank quotes a 3 × 9 FRA at 8%. On the fixing date the reference rate is 8.90%. Interest is calculated on months over 12.',
       parts: [
         {
           ask: 'What kind of FRA position protects the company?',
-          right: 'Buying the FRA, which pays it if rates rise',
+          right: 'Buying the FRA',
           wrong: [
-            ['Selling the FRA, which pays it if rates fall', 'Borrower takes the lender’s side', 'A borrower is hurt by rising rates.'],
-            ['Buying a floor, which pays it if rates fall', 'Wrong protection', 'A floor protects income from falling rates.'],
-            ['Selling a cap, which earns it a premium', 'Premium income mistaken for cover', 'A sold cap adds to the loss when rates rise.'],
+            ['Selling the FRA', 'Borrower takes the lender’s side', 'A borrower is hurt by rising rates.'],
+            ['Buying a floor', 'Wrong protection', 'A floor protects income from falling rates.'],
+            ['Selling a cap', 'Premium income mistaken for cover', 'A sold cap adds to the loss when rates rise.'],
           ],
           why: 'The buyer of an FRA receives when the reference rate is above the agreed rate.',
         },
         {
-          ask: 'The settlement amount (paid at the start of the loan) is about',
+          ask: 'The company takes the right side of the FRA. The settlement amount (paid at the start of the loan) is about',
           right: '₹ 20,67,975',
           wrong: [
             ['₹ 21,60,000', 'Not discounted', 'Settlement is at the start, so discount for 6 months at 8.90%.'],

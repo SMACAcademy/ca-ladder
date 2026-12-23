@@ -409,7 +409,7 @@ export const { pack, templates } = defineGuide('K06', {
       hint: 'Ask of each item: is it a cost, and at which stage?',
       work: [['Material', '₹ 40,00,000'], ['Wages', '₹ 12,00,000'], ['Direct expenses', '₹ 6,20,000'], ['Excluded from prime cost', 'GST, interest, demurrage'], ['Later stages', '58,20,000 + 8,80,000 = 67,00,000; + interest 3,00,000 = 70,00,000']],
       why: 'Creditable GST and demurrage stay out, a subsidy reduces cost, and interest waits until cost of sales.',
-      note: 'Power is treated as a direct expense. Moulds are written off evenly.',
+      note: 'Power is treated as a direct expense. Moulds are written off evenly. Interest is shown in the cost sheet as a separate item before cost of sales.',
     }),
     long({
       c: 'c1', d: 'complex',

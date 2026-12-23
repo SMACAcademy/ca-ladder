@@ -324,7 +324,7 @@ export const { pack, templates } = defineGuide('V03', {
           why: '₹ 18 lakh + ₹ 21 lakh + ₹ 9 lakh = ₹ 48 lakh.',
         },
         {
-          ask: 'What should the total of ₹ 48 lakh against materiality of ₹ 50 lakh make the auditor do?',
+          ask: 'What should this total, set against materiality, make the auditor do?',
           right: 'Consider revising the strategy and the plan',
           wrong: [
             ['Accept the accounts, as the total is lower', 'Below materiality taken as safe', 'A total near materiality leaves little room for undetected errors.'],

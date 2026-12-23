@@ -64,7 +64,7 @@ export const { pack, templates } = defineGuide('U11', {
     {
       type: 'example',
       title: 'LLP: must it be audited?',
-      md: 'Kaveri Design LLP has a turnover of ₹ 70,00,000 and a contribution of ₹ 10,00,000.\n\nAn LLP need not get its accounts audited if turnover does not exceed ₹ 40,00,000 **or** contribution does not exceed ₹ 25,00,000. Contribution is within ₹ 25,00,000, so no audit is compulsory, although turnover is high.\n\nBut it is **not** a “small LLP”: that needs contribution up to ₹ 25,00,000 **and** turnover up to ₹ 40,00,000 in the preceding year.',
+      md: 'Kaveri Design LLP has a turnover of ₹ 70,00,000 and a contribution of ₹ 10,00,000.\n\nAn LLP need not get its accounts audited if turnover does not exceed ₹ 40,00,000 **or** contribution does not exceed ₹ 25,00,000. Contribution is within ₹ 25,00,000, so no audit is compulsory, although turnover is high. In practice many advisers read the rule the other way and audit an LLP once **either** limit is crossed; in the exam, quote the words of rule 24(8).\n\nBut it is **not** a “small LLP”: that needs contribution up to ₹ 25,00,000 **and** turnover up to ₹ 40,00,000 in the preceding year.',
     },
     { type: 'why', md: 'People outside the management rely on these accounts: the legislature, donors, members, partners and lenders. Each of them fears a different loss, so the audit must be aimed at that loss.' },
   ],
@@ -263,15 +263,15 @@ export const { pack, templates } = defineGuide('U11', {
     mcq({
       c: 'c5', d: 'medium',
       ask: 'Which LLP must get its accounts audited under the LLP Rules, 2009?',
-      right: 'Turnover ₹ 45 lakh and contribution ₹ 30 lakh',
+      right: 'Turnover ₹ 65 lakh and contribution ₹ 40 lakh',
       wrong: [
-        ['Turnover ₹ 2 crore and contribution ₹ 20 lakh', 'One limit crossed taken as enough', 'Contribution does not exceed ₹ 25 lakh, so it is exempt.'],
-        ['Turnover ₹ 35 lakh and contribution ₹ 3 crore', 'Large contribution taken as enough', 'Turnover does not exceed ₹ 40 lakh, so it is exempt.'],
+        ['Turnover ₹ 38 lakh and contribution ₹ 24 lakh', 'Nearness to the limits taken as enough', 'Neither figure exceeds its limit.'],
+        ['Turnover ₹ 26 lakh and contribution ₹ 10 lakh', 'The contribution limit applied to turnover', 'The turnover limit is ₹ 40 lakh.'],
         ['Turnover ₹ 40 lakh and contribution ₹ 25 lakh', 'Limit figures read as crossed', 'Neither figure exceeds its limit.'],
       ],
-      hint: 'Staying within either limit is enough for exemption.',
+      hint: 'The limits are ₹ 40 lakh of turnover and ₹ 25 lakh of contribution.',
       work: [['Exempt', 'Turnover up to ₹ 40 lakh or contribution up to ₹ 25 lakh'], ['Audit', 'Both limits crossed']],
-      why: 'Compulsory audit applies only when turnover and contribution both exceed their limits.',
+      why: 'Both figures exceed their limits, so no exemption is open on any reading of the rule.',
     }),
     caseSet({
       c: 'c4', d: 'medium',

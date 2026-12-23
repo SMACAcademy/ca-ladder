@@ -306,7 +306,7 @@ export const { pack, templates } = defineGuide('X06', {
     calc({
       c: 'c7', d: 'medium',
       vars: { rsp: [70, 140, 210, 350, 420], packs: range(500, 2000, 100), dealer: [55, 65] },
-      ask: (v) => `A maker supplies ${v.packs} packets of pan masala to a distributor at ${inr(v.dealer)}% of the retail sale price of ${inr(v.rsp)} printed on each. The applicable rate is 40% IGST. What is the value of supply under rule 31D?`,
+      ask: (v) => `A maker supplies ${v.packs} packets of pan masala to a distributor at ${v.dealer}% of the retail sale price of ${inr(v.rsp)} printed on each. The applicable rate is 40% IGST. What is the value of supply under rule 31D?`,
       unit: 'rupees',
       answer: (v) => (v.packs * v.rsp * 100) / 140,
       check: (v) => v.packs * v.rsp - (v.packs * v.rsp * 40) / 140,

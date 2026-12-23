@@ -336,7 +336,7 @@ export const { pack, templates } = defineGuide('B15', {
       facts: 'Konkan Toys Ltd. has a firm contract to deliver goods on 15 April 2027, with a penalty of ₹ 30,00,000 if late. The expected profit is ₹ 6,00,000. On 31 March 2027 a fire has stopped the only plant and late delivery is certain. The board also decided on 25 March to sell its puzzle unit, but no buyer has signed. The unit is expected to lose ₹ 10,00,000 next year.',
       parts: [
         {
-          ask: 'The provision for the penalty is',
+          ask: 'Konkan has taken nothing from the customer and has no goods to deliver. The provision for the penalty is',
           right: '₹ 30,00,000',
           wrong: [
             ['₹ 24,00,000', 'Expected profit set off', 'No profit has been earned by the year end.'],

@@ -316,7 +316,7 @@ export const { pack, templates } = defineGuide('G06', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Nila Tiles, a registered dealer, hires night guards for its yard from an unregistered proprietor. The guards work on the night of 10 March, and tax is payable by Nila Tiles under reverse charge. The proprietor raises no invoice. Nila Tiles issues its own invoice on 20 March. The fee of ₹ 24,000 is debited in its bank on 28 March and entered in its books on 31 March.',
+      facts: 'Nila Tiles, a registered dealer, hires night guards for its yard from an unregistered proprietor. The guards work on the night of 10 March, and tax is payable by Nila Tiles under reverse charge. An invoice in the prescribed form is issued on 20 March by the person whom the law makes responsible. The fee of ₹ 24,000 is debited in its bank on 28 March and entered in its books on 31 March.',
       parts: [
         {
           ask: 'Who issues the invoice?',

@@ -226,7 +226,7 @@ export const { pack, templates } = defineGuide('R27', {
     }),
     calc({
       c: 'c8', d: 'complex',
-      ask: (v) => `Luni Ltd. owes a lender ${inr(v.s * v.f + v.g)}. It settles the whole loan by issuing ${inr(v.s)} shares of face value ₹ 10 whose fair value is ₹ ${v.f} each. The lender is not a shareholder, and the loan terms gave no right to shares. What gain goes to profit or loss?`,
+      ask: (v) => `Luni Ltd. owes a lender ${inr(v.s * v.f + v.g)}. It settles the whole loan by issuing ${v.s.toLocaleString('en-IN')} shares of face value ₹ 10 whose fair value is ₹ ${v.f} each. The lender is not a shareholder, and the loan terms gave no right to shares. What gain goes to profit or loss?`,
       vars: { s: [20000, 25000, 30000, 40000], f: [60, 70, 80, 90], g: range(200000, 800000, 50000) },
       unit: 'rupees',
       answer: (v) => v.g,

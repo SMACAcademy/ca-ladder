@@ -356,7 +356,7 @@ export const { pack, templates } = defineGuide('T06', {
     }),
     caseSet({
       c: 'c7', d: 'medium',
-      facts: 'Harpreet, a resident individual, runs a wholesale shop. Turnover for 2026-27 is ₹ 2,40,00,000. Of this ₹ 10,00,000 is received in cash and the rest by bank before 31 August 2027. It is the first year in which the presumptive scheme is being considered. Harpreet’s accounts show a profit of ₹ 9,00,000, and total income would exceed the basic exemption limit.',
+      facts: 'Harpreet, a resident individual, runs a wholesale shop. Turnover for 2026-27 is ₹ 2,40,00,000. Of this ₹ 10,00,000 is received in cash and the rest by bank before 31 August 2027. A tenth of all payments of the year are made in cash. It is the first year in which the presumptive scheme is being considered. Harpreet’s accounts show a profit of ₹ 9,00,000, and total income would exceed the basic exemption limit.',
       parts: [
         {
           ask: 'Is Harpreet eligible for the presumptive scheme?',

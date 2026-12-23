@@ -313,7 +313,7 @@ export const { pack, templates } = defineGuide('D06', {
     }),
     caseSet({
       c: 'c6', d: 'complex',
-      facts: 'Kosi Forge Ltd., an industrial company with a business loss of ₹ 70,00,000 first computed for 2021-22, amalgamates into Teesta Ltd. on 1 October 2026. All conditions are met on the date. In 2029 Teesta sells half the plant taken over, so that less than three-fourths of the acquired fixed assets remain.',
+      facts: 'Kosi Forge Ltd., an industrial company with a business loss of ₹ 70,00,000 suffered in the financial year 2021-22, amalgamates into Teesta Ltd. on 1 October 2026. All conditions are met on the date. In 2029 Teesta sells half the plant taken over, so that less than three-fourths of the acquired fixed assets remain.',
       parts: [
         {
           ask: 'The loss becomes, for the year of amalgamation,',

@@ -273,15 +273,15 @@ export const { pack, templates } = defineGuide('R32', {
     mcq({
       c: 'c4', d: 'medium',
       ask: 'A company used fair value as deemed cost of its buildings at transition and will use the revaluation model from the first Ind AS year. Is this a change in accounting policy?',
-      right: 'No, both use fair value of the same assets',
+      right: 'No, as fair value was used for the assets at both points',
       wrong: [
         ['Yes, as deemed cost is a form of cost model', 'Label taken as a policy', 'Deemed cost is only a starting amount.'],
         ['Yes, and prior years must be restated again', 'Retrospective change assumed', 'There is no change to restate.'],
-        ['No, as policies never change on transition', 'Too wide a rule', 'Policies often differ from previous GAAP.'],
+        ['No, as a company can never change its policies', 'Too wide a rule', 'Policies may change when a standard needs it or the new one is more relevant.'],
       ],
       hint: 'What figure stands in both places?',
       work: [['At transition', 'Fair value'], ['First year', 'Revaluation model, also fair value']],
-      why: 'Using the words deemed cost does not create a different policy.',
+      why: 'Deemed cost is only the opening amount. It does not commit the company to the cost model, so using revaluation from the first year changes no policy.',
     }),
     caseSet({
       c: 'c5', d: 'medium',

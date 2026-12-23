@@ -200,7 +200,7 @@ export const { pack, templates } = defineGuide('D08', {
       c: 'c6', d: 'medium',
       vars: { ti: range(2500000, 6500000, 500000), cr: range(600000, 1500000, 100000) },
       when: (v) => v.cr > (v.ti * 6292) / 100000,
-      ask: (v) => `A domestic company opts for section 200 in 2026-27. Total income is ${inr(v.ti)} and the unused MAT credit at 31 March 2026 is ${inr(v.cr)}, within its time limit. How much credit is carried forward after this year?`,
+      ask: (v) => `A domestic company opts for section 200 in 2026-27. Total income is ${inr(v.ti)} and the unused MAT credit at 31 March 2026 is ${inr(v.cr)}, within its time limit. Set-off is limited to 25% of the tax with surcharge and cess. How much credit is carried forward after this year?`,
       unit: 'rupees',
       answer: (v) => v.cr - (v.ti * 6292) / 100000,
       check: (v) => v.cr - 0.25 * (v.ti * 0.22 * 1.1 * 1.04),

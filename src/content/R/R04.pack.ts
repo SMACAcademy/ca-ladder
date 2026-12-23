@@ -222,7 +222,7 @@ export const { pack, templates } = defineGuide('R04', {
     calc({
       c: 'c6', d: 'medium',
       vars: { q1: [500, 540, 580, 620], q2: [840, 880, 920, 960] },
-      ask: (v) => `A pump maker has fixed production overhead of ${inr(960000)} a quarter and normal output of 800 pumps a quarter, with no seasonal pattern. It made ${v.q1} pumps in quarter 1 and ${v.q2} pumps in quarter 2. How much unallocated overhead is expensed for the six months in total?`,
+      ask: (v) => `A pump maker has fixed production overhead of ${inr(960000)} a quarter and normal output of 800 pumps a quarter, with no seasonal pattern. It made ${v.q1} pumps in quarter 1 and ${v.q2} pumps in quarter 2. Measured year to date, how much unallocated overhead is expensed for the six months in total?`,
       unit: 'rupees',
       answer: (v) => 1920000 - (v.q1 + v.q2) * 1200,
       check: (v) => 1200 * (800 - v.q1) - 1200 * (v.q2 - 800),

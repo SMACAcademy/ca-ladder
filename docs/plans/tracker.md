@@ -17,13 +17,15 @@ Hosting and deploys: [docs/deploy.md](../deploy.md).
 Plan and decisions: [three-levels/README.md](three-levels/README.md). Branch `feat/three-levels`.
 
 - [x] App shell for three exams; CA path, study plan, cross-reference sheets, official links
-- [x] Intermediate: 115 of 115 topics written
-- [ ] Intermediate examined: 65 of 115 (B01–B22, C01–C16, T01–T14, K01–K05, K11–K14, U07, U11–U13)
-- [ ] Final: 94 of 132 topics written, none examined
-- [ ] Final still to write (38): M05 M10 M14 M15; V15 V20; D02 D03 D07 D08 D09 D13 D18 D21 D22; X01 X02 X06 X07 X09 X10 X11 X12 X14 X15 X16 X17 X19 X20 X21 X22 X25 X26 X27; I03 I04 I07 I08
-- [ ] Examination started but cut short, so do it again in full: B23–B28, G01–G13, K06–K10, U01–U06, U08–U10, F01–F11, S01–S06, R01–R10
+- [x] Intermediate: 115 of 115 topics written and examined
+- [x] Final: 132 of 132 topics written and examined
+- [x] Open doubts settled or recorded: [three-levels/examiner-notes.md](three-levels/examiner-notes.md)
+- [x] Sums draw again when a wrong option would give itself away (`REDRAWS` in `src/content/guide.ts`; `scripts/sweep-draws.ts` lists what is left)
+- [ ] Blind test: fresh readers answer every objective question without the key (`scripts/blind-test.ts`), differences settled
+- [ ] Before the May 2027 exam: read the institute's May 2027 statutory updates for GST and auditing when they appear, and recheck the export remission scheme after 31 December 2026
+- [ ] For exams after 1 April 2027: rewrite U12 (expected credit loss for banks)
 
-State on 23 December 2026: the writing stopped at a usage limit that resets on 25 December, 6:30 pm. An unexamined topic passes the automatic checks, but nobody has reworked its answers against the source. The tests `guides.{D,I,M,V,X}.test.ts` fail until every topic exists: leave them failing, they stop an incomplete release. Working material (chapter text, writer and examiner briefs) is in `.work/three-levels/`, which git ignores.
+Examined means that a second reader worked every question against the source. Working material (chapter text, briefs, blind test) is in `.work/three-levels/`, which git ignores.
 
 - [ ] Full test run, then the owner's go-ahead to publish
 

@@ -280,7 +280,7 @@ export const { pack, templates } = defineGuide('C07', {
     }),
     calc({
       c: 'c4', d: 'medium',
-      vars: { d: range(11, 241, 10) },
+      vars: { d: range(11, 141, 5) },
       ask: (v) => `Vikram is a significant beneficial owner of a company but did not make the declaration. The failure continued for ${v.d} days. What penalty does Vikram face?`,
       unit: 'rupees',
       answer: (v) => Math.min(2_00_000, 50_000 + 1_000 * (v.d - 1)),
@@ -289,12 +289,12 @@ export const { pack, templates } = defineGuide('C07', {
         [(v) => Math.min(2_00_000, 50_000 + 1_000 * v.d), 'Charged the daily amount for the first day too', 'The further penalty runs for each day after the first.'],
         [(v) => Math.min(5_00_000, 50_000 + 200 * (v.d - 1)), 'Used the rule for section 89', 'Section 90 sets ₹ 1,000 a day with a ceiling of ₹ 2,00,000.'],
         [() => 50_000, 'Took the fixed penalty only', 'A further penalty runs while the failure continues.'],
-        [(v) => 50_000 + 1_000 * (v.d - 1), 'Ignored the ceiling', 'The total cannot exceed ₹ 2,00,000.'],
+        [(v) => 1_000 * v.d, 'Took the daily amount only', 'The fixed ₹ 50,000 comes first.'],
       ],
       work: (v) => [['Fixed', '₹ 50,000'], ['Further', `1,000 × ${v.d - 1} days = ${inr(1_000 * (v.d - 1))}`], ['Capped', inr(Math.min(2_00_000, 50_000 + 1_000 * (v.d - 1)))]],
       why: 'Section 90(10): ₹ 50,000, then ₹ 1,000 for each day after the first, up to ₹ 2,00,000.',
       note: 'The further penalty counts from the second day.',
-      hint: 'Count one day less for the daily part, and watch the ceiling.',
+      hint: 'Count one day less for the daily part, and check the total against the ceiling.',
     }),
     caseSet({
       c: 'c6', d: 'complex',

@@ -353,14 +353,14 @@ export const { pack, templates } = defineGuide('T10', {
           ask: 'The taxable capital gain is',
           right: '₹ 60,000',
           wrong: [
-            ['₹ 45,000', 'Long-term loss set on short-term', 'The unused ₹ 15,000 cannot reach short-term gain.'],
+            ['₹ 45,000', 'Long-term loss set on short-term', 'The unused part cannot reach short-term gain.'],
             ['₹ 90,000', 'Old short-term loss ignored', 'It reduces the gain.'],
             ['₹ 75,000', 'Unused long-term loss used, old loss left out', 'The old short-term loss can be used; the ₹ 15,000 cannot.'],
           ],
           why: '90,000 − 30,000 = 60,000.',
         },
         {
-          ask: 'The unused ₹ 15,000 long-term loss of 2026-27',
+          ask: 'The unused part of the long-term loss of 2026-27',
           right: 'cannot be carried, as the return is late',
           wrong: [
             ['carries for 8 years anyway', 'Due date condition ignored', 'Section 121 needs a timely return for capital loss.'],

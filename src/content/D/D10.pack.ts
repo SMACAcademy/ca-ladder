@@ -237,7 +237,7 @@ export const { pack, templates } = defineGuide('D10', {
     calc({
       c: 'c8', d: 'medium',
       vars: { interest: range(2, 8, 1), div: range(1, 5, 1), rent: range(1, 6, 1), gain: range(1, 4, 1), dist: range(100000, 900000, 100000) },
-      ask: (v) => `A REIT’s income is interest from its special purpose company ₹ ${v.interest} crore, dividend from that company ₹ ${v.div} crore, rent from property it owns directly ₹ ${v.rent} crore and capital gains ₹ ${v.gain} crore. A resident unit holder receives ${inr(v.dist)}. How much of it is taxable in the unit holder’s hands?`,
+      ask: (v) => `A REIT’s income is interest from its special purpose company ₹ ${v.interest} crore, dividend from that company, which has not opted for section 200, ₹ ${v.div} crore, rent from property it owns directly ₹ ${v.rent} crore and capital gains ₹ ${v.gain} crore. A resident unit holder receives ${inr(v.dist)}. How much of it is taxable in the unit holder’s hands?`,
       unit: 'rupees',
       answer: (v) => (v.dist * (v.interest + v.rent)) / (v.interest + v.div + v.rent + v.gain),
       check: (v) => v.dist - (v.dist * (v.div + v.gain)) / (v.interest + v.div + v.rent + v.gain),
