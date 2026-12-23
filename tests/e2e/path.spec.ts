@@ -33,8 +33,11 @@ test('choosing another exam shows its papers', async ({ page }) => {
   await seedLearner(page);
   await page.goto('/');
   const papers = page.getByRole('main').getByRole('region', { name: 'Your papers' });
-  await papers.getByRole('radio', { name: 'Final' }).check({ force: true });
+  // The choice is saved before it shows, so click and wait rather than check().
+  await papers.getByText('Final', { exact: true }).click();
+  await expect(papers.getByRole('radio', { name: 'Final' })).toBeChecked();
   await expect(papers.getByText('Integrated Business Solutions')).toBeVisible();
-  await papers.getByRole('radio', { name: 'Foundation' }).check({ force: true });
+  await papers.getByText('Foundation', { exact: true }).click();
+  await expect(papers.getByRole('radio', { name: 'Foundation' })).toBeChecked();
   await expect(papers.getByText('Business Economics')).toBeVisible();
 });
