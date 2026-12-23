@@ -3,37 +3,9 @@
 What each writer left out or was unsure of. An examiner settles each point against the chapter and the rulings
 (`law-in-force.md`), then strikes it out here.
 
-- **B23** AS 27 excess-loss rule and the contributed-asset example left out.
-- **B24** s.124 penalty and SMC limits left out. Check the Schedule III heads and the rules on dividends out of reserves.
-- **B25** s.68 penalty and old SEBI percentages left out: use the law in force. 25% test taught on paid-up equity capital.
-- **B26** transferee's existing shares beyond the 90% test and pooling liquidation expenses left out. Check the long answer's unrealised profit.
-- **B27** Tribunal taught where the chapter says Court.
-- **B28** inventory translated at the historical rate: check. Check the translation and invoice-price loading sums.
-- **G09** online information services, online gaming and distributor detail left out; rule 10A timing for bank details is inconsistent in the chapter.
-- **G10** discount rule from 1 November 2026 mentioned only in one long answer: check the note.
-- **G11** job-worker inter-State e-way bill left out; check the 15-day validity of Part A.
-- **G12** rules 86A and 86B, s.52 operator notices left out (check G05–G07 have the credit rules).
-- **G13** late fee amounts, practitioner eligibility and the invoice management system left out. GSTR-5 due date taught as the 13th: check. Check rule 88C and 88D thresholds.
-- **K06, K08** service cost sheets and contract costing left out. Check the K08 spoilage case and stated conventions (FIFO stock at current cost, half-batch average stock).
-- **K09** check the abnormal gain figure and inter-process stock profit.
-- **K10** check the by-product and further-processing cases.
-- **G05** school-boarding composite supply: the chapter allows another view.
-- **G06** s.14 rate change and vouchers left out (check X topics cover s.14).
-- **G07** after-sale discount: old rule is the main text, with a note for 1 November 2026.
-- **G08** sale of capital goods taught at 5% a quarter; check that and the move to composition. Blocked credit for demands limited to s.74.
-- **U06** vouching of consignment, subsidy, scrap and advertising left out. Check the s.53 penalty and 12% refund sums.
-- **U08** check case dates.
-- **U09** SA 720 only named; SA 600 and branch audit are in U10.
-- **U10** check the fraud dates, the overdue-days sum, statutory dues sum, and and/or in the private-company internal-control test.
-- **U01** inherent limitations follow the chapter's five heads: check against SA 200. 
-- **U03, U04** normalised-profit and projection sums use a stated convention: check.
-- **U05** "else modify the opinion" after a missed count is an inference from SA 501 and SA 705. SA 550 is thin.
 - **F02** founding years of the institutions left out. Check the public deposit ceiling, external borrowing terms and commercial paper limits against the regulators' current rules.
 - **F04** check yield to maturity and convertible questions (given factors, rounding).
 - **F05** levered cost of equity taught as Keu + (Keu − Kd) × D(1−t)/E: check.
-- **S04** check the GE and BCG tables; integration classed under concentric diversification in one card only. ADL cell actions left out.
-- **S05** check the formulation and implementation table and the efficiency cells (read from scrambled figures).
-- **S01–S06** check that case facts do not give the answer away.
 - **F07** block depreciation and capital gains taught as the chapter's treatment with rates given in the question.
 - **F08** tax on dividends, capital gains and buy-backs left out (the chapter's text is outdated). Check the reverse-Walter question's wrong options.
 - **F10** Miller-Orr spread formula left out; commercial paper written as 7 days to a year.
@@ -63,3 +35,10 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **U07, U11, U12, U13** examined 23 December 2026, 71 questions reworked. U11: the FCRA filing period is not taught (sources differ). U12 is dated to accounts up to 31 March 2027: expected-credit-loss provisioning starts on 1 April 2027, so rewrite U12 for later exams.
 - **T05–T10** examined 23 December 2026, 111 questions worked, no marked answer wrong. A default-regime house loss is not carried forward (section 202(3)). Left out: companies' additional depreciation at concessional rates (T06), detailed rules for several life policies (T08).
 - **T11–T14** examined 23 December 2026, 72 questions worked. T11 had a firm placed in the default regime; now an individual.
+- **U01–U05** examined 23 December 2026, 85 questions worked. One U03 question had two defensible answers, corrected. The questions and cards the examiner added have had no second reader.
+- **B23–B28** examined 23 December 2026, 95 questions worked, no marked answer wrong. B25 (one answer) and B26 (merger facts) corrected.
+- **G09–G13** examined 23 December 2026, 85 questions worked, no marked answer wrong. G09 reply to a cancellation notice: 7 working days, by rule 22 on the CBIC site (the chapter says 7 days).
+- **K06–K10** examined 23 December 2026, 75 questions worked, no marked answer wrong.
+- **G05–G08** examined 23 December 2026, 64 questions worked. G08: credit on machines invoiced over a year before leaving composition was allowed wrongly, corrected. Section 14 is taught in X05.
+- **U06–U10** examined 23 December 2026, 66 questions worked. Private-company internal controls test: both limits must be met (2017 corrigendum). Rule 13 periods and the section 143(15) penalty confirmed on secondary sites only.
+- **S01–S06** examined 23 December 2026, 100 questions worked, no marked answer wrong. Case facts that gave the answer away rewritten.

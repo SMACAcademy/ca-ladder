@@ -202,7 +202,7 @@ export const { pack, templates } = defineGuide('G05', {
     }),
     calc({
       c: 'c4', d: 'medium',
-      vars: { rate: [6000, 7500, 8000, 9000, 12000], days: range(2, 8, 1), icu: [10000, 12000, 15000, 18000], idays: range(1, 4, 1), cos: range(40000, 120000, 10000) },
+      vars: { rate: [6000, 7500, 8000, 9000, 12000], days: range(2, 8, 1), icu: [10000, 12000, 15000, 18000], idays: range(2, 5, 1), cos: range(40000, 120000, 10000) },
       ask: (v) => `A hospital bills a patient: a private room at ${inr(v.rate)} a day for ${v.days} days; an ICU bed at ${inr(v.icu)} a day for ${v.idays} days; and a purely cosmetic surgery for ${inr(v.cos)}. Find the value of taxable supply.`,
       unit: 'rupees',
       answer: (v) => v.rate * v.days + v.cos,

@@ -62,7 +62,7 @@ export const { pack, templates } = defineGuide('G09', {
           ['Own application to cancel', 'Within 30 days of the event'],
           ['Give bank account details', '30 days from grant, or before filing GSTR-1 or IFF, if earlier'],
           ['Business bought as a going concern', 'New owner liable from the date of transfer'],
-          ['Reply to notice to cancel', '7 days'],
+          ['Reply to notice to cancel', '7 working days'],
           ['Apply for revocation', '90 days from service of the order, extendable by up to 180 days'],
         ],
       },
@@ -453,7 +453,7 @@ export const { pack, templates } = defineGuide('G09', {
       ask: 'A proper officer believes that a monthly return filer’s registration should be cancelled. Explain the grounds available, the procedure including suspension, and the effect on the taxpayer’s liability.',
       steps: [
         ['Grounds: prescribed contraventions, non-filing for 6 months, fraud or suppression, or no business within 6 months of voluntary registration', 2],
-        ['Notice to show cause and reasonable opportunity of being heard; reply within 7 days', 1],
+        ['Notice to show cause and reasonable opportunity of being heard; reply within 7 working days', 1],
         ['Registration may be suspended meanwhile; no tax invoice may be issued and no return is needed', 1],
         ['Proceedings are dropped if the reply satisfies, or if pending returns are filed with tax, interest and late fee where the default is non-filing', 1],
         ['Order within 30 days of the reply, with an effective date that may be retrospective', 1],

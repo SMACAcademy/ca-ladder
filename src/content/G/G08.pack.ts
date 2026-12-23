@@ -305,7 +305,7 @@ export const { pack, templates } = defineGuide('G08', {
     }),
     calc({
       c: 'c7', d: 'medium',
-      vars: { itc: range(120000, 600000, 60000), y: [1, 2, 3, 4], m: [1, 3, 5, 7, 9] },
+      vars: { itc: range(120000, 600000, 60000), y: [2, 3, 4], m: [2, 3, 5, 7, 9] },
       ask: (v) => `A registered person moves to the composition scheme. A machine on which credit of ${inr(v.itc)} was taken has then been used for ${v.y} years, ${v.m} months and 10 days. Find the credit to be reversed on it.`,
       unit: 'rupees',
       answer: (v) => (v.itc * (60 - (12 * v.y + v.m) - 1)) / 60,

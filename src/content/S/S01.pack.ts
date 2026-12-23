@@ -47,7 +47,7 @@ export const { pack, templates } = defineGuide('S01', {
     {
       type: 'example',
       title: 'One company, three levels',
-      md: 'Kaveri Group sells spices, packaged water and school bags.\n\nThe **board** decides to put ₹ 60 crore into spices and to sell the school bag unit. That is corporate strategy.\n\nThe **head of the spices division** decides to compete on purity and premium packing. That is business strategy.\n\nThe **purchase manager** of that division signs contracts with pepper growers. That is functional strategy.',
+      md: 'Kaveri Group sells spices, packaged water and school bags.\n\nThe **board** decides to put ₹ 60 crore into spices and to sell the school bag unit. That is corporate strategy.\n\nThe **head of the spices division** decides to compete on purity and premium packing. That is business strategy.\n\nThe **purchase manager** of that division signs contracts with pepper growers. That is functional strategy.\n\nWhen only the top leaders decide, the style is **top-down**. When teams at every level have a voice, it is **bottom-up**.',
     },
     {
       type: 'steps',
