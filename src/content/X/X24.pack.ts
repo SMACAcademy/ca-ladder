@@ -94,6 +94,7 @@ export const { pack, templates } = defineGuide('X24', {
     ['c7', 'How is integrated tax on imports computed?', 'On assessable value plus basic duty plus other customs duties such as social welfare surcharge. The surcharge (10%) is on customs duty, not on integrated tax.', 'Value 100, duty 10, surcharge 1: tax on 111.', 'Charging tax on the value alone.'],
     ['c8', 'How is a set of articles taxed under section 19?', 'Specific-duty items bear that duty; value items at one rate bear it, at different rates the highest; free items take that rate. An article whose value is proved is taxed separately.', 'A set with 10% and 20% items bears 20% without proof.', 'Averaging the rates.'],
     ['c8', 'When do accessories take the article’s rate?', 'When imported with it, compulsorily supplied in the ordinary course of trade, no separate charge, price included.', 'A charger given with every device at no extra price.', 'Applying it to optional accessories billed separately.'],
+    ['c5', 'An air import is quoted CIF, and the freight inside is above 20% of FOB. What do you do?', 'Take actual freight and insurance out to reach FOB. Then add back freight at 20% of that FOB, and the actual insurance.', 'CIF $ 7,000 with freight $ 1,900 and insurance $ 100: FOB $ 5,000, value $ 6,100.', 'Taking 20% of the CIF price.'],
   ],
   questions: [
     mcq({
@@ -135,6 +136,7 @@ export const { pack, templates } = defineGuide('X24', {
     calc({
       c: 'c5', d: 'easy',
       vars: { fob: range(3000, 24000, 1000), air: range(25, 45, 1), rate: [80, 84, 88] },
+      when: (v) => v.air !== 40,
       ask: (v) => `Goods with FOB value $ ${v.fob.toLocaleString('en-IN')} come by air. Air freight actually paid is ${v.air}% of FOB. What freight, in rupees, goes into the assessable value? Exchange rate ₹ ${v.rate}.`,
       unit: 'rupees',
       answer: (v) => (v.fob * v.rate * 20) / 100,
@@ -232,7 +234,8 @@ export const { pack, templates } = defineGuide('X24', {
       work: (v) => [
         ['Basic duty', inr((v.av * v.bcd) / 100)],
         ['Surcharge', inr((v.av * v.bcd) / 1000)],
-        ['Integrated tax', `18% × ${inr(v.av + (v.av * v.bcd) / 100 + (v.av * v.bcd) / 1000)}`],
+        ['Integrated tax', `18% × ${inr(v.av + (v.av * v.bcd) / 100 + (v.av * v.bcd) / 1000)} = ${inr(((v.av + (v.av * v.bcd * 11) / 1000) * 18) / 100)}`],
+        ['Total', inr((v.av * v.bcd * 11) / 1000 + ((v.av + (v.av * v.bcd * 11) / 1000) * 18) / 100)],
       ],
       why: 'Integrated tax is charged on value plus customs duties.',
       note: ['Rates are given in the question.', R2],
@@ -274,6 +277,7 @@ export const { pack, templates } = defineGuide('X24', {
       work: (v) => [
         ['Price less margin', `${inr(v.sp)} − ${v.margin}%`],
         ['Less', `inland costs ${inr(v.inland)} and duties ${inr(v.duty)}`],
+        ['Deductive value', inr(v.sp * (1 - v.margin / 100) - v.inland - v.duty, { paise: true })],
       ],
       why: 'Deductive value strips Indian-side costs and profit from the resale price.',
       note: 'Answer in rupees per unit to two decimal places.',
@@ -316,7 +320,7 @@ export const { pack, templates } = defineGuide('X24', {
     }),
     caseSet({
       c: 'c4', d: 'medium',
-      facts: 'Deepam Plastics imports 5,000 crates by sea from a maker in Korea, unrelated to it. The invoice is $ 30,000 FOB. Deepam earlier sent the maker a mould costing $ 4,000, free of charge, expected to produce 20,000 crates, and asked for its value to be spread over all of them. Ocean freight was $ 2,500 and insurance $ 300. The Board’s rate on the bill of entry date was ₹ 84.',
+      facts: 'Deepam Plastics imports 5,000 crates by sea from a maker in Korea, unrelated to it. The invoice is $ 30,000 FOB. Deepam earlier sent the maker a mould costing $ 4,000, free of charge. Deepam has a firm contract to buy 20,000 crates made with it, and asks for its value to be spread over all of them. Ocean freight was $ 2,500 and insurance $ 300. The Board’s rate on the bill of entry date was ₹ 84.',
       parts: [
         {
           ask: 'What amount for the mould is added to this shipment?',
@@ -324,7 +328,7 @@ export const { pack, templates } = defineGuide('X24', {
           wrong: [
             ['$ 4,000', 'Whole mould charged to one shipment', 'The importer asked for apportionment over 20,000 units.'],
             ['Nil, as it was supplied free', 'Free supply thought to have no value', 'A free mould is exactly what an assist is.'],
-            ['$ 2,000', 'Spread over 10,000 units', 'The expected output is 20,000 crates.'],
+            ['$ 2,000', 'Spread over 10,000 units', 'The contract is for 20,000 crates.'],
           ],
           why: '$ 4,000 × 5,000 ÷ 20,000 = $ 1,000.',
         },
@@ -420,6 +424,38 @@ export const { pack, templates } = defineGuide('X24', {
       hint: 'Sets and accessories have different tests.',
       work: [['Set', 'Highest rate unless values proved'], ['Accessory', 'Follows the article']],
       why: 'Proof of separate value is the way out of the highest-rate rule.',
+    }),
+    calc({
+      c: 'c5', d: 'complex',
+      vars: { fob: range(4000, 12000, 500), air: [24, 30, 36, 40], ins: range(60, 180, 20), rate: [80, 84, 88] },
+      ask: (v) => `Goods come by air at a CIF price of $ ${(v.fob + (v.fob * v.air) / 100 + v.ins).toLocaleString('en-IN')}. This includes actual air freight of $ ${((v.fob * v.air) / 100).toLocaleString('en-IN')} and insurance of $ ${v.ins}. The Board’s rate is ₹ ${v.rate} a dollar. Find the assessable value.`,
+      unit: 'rupees',
+      answer: (v) => ((v.fob * 120) / 100 + v.ins) * v.rate,
+      check: (v) => (v.fob + (v.fob * v.air) / 100 + v.ins) * v.rate - ((v.fob * (v.air - 20)) / 100) * v.rate,
+      wrong: [
+        [(v) => (v.fob + (v.fob * v.air) / 100 + v.ins) * v.rate, 'CIF price taken as it stands', 'The freight inside it is above the limit of 20% of FOB.'],
+        [(v) => (v.fob + v.ins + ((v.fob + (v.fob * v.air) / 100 + v.ins) * 20) / 100) * v.rate, '20% taken on the CIF price', 'The limit is 20% of the FOB value.'],
+        [(v) => ((v.fob * 120) / 100) * v.rate, 'Insurance left out', 'Actual insurance is part of the value.'],
+      ],
+      hint: 'Get back to FOB first.',
+      work: (v) => [
+        ['FOB', `CIF less freight and insurance = $ ${v.fob.toLocaleString('en-IN')}`],
+        ['Freight allowed', `20% of FOB = $ ${(v.fob / 5).toLocaleString('en-IN')}`],
+        ['Value in dollars', `$ ${(v.fob * 1.2 + v.ins).toLocaleString('en-IN')}`],
+        ['Value in rupees', inr(((v.fob * 120) / 100 + v.ins) * v.rate)],
+      ],
+      why: 'Air freight counts only up to 20% of FOB, so the excess inside a CIF price is taken out.',
+      note: [LAW, R2],
+    }),
+    tf({
+      c: 'c1', d: 'medium',
+      ask: 'Crude oil is pumped from a tanker to a tank on shore, and some is lost on the voyage. Ad valorem duty is worked on the quantity received in the shore tank, not on the bill of lading quantity.',
+      right: true,
+      reason: 'Goods are valued at the time and place of importation, so duty is on what actually arrives.',
+      slip: ['Bill of lading quantity taken', 'Oil lost at sea was never imported into India.'],
+      hint: 'What really reached India?',
+      work: [['Mangalore Refinery', 'Quantity received in the shore tank counts']],
+      why: 'The Supreme Court tied the duty to the goods actually imported.',
     }),
   ],
   glossary: [

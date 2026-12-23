@@ -72,7 +72,7 @@ export const { pack, templates } = defineGuide('X25', {
     },
     {
       type: 'text',
-      md: '**Excluded from the free allowance:** firearms; more than 50 cartridges; more than 100 cigarettes, 25 cigars or 125 g of tobacco; liquor over 2 litres; gold or silver other than ornaments; a television.\n\n**Transfer of residence** adds a separate allowance for personal and household goods: ₹ 1,50,000 (3 to 12 months abroad), ₹ 3,00,000 (1 year in the last 2) and ₹ 7,50,000 (2 years or more), each with its own conditions.',
+      md: '**Excluded from the free allowance:** firearms; more than 50 cartridges; more than 100 cigarettes, 25 cigars or 125 g of tobacco; liquor over 2 litres; gold or silver other than ornaments; a television.\n\n**Transfer of residence** adds a separate allowance for personal and household goods. For residents and tourists of Indian origin it is ₹ 1,50,000 (3 to 12 months abroad), ₹ 3,00,000 (1 year in the last 2) and ₹ 7,50,000 (2 years or more), each with its own conditions.',
     },
     { type: 'why', md: 'A missed time limit costs money: late filing charges, interest, penalty up to ₹ 50,000 on a late manifest, or goods auctioned. Examiners love asking which date and which document applies.' },
   ],
@@ -97,6 +97,9 @@ export const { pack, templates } = defineGuide('X25', {
     ['c7', 'What is the relevant date for post or courier?', 'Import: date the list is presented (or vessel arrival, if the list is filed earlier). Export: date the goods are handed to post or courier (s.83).', 'Parcel handed to the post on 4 April: April 4 rate.', 'Using the date of dispatch abroad for imports.'],
     ['c8', 'When is the rate of duty on baggage fixed?', 'On the date of the baggage declaration under section 77 (section 78). Declaration may be filed up to 3 days before arrival.', 'Declared on 2 May: the 2 May rate.', 'Using the flight’s departure date.'],
     ['c8', 'What is temporary detention of baggage?', 'For dutiable or prohibited goods truly declared, the officer may keep them at the passenger’s request and return them on departure (s.80).', 'A visitor leaves an extra drone with customs.', 'Keeping undeclared goods this way.'],
+    ['c4', 'Which steps and times do the 2025 regulations on finalising provisional assessment set?', 'Officer lists missing documents within 15 days; they are given within 2 months (extendable, but not beyond 14 months from provisional assessment). An enquiry ends within 14 months. Final assessment follows within 3 months of the documents or enquiry, always inside the 2-year limit.', 'Papers complete on 10 June: finalise by 10 September, unless extended by 2 months at a time.', 'Thinking the officer may simply wait for 2 years.'],
+    ['c4', 'May extra duty be paid before the final assessment, and when is the security used?', 'Yes, on own ascertainment; it is adjusted later, but interest is still due. If dues stay unpaid for more than 90 days after they become final, they are adjusted from the security.', 'An importer who expects a higher value pays the gap early.', 'Thinking that early payment wipes out all interest.'],
+    ['c8', 'What rules apply to unaccompanied baggage?', 'It must have been in the passenger’s possession abroad and be sent within 1 month of arrival, or may land up to 2 months before (longer if the officer allows). There is no general free allowance on it.', 'A trunk sent by ship two weeks after the flight.', 'Using the ₹ 75,000 allowance on it.'],
   ],
   questions: [
     mcq({
@@ -217,7 +220,7 @@ export const { pack, templates } = defineGuide('X25', {
       answer: (v) => (v.duty * 15 * (92 + v.p)) / 36500,
       check: (v) => v.duty * 0.15 * ((30 + 31 + 31 + v.p) / 365),
       wrong: [
-        [(v) => (v.duty * 15 * (75 + v.p)) / 36500, 'Counted from the assessment date', 'Interest runs from the first day of the month of provisional assessment.'],
+        [(v) => (v.duty * 15 * (76 + v.p)) / 36500, 'Counted from the assessment date', 'Interest runs from the first day of the month of provisional assessment.'],
         [(v) => (v.duty * 15 * v.p) / 36500, 'Only September counted', 'June to August are also in the period.'],
         [(v) => (v.duty * 10 * (92 + v.p)) / 36500, '10% used', 'The rate in the question is 15%.'],
       ],
@@ -335,9 +338,19 @@ export const { pack, templates } = defineGuide('X25', {
           ],
           why: 'The excluded list bars liquor over 2 litres from the allowance.',
         },
+        {
+          ask: 'Alan needs the camera during the holiday and will take it home. How can it come in without duty?',
+          right: 'By a declaration and re-export when leaving India',
+          wrong: [
+            ['By setting the full ₹ 68,000 against the allowance', 'Allowance stretched', 'The allowance is only ₹ 25,000.'],
+            ['By adding the unused allowance of another tourist', 'Pooling assumed', 'Allowances cannot be pooled.'],
+            ['By selling it in India and paying duty afterwards', 'Sale taken as allowed', 'Relief depends on taking the article out again.'],
+          ],
+          why: 'Rule 4 lets a tourist bring articles needed for the stay temporarily free, on a declaration and re-export on leaving.',
+        },
       ],
-      hint: 'Separate the three kinds of relief.',
-      work: [['Used effects', 'Free'], ['GFA', '₹ 25,000'], ['Laptop', 'Additional'], ['Excluded list', 'Liquor over 2 litres']],
+      hint: 'Separate the different kinds of relief.',
+      work: [['Used effects', 'Free'], ['GFA', '₹ 25,000'], ['Laptop', 'Additional'], ['Excluded list', 'Liquor over 2 litres'], ['Camera', 'Temporary import, then re-export']],
       why: 'Each relief has its own test.',
     }),
     long({
@@ -368,6 +381,19 @@ export const { pack, templates } = defineGuide('X25', {
       hint: 'When, what security, what follows.',
       work: [['Plan', 'Grounds, security, finalisation, money']],
       why: 'The device lets goods move while the duty is still uncertain.',
+    }),
+    mcq({
+      c: 'c4', d: 'medium',
+      ask: 'A provisional assessment was made because documents were missing. The importer gives all of them on 10 June 2026, about two months later. By when should the officer ordinarily finalise it?',
+      right: 'Within 3 months of 10 June 2026',
+      wrong: [
+        ['Within 15 days of 10 June 2026', 'Time for asking taken', 'Fifteen days is the officer’s time to list the missing documents.'],
+        ['Within 14 months of 10 June 2026', 'Enquiry limit used', 'Fourteen months is the outer limit for an enquiry or for the documents.'],
+        ['Within 2 years of 10 June 2026', 'Outer limit used', 'Two years is the overall limit, and it runs from the provisional assessment.'],
+      ],
+      hint: 'The clock starts when the papers are complete.',
+      work: [['Regulations of 2025', 'Finalise within 3 months of receiving the documents'], ['Overall limit', '2 years from provisional assessment']],
+      why: 'The 2025 regulations set this shorter time inside the 2-year limit.',
     }),
   ],
   glossary: [

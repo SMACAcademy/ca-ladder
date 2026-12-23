@@ -13,7 +13,7 @@ export const { pack, templates } = defineGuide('X23', {
     { id: 'c3', title: 'Rule 1: headings and notes come first', oneLiner: 'Titles are only for reference; classify by the words of the headings and the section and chapter notes.', links: ['c4', 'c5'] },
     { id: 'c4', title: 'Rule 2: unfinished, unassembled and mixed goods', oneLiner: 'An unfinished article with the essential character, or one in parts, goes with the finished article; a material includes its mixtures.', links: ['c5'] },
     { id: 'c5', title: 'Rules 3 and 4: two headings, or none', oneLiner: 'Specific description first, then essential character, then the last heading in order; failing all, the most akin goods.', links: ['c3', 'c4'] },
-    { id: 'c6', title: 'Rules 5 and 6, and parts', oneLiner: 'Fitted cases and normal packing go with the goods; only sub-headings at the same level are compared.', links: ['c5'] },
+    { id: 'c6', title: 'Rules 5 and 6, and parts', oneLiner: 'Fitted cases and normal packing go with the goods; compare sub-headings at one level; parts made only for a machine generally go with it.', links: ['c5'] },
     { id: 'c7', title: 'Project imports', oneLiner: 'Goods for a new project or a substantial expansion fall under heading 9801 at one consolidated rate.', links: ['c1'] },
   ],
   lesson: [
@@ -80,17 +80,18 @@ export const { pack, templates } = defineGuide('X23', {
     ['c2', 'What is the “standard unit of quantity”?', 'The unit (column 3, such as kg or metre) given for each tariff item to help collect and compare trade statistics.', 'Nuts are shown in kg.', 'Thinking it fixes the rate of duty.'],
     ['c3', 'What force do section and chapter titles have?', 'None for classification. They are for ease of reference only.', 'A chapter titled “toys” may not hold an article that a note puts elsewhere.', 'Deciding a heading from the chapter title.'],
     ['c3', 'May a note of one chapter be used to read headings of another?', 'No. Notes of one chapter or section cannot be applied to interpret entries in other chapters or sections.', 'A definition in the notes to a textile chapter does not govern a machinery chapter.', 'Borrowing a convenient definition from elsewhere.'],
-    ['c4', 'When does an unfinished article take the heading of the finished one?', 'When, as presented, it has the essential character of the finished article. Goods needing major work (turning, grinding, heat treatment) do not.', 'A scooter without its mirrors is still a scooter.', 'Treating a rough casting as the finished part.'],
+    ['c4', 'When does an unfinished article take the heading of the finished one?', 'When, as presented, it has the essential character of the finished article. Goods that still need major work, such as machining or hardening, do not.', 'A scooter without its mirrors is still a scooter.', 'Treating a plain metal disc as the finished gear.'],
     ['c4', 'How are goods presented unassembled or dis-assembled classified?', 'As the complete article, if the heading covers it (Rule 2(a)).', 'A wardrobe in flat panels with all fittings is a wardrobe.', 'Classifying each panel as wood.'],
     ['c4', 'What does Rule 2(b) add to a heading that names a material?', 'It includes mixtures or combinations of that material with others, and goods wholly or partly of it. More than one material: go to Rule 3.', 'A heading for cotton yarn may reach a blend, subject to notes and Rule 3.', 'Stopping at 2(b) when two headings now apply.'],
-    ['c5', 'Rule 3(a): what wins between headings?', 'The most specific description over a general one.', 'A heading for electric shavers beats one for domestic electric appliances.', 'Choosing the heading with the higher rate.'],
+    ['c5', 'Rule 3(a): what wins between headings?', 'The most specific description over a general one.', 'A heading that names vacuum cleaners beats one for household electric appliances in general.', 'Choosing the heading with the higher rate.'],
     ['c5', 'When are two headings equally specific even if one is fuller?', 'When each covers only part of the materials in composite goods, or only part of the items in a retail set.', 'A tea-and-mug set: neither heading covers the whole.', 'Applying 3(a) to pick the more detailed part heading.'],
-    ['c5', 'What is looked at to find essential character (Rule 3(b))?', 'Nature, bulk, quantity, weight, value and role of each material or component.', 'A pencil with an eraser on its end is a pencil.', 'Using value alone in every case.'],
-    ['c5', 'What do Rules 3(c) and 4 say?', '3(c): the heading that occurs last in numerical order. 4 (akin rule): the heading of the goods to which they are most akin.', 'Plastic glare film for windows, akin to plastic blinds.', 'Using Rule 4 before trying 1 to 3.'],
+    ['c5', 'What is looked at to find essential character (Rule 3(b))?', 'Nature, bulk, quantity, weight, value and role of each material or component.', 'A wall clock with a small thermometer in its dial is a clock.', 'Using value alone in every case.'],
+    ['c5', 'What do Rules 3(c) and 4 say?', '3(c): the heading that occurs last in numerical order. 4 (akin rule): the heading of the goods to which they are most akin.', 'A wholly new product that no heading names goes with its closest relative.', 'Using Rule 4 before trying 1 to 3.'],
     ['c6', 'Which cases are classified with their contents (Rule 5(a))?', 'Specially shaped or fitted, suitable for long-term use, presented with the articles and of a kind normally sold with them; not when the case gives the whole its essential character.', 'A fitted binocular case goes with the binoculars.', 'Classifying a costly fitted case separately because it is costly.'],
-    ['c6', 'Rule 5(b): when is packing classified separately?', 'When it is clearly suitable for repetitive use (subject also to Rule 5(a)). Normal packing goes with the goods.', 'A gas cylinder is classified apart from the gas.', 'Adding every container to the goods inside.'],
+    ['c6', 'Rule 5(b): when is packing classified separately?', 'When it is clearly suitable for repetitive use (subject also to Rule 5(a)). Normal packing goes with the goods.', 'A returnable steel keg is classified apart from the juice in it.', 'Adding every container to the goods inside.'],
     ['c7', 'Which goods can come in as project imports?', 'Machinery, instruments, apparatus, appliances, components and raw materials for the initial set-up or substantial expansion of a unit, under heading 9801.', 'Equipment of many headings for a new cement plant.', 'Using it for routine replacement of worn machines.'],
     ['c7', 'What is the spares limit under project import, and which projects qualify?', 'Spares, raw materials and consumables up to 10% of the value of the goods. Industrial, irrigation, power (not solar), mining, oil and mineral exploration, and others notified.', 'Goods ₹ 50 crore: spares up to ₹ 5 crore.', 'Counting a solar power plant as an eligible power project.'],
+    ['c6', 'How are parts of machines classified?', 'First read the section and chapter notes. If there is a separate heading for parts, use it. Otherwise a part suitable solely for one machine generally goes in that machine’s heading. Parts of general use go in their own headings.', 'Ordinary bolts go in the heading for bolts, whichever machine they are for.', 'Sending every spare to the heading of the machine.'],
   ],
   questions: [
     mcq({
@@ -167,10 +168,10 @@ export const { pack, templates } = defineGuide('X23', {
     }),
     mcq({
       c: 'c4', d: 'medium',
-      ask: 'Forged blanks that still need turning, grinding and heat treatment before they become gears are imported. Under Rule 2(a) they are',
+      ask: 'Plain steel discs are imported. They still have to be bored, cut with teeth and hardened before they become gears. Under Rule 2(a) they are',
       right: 'not classified as finished gears',
       wrong: [
-        ['classified as finished gears because they look alike', 'Shape taken as essential character', 'Major processes remain, so the essential character is absent.'],
+        ['classified as finished gears because the buyer calls them gears', 'Name used by the buyer taken as the test', 'Major processes remain, so the essential character is absent.'],
         ['classified as finished gears because of their use', 'Intended use taken as the test', 'The condition as presented decides.'],
         ['classified as gears at half the rate of duty', 'A part rate invented', 'The tariff gives no half rate for unfinished goods.'],
       ],
@@ -180,7 +181,7 @@ export const { pack, templates } = defineGuide('X23', {
     }),
     mcq({
       c: 'c5', d: 'medium',
-      ask: 'Goods are composite, both rules 3(a) and 3(b) fail, and two headings numbered 5101 and 5503 merit equal consideration. Which applies?',
+      ask: 'Goods are composite, both rules 3(a) and 3(b) fail, and two headings, supposed here to be numbered 5101 and 5503, merit equal consideration. Which applies?',
       right: '5503, being last in numerical order',
       wrong: [
         ['5101, being first in numerical order', 'Order read the wrong way', 'Rule 3(c) takes the heading that occurs last.'],
@@ -190,7 +191,7 @@ export const { pack, templates } = defineGuide('X23', {
       hint: 'Think of “latter the better”.',
       work: [['Rule 3(c)', 'Choose the heading occurring last among those equally meriting']],
       why: 'Under Rule 3(c) the last in numerical order is chosen.',
-      note: 'The heading numbers are assumed for the question.',
+      note: 'The heading numbers are supposed for the question, and no section or chapter note settles the point.',
     }),
     tf({
       c: 'c6', d: 'medium',
@@ -205,7 +206,7 @@ export const { pack, templates } = defineGuide('X23', {
     calc({
       c: 'c7', d: 'medium',
       vars: { main: range(120, 600, 20), spare: range(14, 80, 2) },
-      when: (v) => v.spare > v.main * 0.1 + 1,
+      when: (v) => v.spare > v.main * 0.12,
       ask: (v) => `A project import consists of main plant and machinery valued at ${inr(v.main * 100000)}. The importer also brings spares and consumables worth ${inr(v.spare * 100000)}. What value of spares and consumables falls outside the limit?`,
       unit: 'rupees',
       answer: (v) => v.spare * 100000 - v.main * 10000,
@@ -335,17 +336,30 @@ export const { pack, templates } = defineGuide('X23', {
     }),
     long({
       c: 'c6', d: 'medium',
-      ask: 'Kiran Optics imports microscopes in specially fitted wooden cases, packed in ordinary cartons, and also imports compressed gas in refillable steel cylinders. Explain how the case, the carton and the cylinders are classified.',
+      ask: 'Kiran Optics imports microscopes in specially fitted wooden cases, packed in ordinary cartons, and also imports fruit concentrate in returnable steel kegs. Explain how the case, the carton and the kegs are classified.',
       steps: [
         ['Rule 5(a): a specially shaped or fitted case, suitable for long use, presented with the article and normally sold with it, is classified with the article', 1],
         ['So the wooden case follows the microscope, unless the case gives the whole its essential character', 1],
         ['Rule 5(b): normal packing presented with the goods is classified with them', 1],
         ['So the carton follows the microscope', 1],
-        ['Packing clearly suitable for repetitive use is outside 5(b): the cylinders are classified separately from the gas', 1],
+        ['Packing clearly suitable for repetitive use is outside 5(b): the kegs are classified separately from the concentrate', 1],
       ],
       hint: 'Take each container and test it against Rule 5(a) and 5(b).',
       work: [['Method', 'Provision, application, conclusion for each of the three']],
       why: 'Fitted cases and normal packing follow the goods; reusable containers do not.',
+    }),
+    mcq({
+      c: 'c6', d: 'medium',
+      ask: 'A mill imports ordinary steel screws, which are parts of general use, to fix the covers of its weaving machines. How are the screws classified?',
+      right: 'Under the heading for screws',
+      wrong: [
+        ['With the weaving machines', 'Use taken as the test', 'Parts of general use are not treated as parts of any one machine.'],
+        ['Under the heading last in order', 'Rule 3(c) used too soon', 'The screws have their own heading, so there is no tie to break.'],
+        ['Under heading 9801 as spares', 'Project import assumed', 'Heading 9801 is for a new project or a substantial expansion.'],
+      ],
+      hint: 'Would the same screw fit many other machines?',
+      work: [['Rule for parts', 'Parts of general use go in their own headings']],
+      why: 'Only a part suitable solely for one machine generally goes with that machine.',
     }),
   ],
   glossary: [
