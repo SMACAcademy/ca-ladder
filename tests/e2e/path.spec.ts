@@ -36,8 +36,8 @@ test('choosing another exam shows its papers', async ({ page }) => {
   // The choice is saved before it shows, so click and wait rather than check().
   await papers.getByText('Final', { exact: true }).click();
   await expect(papers.getByRole('radio', { name: 'Final' })).toBeChecked();
-  await expect(papers.getByText('Integrated Business Solutions')).toBeVisible();
+  await expect(papers.getByText('Integrated Business Solutions').first()).toBeVisible();
   await papers.getByText('Foundation', { exact: true }).click();
   await expect(papers.getByRole('radio', { name: 'Foundation' })).toBeChecked();
-  await expect(papers.getByText('Business Economics')).toBeVisible();
+  await expect(papers.getByText('Business Economics').first()).toBeVisible();
 });
