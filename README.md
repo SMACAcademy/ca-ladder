@@ -1,10 +1,18 @@
-# CA Ladder: CA Foundation learning app
+# CA Ladder: the whole CA course, one rung at a time
 
-An exam-focused, gamified progressive web app for the ICAI Chartered Accountancy Foundation Course: Accounting,
-Business Laws, Quantitative Aptitude and Business Economics. Lessons, flashcards, seeded and verified question
-generators, ladders of levels, practice modes, a mistakes review, exam-style mock papers for Papers 3 and 4 and an
-exam readiness meter now; written-paper mocks and more revision tools are planned. Offline-first, local learner
-profiles, no accounts.
+A free, exam-focused progressive web app for the Indian Chartered Accountancy course: every paper of CA Foundation, CA
+Intermediate and CA Final, and the path between them. Lessons, flashcards, checked questions, ladders of levels, practice
+modes, a mistakes review, exam-style mocks for the objective Foundation papers and a readiness meter. Offline-first, local
+learner profiles, no accounts.
+
+| Exam | Papers | Topics |
+|---|---|---|
+| Foundation | Accounting, Business Laws, Quantitative Aptitude, Business Economics | 93 |
+| Intermediate | Advanced Accounting, Corporate and Other Laws, Income-tax Law, Goods and Services Tax, Cost and Management Accounting, Auditing and Ethics, Financial Management, Strategic Management | 115 |
+| Final | Financial Reporting, Advanced Financial Management, Advanced Auditing, Direct Tax and International Taxation, Indirect Tax, Integrated Business Solutions | 132 |
+
+The content is written for the exams of **January and May 2027**. The law and standards it follows, and what to recheck
+before a later exam: [docs/plans/three-levels/law-in-force.md](docs/plans/three-levels/law-in-force.md).
 
 It is a static Next.js export (`output: 'export'`) with a service worker, so it runs from any static host. The app
 shell works without a connection once opened; a topic is kept on the device once it has been opened, and
@@ -16,11 +24,15 @@ files waits and retries.
 
 ## What a learner can use today
 
+- **CA path** (`/path/`): the route from registration to membership with the dates to act on; a **study plan** (which paper
+  first, how each is asked, a topic order for every paper, the last weeks, studying during training); **One idea, three
+  levels**, cross-reference sheets that follow one idea from Foundation to Final and say what to think differently; and
+  **official links**. Each topic page shows what to know first, where its idea comes back, and the official chapter.
 - **Home**: one recommended next step (resume, then mistakes, then cards due, then the daily mission, then the next
   level, then smart practice), XP, daily goal, a forgiving streak (a starting freeze, one more every 7 days up to 2,
   and a broken streak is repaired by answering 15 questions within 3 days), a weekly XP chart, ranks from Aspirant
-  to Topper, a one-tap switcher between the four papers, and a readiness row with each paper's band.
-- **Paper catalogue** (`/course/<paper>/`): every topic of the syllabus (93 across the four papers) in unit order,
+  to Topper, an exam and paper switcher, and a readiness row with each paper's band.
+- **Paper catalogue** (`/course/<paper>/`): every topic of the paper in unit order,
   with search, status filters, exam weight and a mastery ring and label; topics not yet written show "Coming soon".
 - **Topic page**: the ladder (lesson, cards, question levels) and a concept map with each concept's mastery and a
   "Fading" tag when it has not been practised for a while; tap a concept to practise only that.
@@ -79,10 +91,9 @@ files waits and retries.
   (Outfit headings), each in light and dark or following the device. Each paper has its own hue, practice tiles are
   tinted by kind (learn, review, challenge), and printing is always black on white.
 - **Laptop and desktop layout** (1024 px and wider):
-  - **Sidebar:** grouped links (Study, Practise, You), an exam switcher (CA Foundation now; Intermediate and Final
-    shown as coming later) and the learner's rank.
+  - **Sidebar:** grouped links (Study, Practise, The course, You), an exam switcher (Foundation, Intermediate, Final) and the learner's rank.
   - **Top bar:** XP, the day streak, saved freezes, light/dark and the learner menu.
-  - **Home:** a dashboard with all four papers, the next step, today's mission and challenge, quick actions, this
+  - **Home:** a dashboard with every paper of the exam, the next step, today's mission and challenge, quick actions, this
     week and recent activity.
   - **Other screens:** lists and the Practice hub use the width, while reading screens keep a reading column.
     Breadcrumbs show where you are.
@@ -91,17 +102,13 @@ files waits and retries.
   weakest ideas (each with a Practise link), mock history with its trend, a 12-week activity calendar and the full
   activity list. It is reached from the
   sidebar, Home's "Your progress" link and Settings.
-- **Your exam** (**Settings > Your exam**): January 2027 (3–9 January) or May 2027 (dates to be announced). Home
-  then counts the days.
+- **Your exam** (**Settings > Your exam**): the sittings of your own exam, with their dates once announced. Home then
+  counts the days.
 - **Keyboard:** Ctrl K (⌘ K on Apple devices) opens "Go to…", which jumps to any paper, live topic, practice mode
   or page. "?" lists the shortcuts. "/" searches topics on a paper's page.
-- **Topics written so far** (34 of 93): the two Phase 1 model topics, A09 Depreciation and amortisation and Q05
-  Simple and compound interest, and the topics of content batches 1 (Accounting: A06 A07 A11 A15 A17 A18), 2
-  (Quantitative Aptitude: Q06 Q19 Q20 Q21 Q22 Q26), 3 (Business Laws: L02 L04 L06 L08 L12 L13 L19), 4 (the first
-  Business Economics topics, so Paper 4 is live: E03 Demand and elasticity, E13 National income accounting, E14
-  Keynesian determination of national income, E15 Fiscal functions and market failure, E16 Budget, public debt and
-  fiscal policy, E18 Money supply and monetary policy) and 5 (Accounting: A01 A02 A08 A10 A13 A14 A20). The
-  catalogue shows what is live.
+- **Two kinds of topic.** Foundation topics draw nearly every question afresh. Intermediate and Final topics are guides: a
+  lesson, cards, questions with fresh figures where the topic has sums, two or more case scenarios and long written answers
+  with marking steps.
 
 Reference materials used privately during authoring live outside the repository and are never committed.
 
@@ -131,7 +138,9 @@ Needs Node from [.nvmrc](.nvmrc) (22). Run `npm ci` once.
 
 ## Add or review a topic
 
-- Author: [docs/authoring-questions.md](docs/authoring-questions.md) and the one-page
+- Intermediate and Final topics: [docs/authoring-guides.md](docs/authoring-guides.md), checked with
+  `npx tsx scripts/check-guide.ts <id>`.
+- Foundation author: [docs/authoring-questions.md](docs/authoring-questions.md) and the one-page
   [author brief](docs/briefs/author-brief.md).
 - Examiner: [examiner brief](docs/briefs/examiner-brief.md).
 - What is examined, the blueprint, house rules and coverage: [docs/content-plan.md](docs/content-plan.md).

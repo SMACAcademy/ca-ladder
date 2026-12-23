@@ -70,7 +70,7 @@ test.describe('at 1280 px', () => {
 
     // The rank card.
     await expect(nav.getByText('Aspirant', { exact: true })).toBeVisible();
-    await expect(nav.getByText('332 XP to Foundation learner')).toBeVisible();
+    await expect(nav.getByText('332 XP to Climber')).toBeVisible();
   });
 
   test('the sidebar counts open mistakes across papers and shows the top rank', async ({ page }) => {

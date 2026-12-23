@@ -36,3 +36,12 @@ What each writer left out or was unsure of. An examiner settles each point again
 - **B20** repurchase interest is spread over time, where the chapter books it at settlement: check.
 - **B21** check the refund sums; matching revenue grants with their costs.
 - **B22** staged acquisitions, cross holdings and foreign subsidiaries left out. Check the consolidation figures (case 1 and both long answers).
+- **T01–T04** check that no card example mirrors a chapter illustration, and re-run every worked figure in the lessons and cards.
+- **T03** several Schedule III field-area allowances, most Schedule IV exemptions for non-citizens and judges' exemptions left out. Helper, research and uniform allowances taught as optional regime only (Rule 280(3)): check. Gifts nil only below ₹15,000. Check the allowance table and the retirement deduction limits.
+- **T04** s.21 stock-in-trade and s.22(6) only brief. Check the self-occupied interest limits and the vacancy rule.
+- **B23** AS 27 excess-loss rule and the contributed-asset example left out.
+- **B24** s.124 penalty and SMC limits left out. Check the Schedule III heads and the rules on dividends out of reserves.
+- **B25** s.68 penalty and old SEBI percentages left out: use the law in force. 25% test taught on paid-up equity capital.
+- **B26** transferee's existing shares beyond the 90% test and pooling liquidation expenses left out. Check the long answer's unrealised profit.
+- **B27** Tribunal taught where the chapter says Court.
+- **B28** inventory translated at the historical rate: check. Check the translation and invoice-price loading sums.

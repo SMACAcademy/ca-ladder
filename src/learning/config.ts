@@ -103,7 +103,7 @@ export const CONFIG = {
   /** Ranks by total xp, lowest first. */
   ranks: [
     { name: 'Aspirant', xp: 0 },
-    { name: 'Foundation learner', xp: 500 },
+    { name: 'Climber', xp: 500 },
     { name: 'Dedicated', xp: 1500 },
     { name: 'Article ready', xp: 3500 },
     { name: 'Exam ready', xp: 7000 },

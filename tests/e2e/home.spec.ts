@@ -19,8 +19,8 @@ test('home shows freezes, the week chart and the rank', async ({ page }) => {
   await expect(today.getByText('14', { exact: true })).toBeVisible();
   await expect(today.getByText('2 freezes saved')).toBeVisible();
   await expect(today.getByText('Aspirant')).toBeVisible();
-  await expect(today.getByText('332 XP to Foundation learner')).toBeVisible();
-  await expect(today.getByRole('progressbar', { name: 'Progress to Foundation learner' })).toBeVisible();
+  await expect(today.getByText('332 XP to Climber')).toBeVisible();
+  await expect(today.getByRole('progressbar', { name: 'Progress to Climber' })).toBeVisible();
   const table = today.getByRole('table', { name: 'XP in the last 7 days' });
   await expect(table.getByRole('row')).toHaveCount(8);
   await expect(table.getByRole('row').nth(6)).toContainText('12');
