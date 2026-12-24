@@ -28,7 +28,8 @@ Plan and decisions: [three-levels/README.md](three-levels/README.md). Branch `fe
 Examined means that a second reader worked every question against the source. Working material (chapter text, briefs, blind test) is in `.work/three-levels/`, which git ignores.
 
 - [x] Full test run on the finished branch, 23 December 2026
-- [ ] The owner's go-ahead to merge `feat/three-levels` and publish
+- [x] Merged into main and published with the owner's go-ahead, 24 December 2026 (`6ad6bb3`)
+- [ ] Timed mock papers for Intermediate and Final (the app says they come later)
 
 ---
 
