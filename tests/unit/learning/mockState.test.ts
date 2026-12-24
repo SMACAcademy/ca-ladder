@@ -129,6 +129,7 @@ function stateOf(questionIds: string[], answers: MockState['answers'] = {}, dead
     started: { mockId: 'm', kind: 'full', courseId: 'Q', seed: 's', questionIds, startedAt: T0, deadline, isFull: false },
     answers,
     submitted: null,
+    marks: {},
   };
 }
 
@@ -239,7 +240,7 @@ describe('rebuilding a stored mock', () => {
 
   it('a question whose topic is not loaded is missing', () => {
     const plan = topicPlan();
-    expect(rebuildMockQuestions([], plan.questionIds)).toEqual({ questions: [], changed: [], missing: plan.questionIds });
+    expect(rebuildMockQuestions([], plan.questionIds)).toEqual({ questions: [], cases: new Map(), changed: [], missing: plan.questionIds });
   });
 
   it('a changed question gets no attempt when the paper is handed in', async () => {

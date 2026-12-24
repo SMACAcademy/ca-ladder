@@ -16,6 +16,7 @@ export type {
   Learner,
   MissTag,
   MockAnswerPayload,
+  MockMarkedPayload,
   MockStartedPayload,
   MockSubmittedPayload,
   Skin,
@@ -23,6 +24,7 @@ export type {
   StoreChange,
   StoreDump,
   StoredEvent,
+  WrittenPaper,
 } from './types';
 
 export interface OpenStoreOptions {

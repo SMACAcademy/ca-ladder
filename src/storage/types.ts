@@ -32,14 +32,28 @@ export type EventType =
   | 'mistake_tagged'
   | 'mock_started'
   | 'mock_answer'
-  | 'mock_submitted';
+  | 'mock_submitted'
+  | 'mock_marked';
 
 /** A mock paper set: its questions and its deadline (`startedAt` plus the paper's time). */
+/**
+ * How a mock of CA Intermediate or CA Final is set. Its multiple-choice questions come first, one id each: a question
+ * of a case has its case's id with `#1`, `#2`... after it. The written questions follow, in `groups`.
+ */
+export interface WrittenPaper {
+  /** The most the paper can earn: the marks of everything that must be answered. */
+  marks: number;
+  /** The numbered questions (or case studies), each with the ids of its parts. */
+  groups: { label: string; ids: string[]; compulsory: boolean }[];
+  /** How many of the groups that are not compulsory are to be answered. */
+  answerAny: number;
+}
+
 export interface MockStartedPayload {
   mockId: string;
   /** A full paper, half of one, a short sprint, or one topic (`MockKind`). */
   kind: 'full' | 'half' | 'sprint' | 'topic';
-  courseId: 'Q' | 'E';
+  courseId: CourseId;
   /** The topic of a topic test. */
   topicId?: string;
   seed: string;
@@ -48,13 +62,15 @@ export interface MockStartedPayload {
   deadline: number;
   /** A full paper with every chapter live. */
   isFull: boolean;
+  /** Only on a paper of CA Intermediate or CA Final. */
+  paper?: WrittenPaper;
 }
 
 /** A change to one answer of a mock; the latest per question counts. */
 export interface MockAnswerPayload {
   mockId: string;
   questionId: string;
-  /** The option chosen; null when the answer was cleared. */
+  /** The option chosen, or 'done' for a written answer finished on paper; null when the answer was cleared. */
   option: string | null;
   marked: boolean;
   /** Time spent on the question so far, in all (not since the last change). */
@@ -66,6 +82,16 @@ export interface MockSubmittedPayload {
   mockId: string;
   reason: 'submit' | 'time';
   at: number;
+}
+
+/** The learner's own marking of a written answer of a handed-in mock; the latest per question counts. */
+export interface MockMarkedPayload {
+  mockId: string;
+  questionId: string;
+  /** The steps of the marking scheme the answer made. */
+  ticked: number[];
+  /** The marks of those steps. */
+  score: number;
 }
 
 export interface EventPayload {
@@ -117,6 +143,7 @@ export interface EventPayload {
   mock_started: MockStartedPayload;
   mock_answer: MockAnswerPayload;
   mock_submitted: MockSubmittedPayload;
+  mock_marked: MockMarkedPayload;
 }
 
 /**

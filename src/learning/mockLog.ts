@@ -8,6 +8,7 @@ import { isMockLevel } from './practiceId';
  * once where the browser cannot lock), and the run of that mock's attempts and xp at that time
  * written straight after it, are dropped. A mock attempt with no hand-in before it is dropped too.
  * Everything that derives progress, stats, mistakes or readiness from the log reads it through this.
+ * The attempt of a written answer comes later, after its `mock_marked`, and counts.
  * Returns `events` itself when there is nothing to drop.
  */
 export function countedEvents<T extends StoredEvent>(events: readonly T[]): readonly T[] {

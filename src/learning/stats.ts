@@ -4,6 +4,7 @@ import { CONFIG } from './config';
 import type { MockKind } from './mock';
 import { countedEvents } from './mockLog';
 import { netMark } from './mockState';
+import { paperTotals } from './paperMarks';
 import { isMockLevel, isPracticeLevel, mockLevelId } from './practiceId';
 import { dayKey } from './progress';
 
@@ -28,7 +29,7 @@ export interface ActivityItem {
   stars: 0 | 1 | 2 | 3;
   passed: boolean;
   /** Only on a mock paper: what it was and its net mark. */
-  mock?: { kind: MockKind; topicId?: string; isFull: boolean; net: number };
+  mock?: { kind: MockKind; topicId?: string; isFull: boolean; net: number; /** On a paper with written answers: how many are still to be marked. */ toMark?: number };
 }
 
 /** Read-only figures for the learner's progress page, derived from the event log. */
@@ -109,10 +110,26 @@ export function deriveStats(events: readonly StoredEvent[], learnerId: string, t
   for (const [sessionId, item] of practice) {
     if (!resultSessions.has(sessionId)) activity.push(item);
   }
+  const totals = paperTotals(events);
   for (const [mockId, started] of mocks) {
     const at = mockSubmittedAt.get(mockId);
     if (at === undefined) continue;
     const { kind, topicId, questionIds, isFull } = started.payload;
+    const written = totals.get(mockId);
+    if (written) {
+      const { score, outOf, toMark } = written;
+      activity.push({
+        at,
+        courseId: started.courseId,
+        levelId: mockLevelId(mockId),
+        score,
+        max: outOf,
+        stars: 0,
+        passed: kind === 'full' && toMark === 0 && score >= CONFIG.mock.passShare * outOf,
+        mock: { kind, ...(topicId !== undefined ? { topicId } : {}), isFull, net: score, toMark },
+      });
+      continue;
+    }
     const { right, wrong } = mockMarks.get(mockId) ?? { right: 0, wrong: 0 };
     const net = netMark(right, wrong);
     activity.push({

@@ -28,9 +28,9 @@ export function paletteState(q: { answered: boolean; marked: boolean; seen: bool
   return q.seen ? 'seen' : 'not-visited';
 }
 
-/** The full accessible name of a palette button: "Question 12, answered, marked for review". */
-export function paletteName(number: number, state: PaletteState): string {
-  return `Question ${number}, ${SPOKEN[state]}`;
+/** The full accessible name of a palette button: "Question 12, answered, marked for review". A paper in parts gives its question's own name. */
+export function paletteName(question: number | string, state: PaletteState): string {
+  return `${typeof question === 'number' ? `Question ${question}` : question}, ${SPOKEN[state]}`;
 }
 
 /** The palette's filters: every question, those marked for review, those with no answer. */

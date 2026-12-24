@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import type { Question } from '@/content/types';
-import { mockResult, mockStates, type MockResult, type MockState } from '@/learning/mockState';
+import { isObjectiveCourse, mockResult, mockStates, type MockResult, type MockState } from '@/learning/mockState';
 import { coachAdvice, coachPool } from '@/learning/negativeCoach';
 import { ButtonLink } from '@/ui/components/Button';
 import { topicById } from '@/ui/outline';
@@ -142,6 +142,7 @@ export default function ResultDetails({
   changed: ReadonlySet<string>;
 }) {
   const { courseId, questionIds } = mock.started;
+  if (!isObjectiveCourse(courseId)) return null;
   return (
     <>
       <nav aria-label="On this page" className="text-sm">

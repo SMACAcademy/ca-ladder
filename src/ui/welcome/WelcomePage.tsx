@@ -181,7 +181,7 @@ export function WelcomePage({ stats }: { stats: LandingStats }) {
           <ol className={s.steps}>
             <Step n="01" title="Learn" text="A short lesson with a worked example, then a quick check that it stuck." />
             <Step n="02" title="Practise" text="Climb the levels. Figures change on every attempt, so you learn the method and not the answer." />
-            <Step n="03" title="Rehearse" text="Case scenarios and written answers at every level, and full mocks on the real clock for the objective papers." />
+            <Step n="03" title="Rehearse" text="Full mocks on the real clock: objective papers at Foundation, and case scenarios with written answers at Intermediate and Final." />
             <Step n="04" title="Review" text="Mistakes come back until they stick, and a quick sheet sums up each topic for the last days." />
           </ol>
         </section>

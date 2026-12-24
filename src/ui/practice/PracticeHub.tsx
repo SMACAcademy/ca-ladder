@@ -187,9 +187,9 @@ function Hub({ learner, progress }: { learner: Learner; progress: Progress }) {
             description={
               examOf(courseId).id === 'foundation'
                 ? 'Exam-style papers for Papers 3 and 4: the real clock, −¼ marking, and a result that tells you what to practise.'
-                : 'Timed mocks for this exam come later. Until then, see which levels are set in the exam’s style.'
+                : 'Exam-style papers: case-based multiple choice, written answers with a choice, and the real clock.'
             }
-            status={examOf(courseId).id === 'foundation' ? 'Full, half, sprint or topic' : 'Coming later'}
+            status="Full, half, sprint or topic"
             href={routes.mocks}
           />
           <Tile

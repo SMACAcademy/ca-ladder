@@ -2,10 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
-import type { OptionId, Question } from '@/content/types';
+import type { Question } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import { mockClock } from '@/learning/mockClock';
 import { mockStates, remainingMs, type MockState } from '@/learning/mockState';
+import { unansweredIn } from '@/learning/paperMarks';
 import type { Learner, Store } from '@/storage';
 import { Button, ButtonLink } from '@/ui/components/Button';
 import { EmptyState } from '@/ui/components/EmptyState';
@@ -23,15 +24,18 @@ import { useRefresh, useSnapshot, useStore } from '@/ui/store/StoreProvider';
 import { useRequiredLearner } from '@/ui/store/useRequiredLearner';
 import { MockClock } from './MockClock';
 import { mockCrumbs, mockKindTitle } from './mockTitles';
+import { questionLabels } from './paperLabels';
 import { inFilter, paletteState, type PaletteFilter, type PaletteState } from './paletteState';
 import { QuestionPalette } from './QuestionPalette';
 import { stintMadeAt } from './stint';
 import { SubmitSheet } from './SubmitSheet';
 import { useMockQuestions, type MockQuestions } from './useMockQuestions';
+import { CaseText, WriteOnPaper, WrittenRule } from './WrittenParts';
 
 /** One question's answer as the player holds it; stored (debounced) as a `mock_answer`. */
 interface LocalAnswer {
-  option: OptionId | null;
+  /** The option chosen, or 'done' for a written answer finished on paper. */
+  option: string | null;
   marked: boolean;
   msSpent: number;
 }
@@ -270,12 +274,14 @@ function PaperRun({
   const { started } = mock;
   const ids = started.questionIds;
   const total = ids.length;
+  const { paper } = started;
+  const labels = useMemo(() => questionLabels(started), [started]);
   const store: Store = useStore();
   const wide = useMediaQuery('(min-width: 64rem)');
 
   // Answers live here and show at once; each change is stored a moment later (see `save`).
   const [answers, setAnswers] = useState<Record<string, LocalAnswer>>(() =>
-    Object.fromEntries(Object.entries(mock.answers).map(([id, a]) => [id, { option: a.option as OptionId | null, marked: a.marked, msSpent: a.msSpent }])),
+    Object.fromEntries(Object.entries(mock.answers).map(([id, a]) => [id, { option: a.option, marked: a.marked, msSpent: a.msSpent }])),
   );
   /** The same answers, for the handlers and timers; `patch` changes both together. */
   const answersRef = useRef(answers);
@@ -306,6 +312,7 @@ function PaperRun({
   /** The question on screen and when it was shown (monotonic, and by the mock clock); null while the page is hidden. */
   const stint = useRef<{ id: string; since: number; begunAt: number } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const section = useRef<HTMLElement>(null);
 
   const patch = useCallback((id: string, change: Partial<LocalAnswer>) => {
     answersRef.current = { ...answersRef.current, [id]: { ...(answersRef.current[id] ?? NO_ANSWER), ...change } };
@@ -464,16 +471,25 @@ function PaperRun({
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, []);
 
-  // Focus follows the question.
-  useEffect(() => {
-    heading.current?.focus();
-  }, [index]);
-
   const timeUp = remaining <= 0;
   const id = ids[index] as string;
   const question: Question | undefined = questions.byId.get(id);
   const answer = answers[id] ?? NO_ANSWER;
-  const answerable = question?.kind === 'mcq';
+  const answerable = question?.kind === 'mcq' || question?.kind === 'long';
+  const label = labels[index];
+  // The written part of a case study leans on the case its other questions stand on.
+  const siblings = paper?.groups.find((g) => g.ids.includes(id))?.ids ?? [];
+  const caseOf = [id, ...siblings].map((qid) => questions.cases.get(qid)).find((c) => c !== undefined);
+  const caseId = caseOf?.id;
+
+  // Focus follows the question. A question on another case than the last one opens at the case, which is read first.
+  const lastCase = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const newCase = caseId !== undefined && caseId !== lastCase.current;
+    lastCase.current = caseId;
+    heading.current?.focus({ preventScroll: newCase });
+    if (newCase) section.current?.scrollIntoView({ block: 'start' });
+  }, [index, caseId]);
   const open = answerable && !timeUp && handIn !== 'submitting';
 
   /**
@@ -490,18 +506,14 @@ function PaperRun({
   }, [answerable, handIn, readNow, started.deadline]);
 
   const choose = useCallback(
-    (option: OptionId) => {
+    (option: string | null) => {
       if (!canChange()) return;
       patch(id, { option });
       saveSoon(id, 'option');
     },
     [canChange, id, patch, saveSoon],
   );
-  const clear = () => {
-    if (!canChange()) return;
-    patch(id, { option: null });
-    saveSoon(id, 'option');
-  };
+  const clear = () => choose(null);
   const toggleMark = useCallback(() => {
     if (!canChange()) return;
     patch(id, { marked: !(answersRef.current[id] ?? NO_ANSWER).marked });
@@ -509,7 +521,10 @@ function PaperRun({
   }, [canChange, id, patch, saveSoon]);
 
   /** The questions that can be answered and scored (not changed or gone since the paper was set). */
-  const scored = (qid: string) => questions.byId.get(qid)?.kind === 'mcq';
+  const scored = (qid: string) => {
+    const kind = questions.byId.get(qid)?.kind;
+    return kind === 'mcq' || kind === 'long';
+  };
   const states: PaletteState[] = ids.map((qid) => {
     const a = answers[qid];
     return paletteState({ answered: scored(qid) && (a?.option ?? null) !== null, marked: a?.marked ?? false, seen: seen.has(qid) });
@@ -517,6 +532,9 @@ function PaperRun({
   const answeredCount = states.filter((s) => s === 'answered' || s === 'answered-marked').length;
   const markedCount = states.filter((s) => s === 'marked' || s === 'answered-marked').length;
   const notScored = ids.filter((qid) => !scored(qid)).length;
+  const isAnswered = (qid: string) => scored(qid) && (answers[qid]?.option ?? null) !== null;
+  /** What is still to be answered. A paper with a choice wants only as many of its written questions as it asks for. */
+  const unanswered = paper ? unansweredIn({ questionIds: ids.filter(scored), paper }, isAnswered) : total - notScored - answeredCount;
 
   /** P: the palette, at the question on screen (a filter that hides it is cleared). */
   const openPalette = () => {
@@ -561,6 +579,7 @@ function PaperRun({
   const palette = (
     <QuestionPalette
       states={states}
+      labels={labels}
       current={index}
       filter={filter}
       onFilter={setFilter}
@@ -580,13 +599,18 @@ function PaperRun({
         <PaperBar remaining={remaining}>
           <span className="mr-auto min-w-0 text-sm text-muted">
             {answeredCount}
-            <span className="hidden sm:inline"> of </span>
-            <span aria-hidden="true" className="sm:hidden">
-              /
-            </span>
-            <span className="sr-only sm:hidden"> of </span>
-            {total}
-            <span className="sr-only sm:not-sr-only"> answered</span>
+            {/* A paper with a choice is never answered in full, so its count stands alone. */}
+            {paper ? null : (
+              <>
+                <span className="hidden sm:inline"> of </span>
+                <span aria-hidden="true" className="sm:hidden">
+                  /
+                </span>
+                <span className="sr-only sm:hidden"> of </span>
+                {total}
+              </>
+            )}
+            <span className={paper ? '' : 'sr-only sm:not-sr-only'}> answered</span>
           </span>
           <div className="flex shrink-0 gap-2">
             <Button variant="secondary" className="px-3 lg:hidden" onClick={() => setPaletteOpen(true)}>
@@ -608,26 +632,30 @@ function PaperRun({
         {submitOpen ? null : failedAlert}
         {status}
 
-        <section aria-labelledby="mock-question" className="fl-card flex flex-col gap-4 p-4">
+        <section ref={section} aria-labelledby="mock-question" className="fl-card flex scroll-mt-36 flex-col gap-4 p-4">
+          {paper ? <WrittenRule paper={paper} questionId={id} isAnswered={isAnswered} /> : null}
+          {caseOf ? <CaseText key={caseOf.id} question={caseOf} /> : null}
           {question ? (
-            <QuestionFrame question={question} heading={`Question ${index + 1} of ${total}`} headingRef={heading} headingId="mock-question">
+            <QuestionFrame question={question} heading={paper && label ? label.name : `Question ${index + 1} of ${total}`} headingRef={heading} headingId="mock-question">
               {question.kind === 'mcq' ? (
                 <McqInput
                   key={id}
                   question={question}
-                  draft={{ kind: 'mcq', option: scored(id) ? answer.option : null }}
+                  draft={{ kind: 'mcq', option: question.options.find((o) => o.id === answer.option)?.id ?? null }}
                   onChange={(d) => {
                     if (d.option) choose(d.option);
                   }}
                   arrows="focus"
                   markCorrect={false}
                 />
+              ) : question.kind === 'long' ? (
+                <WriteOnPaper key={id} done={answer.option !== null} disabled={!open} onChange={(done) => choose(done ? 'done' : null)} />
               ) : null}
             </QuestionFrame>
           ) : (
             <div className="flex flex-col gap-3">
               <h2 ref={heading} id="mock-question" tabIndex={-1} className="text-lg font-semibold focus:outline-none">
-                Question {index + 1} of {total}
+                {paper && label ? label.name : `Question ${index + 1} of ${total}`}
               </h2>
               <p className="text-muted">
                 {questions.changed.has(id) ? 'This question has changed since the paper was set.' : 'This question is no longer available.'} It is not
@@ -644,9 +672,11 @@ function PaperRun({
             <Button variant="secondary" aria-pressed={answer.marked} disabled={!open} onClick={toggleMark}>
               Mark for review
             </Button>
-            <Button variant="ghost" disabled={!open || answer.option === null} onClick={clear}>
-              Clear answer
-            </Button>
+            {question?.kind === 'long' ? null : (
+              <Button variant="ghost" disabled={!open || answer.option === null} onClick={clear}>
+                Clear answer
+              </Button>
+            )}
           </div>
         </section>
 
@@ -678,7 +708,7 @@ function PaperRun({
         }}
         answered={answeredCount}
         marked={markedCount}
-        unanswered={total - notScored - answeredCount}
+        unanswered={unanswered}
         notScored={notScored}
         submitting={handIn === 'submitting'}
         failed={handIn === 'failed'}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import type { QuestionLabel } from './paperLabels';
 import { inFilter, paletteName, PALETTE_LABELS, PALETTE_ORDER, type PaletteFilter, type PaletteState } from './paletteState';
 
 const FILTERS: { value: PaletteFilter; label: string }[] = [
@@ -34,6 +35,7 @@ function Flag({ state }: { state: PaletteState }) {
  */
 export function QuestionPalette({
   states,
+  labels,
   current,
   onChoose,
   filter,
@@ -42,6 +44,8 @@ export function QuestionPalette({
 }: {
   /** Each question's state, in paper order. */
   states: readonly PaletteState[];
+  /** Each question's name, in paper order; the questions are listed under their sections when there are several. */
+  labels: readonly QuestionLabel[];
   /** The index of the question on screen. */
   current: number;
   onChoose: (index: number) => void;
@@ -59,7 +63,11 @@ export function QuestionPalette({
     firstRequest.current = focusRequest;
     currentRef.current?.focus();
   }, [focusRequest]);
-  const shown = states.flatMap((state, index) => (inFilter(state, filter) ? [{ state, index }] : []));
+  const shown = states.flatMap((state, index) => {
+    const label = labels[index];
+    return label && inFilter(state, filter) ? [{ state, index, label }] : [];
+  });
+  const sections = [...new Set(shown.map((q) => q.label.section))];
 
   return (
     <div className="flex flex-col gap-3">
@@ -79,25 +87,32 @@ export function QuestionPalette({
         ))}
       </div>
       {shown.length > 0 ? (
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
-          {shown.map(({ state, index }) => (
-            <li key={index}>
-              <button
-                type="button"
-                ref={index === current ? currentRef : undefined}
-                aria-label={paletteName(index + 1, state)}
-                aria-current={index === current ? 'step' : undefined}
-                onClick={() => onChoose(index)}
-                className={`relative inline-flex min-h-11 w-full items-center justify-center rounded-control border-2 text-sm font-semibold tabular-nums ${LOOK[state]} ${
-                  index === current ? 'outline-2 outline-offset-2 outline-fg' : ''
-                }`}
-              >
-                {index + 1}
-                <Flag state={state} />
-              </button>
-            </li>
-          ))}
-        </ul>
+        sections.map((section) => (
+          <div key={section} className="flex flex-col gap-2">
+            {section ? <p className="text-sm font-semibold text-muted">{section}</p> : null}
+            <ul aria-label={section || undefined} className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
+              {shown
+                .filter((q) => q.label.section === section)
+                .map(({ state, index, label }) => (
+                  <li key={index}>
+                    <button
+                      type="button"
+                      ref={index === current ? currentRef : undefined}
+                      aria-label={paletteName(label.name, state)}
+                      aria-current={index === current ? 'step' : undefined}
+                      onClick={() => onChoose(index)}
+                      className={`relative inline-flex min-h-11 w-full items-center justify-center rounded-control border-2 text-sm font-semibold tabular-nums ${LOOK[state]} ${
+                        index === current ? 'outline-2 outline-offset-2 outline-fg' : ''
+                      }`}
+                    >
+                      {label.short}
+                      <Flag state={state} />
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))
       ) : (
         <p className="text-sm text-muted">{filter === 'marked' ? 'No question is marked for review.' : 'Every question is answered.'}</p>
       )}
