@@ -29,7 +29,8 @@ Examined means that a second reader worked every question against the source. Wo
 
 - [x] Full test run on the finished branch, 23 December 2026
 - [x] Merged into main and published with the owner's go-ahead, 24 December 2026 (`6ad6bb3`)
-- [ ] Timed mock papers for Intermediate and Final (the app says they come later)
+- [x] Timed mock papers for all 14 papers of Intermediate and Final, merged and published with the owner's go-ahead, 24 December 2026
+- [ ] More full case studies for Final Paper 6: there are five, so its full mock is always the same paper
 
 ---
 

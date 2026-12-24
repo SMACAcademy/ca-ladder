@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { lazy, Suspense, useEffect, useId, useState } from 'react';
-import { examOf, paperNumber } from '@/content/exams';
+import { lazy, Suspense, useEffect, useId, useMemo, useState } from 'react';
+import { examOf, isHigher, paperNumber } from '@/content/exams';
 import { COURSE_IDS, type CourseId } from '@/content/types';
 import { conceptKey } from '@/learning/conceptKey';
 import { weakConcepts } from '@/learning/mastery';
@@ -27,8 +27,9 @@ import { ActivityCalendar } from './ActivityCalendar';
 import { useLearnerStats } from './useLearnerStats';
 
 /** The mock papers' history and trend: loaded apart, after the page. */
-const MockHistory = lazy(() => import('@/ui/mock/MockHistory'));
-/** The papers with mock papers. */
+const MockHistory = lazy(() => import('@/ui/mock/histories').then((m) => ({ default: m.MockHistory })));
+const WrittenHistory = lazy(() => import('@/ui/mock/histories').then((m) => ({ default: m.WrittenHistory })));
+/** The papers of Foundation with mock papers. */
 const MOCK_PAPERS = ['Q', 'E'] as const;
 
 /** How many of the weakest ideas are listed. */
@@ -56,7 +57,7 @@ function ProgressPage({ learner, progressByCourse }: { learner: Learner; progres
   const stats = useLearnerStats(learner.id);
   const today = useLocalDay();
   const progress = progressByCourse[learner.courseId];
-  const { papers, id: examId } = examOf(learner.courseId);
+  const { papers } = examOf(learner.courseId);
   const [chosen, setPaper] = useState<CourseId>(learner.courseId);
   // A paper chosen before the exam was switched gives way to the learner's own.
   const paper = papers.includes(chosen) ? chosen : learner.courseId;
@@ -77,14 +78,15 @@ function ProgressPage({ learner, progressByCourse }: { learner: Learner; progres
         </Card>
         <RecentActivity activity={stats.activity} limit={ACTIVITY_PAGE} more />
       </div>
-      {examId === 'foundation' ? <MockPapers /> : null}
+      <MockPapers courseId={learner.courseId} />
     </div>
   );
 }
 
-/** The handed-in mock papers of Papers 3 and 4 with their trends, and the way to the mock hub. */
-function MockPapers() {
+/** The exam's handed-in mock papers (at Foundation, of Papers 3 and 4 with their trends), and the way to the mock hub. */
+function MockPapers({ courseId }: { courseId: CourseId }) {
   const id = useId();
+  const higher = useMemo(() => examOf(courseId).papers.filter(isHigher), [courseId]);
   return (
     <section aria-labelledby={id} className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -96,7 +98,7 @@ function MockPapers() {
         </Link>
       </div>
       <Suspense fallback={<LoadingState label="Getting your papers ready…" />}>
-        <MockHistory courseIds={MOCK_PAPERS} />
+        {higher.length > 0 ? <WrittenHistory courseIds={higher} /> : <MockHistory courseIds={MOCK_PAPERS} />}
       </Suspense>
     </section>
   );

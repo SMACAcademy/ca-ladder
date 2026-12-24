@@ -1,11 +1,12 @@
-import type { OptionId, Response } from '@/content/types';
+import type { OptionId, Question, Response } from '@/content/types';
 import { topicOfAttempt } from '@/learning/conceptKey';
 import { loadTopic, TopicLoadError, type LoadedTopic } from '@/learning/load';
 import { fixesMistake } from '@/learning/mistakes';
 import type { MockPlan } from '@/learning/mock';
 import { mockClock, type MockClock } from '@/learning/mockClock';
-import { mockStates, rebuildMockQuestions, type MockState } from '@/learning/mockState';
+import { caseIdOf, mockStates, rebuildMockQuestions, type MockState } from '@/learning/mockState';
 import { mockLevelId } from '@/learning/practiceId';
+import type { WrittenPlan } from '@/learning/writtenMock';
 import { mark } from '@/play/marking';
 import { createSession, eventsForAttempt, type SessionAttempt } from '@/play/session';
 import type { Learner, MockAnswerPayload, Store, StoredEvent } from '@/storage';
@@ -70,6 +71,54 @@ async function topicsOf(questionIds: readonly string[], load: (topicId: string) 
 /** The questions of a mock with an option chosen, as stored now. */
 const answeredIds = (state: MockState): string[] => Object.entries(state.answers).flatMap(([id, a]) => (a.option !== null ? [id] : []));
 
+/** The option of an answer to a multiple-choice question, as a response; a question left out of a case is skipped. */
+const responseOf = (option: string | null | undefined): Response => (option == null ? { kind: 'skip' } : { kind: 'mcq', option: option as OptionId });
+
+/**
+ * The attempts of a hand-in at `at`: one for each multiple-choice question answered, and one for each case with an
+ * answered question (as practice stores a case). A written answer has none until the learner marks it (`markWritten`).
+ */
+function attemptsOf(state: MockState, rebuilt: ReturnType<typeof rebuildMockQuestions>, at: number): { questions: Question[]; attempts: SessionAttempt[] } {
+  const questions: Question[] = [];
+  const attempts: SessionAttempt[] = [];
+  const add = (question: Question, response: Response, ms: number) => {
+    questions.push(question);
+    attempts.push({ questionId: question.id, response, result: mark(question, response), hintsUsed: 0, ms, at });
+  };
+  const doneCases = new Set<string>();
+  for (const q of rebuilt.questions) {
+    if (q.kind !== 'mcq') continue;
+    const whole = rebuilt.cases.get(q.id);
+    if (!whole) {
+      add(q, responseOf(state.answers[q.id]?.option), state.answers[q.id]?.msSpent ?? 0);
+    } else if (!doneCases.has(whole.id)) {
+      doneCases.add(whole.id);
+      const own = whole.items.map((item) => state.answers[item.id]);
+      add(whole, { kind: 'set', items: own.map((a) => responseOf(a?.option)) }, own.reduce((n, a) => n + (a?.msSpent ?? 0), 0));
+    }
+  }
+  return { questions, attempts };
+}
+
+/** The paper's learner for its events: they belong to the paper of the mock, whatever paper is open. */
+const forPaper = (learner: Learner, state: MockState): Learner => ({ ...learner, courseId: state.started.courseId });
+
+const sessionOf = (state: MockState, questions: Question[], attempts: SessionAttempt[], at: number) =>
+  createSession(
+    {
+      sessionId: state.started.mockId,
+      levelId: mockLevelId(state.started.mockId),
+      levelKind: 'practice',
+      seed: state.started.seed,
+      questions,
+      hintsOpen: false,
+      passMark: 0,
+    },
+    false,
+    at,
+    attempts,
+  );
+
 /**
  * Hands the mock in, unless the stored log (read just before the write, inside the lock) already
  * shows it handed in. One appendEvents call writes the `mock_submitted` event, then an attempt per
@@ -97,20 +146,9 @@ async function submitNow(store: Store, learner: Learner, mockId: string, reason:
   const { courseId, deadline } = state.started;
   const late = reason === 'time' || now >= deadline;
   const at = late ? deadline : now;
-  const { questions } = rebuildMockQuestions(topics, answered);
-  const mcqs = questions.filter((q) => q.kind === 'mcq');
-  const attempts: SessionAttempt[] = mcqs.map((q) => {
-    const answer = state.answers[q.id] as { option: string; msSpent: number };
-    const response: Response = { kind: 'mcq', option: answer.option as OptionId };
-    return { questionId: q.id, response, result: mark(q, response), hintsUsed: 0, ms: answer.msSpent, at };
-  });
-  const session = createSession(
-    { sessionId: mockId, levelId: mockLevelId(mockId), levelKind: 'practice', seed: state.started.seed, questions: mcqs, hintsOpen: false, passMark: 0 },
-    false,
-    at,
-    attempts,
-  );
-  const asPaper: Learner = { ...learner, courseId };
+  const { questions, attempts } = attemptsOf(state, rebuildMockQuestions(topics, answered), at);
+  const session = sessionOf(state, questions, attempts, at);
+  const asPaper = forPaper(learner, state);
   const written: StoredEvent[] = [
     { learnerId: learner.id, courseId, type: 'mock_submitted', at, payload: { mockId, reason: late ? 'time' : 'submit', at } },
   ];
@@ -127,7 +165,7 @@ async function submitNow(store: Store, learner: Learner, mockId: string, reason:
  * time first, and one still running is kept, its id returned and nothing new written. Throws for a
  * plan with no questions.
  */
-export function startMock(store: Store, learner: Learner, plan: MockPlan, deps: MockDeps = {}): Promise<string> {
+export function startMock(store: Store, learner: Learner, plan: MockPlan | WrittenPlan, deps: MockDeps = {}): Promise<string> {
   if (plan.questionIds.length === 0) return Promise.reject(new Error('A mock paper needs at least one question'));
   const { clock = mockClock } = deps;
   return exclusive(store, learner.id, async () => {
@@ -154,6 +192,7 @@ export function startMock(store: Store, learner: Learner, plan: MockPlan, deps: 
         startedAt,
         deadline: startedAt + plan.durationMs,
         isFull: plan.isFull,
+        ...('paper' in plan ? { paper: plan.paper } : {}),
       },
     };
     await store.appendEvents([started]);
@@ -193,6 +232,43 @@ export function answerMock(
       msSpent: change.msSpent,
     };
     await store.appendEvents([{ learnerId: learner.id, courseId: mock.started.courseId, type: 'mock_answer', at: late ? deadline : now, payload }]);
+  });
+}
+
+/**
+ * Stores the learner's marking of one written answer of a handed-in mock: the steps of the marking scheme it made.
+ * The first marking also writes the attempt and its xp, as practice does; marking it again only changes the marks.
+ * Nothing is written for a mock still open or an answer not given.
+ */
+export function markWritten(store: Store, learner: Learner, mockId: string, questionId: string, ticked: readonly number[], deps: MockDeps = {}): Promise<void> {
+  const { load = loadTopic, clock = mockClock, tz } = deps;
+  return exclusive(store, learner.id, async () => {
+    const topics = await topicsOf([questionId], load);
+    const { events, now: at } = await readLog(store, learner, clock);
+    const state = mockStates(events).find((m) => m.started.mockId === mockId);
+    if (!state?.submitted || !state.started.questionIds.includes(questionId) || state.answers[questionId]?.option !== 'done') return;
+    const { questions } = rebuildMockQuestions(topics, [questionId]);
+    const question = questions[0];
+    if (question?.kind !== 'long') throw new Error(`'${questionId}' is not a written question of this app`);
+    const steps = [...new Set(ticked)].filter((i) => question.steps[i] !== undefined).sort((a, b) => a - b);
+    const response: Response = { kind: 'long', tickedSteps: steps };
+    const result = mark(question, response);
+    const paper = forPaper(learner, state);
+    const marked: StoredEvent<'mock_marked'> = {
+      learnerId: learner.id,
+      courseId: paper.courseId,
+      type: 'mock_marked',
+      at,
+      payload: { mockId, questionId, ticked: steps, score: result.score },
+    };
+    if (state.marks[questionId]) {
+      await store.appendEvents([marked]);
+      return;
+    }
+    const attempts: SessionAttempt[] = [{ questionId, response, result, hintsUsed: 0, ms: state.answers[questionId]?.msSpent ?? 0, at }];
+    const session = sessionOf(state, questions, attempts, at);
+    const fixes = result.correct && fixesMistake(events, paper.courseId, { questionId, sessionId: mockId });
+    await appendWithBonus(store, paper, [marked, ...eventsForAttempt(session, paper, 0, { fixesMistake: fixes })], at, tz);
   });
 }
 

@@ -1,13 +1,14 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { lazy, Suspense, useEffect, useId, useState, type ReactNode } from 'react';
-import { examOf, paperNumber } from '@/content/exams';
+import { lazy, Suspense, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { examOf, paperNumber, isHigher } from '@/content/exams';
+import { CASE_STUDY_TOPIC, HIGHER_BLUEPRINT, type HigherCourseId, type WrittenShape } from '@/content/higherBlueprint';
 import type { CourseId } from '@/content/types';
 import { CONFIG } from '@/learning/config';
 import { paperCoverage, type MockKind } from '@/learning/mock';
 import { mockClock } from '@/learning/mockClock';
-import { openMock, remainingMs, type MockState } from '@/learning/mockState';
+import { isObjectiveCourse, openMock, remainingMs, type MockState } from '@/learning/mockState';
 import type { Learner } from '@/storage';
 import { Button, ButtonLink } from '@/ui/components/Button';
 import { courseById, courseTitle, topicsOf, type OutlineTopic } from '@/ui/outline';
@@ -19,22 +20,24 @@ import { useRequiredLearner } from '@/ui/store/useRequiredLearner';
 import { mockKindTitle, paperTimeText } from './mockTitles';
 
 /** The past papers and their trend: loaded apart, after the hub. */
-const MockHistory = lazy(() => import('./MockHistory'));
+const MockHistory = lazy(() => import('./histories').then((m) => ({ default: m.MockHistory })));
+const WrittenHistory = lazy(() => import('./histories').then((m) => ({ default: m.WrittenHistory })));
 
 /** What every rehearsal states before it starts. */
 const RULES = '−¼ for each wrong answer; skipped questions score 0; the clock cannot be paused.';
+const WRITTEN_RULES = 'No mark is lost for a wrong answer. Long answers go on paper, and you mark them afterwards against the marking scheme. The clock cannot be paused.';
+const CHOICE_RULES = 'No mark is lost for a wrong answer, so answer every question. The clock cannot be paused.';
 
 type Objective = 'Q' | 'E';
 /** Each objective paper alone, as the history takes it: the same array every render. */
 const ONLY: Record<Objective, readonly Objective[]> = { Q: ['Q'], E: ['E'] };
-const isObjective = (courseId: CourseId): courseId is Objective => courseId === 'Q' || courseId === 'E';
 
 /** The paper the hub opens on: the one in the link, else the learner's own; a Foundation learner on a paper without mocks starts on Paper 3. */
 function firstPaper(paper: string | null, learner: Learner): CourseId {
   const exam = examOf(learner.courseId);
   const asked = exam.papers.find((c) => c === paper);
   if (asked) return asked;
-  return exam.id === 'foundation' && !isObjective(learner.courseId) ? 'Q' : learner.courseId;
+  return exam.id === 'foundation' && !isObjectiveCourse(learner.courseId) ? 'Q' : learner.courseId;
 }
 
 /** The time now, by the mock clock, again every few seconds, for the time left on an open paper. */
@@ -67,7 +70,11 @@ function Hub({ learner, initial }: { learner: Learner; initial: CourseId }) {
     <div className="mx-auto flex w-full min-w-0 max-w-[960px] flex-col gap-5">
       <header>
         <h1 className="text-2xl font-bold">Mock papers</h1>
-        <p className="mt-1 text-muted">Exam-style papers: the real clock, −¼ marking, and a result that tells you what to practise.</p>
+        <p className="mt-1 text-muted">
+          {examOf(learner.courseId).id === 'foundation'
+            ? 'Exam-style papers: the real clock, −¼ marking, and a result that tells you what to practise.'
+            : 'Exam-style papers: the real clock, case-based multiple choice, written answers with a choice, and a result that tells you what to practise.'}
+        </p>
       </header>
 
       <section aria-labelledby={`${id}-paper`} className="flex flex-col gap-2">
@@ -83,33 +90,97 @@ function Hub({ learner, initial }: { learner: Learner; initial: CourseId }) {
         </div>
       </section>
 
-      {isObjective(paper) ? (
+      {isObjectiveCourse(paper) ? (
         <ObjectivePaper key={paper} learner={learner} courseId={paper} />
+      ) : isHigher(paper) ? (
+        <HigherPaper key={paper} learner={learner} courseId={paper} />
       ) : (
-        <WrittenPaper courseId={paper} />
+        <p className="fl-card border-dashed border-control p-4 text-muted">Written-paper mocks come later.</p>
       )}
     </div>
   );
 }
 
-/** A written paper has no timed mock yet: Foundation says so, and the higher papers point to their exam-style levels. */
-function WrittenPaper({ courseId }: { courseId: CourseId }) {
-  if (examOf(courseId).id === 'foundation') {
-    return <p className="fl-card border-dashed border-control p-4 text-muted">Written-paper mocks come later.</p>;
+const writtenText = (w: WrittenShape) => `Question 1 is compulsory; answer any ${w.answer} of the other ${w.set}.`;
+/** A half of a paper: what the exam does with it. */
+const HALF_NOTES: Partial<Record<HigherCourseId, string>> = {
+  T: 'In the exam, 3A and 3B are one sitting of 3 hours: when you are ready, sit one after the other.',
+  G: 'In the exam, 3A and 3B are one sitting of 3 hours: when you are ready, sit one after the other.',
+  F: 'In the exam, 6A and 6B are one sitting of 3 hours: when you are ready, sit one after the other.',
+  S: 'In the exam, 6A and 6B are one sitting of 3 hours: when you are ready, sit one after the other.',
+};
+
+/** The rehearsals of a paper of Intermediate or Final, sized from its blueprint. */
+function higherRehearsals(courseId: HigherCourseId): Rehearsal[] {
+  const { marks, objective, msPerMark, written, half } = HIGHER_BLUEPRINT[courseId];
+  const size = (m: number) => `${m} marks · ${paperTimeText(Math.ceil((m * msPerMark) / 60_000) * 60_000)}`;
+  const topic: Rehearsal = {
+    kind: 'topic',
+    title: 'Topic test',
+    size: 'About 30 marks, at the exam’s pace',
+    description: 'Cases, single questions and written answers from one topic you choose.',
+    rules: WRITTEN_RULES,
+  };
+  const sprint: Rehearsal = {
+    kind: 'sprint',
+    title: 'MCQ sprint',
+    size: size(objective),
+    description: written ? 'The multiple-choice part of the paper alone, mostly on cases.' : 'Multiple choice on integrated cases, for a shorter sitting.',
+    rules: CHOICE_RULES,
+  };
+  if (!written) {
+    return [
+      { kind: 'full', title: 'Full paper', size: size(marks), description: 'Five case studies of 25 marks, open book: answer any four. There is one set of five, so keep it for a true rehearsal.', rules: WRITTEN_RULES },
+      { kind: 'half', title: 'Half paper', size: size(50), description: 'Two of the five case studies, both to be answered.', rules: WRITTEN_RULES },
+      sprint,
+      topic,
+    ];
   }
+  return [
+    { kind: 'full', title: 'Full paper', size: size(marks), description: `${objective} marks of multiple choice, mostly on cases, then written questions. ${writtenText(written)}`, rules: WRITTEN_RULES },
+    ...(half ? [{ kind: 'half' as const, title: 'Half paper', size: size(marks / 2), description: `The same shape in half the time. ${writtenText(half)}`, rules: WRITTEN_RULES }] : []),
+    sprint,
+    topic,
+  ];
+}
+
+/** A paper of Intermediate or Final: its rehearsals and the mocks handed in. */
+function HigherPaper({ learner, courseId }: { learner: Learner; courseId: HigherCourseId }) {
+  const { events } = useSnapshot();
+  const historyId = useId();
+  const only = useMemo(() => [courseId], [courseId]);
+  const outlined = courseById(courseId);
+  const topics = outlined ? topicsOf(outlined) : [];
+  const open = openMock(events, courseId);
   return (
-    <div className="fl-card flex flex-col items-start gap-3 border-dashed border-control p-4">
+    <>
       <p className="text-muted">
-        {courseId === 'I'
-          ? 'This open-book paper is all case studies, each with 10 marks of multiple-choice questions and 15 marks of written answers.'
-          : 'This paper has 30% case-scenario questions and 70% written answers.'}{' '}
-        Timed mocks for it come later. Until then, each topic’s “Case scenarios” and “Write
-        the answer” levels are set in the exam’s style.
+        {HALF_NOTES[courseId] ? `${HALF_NOTES[courseId]} ` : ''}The exam also gives 15 minutes to read the paper before the clock starts. Keep paper, a pen and your calculator ready.
       </p>
-      <ButtonLink href={routes.course(courseId)} variant="secondary">
-        Choose a topic
-      </ButtonLink>
-    </div>
+      <section aria-label="Rehearsals">
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {higherRehearsals(courseId).map((r) => (
+            <RehearsalCard
+              key={r.kind}
+              rehearsal={r}
+              learner={learner}
+              courseId={courseId}
+              // The full case studies are sat as a paper, not as a topic.
+              topics={r.kind === 'topic' ? topics.filter((t) => t.id !== CASE_STUDY_TOPIC) : topics}
+              open={open}
+            />
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby={historyId} className="flex flex-col gap-2">
+        <h2 id={historyId} className="text-lg font-semibold">
+          Your mock papers
+        </h2>
+        <Suspense fallback={<LoadingState label="Getting your papers ready…" />}>
+          <WrittenHistory courseIds={only} />
+        </Suspense>
+      </section>
+    </>
   );
 }
 
@@ -129,9 +200,13 @@ function PaperChip({ name, checked, onSelect, children }: { name: string; checke
 interface Rehearsal {
   kind: MockKind;
   title: string;
-  questions: number;
+  /** Its size and time: "20 questions · 24 minutes". */
+  size: string;
   description: string;
+  rules: string;
 }
+
+const questionsSize = (questions: number) => `${questions} questions · ${paperTimeText(questions * CONFIG.mock.msPerQuestion)}`;
 
 function ObjectivePaper({ learner, courseId }: { learner: Learner; courseId: Objective }) {
   const { events } = useSnapshot();
@@ -149,15 +224,16 @@ function ObjectivePaper({ learner, courseId }: { learner: Learner; courseId: Obj
     {
       kind: 'full',
       title: coverage.chaptersLive === coverage.chaptersTotal ? 'Full paper' : `Practice paper (${coverage.fullCount} questions)`,
-      questions: coverage.fullCount,
+      size: questionsSize(coverage.fullCount),
+      rules: RULES,
       description:
         coverage.chaptersLive === coverage.chaptersTotal
           ? 'The whole paper, chapter by chapter as the exam sets it.'
           : 'Every chapter ready so far, with as many questions as the exam gives each.',
     },
-    { kind: 'half', title: 'Half paper', questions: coverage.halfCount, description: 'Half the questions of each chapter ready, in half the time.' },
-    { kind: 'sprint', title: 'MCQ sprint', questions: mock.sprintCount, description: 'A short run across the chapters ready, weighted as the exam weights them.' },
-    { kind: 'topic', title: 'Topic test', questions: mock.topicCount, description: 'Questions from one topic you choose.' },
+    { kind: 'half', title: 'Half paper', size: questionsSize(coverage.halfCount), rules: RULES, description: 'Half the questions of each chapter ready, in half the time.' },
+    { kind: 'sprint', title: 'MCQ sprint', size: questionsSize(mock.sprintCount), rules: RULES, description: 'A short run across the chapters ready, weighted as the exam weights them.' },
+    { kind: 'topic', title: 'Topic test', size: questionsSize(mock.topicCount), rules: RULES, description: 'Questions from one topic you choose.' },
   ];
 
   return (
@@ -198,12 +274,12 @@ function RehearsalCard({
 }: {
   rehearsal: Rehearsal;
   learner: Learner;
-  courseId: Objective;
+  courseId: Objective | HigherCourseId;
   topics: OutlineTopic[];
   open: MockState | null;
 }) {
   const id = useId();
-  const { kind, title, questions, description } = rehearsal;
+  const { kind, title, size, description, rules } = rehearsal;
   const [topicId, setTopicId] = useState(topics[0]?.id ?? '');
   const start = useStartMock(learner, courseId);
 
@@ -236,11 +312,9 @@ function RehearsalCard({
       <h2 className="text-lg font-semibold leading-snug break-words">
         {title}
       </h2>
-      <p className="font-semibold">
-        {questions} questions · {paperTimeText(questions * CONFIG.mock.msPerQuestion)}
-      </p>
+      <p className="font-semibold">{size}</p>
       <p className="text-sm text-muted">{description}</p>
-      <p className="text-sm">{RULES}</p>
+      <p className="text-sm">{rules}</p>
       {kind === 'topic' && !open ? (
         <div className="flex flex-col gap-1">
           <label htmlFor={`${id}-topic`} className="text-sm font-semibold">
@@ -277,8 +351,9 @@ function ResumeLink({ mock }: { mock: MockState }) {
  * Sets a mock of `kind` on the paper from its live topics (only `topicId` for a topic test) and opens
  * it. The planning and mock code load only when a paper is started.
  */
-function useStartMock(learner: Learner, courseId: Objective) {
+function useStartMock(learner: Learner, courseId: Objective | HigherCourseId) {
   const store = useStore();
+  const { events } = useSnapshot();
   const refresh = useRefresh();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -288,14 +363,18 @@ function useStartMock(learner: Learner, courseId: Objective) {
     setBusy(true);
     setFailed(false);
     try {
-      const [{ loadTopic }, { planMock }, { startMock }] = await Promise.all([
-        import('@/learning/load'),
-        import('@/learning/mock'),
-        import('@/ui/store/mockActions'),
-      ]);
+      const [{ loadTopic }, { startMock }] = await Promise.all([import('@/learning/load'), import('@/ui/store/mockActions')]);
       const ids = kind === 'topic' && topicId ? [topicId] : topics.map((t) => t.id);
       const liveTopics = await Promise.all(ids.map((tid) => loadTopic(tid)));
-      const plan = planMock({ kind, courseId, ...(kind === 'topic' && topicId ? { topicId } : {}), liveTopics, seed: crypto.randomUUID() });
+      const input = { kind, ...(kind === 'topic' && topicId ? { topicId } : {}), liveTopics, seed: crypto.randomUUID() };
+      let plan;
+      if (isObjectiveCourse(courseId)) {
+        const { planMock } = await import('@/learning/mock');
+        plan = planMock({ ...input, courseId });
+      } else {
+        const { planWrittenMock, seenTemplates } = await import('@/learning/writtenMock');
+        plan = planWrittenMock({ ...input, courseId, seen: seenTemplates(events, courseId) });
+      }
       const mockId = await startMock(store, learner, plan);
       await refresh();
       router.push(routes.mockRun(mockId));

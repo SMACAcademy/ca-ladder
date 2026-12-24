@@ -98,7 +98,7 @@ const dateText = (at: number) => new Date(at).toLocaleDateString('en-GB', { day:
  */
 export default function MockHistory({ courseIds }: { courseIds: readonly ('Q' | 'E')[] }) {
   const { events } = useSnapshot();
-  const papers = useMemo(() => mockStates(events).filter((m) => m.submitted !== null && courseIds.includes(m.started.courseId)), [events, courseIds]);
+  const papers = useMemo(() => mockStates(events).filter((m) => m.submitted !== null && (courseIds as readonly string[]).includes(m.started.courseId)), [events, courseIds]);
   const { loaded, retry } = useTopicsOf(papers);
 
   if (loaded.status === 'loading') return <LoadingState label="Marking your papers…" />;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { Question } from '@/content/types';
+import type { Question, SetQuestion } from '@/content/types';
 import { topicOfAttempt } from '@/learning/conceptKey';
 import { loadTopic, TopicLoadError, type LoadedTopic } from '@/learning/load';
 import { rebuildMockQuestions } from '@/learning/mockState';
@@ -13,6 +13,8 @@ export type MockQuestions =
       status: 'ready';
       /** The questions that could be rebuilt, by id. */
       byId: Map<string, Question>;
+      /** The case of each question that stands on one, by the question's id. */
+      cases: Map<string, SetQuestion>;
       /** Questions whose template changed since the paper was set: shown as changed, never scored. */
       changed: Set<string>;
     };
@@ -44,7 +46,7 @@ export function useMockQuestions(mockId: string, questionIds: readonly string[])
           loaded.flatMap((t) => (t ? [t] : [])),
           ids,
         );
-        setQuestions({ status: 'ready', byId: new Map(rebuilt.questions.map((q) => [q.id, q])), changed: new Set(rebuilt.changed) });
+        setQuestions({ status: 'ready', byId: new Map(rebuilt.questions.map((q) => [q.id, q])), cases: rebuilt.cases, changed: new Set(rebuilt.changed) });
       },
       (error: unknown) => {
         console.error('Could not load the questions of the paper.', error);

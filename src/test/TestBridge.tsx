@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import type { HigherCourseId } from '@/content/higherBlueprint';
 import { useStoreStatus } from '@/ui/store/StoreProvider';
 import { seedLearner, type SeedFixture } from './seed';
 
 /** What `window.__fl.startMock` sets: a mock of `kind` drawn from the topics named (loaded first). */
 export interface StartMockInput {
-  courseId: 'Q' | 'E';
+  courseId: 'Q' | 'E' | HigherCourseId;
   kind: 'full' | 'half' | 'sprint' | 'topic';
   topicIds: string[];
   topicId?: string;
@@ -45,22 +46,19 @@ export function TestBridge() {
         };
       },
       startMock: async (input) => {
-        const [{ loadTopic }, { planMock }, { startMock }] = await Promise.all([
+        const [{ loadTopic }, { planMock }, { planWrittenMock }, { startMock }] = await Promise.all([
           import('@/learning/load'),
           import('@/learning/mock'),
+          import('@/learning/writtenMock'),
           import('@/ui/store/mockActions'),
         ]);
         const [settings, learners] = await Promise.all([store.getSettings(), store.listLearners()]);
         const learner = learners.find((l) => l.id === settings.activeLearnerId);
         if (!learner) throw new Error('startMock needs an active learner');
         const liveTopics = await Promise.all(input.topicIds.map((id) => loadTopic(id)));
-        const plan = planMock({
-          kind: input.kind,
-          courseId: input.courseId,
-          ...(input.topicId !== undefined ? { topicId: input.topicId } : {}),
-          liveTopics,
-          seed: input.seed ?? 'e2e',
-        });
+        const { courseId } = input;
+        const common = { kind: input.kind, ...(input.topicId !== undefined ? { topicId: input.topicId } : {}), liveTopics, seed: input.seed ?? 'e2e' };
+        const plan = courseId === 'Q' || courseId === 'E' ? planMock({ ...common, courseId }) : planWrittenMock({ ...common, courseId });
         return startMock(store, learner, plan);
       },
       mockAnswerKey: async (mockId) => {

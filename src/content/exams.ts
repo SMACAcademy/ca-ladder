@@ -45,6 +45,14 @@ export function paperNumber(courseId: CourseId): string {
   return SPLIT_PAPERS[courseId] ?? String(examOf(courseId).papers.indexOf(courseId) + 1);
 }
 
+/** A paper of CA Intermediate or CA Final. */
+export type HigherCourseId = Exclude<CourseId, 'A' | 'L' | 'Q' | 'E'>;
+
+/** Kept apart from the papers' mock blueprint, so that asking this does not load it. */
+export function isHigher(courseId: CourseId): courseId is HigherCourseId {
+  return examOf(courseId).id !== 'foundation';
+}
+
 /** A sitting a learner can aim for. */
 export const SITTING_IDS = ['jan-2027', 'may-2027', 'sep-2027', 'nov-2027'] as const;
 export type ExamSitting = (typeof SITTING_IDS)[number];

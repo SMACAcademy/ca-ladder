@@ -18,7 +18,9 @@ import { markText as mark } from './resultFigures';
 import { useMockQuestions } from './useMockQuestions';
 
 /** The marks by chapter, time report, coach and marked script: loaded apart, after the headline. */
-const ResultDetails = lazy(() => import('./ResultDetails'));
+const ResultDetails = lazy(() => import('./resultBodies').then((m) => ({ default: m.ResultDetails })));
+/** The whole result of a paper with written answers. */
+const WrittenResult = lazy(() => import('./resultBodies').then((m) => ({ default: m.WrittenResult })));
 
 /** "−1" or "−0.25": the marks lost to wrong answers. */
 const lost = (wrong: number) => `−${roundTo(wrong * 0.25, 2)}`;
@@ -92,6 +94,12 @@ function Result({ mock }: { mock: MockState }) {
       <EmptyState title="The result could not be worked out" action={<Button onClick={retry}>Try again</Button>}>
         <p>Your answers are saved. Check your connection, then try again.</p>
       </EmptyState>
+    );
+  } else if (started.paper) {
+    body = (
+      <Suspense fallback={<LoadingState label="Marking the paper…" />}>
+        <WrittenResult mock={mock} byId={questions.byId} cases={questions.cases} />
+      </Suspense>
     );
   } else {
     const result = mockResult(mock, [...questions.byId.values()]);

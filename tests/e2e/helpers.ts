@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Locator, type Page } from '@playwright/test';
+import type { CourseId } from '../../src/content/types';
 
 /** Ids of the topics with a pack in `courseId`, in syllabus order, from the generated outline. */
 export function outlineTopicIds(courseId: string): string[] {
@@ -55,9 +56,9 @@ export async function createLearner(page: Page, nickname = 'Asha', course = 'Acc
 /** A fixture for `window.__fl.seedLearner` (test mode only); see src/test/seed.ts. */
 export interface Fixture {
   nickname?: string;
-  courseId?: 'A' | 'L' | 'Q' | 'E';
+  courseId?: CourseId;
   dailyGoalXp?: 20 | 50 | 100 | 200;
-  events?: { type: string; payload: unknown; at?: number; courseId?: 'A' | 'L' | 'Q' | 'E' }[];
+  events?: { type: string; payload: unknown; at?: number; courseId?: CourseId }[];
   settings?: Record<string, unknown>;
 }
 

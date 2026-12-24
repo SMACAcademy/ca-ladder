@@ -1,5 +1,5 @@
 import { BLUEPRINT } from '@/content/blueprint';
-import type { Question } from '@/content/types';
+import type { CourseId, Question, SetQuestion } from '@/content/types';
 import type { MockStartedPayload, StoredEvent } from '@/storage/types';
 import { topicOfAttempt } from './conceptKey';
 import { rebuildQuestions } from './ladder';
@@ -21,6 +21,8 @@ export interface MockState {
   answers: Record<string, MockAnswer>;
   /** The first hand-in; null while the paper is open. */
   submitted: { reason: 'submit' | 'time'; at: number } | null;
+  /** The learner's marking of the written answers, by question id: only once handed in, and only of answers given. */
+  marks: Record<string, { ticked: number[]; score: number }>;
 }
 
 /** Right, wrong and skipped answers of a group of questions, and the net mark (+1, −¼, 0). */
@@ -67,7 +69,7 @@ export function mockStates(events: readonly StoredEvent[]): MockState[] {
   for (const e of events) {
     if (e.type === 'mock_started') {
       const started = (e as StoredEvent<'mock_started'>).payload;
-      if (!byId.has(started.mockId)) byId.set(started.mockId, { started, answers: {}, submitted: null });
+      if (!byId.has(started.mockId)) byId.set(started.mockId, { started, answers: {}, submitted: null, marks: {} });
     } else if (e.type === 'mock_answer') {
       const a = (e as StoredEvent<'mock_answer'>).payload;
       const state = byId.get(a.mockId);
@@ -77,6 +79,10 @@ export function mockStates(events: readonly StoredEvent[]): MockState[] {
       const s = (e as StoredEvent<'mock_submitted'>).payload;
       const state = byId.get(s.mockId);
       if (state && !state.submitted) state.submitted = { reason: s.reason, at: s.at };
+    } else if (e.type === 'mock_marked') {
+      const m = (e as StoredEvent<'mock_marked'>).payload;
+      const state = byId.get(m.mockId);
+      if (state?.submitted && (state.answers[m.questionId]?.option ?? null) !== null) state.marks[m.questionId] = { ticked: m.ticked, score: m.score };
     }
   }
   // Newest first; the sort is stable, so mocks started at the same moment are the later-logged first.
@@ -84,7 +90,7 @@ export function mockStates(events: readonly StoredEvent[]): MockState[] {
 }
 
 /** The paper's mock still open (started and not handed in), or null. There is at most one per paper. */
-export function openMock(events: readonly StoredEvent[], courseId: 'Q' | 'E'): MockState | null {
+export function openMock(events: readonly StoredEvent[], courseId: CourseId): MockState | null {
   return mockStates(events).find((m) => m.started.courseId === courseId && m.submitted === null) ?? null;
 }
 
@@ -100,21 +106,28 @@ export function remainingMs(state: MockState, now: number): number {
 
 const GEN_ID = /^gen:(.+):(\d+):(\d+)$/;
 
+/** The question an id stands on: the case itself for a question of a case (`<case id>#2`), else the id. */
+export const caseIdOf = (questionId: string): string => questionId.replace(/#\d+$/, '');
+
 /**
  * The questions of a stored mock rebuilt from the loaded topics. Unlike practice, a question whose
  * template's version moved on since the paper was set is not rebuilt (it would be another question):
  * it is `changed`. One whose topic or template is gone, or that cannot be rebuilt, is `missing`.
- * Neither kind is scored.
+ * Neither kind is scored. A question of a case is rebuilt with its case, which `cases` gives by the question's id.
  */
 export function rebuildMockQuestions(
   topics: readonly LoadedTopic[],
   questionIds: readonly string[],
-): { questions: Question[]; changed: string[]; missing: string[] } {
+): { questions: Question[]; cases: Map<string, SetQuestion>; changed: string[]; missing: string[] } {
   const questions: Question[] = [];
+  const cases = new Map<string, SetQuestion>();
+  /** Each case is built once for all its questions. */
+  const built = new Map<string, Question | undefined>();
   const changed: string[] = [];
   const missing: string[] = [];
   for (const id of questionIds) {
-    const gen = GEN_ID.exec(id);
+    const baseId = caseIdOf(id);
+    const gen = GEN_ID.exec(baseId);
     const topicId = topicOfAttempt({ questionId: id });
     const topic = topics.find((t) => t.pack.topic.id === topicId);
     const template = gen ? topic?.templates.find((t) => t.id === gen[1]) : undefined;
@@ -122,12 +135,21 @@ export function rebuildMockQuestions(
       changed.push(id);
       continue;
     }
-    const rebuilt = topic ? rebuildQuestions(topic.pack, topic.templates, [id]).questions[0] : undefined;
-    if (rebuilt) questions.push(rebuilt);
-    else missing.push(id);
+    if (!built.has(baseId)) built.set(baseId, topic ? rebuildQuestions(topic.pack, topic.templates, [baseId]).questions[0] : undefined);
+    const base = built.get(baseId);
+    const question = baseId === id ? base : base?.kind === 'set' ? base.items.find((item) => item.id === id) : undefined;
+    if (!question) {
+      missing.push(id);
+      continue;
+    }
+    questions.push(question);
+    if (base?.kind === 'set' && base !== question) cases.set(id, base);
   }
-  return { questions, changed, missing };
+  return { questions, cases, changed, missing };
 }
+
+/** The two objective papers of Foundation. Every other mock has written answers and carries its `paper`. */
+export const isObjectiveCourse = (courseId: CourseId): courseId is 'Q' | 'E' => courseId === 'Q' || courseId === 'E';
 
 /** The blueprint chapter of `topicId` in the paper, or '' when it is in none. */
 function chapterOfTopic(courseId: 'Q' | 'E', topicId: string): string {
@@ -153,6 +175,7 @@ function groupBy(rows: readonly MockQuestionResult[], key: (r: MockQuestionResul
  */
 export function mockResult(state: MockState, questions: readonly Question[]): MockResult {
   const { courseId, questionIds } = state.started;
+  if (!isObjectiveCourse(courseId)) throw new Error(`A mock of ${courseId} is marked by writtenResult`);
   const perQuestion: MockQuestionResult[] = [];
   const unavailable: string[] = [];
   for (const questionId of questionIds) {

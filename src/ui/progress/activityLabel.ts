@@ -42,7 +42,10 @@ export function activityLabel(item: ActivityItem): { title: string; result: stri
     // Named as the hub and the result name it; a topic test names its topic, any other paper its paper.
     const title = mockKindTitle({ kind, ...(topicId !== undefined ? { topicId } : {}), isFull, questionIds: { length: item.max } });
     const paper = kind === 'topic' ? null : (courseById(item.courseId)?.title ?? null);
-    return { title: paper ? `${title} · ${paper}` : title, result: `${item.score} of ${item.max} (net ${markText(net)})` };
+    const named = paper ? `${title} · ${paper}` : title;
+    const { toMark } = item.mock;
+    if (toMark !== undefined) return { title: named, result: `${markText(item.score)} of ${item.max}${toMark > 0 ? ` (${toMark} to mark)` : ''}` };
+    return { title: named, result: `${item.score} of ${item.max} (net ${markText(net)})` };
   }
   if (isPracticeLevel(item.levelId)) {
     const parsed = parsePracticeLevelId(item.levelId);

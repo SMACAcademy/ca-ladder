@@ -2,7 +2,7 @@
 
 A free, exam-focused progressive web app for the Indian Chartered Accountancy course: every paper of CA Foundation, CA
 Intermediate and CA Final, and the path between them. Lessons, flashcards, checked questions, ladders of levels, practice
-modes, a mistakes review, exam-style mocks for the objective Foundation papers and a readiness meter. Offline-first, local
+modes, a mistakes review, exam-style mocks (the objective Foundation papers and every Intermediate and Final paper) and a readiness meter. Offline-first, local
 learner profiles, no accounts.
 
 | Exam | Papers | Topics |
@@ -45,7 +45,18 @@ files waits and retries.
   challenge** (the same questions for everyone on a paper and day; 30 bonus XP) each pay once per paper per day, at
   half marks or more. Practice sets earn XP but never stars or unlocks, and are not offered for resuming.
 - **Mock papers** (`/mock/`): exam-style rehearsals of Paper 3 and Paper 4, built chapter by chapter to the exam
-  blueprint from the topics that are live. Papers 1 and 2 say written-paper mocks come later.
+  blueprint from the topics that are live. Papers 1 and 2 say written-paper mocks come later. For Intermediate and Final:
+  - **Written mocks** follow `src/content/higherBlueprint.ts`: 30% multiple choice, mostly on cases, then written
+    questions with one compulsory and a choice among the rest; no mark is lost for a wrong answer; 3 hours for 100 marks.
+    Final Paper 6 is five case studies of 25 marks in 4 hours, open book, any four answered. `planWrittenMock` sets the
+    paper to the exact marks, near each section's weight, and leaves what earlier mocks asked for last. A 50-mark paper
+    has no half paper.
+  - **Marking:** long answers are written on paper and ticked as finished. After the hand-in the learner marks each
+    against its steps (`mock_marked` events); the total, the 40% pass line, the marks by section and what to practise
+    next follow. Only the first questions up to the number asked for count (`src/learning/paperMarks.ts`). These mocks
+    do not move the readiness meter.
+
+  The points below describe the objective mocks of Foundation.
   - **Kinds:** a **Full paper** (100 questions, 2 hours) once every chapter of the paper has a live topic, and until
     then a **Practice paper (N questions)** from the chapters that are ready, labelled with its coverage ("N of M
     chapters ready"); a **Half paper** (half the questions, half the time); an **MCQ sprint** (20 questions, 24

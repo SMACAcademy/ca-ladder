@@ -173,13 +173,21 @@ const storedEvent = z.discriminatedUnion('type', [
     z.object({
       mockId: z.string(),
       kind: z.enum(['full', 'half', 'sprint', 'topic']),
-      courseId: z.enum(['Q', 'E']),
+      courseId,
       topicId: z.string().optional(),
       seed: z.string(),
       questionIds: z.array(z.string()),
       startedAt: timestamp.finite(),
       deadline: timestamp.finite(),
       isFull: z.boolean(),
+      // Only on papers of Intermediate and Final.
+      paper: z
+        .object({
+          marks: z.number().positive().finite(),
+          groups: z.array(z.object({ label: z.string(), ids: z.array(z.string()), compulsory: z.boolean() })),
+          answerAny: z.number().int().nonnegative(),
+        })
+        .optional(),
     }),
   ),
   event(
@@ -193,6 +201,10 @@ const storedEvent = z.discriminatedUnion('type', [
     }),
   ),
   event('mock_submitted', z.object({ mockId: z.string(), reason: z.enum(['submit', 'time']), at: timestamp })),
+  event(
+    'mock_marked',
+    z.object({ mockId: z.string(), questionId: z.string(), ticked: z.array(z.number().int().nonnegative()), score: z.number().nonnegative().finite() }),
+  ),
 ]);
 
 const backupFile = z

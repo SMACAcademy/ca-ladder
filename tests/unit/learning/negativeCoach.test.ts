@@ -76,6 +76,7 @@ function mockOf(mockId: string, courseId: 'Q' | 'E', at: number, open = false): 
     started: { mockId, kind: 'sprint', courseId, seed: mockId, questionIds: [], startedAt: at, deadline: at + 1000, isFull: false },
     answers: {},
     submitted: open ? null : { reason: 'submit', at: at + 500 },
+    marks: {},
   };
 }
 
