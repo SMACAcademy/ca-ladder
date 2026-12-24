@@ -476,6 +476,8 @@ test.describe('reached from the app', () => {
     await expect(page).toHaveURL(/\/numpad\/$/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('html')).toHaveAttribute('data-skin', 'lumen');
+    // The first visit opens a welcome box a moment after the page: Escape before that would close nothing.
+    await expect(page.locator('#dOnb')).toBeVisible();
     await page.keyboard.press('Escape');
     await page.getByRole('link', { name: 'Back to the app' }).click();
     await expect(page.getByRole('heading', { level: 1, name: greeting() })).toBeVisible();
