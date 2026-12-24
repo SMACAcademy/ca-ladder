@@ -100,7 +100,10 @@ function WrittenPaper({ courseId }: { courseId: CourseId }) {
   return (
     <div className="fl-card flex flex-col items-start gap-3 border-dashed border-control p-4">
       <p className="text-muted">
-        This paper has 30% case-scenario questions and 70% written answers. Timed mocks for it come later. Until then, each topic’s “Case scenarios” and “Write
+        {courseId === 'I'
+          ? 'This open-book paper is all case studies, each with 10 marks of multiple-choice questions and 15 marks of written answers.'
+          : 'This paper has 30% case-scenario questions and 70% written answers.'}{' '}
+        Timed mocks for it come later. Until then, each topic’s “Case scenarios” and “Write
         the answer” levels are set in the exam’s style.
       </p>
       <ButtonLink href={routes.course(courseId)} variant="secondary">

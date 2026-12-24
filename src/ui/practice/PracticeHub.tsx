@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useId, useState, type ReactNode } from 'react';
+import { examOf } from '@/content/exams';
 import type { Progress } from '@/learning/progress';
 import type { Learner } from '@/storage';
 import { withBase } from '@/ui/basePath';
@@ -183,8 +184,12 @@ function Hub({ learner, progress }: { learner: Learner; progress: Progress }) {
           />
           <Tile
             title="Mock papers" hue="challenge" icon="paper"
-            description="Exam-style papers for Papers 3 and 4: the real clock, −¼ marking, and a result that tells you what to practise."
-            status="Full, half, sprint or topic"
+            description={
+              examOf(courseId).id === 'foundation'
+                ? 'Exam-style papers for Papers 3 and 4: the real clock, −¼ marking, and a result that tells you what to practise.'
+                : 'Timed mocks for this exam come later. Until then, see which levels are set in the exam’s style.'
+            }
+            status={examOf(courseId).id === 'foundation' ? 'Full, half, sprint or topic' : 'Coming later'}
             href={routes.mocks}
           />
           <Tile
